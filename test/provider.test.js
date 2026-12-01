@@ -153,3 +153,11 @@ test('the Gemini adapter retries 429 with the server delay and stops on a daily 
   assert.equal(llm.stats.transportRetries, 1);
   await assert.rejects(llm.call('check', { system: 's', user: 'b', schema }), (e) => e instanceof LimitReached && /quota/.test(e.message));
 });
+
+test('a provider that stays unavailable stops the run cleanly (LimitReached), not a crash', async () => {
+  const fakeFetch = async () => new Response('{"error":{"message":"high demand","code":"service_unavailable"}}', { status: 503 });
+  const llm = createLLM({ env: { LLM_PROVIDER: 'gemini', GEMINI_API_KEY: 'k' }, cacheDir: null, fetchImpl: fakeFetch, sleep: async () => {}, now: () => 1e12 });
+  await assert.rejects(llm.call('check', { system: 's', user: 'u', schema }), (e) => e instanceof LimitReached && /unavailable/.test(e.message));
+  assert.equal(llm.stats.transportRetries, loadConfig().transport_retries);
+});
+

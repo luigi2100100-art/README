@@ -153,7 +153,10 @@ export function createLLM(options = {}) {
       } catch (e) {
         if (!(e instanceof TransportError)) throw e;
         if (e.dailyQuota) throw new LimitReached('provider quota reached', `${p.label} reported its daily quota is used up. Cached results are kept; run again after the quota resets.`);
-        if (!e.retryable || attempt >= config.transport_retries) throw e;
+        if (e.retryable && attempt >= config.transport_retries) {
+          throw new LimitReached('provider unavailable', `${p.label} kept failing (${e.message.slice(0, 160)}) after ${attempt + 1} attempts. Cached results are kept; run again later.`);
+        }
+        if (!e.retryable) throw e;
         stats.transportRetries++;
         const backoff = e.retryAfterMs ?? Math.min(60000, 2000 * 2 ** attempt) + Math.floor(Math.random() * 500);
         await sleep(backoff);

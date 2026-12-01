@@ -21,8 +21,20 @@ Build order: SPEC_v2.md section 13.
   - Environment: a new personal environment, "README (compliance sources)", allows the official FDA, FTC, eCFR, govinfo, Meta, TikTok and Google sites (approved by the owner).
   - Dependency added (approved): ajv.
 
+- **Step 5: Detection passes 1, 2, 5 — built and unit-tested; not yet measured** (2026-12-01).
+  - Provider-agnostic: one module (`src/llm/provider.js`) for every model call; provider via `LLM_PROVIDER` (gemini or anthropic), key via `GEMINI_API_KEY` or `ANTHROPIC_API_KEY`, model names only in `config/llm.json`. See "Switching providers" in CLAUDE.md.
+  - Gemini: `gemini-4-hydrogen` (current free-tier Flash-class model, docs checked 2026-12-01; fallback `gemini-3.8-flash`). Gemini 4 / 3.6+ ignore temperature, so it is recorded but not sent; `thinking_level` low is used. Requests set `store: false`.
+  - Anthropic (later): `claude-opus-5-5` via the official SDK (approved in step 3), JSON-schema output, effort low/medium.
+  - Structured output: provider JSON-schema mode plus our own Ajv validation as the gate; 2 retries with the error, then "Needs decision".
+  - Rate limiting, backoff (honours server retry delays), a cache keyed by input hash (`tests/.llm-cache/`), per-run caps (300 calls, $1.00); provider daily quota stops the run with a report.
+  - Runs refuse files outside `tests/`, print the provider notice at start and end, and save provider, models, prompt version and rulebook version in `run.json` and the report.
+  - Passes: 1 claims (per section chunk), 2 rules (per chunk, exact rule records with examples and fix patterns), code check for the required FDA statement, 5 whole document (12 patterns incl. PAT-12 reviewer instructions). Stage 3 gate drops findings whose quote is not in the document or whose id is not in the rulebook.
+  - Plan for a full run: at most 260 new model calls (cap 300).
+  - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
+
 ## Next
-- **Step 5: Detection passes** (Stage 3, passes 1, 2 and 5) as a command-line tool, using Claude. Needs an Anthropic API key, then measuring on the test set.
+- **Finish step 5:** run `node src/cli.js detect all` on Gemini once the key is available, and report the 10.2 table.
+- Then **step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -30,11 +42,13 @@ Build order: SPEC_v2.md section 13.
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- The owner will ask for the secure form to enter the Anthropic API key; then step 5 starts.
+- A Gemini API key in the environment settings (Network secrets, host generativelanguage.googleapis.com, header x-goog-api-key), or as the environment variable GEMINI_API_KEY. The secure form can't save this header.
+- Later: the Anthropic key for the switch (environment variable ANTHROPIC_API_KEY).
 - The official link for TikTok's "Weight Management and Body Image" policy (owner will send it).
 
 ## Last test results (2026-11-27)
-- `npm run check`: test-set integrity passed, rulebook integrity passed; **39 of 39 tests passed**.
+- `npm run check`: test-set integrity passed, rulebook integrity passed; **54 of 54 tests passed** (provider and detection tests use a stand-in model, no quota).
+- Detection metrics on a real provider: not measured yet (no Gemini key).
 - All 46 test-set files pass the Stage 1 gate. The writers produced 43 edited files, all checked; every seeded quote in all 30 seeded documents was removed as a tracked change.
 - Section 10.2, the parts measurable without AI:
 

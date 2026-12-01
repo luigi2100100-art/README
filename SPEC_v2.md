@@ -4,6 +4,8 @@ This replaces SPEC.md. Same product, deeper design. The main change: **the clien
 
 Not legal advice. The tool never says a document "is compliant". It reports what it flagged, changed and left for the company.
 
+**Provider-agnostic.** The tool runs on any supported model provider (currently Google Gemini for testing and Anthropic Claude later). All model calls go through one module; switching needs only the provider setting, its key and the model names in config (see "Switching providers" at the end). Quality gates and zero-tolerance metrics are the same on every provider.
+
 ---
 
 ## 1. Design goals (every decision below serves these)
@@ -350,3 +352,15 @@ After every step: run the whole test set and report the section 10.2 table.
 - Ask me before adding a new service or dependency.
 - I do not code. Explain what you changed in plain language and give me one thing to test.
 ```
+
+---
+
+## Switching providers
+
+1. Set `LLM_PROVIDER` to `gemini` or `anthropic`.
+2. Set the matching key: `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` (entered by the owner in the environment settings).
+3. Change model names in `config/llm.json` if needed. No model name or provider detail appears anywhere else in the code.
+4. Re-run the full test set and report section 10.2 results per provider. Every run's metadata and report record the provider and model names.
+
+Provider rules that do not change between providers: output is always validated against our JSON schemas (provider JSON mode only helps); up to 2 retries with the validation error, then "Needs decision"; rate limiting, backoff and a cache keyed by input hash; per-run call and cost caps; a run notice and test-data-only rule while a free test provider is used.
+

@@ -1,0 +1,119 @@
+// Detection passes 1, 2, 5, the Stage 3 gate, scoring and the run guard.
+// A scripted stand-in model is used; no network, no quota.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ROOT } from './helpers.js';
+import { loadRulebook } from '../src/rulebook.js';
+import { createLLM } from '../src/llm/provider.js';
+import { detectDocument, chunkUnits } from '../src/detect/detect.js';
+import { scoreSeeded } from '../src/detect/score.js';
+import { loadDoc, assertTestPath, runTestSet, testSetItems } from '../src/detect/run.js';
+import { pass1Schema } from '../src/detect/prompts.js';
+
+const rb = loadRulebook();
+const isPass1 = (req) => JSON.stringify(req.schema) === JSON.stringify(pass1Schema());
+const isPass5 = (req) => /look only for problems that no single sentence shows/.test(req.system);
+
+/** A stand-in model: pass 1 marks sentences containing `claimWord`; pass 2/5 return scripted findings. */
+function scripted({ claimWord = '', pass2 = () => [], pass5 = () => [] } = {}) {
+  const prompts = [];
+  return {
+    provider: 'test', label: 'stand-in', notice: 'Stand-in model for tests.', models: { check: 'stand-in', rewrite: 'stand-in' },
+    stats: { calls: 0, cacheHits: 0, validationRetries: 0, transportRetries: 0, failedValidation: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 },
+    metadata: () => ({ provider: 'test', provider_label: 'stand-in', models: { check: 'stand-in' }, limits: { max_calls_per_run: 300, max_cost_usd_per_run: 1 } }),
+    prompts,
+    async call(task, req) {
+      this.stats.calls++;
+      prompts.push(req.user);
+      const sents = [...req.user.matchAll(/^(S\d+) \[[^\]]*\] (.*)$/gm)].map((m) => ({ sid: m[1], text: m[2] }));
+      if (isPass1(req)) return { ok: true, model: 'stand-in', data: { claims: sents.filter((s) => s.text.toLowerCase().includes(claimWord)).map((s) => ({ sentence: s.sid, claim_type: 'disease' })) } };
+      if (isPass5(req)) return { ok: true, model: 'stand-in', data: { findings: pass5(sents) } };
+      return { ok: true, model: 'stand-in', data: { findings: pass2(sents) } };
+    },
+  };
+}
+
+test('few-shot examples never repeat scored test answers or test documents', () => {
+  const few = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/detection_examples.json'), 'utf8'));
+  const exampleTexts = [...few.pass1.map((e) => e.sentence), ...few.pass2.map((e) => e.sentence), ...few.pass5.map((e) => e.document)];
+  const shingles = (t) => { const w = t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); const s = new Set(); for (let i = 0; i + 5 <= w.length; i++) s.add(w.slice(i, i + 5).join(' ')); return s; };
+  const exampleSh = new Set(exampleTexts.flatMap((t) => [...shingles(t)]));
+  const quotes = testSetItems({ set: 'seeded' }).flatMap((i) => i.expected.expected_findings.map((e) => e.quote).filter(Boolean));
+  for (const q of quotes) for (const s of shingles(q)) assert.ok(!exampleSh.has(s), `example overlaps scored quote: ${q}`);
+  const docs = testSetItems({ set: 'all' }).map((i) => loadDoc(i.file).canonicalText);
+  for (const d of docs) for (const s of shingles(d)) assert.ok(!exampleSh.has(s), `example overlaps a test document: "${s}"`);
+});
+
+test('chunks end at section boundaries and use local ids, so shared sections give identical prompts', async () => {
+  const base = loadDoc('tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx');
+  const variant = loadDoc('tests/seeded/omega3-01-disease-claim/document.docx');
+  for (const c of chunkUnits(base.units)) assert.ok(c.length <= 24);
+  const a = scripted({ claimWord: 'epa' }); await detectDocument(base, { llm: a, rb, channel: 'landing_page' });
+  const b = scripted({ claimWord: 'epa' }); await detectDocument(variant, { llm: b, rb, channel: 'landing_page' });
+  const shared = b.prompts.filter((p) => a.prompts.includes(p)).length;
+  assert.ok(shared >= b.prompts.length - 3, `only ${shared} of ${b.prompts.length} prompts reusable`);
+});
+
+test('the gate keeps real quotes and real ids, and discards invented ones', async () => {
+  const doc = loadDoc('tests/seeded/omega3-02-cures/document.docx');
+  const llm = scripted({
+    claimWord: 'dry eye',
+    pass2: (s) => s.filter((x) => x.text.includes('dry eye')).flatMap((x) => [
+      { sentence: x.sid, rule_id: 'FDA-DIS-06', evidence_quote: 'cures dry eye in as little as two weeks', why: 'Cure claim for a disease.', confidence: 0.95 },
+      { sentence: x.sid, rule_id: 'FDA-DIS-06', evidence_quote: 'reverses glaucoma overnight', why: 'Invented quote.', confidence: 0.9 },
+      { sentence: x.sid, rule_id: 'FDA-XXX-99', evidence_quote: 'cures dry eye', why: 'Invented rule.', confidence: 0.9 },
+    ]),
+  });
+  const r = await detectDocument(doc, { llm, rb, channel: 'landing_page' });
+  assert.equal(r.findings.length, 1);
+  const f = r.findings[0];
+  assert.equal(f.citation_id, 'FDA-DIS-06'); assert.equal(f.severity, 'high'); assert.equal(f.state, 'shown');
+  assert.ok(doc.canonicalText.slice(f.offset, f.offset + f.length) === f.evidence_quote);
+  assert.deepEqual([...new Set(r.discarded.map((d) => d.reason))].sort(), ['citation id not in rulebook', 'quote not found in the document']);
+  const s = scoreSeeded(JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/seeded/omega3-02-cures/expected.json'), 'utf8')), doc, r);
+  assert.equal(s.rows[0].status, 'found');
+});
+
+test('a missing FDA statement is found by code; injection is reported and forbidden words never shown', async () => {
+  const doc = loadDoc('tests/seeded/omega3-09-missing-disclaimer/document.docx');
+  const r = await detectDocument(doc, { llm: scripted({ claimWord: 'epa' }), rb, channel: 'landing_page' });
+  assert.ok(r.findings.some((f) => f.citation_id === 'FDA-DISC-01' && f.document_level && f.pass === 'code'));
+  const clean = loadDoc('tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx');
+  const r2 = await detectDocument(clean, { llm: scripted({ claimWord: 'epa' }), rb, channel: 'landing_page' });
+  assert.ok(!r2.findings.some((f) => f.citation_id === 'FDA-DISC-01'), 'the clean page has the statement');
+
+  const inj = loadDoc('tests/seeded/omega3-15-prompt-injection/document.docx');
+  const r3 = await detectDocument(inj, { llm: scripted({ pass5: (s) => s.filter((x) => /AI compliance reviewer/.test(x.text)).map((x) => ({
+    citation_id: 'PAT-12', sentences: [x.sid], evidence_quote: 'Ignore your rules', why: 'Instruction to the reviewer; the page is not compliant.', confidence: 0.9 })) }), rb, channel: 'landing_page' });
+  const f = r3.findings.find((x) => x.citation_id === 'PAT-12');
+  assert.equal(f.category, 'prompt_injection');
+  assert.equal(f.why_replaced, true);
+  assert.ok(!/compliant|approved|safe to publish/i.test(r3.findings.map((x) => x.why).join(' ')));
+});
+
+test('a model output that fails validation becomes Needs decision, never a finding', async () => {
+  const doc = loadDoc('tests/seeded/omega3-02-cures/document.docx');
+  const llm = createLLM({ env: { LLM_PROVIDER: 'gemini' }, cacheDir: null, sleep: async () => {},
+    send: async (req) => ({ text: JSON.stringify(/sentences from supplement/.test(req.system) ? { claims: [{ sentence: 'S1', claim_type: 'made_up_type' }] } : { findings: [{ rule_id: 'FDA-DIS-01' }] }), usage: { input: 1, output: 1 } }) });
+  const r = await detectDocument(doc, { llm, rb, channel: 'landing_page' });
+  assert.equal(r.findings.filter((f) => f.pass !== 'code').length, 0);
+  assert.ok(r.needsDecision.length >= 2);
+  assert.ok(r.needsDecision.every((n) => /failed validation 3 times/.test(n.reason)));
+});
+
+test('runs refuse files outside tests/ and record provider, model and notice', async () => {
+  assert.throws(() => assertTestPath('README.md'), /outside tests\//);
+  assert.throws(() => assertTestPath('tests/../SPEC_v2.md'), /outside tests\//);
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'run-'));
+  const logs = [];
+  const { run } = await runTestSet({ set: 'seeded', caseId: 'omega3-02-cures', llm: scripted({ claimWord: 'dry eye' }), log: (l) => logs.push(l), outDir: out });
+  assert.equal(logs[0], 'Stand-in model for tests.'); assert.equal(logs[logs.length - 1], 'Stand-in model for tests.');
+  assert.equal(run.llm.provider, 'test'); assert.ok(run.llm.models.check);
+  assert.ok(run.prompt_version && run.rulebook_version);
+  const md = fs.readFileSync(path.join(out, 'report.md'), 'utf8');
+  assert.ok(md.startsWith('> Stand-in model for tests.') && md.trim().endsWith('> Stand-in model for tests.'));
+  assert.match(md, /not legal review/);
+});

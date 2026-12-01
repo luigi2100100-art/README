@@ -7,6 +7,45 @@ import path from 'node:path';
 import { intake, parseDocument, writeDocument } from './index.js';
 
 const [cmd, file, ...rest] = process.argv.slice(2);
+if (cmd === 'detect') {
+  // node src/cli.js detect [all|seeded|clean] [--case <id>] [--plan]
+  const args = process.argv.slice(3);
+  const set = ['all', 'seeded', 'clean'].includes(args[0]) ? args[0] : 'all';
+  const ci = args.indexOf('--case');
+  const caseId = ci >= 0 ? args[ci + 1] : undefined;
+  const { createLLM } = await import('./llm/provider.js');
+  const run = await import('./detect/run.js');
+  try {
+    if (args.includes('--plan')) {
+      const llm = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
+      console.log(llm.notice);
+      const p = await run.planTestSet({ set, caseId, llm });
+      console.log(`Plan (${llm.label}): at most ${p.needed} new model calls, ${p.cached} already cached; per-run cap ${p.cap}.`);
+    } else {
+      const { run: r, dir } = await run.runTestSet({ set, caseId });
+      console.log(`Report: ${path.relative(process.cwd(), path.join(dir, 'report.md'))}`);
+      if (r.stopped) process.exitCode = 3;
+    }
+  } catch (e) { console.error(e.message); process.exit(2); }
+  process.exit(process.exitCode || 0);
+}
+if (cmd === 'detect-file') {
+  // node src/cli.js detect-file <path inside tests/> [channel]
+  const { createLLM } = await import('./llm/provider.js');
+  const { loadDoc } = await import('./detect/run.js');
+  const { detectDocument } = await import('./detect/detect.js');
+  const { loadRulebook } = await import('./rulebook.js');
+  try {
+    const doc = loadDoc(file);
+    const llm = createLLM();
+    console.log(llm.notice);
+    const r = await detectDocument(doc, { llm, rb: loadRulebook(), channel: rest[0] || 'landing_page' });
+    for (const f of r.findings) console.log(`${f.state === 'shown' ? '•' : '·'} ${f.citation_id} [${f.severity}] ${f.location}: "${f.evidence_quote}" (${f.confidence})`);
+    console.log(`${r.findings.length} findings, ${r.discarded.length} discarded, ${r.needsDecision.length} needs decision. Calls ${llm.stats.calls}, cache hits ${llm.stats.cacheHits}.`);
+    console.log(llm.notice);
+  } catch (e) { console.error(e.message); process.exit(2); }
+  process.exit(0);
+}
 if (!cmd || !file) {
   console.log('usage: node src/cli.js parse <file> | replace <file> <find> <replacement> <outfile>');
   process.exit(1);

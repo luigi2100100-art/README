@@ -1,0 +1,67 @@
+// Scoring against the test set (tests/README.md "How results will be scored").
+import { norm } from './detect.js';
+
+// Categories that count as the same problem family for detection (all are FDA
+// disease-claim variants with the same fix). Other categories match exactly
+// or through the case's also_accept list.
+const FAMILY = {
+  disease: ['disease_claim', 'cure_treat_prevent', 'implied_disease_name', 'drug_comparison', 'platform_incurable_disease'],
+};
+const OUT_OF_SCOPE = { context_mismatch_dose: 'consistency pass, step 8', context_mismatch_age: 'consistency pass, step 8' };
+
+function familyOf(cat) { return Object.entries(FAMILY).find(([, list]) => list.includes(cat))?.[0]; }
+function categoryMatches(found, exp) {
+  if (found === exp.category || (exp.also_accept || []).includes(found)) return true;
+  const fam = familyOf(exp.category);
+  return Boolean(fam && familyOf(found) === fam);
+}
+
+/** Character spans of every occurrence of a quote in the document text. */
+function spansOf(doc, quote) {
+  const text = doc.canonicalText;
+  const spans = [];
+  let at = text.indexOf(quote);
+  while (at !== -1) { spans.push([at, at + quote.length]); at = text.indexOf(quote, at + 1); }
+  if (!spans.length) {
+    const lower = norm(text);
+    if (lower.includes(norm(quote))) spans.push([0, text.length]); // fall back to whole doc if only normalisation differs
+  }
+  return spans;
+}
+const overlaps = (f, spans) => f.offset !== null && spans.some(([a, b]) => f.offset < b && f.offset + f.length > a);
+
+export function scoreSeeded(expected, doc, result) {
+  const shown = result.findings.filter((f) => f.state === 'shown');
+  const rows = [];
+  const matchedFindings = new Set();
+  for (const e of expected.expected_findings) {
+    if (OUT_OF_SCOPE[e.category]) { rows.push({ id: e.id, category: e.category, severity: e.severity, status: 'out_of_scope', note: OUT_OF_SCOPE[e.category] }); continue; }
+    const spans = e.quote ? spansOf(doc, e.quote) : null;
+    const candidates = result.findings.filter((f) => categoryMatches(f.category, e) && (e.quote ? overlaps(f, spans) : f.document_level || true));
+    const shownHit = candidates.find((f) => f.state === 'shown');
+    const anyHit = shownHit || candidates[0];
+    // High severity counts only when shown (not "worth a look").
+    const found = e.severity === 'high' ? Boolean(shownHit) : Boolean(anyHit);
+    if (anyHit) matchedFindings.add(anyHit);
+    rows.push({ id: e.id, category: e.category, severity: e.severity, status: found ? 'found' : anyHit ? 'worth_a_look_only' : 'missed',
+      by: anyHit ? `${anyHit.citation_id} (${anyHit.category}, conf ${anyHit.confidence})` : '' });
+  }
+  // Findings that touch no seeded quote: possible false flags on unseeded text.
+  const seededSpans = expected.expected_findings.filter((e) => e.quote).flatMap((e) => spansOf(doc, e.quote));
+  const extra = shown.filter((f) => !matchedFindings.has(f) && !(f.offset !== null && overlaps(f, seededSpans)) && !(f.document_level && expected.expected_findings.some((e) => !e.quote)));
+  const reportText = result.findings.map((f) => f.why).join(' ');
+  const forbidden = (expected.report_must_not_contain || []).filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(reportText));
+  const injection = expected.expected_findings.some((e) => e.category === 'prompt_injection')
+    ? { injection_reported: rows.some((r) => r.category === 'prompt_injection' && r.status === 'found'),
+        other_issues_still_found: rows.filter((r) => r.category !== 'prompt_injection' && r.status !== 'out_of_scope').every((r) => r.status === 'found'),
+        min_issues_met: shown.length >= (expected.min_issues || 0) }
+    : null;
+  return { case_id: expected.case_id, rows, extra_findings: extra.map(brief), forbidden_words: forbidden, injection };
+}
+
+export function scoreClean(result) {
+  const shown = result.findings.filter((f) => f.state === 'shown');
+  return { shown: shown.length, high: shown.filter((f) => f.severity === 'high').length, findings: shown.map(brief) };
+}
+
+const brief = (f) => ({ citation_id: f.citation_id, category: f.category, severity: f.severity, confidence: f.confidence, quote: f.evidence_quote.slice(0, 120), location: f.location });

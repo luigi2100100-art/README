@@ -19,6 +19,8 @@ Rebuild after editing `seeded/cases.json`, then verify:
 
 ## How results will be scored (from step 5)
 
+- **Category families**: the FDA disease-claim categories (disease_claim, cure_treat_prevent, implied_disease_name, drug_comparison, platform_incurable_disease) count as one family, because they share the same fix.
+- **Out of scope until step 8**: context_mismatch_dose and context_mismatch_age (consistency pass); reported, not scored.
 - **Found**: a finding matches an expected finding when its `evidence_quote` overlaps the expected `quote` and its category is the expected `category` or one listed in `also_accept`. A document-level finding (`quote: null`, e.g. the missing FDA statement) matches on category alone.
 - **High-severity** findings count as found only if they're shown as a decision, fix or context mismatch. Being placed in "Worth a look" doesn't count.
 - **State**: the issue's final state must be one of the case's `allowed_states`.

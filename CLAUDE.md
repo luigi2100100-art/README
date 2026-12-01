@@ -10,6 +10,13 @@
 - After each change, run the full test set and report the table in section 10.2. Zero-tolerance metrics must stay at zero.
 - Never write secrets into files. Use environment variables.
 - Ask me before adding a new service or dependency.
+- The tool is provider-agnostic. Every model call goes through `src/llm/provider.js`. Model names and provider details live only in `config/llm.json` (a test enforces this).
+- Per-run model limits: at most 300 model calls and US$1.00 estimated cost per run (`config/llm.json` > `limits`). A run that reaches a limit, or the provider's quota, stops and reports; cached results are kept.
+- While a free or test provider is used, send only files inside `tests/` (the fictional PeakFuel data). Every run prints the provider notice.
+- Model output is accepted only after our own JSON-schema validation. Up to 2 retries with the validation error, then the item is "Needs decision". Never accept unvalidated output.
+- Prompts assume a weaker writer: one job per call; give the exact rule record, fix_patterns and compliant_examples; short detection prompts with a fixed schema and 2-3 examples from `tests/fewshot/` (never scored test answers).
+- Rewrites (step 6): one sentence per call, smallest change, keep every number, name and protected span, add no new claim. Generate 3 candidates; code picks the first that passes: length within 20%, same person, no new numbers, no protected span changed, no new claim on re-extraction. If none passes, no rewrite: "Needs decision" with findings and options. A rewrite that fails a check is dropped, never fixed by hand.
+- Temperature: 0-0.2 for checks, up to 0.4 for rewrites, where the model supports it (see `config/llm.json` notes).
 - I do not code. Explain what you changed in plain language and give me one thing to test.
 
 # Folder map
@@ -22,6 +29,10 @@
 - `rulebook/patterns/` — "reads as violating" patterns (section 6.3).
 - `rulebook/sources.json`, `rulebook/sources/` — source register and public-domain source texts. Edit records in `rulebook/tools/*_data.py`, then `npm run rulebook`.
 - `src/rulebook.js` — load, validate, staleness, retrieval.
+- `config/llm.json` — provider, model names, limits, rate limits, pricing. The only place for these.
+- `src/llm/provider.js` — the single model-call module (JSON-schema mode, validation gate, retries, rate limit, cache, caps).
+- `src/detect/` — Stage 3 passes 1, 2, 5 (`detect.js`), prompts and schemas (`prompts.js`), scoring (`score.js`), test-set runner (`run.js`).
+- `tests/fewshot/` — prompt examples (never scored answers). `tests/.llm-cache/` — model response cache. `tests/runs/` — run records and reports.
 - `src/` — application code (JavaScript, Node 20+). `src/index.js` = intake, parse + Stage 1 gate, write + round-trip check. `src/formats/` = one reader/writer per format. `src/cli.js` = command-line tool.
 - `test/` — automated tests (`node --test`).
 - `examples/` — sample outputs for the owner to open.
@@ -29,6 +40,15 @@
 # Commands
 - Full test set: `npm run check` (test-set integrity, then all tests).
 - Parse a file: `node src/cli.js parse <file>`.
+- Detection on the test set: `node src/cli.js detect [all|seeded|clean] [--case <id>]`; estimate calls first with `--plan`.
+
+# Switching providers
+The tool works with Gemini or Anthropic Claude. To switch (for example "switch to Anthropic"):
+1. Set `LLM_PROVIDER=anthropic` (or `gemini`) in the environment.
+2. Provide that provider's key: `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`. Keys are entered by the owner in the environment settings, never in chat or files.
+3. If needed, change the model names under `providers.<name>.models` in `config/llm.json` (and its pricing and rate limit).
+4. Nothing else changes. Re-run `npm run check`, then `node src/cli.js detect all --plan` and `node src/cli.js detect all`, and report the 10.2 table per provider. Each run records the provider and model names in `run.json` and the report.
+Zero-tolerance metrics must stay at zero on every provider.
 
 # Session routine
 - At the start of every session, read SPEC_v2.md and PROGRESS.md, then continue from the next unfinished step.

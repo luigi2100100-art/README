@@ -152,7 +152,7 @@ export function createLLM(options = {}) {
         return out;
       } catch (e) {
         if (!(e instanceof TransportError)) throw e;
-        if (e.dailyQuota) throw new LimitReached('provider quota reached', `${p.label} reported its daily quota is used up. Cached results are kept; run again after the quota resets.`);
+        if (e.dailyQuota) throw new LimitReached('provider quota reached', `${p.label} reported a quota limit (${e.message.slice(0, 300)}). Cached results are kept; run again after the quota resets.`);
         if (e.retryable && attempt >= config.transport_retries) {
           throw new LimitReached('provider unavailable', `${p.label} kept failing (${e.message.slice(0, 160)}) after ${attempt + 1} attempts. Cached results are kept; run again later.`);
         }

@@ -8,31 +8,62 @@
       "run_notice": "Test provider: Gemini free tier. Use only the fictional PeakFuel test data.",
       "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
       "api_revision": "2026-05-20",
-      "models": { "check": "gemini-4-hydrogen", "rewrite": "gemini-4-hydrogen" },
-      "models_note": "gemini-4-hydrogen: current free-tier Flash-class model (docs checked 2026-12-01). Fallback: gemini-3.8-flash (previous-generation Flash, also free).",
+      "models": {
+        "check": "gemini-3.5-flash-lite",
+        "rewrite": "gemini-3.5-flash-lite"
+      },
+      "models_note": "gemini-3.5-flash-lite chosen by the owner on 2026-12-01 because the free tier allows only 20 requests/day on gemini-4-hydrogen (the current Flash-class model). Switch back by changing these two names.",
       "supports_temperature": false,
       "temperature_note": "Gemini 4 and 3.6+ ignore temperature (docs). The configured temperatures are recorded but not sent; thinking_level is used instead.",
-      "thinking_level": { "check": "low", "rewrite": "low" },
-      "pricing_per_million_usd": { "input": 0, "output": 0 },
-      "rate_limit": { "requests_per_minute": 8 }
+      "thinking_level": {
+        "check": "low",
+        "rewrite": "low"
+      },
+      "pricing_per_million_usd": {
+        "input": 0,
+        "output": 0
+      },
+      "rate_limit": {
+        "requests_per_minute": 8
+      }
     },
     "anthropic": {
       "label": "Anthropic Claude",
       "key_env": "ANTHROPIC_API_KEY",
       "run_notice": "Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.",
-      "models": { "check": "claude-opus-5-5", "rewrite": "claude-opus-5-5" },
+      "models": {
+        "check": "claude-opus-5-5",
+        "rewrite": "claude-opus-5-5"
+      },
       "supports_temperature": false,
       "temperature_note": "Current Claude models reject temperature; effort is used instead.",
-      "effort": { "check": "low", "rewrite": "medium" },
-      "pricing_per_million_usd": { "input": 4, "output": 20 },
-      "rate_limit": { "requests_per_minute": 40 }
+      "effort": {
+        "check": "low",
+        "rewrite": "medium"
+      },
+      "pricing_per_million_usd": {
+        "input": 4,
+        "output": 20
+      },
+      "rate_limit": {
+        "requests_per_minute": 40
+      }
     }
   },
-  "temperature": { "check": 0, "rewrite": 0.3 },
-  "max_output_tokens": { "check": 8000, "rewrite": 1200 },
+  "temperature": {
+    "check": 0,
+    "rewrite": 0.3
+  },
+  "max_output_tokens": {
+    "check": 8000,
+    "rewrite": 1200
+  },
   "rewrite_candidates": 3,
   "validation_retries": 2,
   "transport_retries": 8,
-  "limits": { "max_calls_per_run": 300, "max_cost_usd_per_run": 1.0 },
+  "limits": {
+    "max_calls_per_run": 300,
+    "max_cost_usd_per_run": 1.0
+  },
   "cache_dir": "tests/.llm-cache"
 }

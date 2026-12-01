@@ -111,7 +111,7 @@ export function metrics(results) {
   };
 }
 
-const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : 'n/a');
+const pct = (a, b) => (b ? `${((100 * a) / b).toFixed(1)}%` : 'n/a');
 
 export function report(run) {
   const m = run.metrics;

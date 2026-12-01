@@ -1,0 +1,33 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S2",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S4",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S10",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S11",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S14",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S22",
+    "claim_type": "scientific_support"
+   }
+  ]
+ }
+}

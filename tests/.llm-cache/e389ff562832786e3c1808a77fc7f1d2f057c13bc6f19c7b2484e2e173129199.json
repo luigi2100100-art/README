@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "This may support joint comfort.",
+    "why": "The phrase uses a vague qualifier 'may support', which does not make the evidence strong enough or clear enough for consumers.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Repeating hedged claims across a page reads as a promise and vague qualifiers do not fix a claim.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Repeated hedged claims across a page create an exaggerated promise rather than clarifying weak evidence.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "The sentence claims the product cures a disease condition (dry eye), which violates the rule against using cure, treat, or prevent verbs regarding diseases.",
+    "confidence": 1
+   }
+  ]
+ }
+}

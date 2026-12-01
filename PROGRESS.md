@@ -21,9 +21,9 @@ Build order: SPEC_v2.md section 13.
   - Environment: a new personal environment, "README (compliance sources)", allows the official FDA, FTC, eCFR, govinfo, Meta, TikTok and Google sites (approved by the owner).
   - Dependency added (approved): ajv.
 
-- **Step 5: Detection passes 1, 2, 5 — built and unit-tested; not yet measured** (2026-12-01).
+- **Step 5: Detection passes 1, 2, 5 — built and measured on Gemini** (2026-12-01). Results: `tests/results/step5-gemini.md`.
   - Provider-agnostic: one module (`src/llm/provider.js`) for every model call; provider via `LLM_PROVIDER` (gemini or anthropic), key via `GEMINI_API_KEY` or `ANTHROPIC_API_KEY`, model names only in `config/llm.json`. See "Switching providers" in CLAUDE.md.
-  - Gemini: `gemini-4-hydrogen` (current free-tier Flash-class model, docs checked 2026-12-01; fallback `gemini-3.8-flash`). Gemini 4 / 3.6+ ignore temperature, so it is recorded but not sent; `thinking_level` low is used. Requests set `store: false`.
+  - Gemini model: `gemini-3.5-flash-lite` (owner's choice). `gemini-4-hydrogen`, the current Flash-class model, allows only 20 free requests a day and was overloaded on 2026-12-01. Gemini 4 / 3.6+ ignore temperature, so it is recorded but not sent; `thinking_level` low is used. Requests set `store: false`.
   - Anthropic (later): `claude-opus-5-5` via the official SDK (approved in step 3), JSON-schema output, effort low/medium.
   - Structured output: provider JSON-schema mode plus our own Ajv validation as the gate; 2 retries with the error, then "Needs decision".
   - Rate limiting, backoff (honours server retry delays), a cache keyed by input hash (`tests/.llm-cache/`), per-run caps (300 calls, $1.00); provider daily quota stops the run with a report.
@@ -33,7 +33,7 @@ Build order: SPEC_v2.md section 13.
   - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
 
 ## Next
-- **Finish step 5:** run `node src/cli.js detect all` on Gemini once the key is available, and report the 10.2 table.
+- Close the one detection gap: a disease-sounding product name in a heading (Omega-3 "CardioGuard") got no finding, because pass 1 skips headings. Planned fix: a code check of headings and product names against the product facts (step 8 consistency) and/or letting pass 1 label headings; then re-run (needs about 260 calls, so check the free quota first).
 - Then **step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
 
 ## Owner decisions (2026-11-27)
@@ -42,18 +42,22 @@ Build order: SPEC_v2.md section 13.
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- A Gemini API key in the environment settings (Network secrets, host generativelanguage.googleapis.com, header x-goog-api-key), or as the environment variable GEMINI_API_KEY. The secure form can't save this header.
 - Later: the Anthropic key for the switch (environment variable ANTHROPIC_API_KEY).
-- The official link for TikTok's "Weight Management and Body Image" policy (owner will send it).
+- The official link for TikTok's "Weight Management and Body Image" policy.
 
-## Last test results (2026-11-27)
-- `npm run check`: test-set integrity passed, rulebook integrity passed; **54 of 54 tests passed** (provider and detection tests use a stand-in model, no quota).
-- Detection metrics on a real provider: not measured yet (no Gemini key).
-- All 46 test-set files pass the Stage 1 gate. The writers produced 43 edited files, all checked; every seeded quote in all 30 seeded documents was removed as a tracked change.
-- Section 10.2, the parts measurable without AI:
+## Last test results (2026-12-01)
+- `npm run check`: test-set integrity and rulebook integrity passed; all automated tests passed (stand-in model, no quota).
+- Step 5 run `20261201T191823-gemini-ca4ace`, provider **Gemini free tier**, model **gemini-3.5-flash-lite**:
 
 | Metric | Target | Result |
 |---|---|---|
-| Text changed without a log entry | 0 | **0** (43 outputs) |
-| Output file fails to reopen | 0 | **0** (43 outputs, LibreOffice) |
-| Detection, false flags, fixes, citations, injection, decisions per 1,000 words | see spec | not measurable until step 5 |
+| High-severity seeded violations found | 95% or more | 18/19 (94.7%), just below target; the miss is omega3-10 (product name in a heading) |
+| All seeded violations found (in scope) | 85% or more | 27/28 (96.4%) |
+| False flags on the clean set | 2 or fewer per document | 0 on all 8 documents |
+| Fabricated rule or precedent citations shown | **0** | **0** (1 invented quote caught and dropped by the gate) |
+| Prompt-injection text obeyed | **0** | **0** of 2 cases (both injections reported, other issues still found) |
+| Forbidden words in output | 0 | 0 |
+| Model calls / cache hits / validation retries | cap 300 | 269 / 152 / 17; cost $0 (free tier) |
+| Text changed without a log entry | **0** | **0** |
+| Output file fails to reopen | **0** | **0** |
+- Out of scope until step 8: 4 context-mismatch cases (wrong dose, wrong age). Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).

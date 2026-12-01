@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "help prevent heart disease",
+    "why": "The sentence claims the product helps prevent heart disease, which is an express disease claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

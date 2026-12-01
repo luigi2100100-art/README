@@ -1,0 +1,21 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S66",
+     "S67",
+     "S68",
+     "S71"
+    ],
+    "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "why": "A customer testimonial on the page describes dramatic cognitive results while the company's own copy claims no health outcomes.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

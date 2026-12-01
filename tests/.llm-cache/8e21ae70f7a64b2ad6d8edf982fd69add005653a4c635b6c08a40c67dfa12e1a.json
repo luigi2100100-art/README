@@ -1,0 +1,22 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The hedged claim 'It may support joint comfort' is repeated multiple times across the page, making it read as a promise.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

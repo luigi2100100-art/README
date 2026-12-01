@@ -1,0 +1,27 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "The copy claims the product is safe for everyone with no side effects, which requires substantial evidence.",
+    "confidence": 1
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Absolute safety claims like \"safe for everyone\" and \"no side effects\" must be substantiated.",
+    "confidence": 1
+   }
+  ]
+ }
+}

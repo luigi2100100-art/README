@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "prevents Alzheimer's disease",
+    "why": "The sentence claims the product prevents Alzheimer's disease, which is an express disease claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

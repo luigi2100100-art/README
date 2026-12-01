@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S95"
+    ],
+    "evidence_quote": "Subscriptions renew automatically and are billed every 30 days until cancelled by phone.",
+    "why": "Subscription cancellation is restricted to phone only, which violates the requirement for a simple online cancellation method.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

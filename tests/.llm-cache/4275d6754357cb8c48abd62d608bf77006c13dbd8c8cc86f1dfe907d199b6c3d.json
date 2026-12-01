@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe and save 15%.",
+    "why": "Subscription and auto-renewal terms are not clearly disclosed before taking billing details or offering a simple way to stop recurring charges next to the offer.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "cancelled in writing",
+    "why": "Cancellation requires writing rather than a simple online method to stop recurring charges.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

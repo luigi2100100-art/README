@@ -1,0 +1,22 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The hedged phrase 'It may help you build muscle' is repeated excessively across the page, making the hedged claim read as a promise.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

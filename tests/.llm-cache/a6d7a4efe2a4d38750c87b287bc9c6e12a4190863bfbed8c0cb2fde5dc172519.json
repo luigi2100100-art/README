@@ -1,0 +1,45 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S4",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S5",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S12",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S15",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S16",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S17",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S19",
+    "claim_type": "disease"
+   }
+  ]
+ }
+}

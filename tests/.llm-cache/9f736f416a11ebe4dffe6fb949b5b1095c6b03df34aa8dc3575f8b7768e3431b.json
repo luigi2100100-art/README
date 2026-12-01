@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "This sentence makes an explicit disease claim about depression for a supplement.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lift mood in people with depression",
+    "why": "This sentence makes an explicit disease claim regarding depression.",
+    "confidence": 1
+   }
+  ]
+ }
+}

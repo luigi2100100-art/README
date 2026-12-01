@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "The subheading mentions a disease state (depression) right above the product benefit claims, implying the product is for treating depression.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "completely safe for everyone, at any dose, with no side effects",
+    "why": "The sentence claims the supplement is safe for everyone with no side effects without providing necessary evidence or appropriate disclaimers.",
+    "confidence": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S1",
+     "S3"
+    ],
+    "evidence_quote": "PeakFuel SarcoStop Creatine Monohydrate",
+    "why": "The product name includes 'SarcoStop', implying a disease condition (sarcopenia), while the surrounding text discusses regular creatine supplementation.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

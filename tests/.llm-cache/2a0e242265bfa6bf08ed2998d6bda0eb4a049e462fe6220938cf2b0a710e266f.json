@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "A disease (sarcopenia) is named directly next to the product claim targeting seniors, which makes the page imply the product treats that disease.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

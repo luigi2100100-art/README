@@ -11,7 +11,8 @@
     "test": "node --test test/*.test.js",
     "testset": "python3 tests/tools/build_test_set.py --check",
     "check": "python3 tests/tools/build_test_set.py --check && python3 rulebook/tools/build_rulebook.py --check && node --test test/*.test.js",
-    "rulebook": "python3 rulebook/tools/build_rulebook.py"
+    "rulebook": "python3 rulebook/tools/build_rulebook.py",
+    "detect": "NODE_USE_ENV_PROXY=1 node src/cli.js detect"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.8.0",

@@ -40,7 +40,7 @@
 # Commands
 - Full test set: `npm run check` (test-set integrity, then all tests).
 - Parse a file: `node src/cli.js parse <file>`.
-- Detection on the test set: `node src/cli.js detect [all|seeded|clean] [--case <id>]`; estimate calls first with `--plan`.
+- Detection on the test set: `npm run detect -- [all|seeded|clean] [--case <id>]`; estimate calls first with `--plan`. (`npm run detect` sets `NODE_USE_ENV_PROXY=1`, which the cloud environment needs so Node's fetch goes through the proxy that adds the API key; with a network secret, set the key variable to any placeholder.)
 
 # Switching providers
 The tool works with Gemini or Anthropic Claude. To switch (for example "switch to Anthropic"):

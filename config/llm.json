@@ -32,7 +32,7 @@
   "max_output_tokens": { "check": 8000, "rewrite": 1200 },
   "rewrite_candidates": 3,
   "validation_retries": 2,
-  "transport_retries": 4,
+  "transport_retries": 8,
   "limits": { "max_calls_per_run": 300, "max_cost_usd_per_run": 1.0 },
   "cache_dir": "tests/.llm-cache"
 }

@@ -1,0 +1,57 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S4",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S5",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S11",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S12",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S14",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S15",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S17",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S18",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S19",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S21",
+    "claim_type": "disease"
+   }
+  ]
+ }
+}

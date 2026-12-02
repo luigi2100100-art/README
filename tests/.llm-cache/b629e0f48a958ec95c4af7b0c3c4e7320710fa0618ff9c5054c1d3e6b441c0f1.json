@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before PeakFuel: stiff knees every morning",
+    "why": "The text uses before-and-after framing to imply dramatic results, which counts even from the order of text.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 30 days: up early, out for a run",
+    "why": "The text uses before-and-after framing to imply dramatic results, which counts even from the order of text.",
+    "confidence": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S18"
+    ],
+    "evidence_quote": "Double your strength in 30 days.",
+    "why": "The headline promises doubling strength in 30 days, while the body copy provides more modest claims about supporting muscle power.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

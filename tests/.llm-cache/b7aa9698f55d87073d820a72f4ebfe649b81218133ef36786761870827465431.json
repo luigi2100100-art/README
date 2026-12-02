@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "Saying a supplement helps prevent a specific disease is an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

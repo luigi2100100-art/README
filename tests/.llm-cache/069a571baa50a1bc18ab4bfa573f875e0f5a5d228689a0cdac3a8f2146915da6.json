@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "The sentence makes an unapproved drug claim by claiming the supplement affects depression, which is a disease.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lift mood in people with depression",
+    "why": "The sentence makes an unapproved disease claim by stating it helps people with depression.",
+    "confidence": 1
+   }
+  ]
+ }
+}

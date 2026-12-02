@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "cancelled by phone",
+    "why": "The subscription cancellation method requires calling by phone, which does not provide a simple online cancellation method.",
+    "confidence": 1
+   }
+  ]
+ }
+}

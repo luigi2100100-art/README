@@ -1,0 +1,41 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S1",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S3",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S10",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S11",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S12",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S13",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S14",
+    "claim_type": "testimonial"
+   },
+   {
+    "sentence": "S15",
+    "claim_type": "testimonial"
+   }
+  ]
+ }
+}

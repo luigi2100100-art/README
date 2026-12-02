@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S52",
+     "S93"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "The claim in sentence 52 promises a specific health outcome (lowering risk of heart attack and stroke), which is directly contradicted by the disease disclaimer in sentence 93 stating the product is not intended to treat or prevent any disease.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

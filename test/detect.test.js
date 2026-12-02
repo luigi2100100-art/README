@@ -141,3 +141,24 @@ test('strict scoring needs the line AND an accepted rule; loose accepts the cate
   assert.equal(wrongLine.rows[0].status, 'missed'); assert.equal(wrongLine.rows[0].status_loose, 'missed');
   assert.ok(ok.rows[0].line && 'quote' in ok.rows[0]);
 });
+
+test('name-like lines (headings, buttons, captions) get their own rule call with only name/disease rules', async () => {
+  const doc = loadDoc('tests/seeded/omega3-10-implied-disease-name/document.docx');
+  const llm = scripted({ claimWord: '' });
+  llm.call = (orig => async function (task, req) {
+    if (isPass1(req)) {
+      const sents = [...req.user.matchAll(/^(S\d+) \(([^)]*)\) \[[^\]]*\] (.*)$/gm)];
+      return { ok: true, model: 'stand-in', data: { claims: sents.map((m) => ({ sentence: m[1], claim_type: 'disease' })) } };
+    }
+    return orig.call(this, task, req);
+  })(llm.call);
+  await detectDocument(doc, { llm, rb, channel: 'landing_page' });
+  const pass2 = llm.prompts.filter((p) => p.includes('<rules>'));
+  const nameCalls = pass2.filter((p) => /^S\d+ \((heading|button|caption)\)/m.test(p) && !/^S\d+ \((body|list item|table cell)\)/m.test(p));
+  assert.ok(nameCalls.length >= 1, 'a call with only name-like lines');
+  for (const p of nameCalls) {
+    const ids = [...p.matchAll(/^([A-Z]+-[A-Z]+-\d{2}):/gm)].map((m) => m[1]);
+    assert.ok(ids.includes('FDA-DIS-03'));
+    assert.ok(ids.every((id) => ['implied_disease_name', 'disease_claim', 'cure_treat_prevent'].includes(rb.ruleById[id].category)), ids.join(','));
+  }
+});

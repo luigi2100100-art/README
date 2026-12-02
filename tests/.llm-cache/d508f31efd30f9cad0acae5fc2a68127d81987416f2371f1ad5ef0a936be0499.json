@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Using scarcity claims such as 'Only 9 tubs left' and urgency claims like 'This price ends at midnight tonight' requires factual substantiation to ensure they are true and not misleading.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

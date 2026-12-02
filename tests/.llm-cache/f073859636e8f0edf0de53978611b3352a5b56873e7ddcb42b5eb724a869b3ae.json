@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "\"I added 40 lbs to my squat in four weeks.\"",
+    "why": "A dramatic performance result is shared via a customer review on the product page.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

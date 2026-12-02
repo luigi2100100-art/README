@@ -98,23 +98,30 @@ export async function detectDocument(doc, { llm, rb, channel }) {
   }
   out.claims = [...claimed].map(([unit_id, claim_type]) => ({ unit_id, claim_type }));
 
-  // ---- Pass 2: rule pass, per chunk of claim sentences
+  // ---- Pass 2: rule pass, per chunk of claim sentences. One job per call:
+  // name-like lines (headings, product names, buttons, captions, alt text, meta)
+  // get their own call with only the disease and product-name rules.
   for (const chunk of chunks) {
     const claimUnits = chunk.filter((u) => claimed.has(u.id));
     if (!claimUnits.length) continue;
-    const categories = [...new Set(claimUnits.flatMap((u) => [
-      ...(CLAIM_TO_CATEGORIES[claimed.get(u.id)] || []),
-      // Headings, buttons, captions, alt text, titles: also check for disease-sounding names.
-      ...(NAME_LIKE.has(elementOf(doc, u)) ? ['implied_disease_name', 'disease_claim'] : []),
-    ]))];
-    const rules = retrieveRules(rb, { channel, categories, text: claimUnits.map((u) => u.text).join(' '), limit: RULES_PER_CALL + 1 })
-      .filter((r) => !r.required_text).slice(0, RULES_PER_CALL);
-    const sents = localize(claimUnits, doc);
-    const r = await llm.call('check', { system: PASS2_SYSTEM, user: pass2User(rules, sents), schema: pass2Schema(rules.map((x) => x.id)) });
-    if (!r.ok) { out.needsDecision.push({ pass: 2, reason: r.reason, unit_ids: claimUnits.map((u) => u.id) }); continue; }
-    const bySid = Object.fromEntries(sents.map((s) => [s.sid, s.unit]));
-    for (const f of r.data.findings) {
-      record({ pass: 2, citation_id: f.rule_id, unit_ids: bySid[f.sentence] ? [bySid[f.sentence].id] : [], evidence_quote: f.evidence_quote, why: f.why, confidence: f.confidence, model: r.model });
+    const nameUnits = claimUnits.filter((u) => NAME_LIKE.has(elementOf(doc, u)));
+    const bodyUnits = claimUnits.filter((u) => !NAME_LIKE.has(elementOf(doc, u)));
+    const groups = [
+      { units: nameUnits, categories: ['implied_disease_name', 'disease_claim', 'cure_treat_prevent'], limit: 5 },
+      { units: bodyUnits, categories: [...new Set(bodyUnits.flatMap((u) => CLAIM_TO_CATEGORIES[claimed.get(u.id)] || []))], limit: RULES_PER_CALL },
+    ];
+    for (const g of groups) {
+      if (!g.units.length) continue;
+      const pool = retrieveRules(rb, { channel, categories: g.categories, text: g.units.map((u) => u.text).join(' '), limit: g.limit + 1 }).filter((r) => !r.required_text);
+      const rules = (g === groups[0] ? pool.filter((r) => g.categories.includes(r.category)) : pool).slice(0, g.limit);
+      if (!rules.length) continue;
+      const sents = localize(g.units, doc);
+      const r = await llm.call('check', { system: PASS2_SYSTEM, user: pass2User(rules, sents), schema: pass2Schema(rules.map((x) => x.id)) });
+      if (!r.ok) { out.needsDecision.push({ pass: 2, reason: r.reason, unit_ids: g.units.map((u) => u.id) }); continue; }
+      const bySid = Object.fromEntries(sents.map((x) => [x.sid, x.unit]));
+      for (const f of r.data.findings) {
+        record({ pass: 2, citation_id: f.rule_id, unit_ids: bySid[f.sentence] ? [bySid[f.sentence].id] : [], evidence_quote: f.evidence_quote, why: f.why, confidence: f.confidence, model: r.model });
+      }
     }
   }
 

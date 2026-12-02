@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "- Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "The claim implies side-effect-free results comparable to drugs like anabolic steroids without providing substantiation.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

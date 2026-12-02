@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H2",
+    "fine_print": "F1",
+    "citation_id": "PAT-04",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The headline promises that the product may support joint comfort, but the fine print states that the brand makes no health-outcome claims, which contradicts the benefit.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

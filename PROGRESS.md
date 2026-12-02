@@ -33,9 +33,8 @@ Build order: SPEC_v2.md section 13.
   - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
 
 ## Next
-- omega3-11 (headline vs fine print) passes loose but fails strict: the headline is flagged as an unsupported claim (FTC-SUB-01), not by the headline-vs-fine-print rule (FTC-DISC-01 / PAT-04).
-- Minor display issue: headings detected from bold/size formatting still show "Body paragraph N" as their location label.
-- Then **step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
+- **Step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
+- Owner decision pending: whether FTC-SUB-01 should be an accepted alternative for the headline-vs-fine-print cases (recommendation: no; it is a valid extra finding but misses the contradiction).
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -47,9 +46,11 @@ Build order: SPEC_v2.md section 13.
 - The official link for TikTok's "Weight Management and Body Image" policy.
 
 ## Last test results (2026-12-02)
-- `npm run check`: all passed (58 tests).
-- Scoring is now strict: a seeded case counts as found only if the planted line is flagged AND the flagging rule is one of the case's accepted citations. Loose (line + category) is shown alongside for comparison.
-- Heading gap fixed in general: claim-finding labels every line with its element (heading, button, caption, alt text, meta description...), and headings/names get their own rule call. Headings set by bold/large text in .docx are now recognized.
+- `npm run check`: all passed (60 tests).
+- Scoring is strict: a seeded case counts as found only if the planted line is flagged AND the flagging rule is one of the case's accepted citations. Loose (line + category) shown alongside.
+- Heading gap fixed in general (element labels, separate rule call for headings/names, Word headings from bold/large text). Headline vs fine print has its own check (pass 5a). Word headings say "heading" in their location.
+- Latest run `20261202T084508-gemini-d407fe` (all sets, 10 new calls): original 28/28 strict (high 19/19), holdout 4/4, 0 false flags on 9 clean docs, 0 fabricated citations, 0 injections obeyed. omega3-11 now found by PAT-04 from pass 5a.
+- Earlier run of the day, before pass 5a:
 - Provider **Gemini free tier**, model **gemini-3.5-flash-lite**:
 
 | Metric | Target | Original 28 (strict) | Original (loose) | Holdout 4 (strict) |

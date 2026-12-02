@@ -1,0 +1,17 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H3",
+    "fine_print": "F1",
+    "citation_id": "PAT-04",
+    "evidence_quote": "Lower my cholesterol now",
+    "why": "The button promises a health outcome of lowering cholesterol, while the fine print explicitly states the product makes no health-outcome claims.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

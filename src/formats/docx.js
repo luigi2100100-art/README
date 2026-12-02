@@ -153,6 +153,11 @@ export function parseDocx(bytes, { view = 'accepted' } = {}) {
     }
   }
   inferVisualHeadings(doc, defaultTextSize(zipText(entries, 'word/styles.xml')));
+  // Say what a paragraph is in its location: 'Body heading, paragraph 3' rather than 'Body paragraph 3'.
+  for (const b of doc.blocks) {
+    const what = /^h\d$/.test(b.kind) ? 'heading' : b.kind === 'caption' ? 'caption' : null;
+    if (what) b.location = b.location.replace(/ paragraph (\d+)$/, ` ${what}, paragraph $1`);
+  }
   if (images) doc.warnings.push(`${images} image(s) found. Text inside images is not checked.`);
   if (tracked) doc.warnings.push('The document already contains tracked changes. The text is read with them accepted, and no edits will be made inside them.');
   return finalize(doc);

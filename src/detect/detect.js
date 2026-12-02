@@ -2,7 +2,7 @@
 // plus the Stage 3 gate: a finding is kept only if its quote exists in the
 // document and its rule or pattern id exists in the rulebook.
 import { retrieveRules, citationExists, requiredStatements } from '../rulebook.js';
-import { PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, pass1User, pass2User, pass5User, pass1Schema, pass2Schema, pass5Schema } from './prompts.js';
+import { PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, HEADLINE_SYSTEM, pass1User, pass2User, pass5User, headlineUser, pass1Schema, pass2Schema, pass5Schema, headlineSchema } from './prompts.js';
 
 const CHUNK = 24;           // sentences per pass 1/2 call (chunks end at section boundaries)
 const RULES_PER_CALL = 8;
@@ -73,6 +73,24 @@ export function elementOf(doc, u) {
 }
 const NAME_LIKE = new Set(['heading', 'page title', 'meta description', 'button', 'caption', 'image alt text', 'accessible label', 'tooltip']);
 
+// Headline vs fine print (one job per call). Prominent lines: name-like lines and the
+// opening lines of the document. Fine print: lines that qualify or take back a claim,
+// found by code. The required FDA statement is never treated as a take-back.
+const OPENING_LINES = 4;
+const MAX_FINE_PRINT = 12;
+const HEADLINE_CLAIMS = new Set(['structure_function', 'disease', 'safety', 'comparative', 'scientific_support', 'population', 'other']);
+const QUALIFIER = /^\s*[*†‡]|\b(makes? no\b[^.]*\bclaims?|no (health|medical|outcome)[- ]|not (intended|meant|a substitute|guaranteed|typical)|results (may |will )?vary|individual results|for (entertainment|informational|educational) purposes|(do|does) not (claim|promise|guarantee)|in (one|a) (small |single )?(study|trial)|based on (one|a) (small |single )?(study|trial))/i;
+
+export function headlineCandidates(doc, units, claimed, requiredTexts = []) {
+  const opening = new Set(units.slice(0, OPENING_LINES).map((u) => u.id));
+  const isRequired = (u) => requiredTexts.some((t) => norm(t).includes(norm(u.text)) || norm(u.text).includes(norm(t)));
+  const headlines = units.filter((u) => HEADLINE_CLAIMS.has(claimed.get(u.id)) && (NAME_LIKE.has(elementOf(doc, u)) || opening.has(u.id)));
+  const heads = new Set(headlines.map((u) => u.id));
+  const finePrint = units.filter((u) => !heads.has(u.id) && !isRequired(u) && QUALIFIER.test(u.text)).slice(0, MAX_FINE_PRINT);
+  return { headlines, finePrint };
+}
+
+
 export async function detectDocument(doc, { llm, rb, channel }) {
   const units = doc.units.filter((u) => u.isCopy !== false && u.text.trim());
   const out = { findings: [], discarded: [], needsDecision: [], claims: [] };
@@ -133,6 +151,27 @@ export async function detectDocument(doc, { llm, rb, channel }) {
     record({ pass: 'code', citation_id: required[0].ruleId, unit_ids: [], evidence_quote: '', why: 'The document makes structure/function claims but the required FDA statement is missing.', confidence: 1, documentLevel: true, model: 'code' });
   }
 
+  // ---- Pass 5a: headline vs fine print (prominent claim lines against qualifier lines)
+  {
+    const { headlines, finePrint } = headlineCandidates(doc, units, claimed, required.map((x) => x.text));
+    const pattern = rb.patterns.find((p) => p.id === 'PAT-04');
+    const rule = rb.ruleById['FTC-DISC-01'];
+    if (headlines.length && finePrint.length && pattern && rule) {
+      const hs = headlines.map((u, i) => ({ sid: `H${i + 1}`, unit: u, element: elementOf(doc, u), text: u.text.replace(/\s+/g, ' ').trim() }));
+      const fs = finePrint.map((u, i) => ({ sid: `F${i + 1}`, unit: u, element: elementOf(doc, u), text: u.text.replace(/\s+/g, ' ').trim() }));
+      const r = await llm.call('check', { system: HEADLINE_SYSTEM, user: headlineUser(pattern, rule, hs, fs), schema: headlineSchema(hs.map((x) => x.sid), fs.map((x) => x.sid)) });
+      if (!r.ok) out.needsDecision.push({ pass: '5a', reason: r.reason, unit_ids: headlines.map((u) => u.id) });
+      else {
+        const byH = Object.fromEntries(hs.map((x) => [x.sid, x.unit]));
+        const byF = Object.fromEntries(fs.map((x) => [x.sid, x.unit]));
+        for (const f of r.data.findings) {
+          if (!byH[f.headline] || !byF[f.fine_print]) { out.discarded.push({ pass: '5a', reason: 'unknown line id', detail: `${f.headline}/${f.fine_print}` }); continue; }
+          record({ pass: '5a', citation_id: f.citation_id, unit_ids: [byH[f.headline].id], related_unit_ids: [byF[f.fine_print].id], evidence_quote: f.evidence_quote, why: f.why, confidence: f.confidence, model: r.model });
+        }
+      }
+    }
+  }
+
   // ---- Pass 5: whole document
   const patterns = rb.patterns;
   const wholeRules = WHOLE_DOC_RULES.map((id) => rb.ruleById[id]).filter((r) => r && r.applies_to.includes(channel));
@@ -180,6 +219,7 @@ function gate(doc, rb, f, out) {
     why, why_replaced: forbidden === 1, evidence_quote: span ? span.text : '', unit_ids: span ? span.unit_ids : [],
     location: span ? span.location : 'whole document', offset: span ? span.offset : null, length: span ? span.text.length : 0,
     document_level: Boolean(f.documentLevel), model: f.model,
+    ...(f.related_unit_ids ? { related_unit_ids: f.related_unit_ids } : {}),
   });
 }
 

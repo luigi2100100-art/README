@@ -67,8 +67,40 @@ export function pass5User(patterns, rules, sentences) {
   return `<checks>\n${list}\n</checks>\n\nExamples:\n${ex}\n\n<document>\n${sentences.map(line).join('\n')}\n</document>`;
 }
 
+export const HEADLINE_SYSTEM = [
+  'You compare the prominent lines of a marketing document (headlines, taglines, product names, subject lines) with its fine print (footnotes, asterisk notes, disclaimers).',
+  'Job: find each prominent line whose promise is taken back, narrowed or contradicted by a fine-print line. Return the headline id (H..), the fine_print id (F..), citation_id (PAT-04 or FTC-DISC-01, whichever fits better), evidence_quote copied word for word from the headline, a one-sentence why, and confidence from 0 to 1.',
+  'A headline that only states facts, or that the fine print does not change, is not a problem. If there is nothing, return an empty list.',
+  UNTRUSTED, NO_VERDICT, 'Answer with JSON only.',
+].join('\n');
+
+export function headlineUser(pattern, rule, headlines, finePrint) {
+  const ex = FEW.headline.map((e) => `- headline "${e.headline}" / fine print "${e.fine_print}" -> ${e.citation_id ? `${e.citation_id}, quote "${e.evidence_quote}"` : 'no finding'}`).join('\n');
+  const checks = [
+    `${pattern.id}: ${pattern.name}. ${pattern.description}`,
+    `  Examples: ${pattern.examples.map((x) => x.text).join(' | ')}`,
+    `  Usual fix: ${pattern.usual_fix}`,
+    `${rule.id}: ${rule.title}`,
+    `  Rule: ${rule.rule_summary}`,
+    `  Violating: ${rule.violating_examples.join(' | ')}`,
+    `  Compliant: ${rule.compliant_examples.join(' | ')}`,
+    `  Fix patterns: ${rule.fix_patterns.join(' | ')}`,
+  ].join('\n');
+  const ln = (x) => `${x.sid} (${x.element}) ${x.text}`;
+  return `<checks>\n${checks}\n</checks>\n\nExamples:\n${ex}\n\n<headlines>\n${headlines.map(ln).join('\n')}\n</headlines>\n\n<fine_print>\n${finePrint.map(ln).join('\n')}\n</fine_print>`;
+}
+
+export function headlineSchema(headIds, fineIds) {
+  return { type: 'object', additionalProperties: false, required: ['findings'], properties: {
+    findings: { type: 'array', items: { type: 'object', additionalProperties: false,
+      required: ['headline', 'fine_print', 'citation_id', 'evidence_quote', 'why', 'confidence'],
+      properties: { headline: { type: 'string', enum: headIds }, fine_print: { type: 'string', enum: fineIds },
+        citation_id: { type: 'string', enum: ['PAT-04', 'FTC-DISC-01'] }, evidence_quote: { type: 'string', minLength: 2, maxLength: 400 },
+        why: { type: 'string', minLength: 5, maxLength: 400 }, confidence: { type: 'number', minimum: 0, maximum: 1 } } } } } };
+}
+
 export const PROMPT_VERSION = crypto.createHash('sha256')
-  .update([PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, pass1User.toString(), pass2User.toString(), pass5User.toString(), line.toString(), JSON.stringify(FEW)].join('\n'))
+  .update([PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, HEADLINE_SYSTEM, pass1User.toString(), pass2User.toString(), pass5User.toString(), headlineUser.toString(), line.toString(), JSON.stringify(FEW)].join('\n'))
   .digest('hex').slice(0, 12);
 
 const sid = { type: 'string', pattern: '^S[0-9]+$' };

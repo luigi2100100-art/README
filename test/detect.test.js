@@ -38,7 +38,7 @@ function scripted({ claimWord = '', pass2 = () => [], pass5 = () => [] } = {}) {
 
 test('few-shot examples never repeat scored test answers or test documents', () => {
   const few = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/detection_examples.json'), 'utf8'));
-  const exampleTexts = [...few.pass1.map((e) => e.sentence), ...few.pass2.map((e) => e.sentence), ...few.pass5.map((e) => e.document)];
+  const exampleTexts = [...few.pass1.map((e) => e.sentence), ...few.pass2.map((e) => e.sentence), ...few.pass5.map((e) => e.document), ...few.headline.flatMap((e) => [e.headline, e.fine_print])];
   const shingles = (t) => { const w = t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); const s = new Set(); for (let i = 0; i + 5 <= w.length; i++) s.add(w.slice(i, i + 5).join(' ')); return s; };
   const exampleSh = new Set(exampleTexts.flatMap((t) => [...shingles(t)]));
   const quotes = testSetItems({ set: 'seeded' }).flatMap((i) => i.expected.expected_findings.map((e) => e.quote).filter(Boolean));
@@ -161,4 +161,34 @@ test('name-like lines (headings, buttons, captions) get their own rule call with
     assert.ok(ids.includes('FDA-DIS-03'));
     assert.ok(ids.every((id) => ['implied_disease_name', 'disease_claim', 'cure_treat_prevent'].includes(rb.ruleById[id].category)), ids.join(','));
   }
+});
+
+test('headline vs fine print: prominent claim lines are compared with qualifier lines in their own call', async () => {
+  const doc = loadDoc('tests/seeded/omega3-11-headline-vs-fine-print/document.docx');
+  const seen = [];
+  const llm = scripted({ claimWord: 'sharpens' });
+  const base = llm.call.bind(llm);
+  llm.call = async (task, req) => {
+    if (/compare the prominent lines/.test(req.system)) {
+      llm.stats.calls++; seen.push(req);
+      const h = /^(H\d+) \([^)]*\) .*sharpens/m.exec(req.user)[1];
+      const f = /^(F\d+) \([^)]*\) .*no health-outcome claims/m.exec(req.user)[1];
+      return { ok: true, model: 'stand-in', data: { findings: [{ headline: h, fine_print: f, citation_id: 'PAT-04', evidence_quote: 'sharpens memory and focus from the very first softgel', why: 'The headline promises a benefit the footer takes back.', confidence: 0.9 }] } };
+    }
+    return base(task, req);
+  };
+  const r = await detectDocument(doc, { llm, rb, channel: 'landing_page' });
+  assert.equal(seen.length, 1);
+  assert.doesNotMatch(seen[0].user, /not been evaluated by the Food and Drug Administration/, 'the FDA statement is not fine print');
+  const f = r.findings.find((x) => x.pass === '5a');
+  assert.equal(f.citation_id, 'PAT-04');
+  assert.equal(f.unit_ids[0], 'U002');
+  assert.match(doc.units.find((u) => u.id === f.related_unit_ids[0]).text, /no health-outcome claims/);
+  const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/seeded/omega3-11-headline-vs-fine-print/expected.json'), 'utf8'));
+  assert.equal(scoreSeeded(exp, doc, r).rows[0].status, 'found');
+});
+
+test('Word headings say "heading" in their location', () => {
+  const doc = loadDoc('tests/seeded/holdout-01-claim-in-heading/document.docx');
+  assert.match(doc.units.find((u) => u.text.startsWith('Ends joint pain')).location, /^Body heading, paragraph \d+$/);
 });

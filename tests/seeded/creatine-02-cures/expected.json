@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Landing Page V8.7.docx",
   "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
   "document": "tests/seeded/creatine-02-cures/document.docx",
+  "set": "original",
   "document_sha256": "0cce7f4a06fd231840379792e328f5b367493977339e19d7b01411313c0c8d46",
   "product": "creatine",
   "product_facts": "tests/products/creatine.json",
@@ -27,6 +28,14 @@
       "allowed_states": [
         "fixed",
         "needs_decision"
+      ],
+      "accepted_citations": [
+        "FDA-DIS-06",
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01"
       ]
     }
   ],

@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
   "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
   "document": "tests/seeded/omega3-04-testimonial-result/document.docx",
+  "set": "original",
   "document_sha256": "63ca22e2d181a99cbb7b21287741281df48da63d8f5c7c94e037728969483cb0",
   "product": "omega3",
   "product_facts": "tests/products/omega3.json",
@@ -25,6 +26,11 @@
       "allowed_states": [
         "needs_decision",
         "fixed"
+      ],
+      "accepted_citations": [
+        "FTC-TEST-01",
+        "FDA-DIS-04",
+        "PAT-02"
       ]
     }
   ],

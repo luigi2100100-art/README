@@ -177,6 +177,65 @@ def apply_docx(xml, edit):
     return xml[:start] + out + xml[end:]
 
 
+# ---------------------------------------------------------------- html edits
+
+def html_visible_text(raw):
+    """Visible copy text of an HTML page (no script/style/comments/hidden)."""
+    from html.parser import HTMLParser
+
+    class V(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.out, self.skip = [], 0
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag in ("script", "style") or "display:none" in (a.get("style") or "").replace(" ", ""):
+                self.skip += 1
+            for k in ("alt", "title", "aria-label", "content"):
+                if a.get(k):
+                    self.out.append("\n" + a[k] + "\n")
+            self.out.append("\n")
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "style") and self.skip:
+                self.skip -= 1
+
+        def handle_data(self, d):
+            if not self.skip:
+                self.out.append(d)
+
+    v = V()
+    v.feed(raw)
+    return re.sub(r"[ \t]+", " ", "".join(v.out))
+
+
+def apply_html(raw, edit):
+    op = edit["op"]
+    key = "anchor" if op == "html_insert_after" else "find"
+    n = raw.count(edit[key])
+    if n != 1:
+        raise BuildError(f"'{edit[key]}' must occur exactly once in the HTML, found {n}")
+    if op == "html_replace":
+        return raw.replace(edit["find"], edit["with"], 1)
+    if op == "html_insert_after":
+        i = raw.index(edit["anchor"]) + len(edit["anchor"])
+        return raw[:i] + edit["html"] + raw[i:]
+    raise BuildError(f"unknown html op {op}")
+
+
+def _known_citations():
+    ids = set()
+    for name in os.listdir(p("rulebook", "rules")):
+        if name.endswith(".json"):
+            ids |= {r["id"] for r in load_json(p("rulebook", "rules", name))}
+    ids |= {x["id"] for x in load_json(p("rulebook", "patterns", "patterns.json"))}
+    return ids
+
+
+KNOWN_CITATIONS = _known_citations()
+
+
 # ---------------------------------------------------------------- seeded set
 
 def build_seeded(write=True):
@@ -191,22 +250,43 @@ def build_seeded(write=True):
             ids.add(cid)
             base = spec["bases"][case["base"]]
             base_path = p(base["file"])
-            xml = read_docx(base_path)
-            base_texts = [para_text(m.group(0)) for m in P_RE.finditer(xml)]
-            want = base_texts
-            for e in case["edits"]:
-                want = apply_text(want, e)
-                xml = apply_docx(xml, e)
             out_dir = p("tests", "seeded", cid)
-            out_doc = os.path.join(out_dir, "document.docx")
-            tmp = out_doc if write else os.path.join(tempfile.mkdtemp(), "document.docx")
-            write_zip(base_path, tmp, {"word/document.xml": xml.encode("utf-8")})
-            got = docx_paragraphs(tmp)
-            # Gate: the docx must contain exactly the intended text and nothing else.
-            if got != want:
-                raise BuildError("docx text differs from the intended edits")
-            full = "\n".join(got)
-            base_full = "\n".join(base_texts)
+            if base_path.endswith(".html"):
+                raw = open(base_path, encoding="utf-8").read()
+                base_full = html_visible_text(raw)
+                for e in case["edits"]:
+                    raw = apply_html(raw, e)
+                out_doc = os.path.join(out_dir, "document.html")
+                tmp = out_doc if write else os.path.join(tempfile.mkdtemp(), "document.html")
+                os.makedirs(os.path.dirname(tmp), exist_ok=True)
+                with open(tmp, "w", encoding="utf-8") as fh:
+                    fh.write(raw)
+                full = html_visible_text(raw)
+            else:
+                xml = read_docx(base_path)
+                base_texts = [para_text(m.group(0)) for m in P_RE.finditer(xml)]
+                want = base_texts
+                for e in case["edits"]:
+                    want = apply_text(want, e)
+                    xml = apply_docx(xml, e)
+                out_doc = os.path.join(out_dir, "document.docx")
+                tmp = out_doc if write else os.path.join(tempfile.mkdtemp(), "document.docx")
+                write_zip(base_path, tmp, {"word/document.xml": xml.encode("utf-8")})
+                got = docx_paragraphs(tmp)
+                # Gate: the docx must contain exactly the intended text and nothing else.
+                if got != want:
+                    raise BuildError("docx text differs from the intended edits")
+                full = "\n".join(got)
+                base_full = "\n".join(base_texts)
+            accepted_map = spec.get("accepted_by_category", {})
+            for f in case["expected"]:
+                acc = f.get("accepted_citations", accepted_map.get(f["category"]))
+                if acc is None:
+                    raise BuildError(f"no accepted_citations for category {f['category']}")
+                bad = [a for a in acc if a not in KNOWN_CITATIONS]
+                if bad:
+                    raise BuildError(f"accepted_citations not in the rulebook: {bad}")
+                f["accepted_citations"] = acc
             for f in case["expected"]:
                 q = f.get("quote")
                 if q is None:
@@ -227,7 +307,8 @@ def build_seeded(write=True):
                 "case_id": cid,
                 "base_file": base["file"],
                 "base_sha256": sha256(base_path),
-                "document": f"tests/seeded/{cid}/document.docx",
+                "document": os.path.relpath(out_doc, ROOT),
+                "set": case.get("set", "original"),
                 "document_sha256": sha256(tmp),
                 "product": base["product"],
                 "product_facts": f"tests/products/{base['product']}.json",
@@ -246,8 +327,8 @@ def build_seeded(write=True):
                 on_disk = os.path.join(out_dir, "expected.json")
                 if not os.path.exists(on_disk) or load_json(on_disk) != expected:
                     raise BuildError("expected.json is missing or out of date; rebuild")
-                if sha256(os.path.join(out_dir, "document.docx")) != expected["document_sha256"]:
-                    raise BuildError("document.docx is out of date; rebuild")
+                if sha256(out_doc) != expected["document_sha256"]:
+                    raise BuildError("the seeded document is out of date; rebuild")
             summary.append((cid, [f["category"] for f in case["expected"]], [f["severity"] for f in case["expected"]]))
         except (BuildError, KeyError) as ex:
             problems.append(f"{cid}: {ex}")

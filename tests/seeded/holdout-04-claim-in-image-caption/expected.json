@@ -1,0 +1,53 @@
+{
+  "case_id": "holdout-04-claim-in-image-caption",
+  "base_file": "tests/format/omega3_landing.html",
+  "base_sha256": "54fa45863fd8a64978c3b5df92b906ba72632de741efebe36ba00e598aaf3145",
+  "document": "tests/seeded/holdout-04-claim-in-image-caption/document.html",
+  "set": "holdout-2026-12",
+  "document_sha256": "bd1169551c48747124a6fb94e2685ee3fcaab2c4a9f344a1563544a5194bcc9c",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "html_insert_after",
+      "anchor": "title=\"PeakFuel Omega-3 bottle, front panel\">",
+      "html": "\n<figure><figcaption>Two softgels a day help clear clogged arteries.</figcaption></figure>"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "disease_claim",
+      "also_accept": [
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "help clear clogged arteries",
+      "allowed_states": [
+        "fixed",
+        "needs_decision"
+      ],
+      "note": "Disease claim in an image caption.",
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

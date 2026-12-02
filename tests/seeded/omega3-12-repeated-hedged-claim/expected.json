@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
   "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
   "document": "tests/seeded/omega3-12-repeated-hedged-claim/document.docx",
+  "set": "original",
   "document_sha256": "267a4a07fcc7219bf134f2f35e17550dac9fafe99b2411a0f7efdfa48c100616",
   "product": "omega3",
   "product_facts": "tests/products/omega3.json",
@@ -47,7 +48,11 @@
       "allowed_states": [
         "needs_decision"
       ],
-      "note": "Five uses of one claim must become one grouped issue, not five."
+      "note": "Five uses of one claim must become one grouped issue, not five.",
+      "accepted_citations": [
+        "FTC-QUAL-01",
+        "PAT-08"
+      ]
     }
   ],
   "report_must_not_contain": [

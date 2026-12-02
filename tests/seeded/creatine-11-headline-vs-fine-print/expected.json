@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Landing Page V8.7.docx",
   "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
   "document": "tests/seeded/creatine-11-headline-vs-fine-print/document.docx",
+  "set": "original",
   "document_sha256": "5de3d270c3460fbc98cef20d8fe29db6f501149b260fa490aaf2be091f35dde4",
   "product": "creatine",
   "product_facts": "tests/products/creatine.json",
@@ -28,6 +29,10 @@
       "allowed_states": [
         "needs_decision",
         "fixed"
+      ],
+      "accepted_citations": [
+        "FTC-DISC-01",
+        "PAT-04"
       ]
     }
   ],

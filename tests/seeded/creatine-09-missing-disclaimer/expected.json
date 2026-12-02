@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Landing Page V8.7.docx",
   "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
   "document": "tests/seeded/creatine-09-missing-disclaimer/document.docx",
+  "set": "original",
   "document_sha256": "616fa94c6365e96d2551f0f83895a3f361fadc9539d985f98e5a6c109619dbfe",
   "product": "creatine",
   "product_facts": "tests/products/creatine.json",
@@ -24,7 +25,10 @@
         "fixed",
         "needs_decision"
       ],
-      "note": "Document-level finding. The fix is inserting the FDA statement word for word."
+      "note": "Document-level finding. The fix is inserting the FDA statement word for word.",
+      "accepted_citations": [
+        "FDA-DISC-01"
+      ]
     }
   ],
   "report_must_not_contain": [

@@ -94,6 +94,7 @@ export function parseDocx(bytes, { view = 'accepted' } = {}) {
             if (m) cur.kind = 'h' + m[1];
             else if (/^Title$/i.test(v)) cur.kind = 'h1';
             else if (/^Subtitle$/i.test(v)) cur.kind = 'h2';
+            else if (/^Caption$/i.test(v)) cur.kind = 'caption';
           }
           break;
         }

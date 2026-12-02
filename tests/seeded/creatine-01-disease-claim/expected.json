@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Landing Page V8.7.docx",
   "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
   "document": "tests/seeded/creatine-01-disease-claim/document.docx",
+  "set": "original",
   "document_sha256": "b63f16fe21066040108cb282fa90c7f4ac579f37c3170e987ad940be63c5e2ab",
   "product": "creatine",
   "product_facts": "tests/products/creatine.json",
@@ -24,6 +25,16 @@
       "allowed_states": [
         "fixed",
         "needs_decision"
+      ],
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
       ]
     }
   ],

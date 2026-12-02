@@ -1,0 +1,46 @@
+{
+  "case_id": "holdout-03-disease-name-in-subheading",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/holdout-03-disease-name-in-subheading/document.docx",
+  "set": "holdout-2026-12",
+  "document_sha256": "716eccf8326a675bfb980f6b12f672f302c9592dc37a2d6589f6c15f9c69f93d",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "replace",
+      "find": "The steps between creatine and heavy exercise",
+      "with": "How PeakFuel GlucoTame Creatine works"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "implied_disease_name",
+      "also_accept": [
+        "disease_claim"
+      ],
+      "severity": "high",
+      "quote": "PeakFuel GlucoTame Creatine",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Product name implying blood-sugar treatment, in a subheading.",
+      "accepted_citations": [
+        "FDA-DIS-03",
+        "PAT-11"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

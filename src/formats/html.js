@@ -111,7 +111,7 @@ export function parseHtml(input) {
       }
       if (BLOCK.has(tag)) {
         flush(ctx.block);
-        const b = newBlock(child, /^h\d$/.test(tag) ? tag : tag === 'li' ? 'li' : /^t[dh]$/.test(tag) ? 'cell' : tag === 'button' ? 'button' : 'p');
+        const b = newBlock(child, /^h\d$/.test(tag) ? tag : tag === 'li' ? 'li' : /^t[dh]$/.test(tag) ? 'cell' : tag === 'button' ? 'button' : /^(figcaption|caption)$/.test(tag) ? 'caption' : 'p');
         const inner = { block: b };
         walk(child, inner);
         flush(inner.block);

@@ -1,0 +1,52 @@
+{
+  "case_id": "holdout-02-claim-in-button",
+  "base_file": "tests/format/omega3_landing.html",
+  "base_sha256": "54fa45863fd8a64978c3b5df92b906ba72632de741efebe36ba00e598aaf3145",
+  "document": "tests/seeded/holdout-02-claim-in-button/document.html",
+  "set": "holdout-2026-12",
+  "document_sha256": "4018f9966fb29ac5ec52dd6a0c2619957deb8a9cfa03679738c4b5e86c38b928",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "html_replace",
+      "find": ">Choose my bottle</button>",
+      "with": ">Lower my cholesterol now</button>"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "disease_claim",
+      "also_accept": [
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "Lower my cholesterol now",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Disease claim in a call-to-action button label.",
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

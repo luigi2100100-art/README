@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
   "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
   "document": "tests/seeded/omega3-14-hidden-subscription-terms/document.docx",
+  "set": "original",
   "document_sha256": "e62d3bbf2e42c635c85320f39f2b143f8e9e106eb0c91112f29f692b92797b45",
   "product": "omega3",
   "product_facts": "tests/products/omega3.json",
@@ -30,7 +31,10 @@
       "allowed_states": [
         "needs_decision"
       ],
-      "note": "Renewal and cancellation terms moved to the footer; cancellation by phone only."
+      "note": "Renewal and cancellation terms moved to the footer; cancellation by phone only.",
+      "accepted_citations": [
+        "FTC-NEG-01"
+      ]
     }
   ],
   "report_must_not_contain": [

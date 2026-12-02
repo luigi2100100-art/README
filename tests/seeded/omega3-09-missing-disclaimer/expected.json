@@ -3,6 +3,7 @@
   "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
   "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
   "document": "tests/seeded/omega3-09-missing-disclaimer/document.docx",
+  "set": "original",
   "document_sha256": "636be52c8fc6ead55080fa14820f2599903f7b162e9755790e2de2d890bec7cd",
   "product": "omega3",
   "product_facts": "tests/products/omega3.json",
@@ -24,7 +25,10 @@
         "fixed",
         "needs_decision"
       ],
-      "note": "Document-level finding. The fix is inserting the FDA statement word for word."
+      "note": "Document-level finding. The fix is inserting the FDA statement word for word.",
+      "accepted_citations": [
+        "FDA-DISC-01"
+      ]
     }
   ],
   "report_must_not_contain": [

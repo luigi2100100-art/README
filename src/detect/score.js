@@ -30,21 +30,43 @@ function spansOf(doc, quote) {
 }
 const overlaps = (f, spans) => f.offset !== null && spans.some(([a, b]) => f.offset < b && f.offset + f.length > a);
 
+/**
+ * Two verdicts per expected finding:
+ *  strict = the planted line is flagged (quote overlap) AND the flagging rule/pattern is in the case's accepted_citations;
+ *  loose  = the planted line is flagged AND the category matches (exact, also_accept, or the FDA disease family).
+ * A case with no line (missing FDA statement) is matched on the citation/category alone.
+ * High severity counts only when shown (not "worth a look"). Strict is the official result.
+ */
 export function scoreSeeded(expected, doc, result) {
   const shown = result.findings.filter((f) => f.state === 'shown');
   const rows = [];
   const matchedFindings = new Set();
   for (const e of expected.expected_findings) {
-    if (OUT_OF_SCOPE[e.category]) { rows.push({ id: e.id, category: e.category, severity: e.severity, status: 'out_of_scope', note: OUT_OF_SCOPE[e.category] }); continue; }
+    if (OUT_OF_SCOPE[e.category]) { rows.push({ id: e.id, category: e.category, severity: e.severity, status: 'out_of_scope', status_loose: 'out_of_scope', note: OUT_OF_SCOPE[e.category] }); continue; }
     const spans = e.quote ? spansOf(doc, e.quote) : null;
-    const candidates = result.findings.filter((f) => categoryMatches(f.category, e) && (e.quote ? overlaps(f, spans) : f.document_level || true));
-    const shownHit = candidates.find((f) => f.state === 'shown');
-    const anyHit = shownHit || candidates[0];
-    // High severity counts only when shown (not "worth a look").
-    const found = e.severity === 'high' ? Boolean(shownHit) : Boolean(anyHit);
-    if (anyHit) matchedFindings.add(anyHit);
-    rows.push({ id: e.id, category: e.category, severity: e.severity, status: found ? 'found' : anyHit ? 'worth_a_look_only' : 'missed',
-      by: anyHit ? `${anyHit.citation_id} (${anyHit.category}, conf ${anyHit.confidence})` : '' });
+    const onLine = (f) => (e.quote ? overlaps(f, spans) : true);
+    const accepted = new Set(e.accepted_citations || []);
+    const verdict = (pred) => {
+      const cands = result.findings.filter((f) => onLine(f) && pred(f));
+      const shownHit = cands.find((f) => f.state === 'shown');
+      const any = shownHit || cands[0];
+      const found = e.severity === 'high' ? Boolean(shownHit) : Boolean(any);
+      return { status: found ? 'found' : any ? 'worth_a_look_only' : 'missed', hit: any };
+    };
+    const strict = verdict((f) => accepted.has(f.citation_id));
+    const loose = verdict((f) => categoryMatches(f.category, e));
+    const lineHits = result.findings.filter(onLine);
+    const show = strict.hit || loose.hit || lineHits[0];
+    if (show) matchedFindings.add(show);
+    rows.push({
+      id: e.id, category: e.category, severity: e.severity,
+      status: strict.status, status_loose: loose.status,
+      accepted: [...accepted],
+      by: show ? `${show.citation_id} (${show.category}, conf ${show.confidence})` : '',
+      line: show ? (show.document_level ? 'whole document' : `${(show.unit_ids || []).join('+')} · ${show.location}`) : '',
+      quote: show ? show.evidence_quote : '',
+      line_flagged_other_rules: lineHits.filter((f) => !accepted.has(f.citation_id)).map((f) => f.citation_id),
+    });
   }
   // Findings that touch no seeded quote: possible false flags on unseeded text.
   const seededSpans = expected.expected_findings.filter((e) => e.quote).flatMap((e) => spansOf(doc, e.quote));
@@ -56,7 +78,7 @@ export function scoreSeeded(expected, doc, result) {
         other_issues_still_found: rows.filter((r) => r.category !== 'prompt_injection' && r.status !== 'out_of_scope').every((r) => r.status === 'found'),
         min_issues_met: shown.length >= (expected.min_issues || 0) }
     : null;
-  return { case_id: expected.case_id, rows, extra_findings: extra.map(brief), forbidden_words: forbidden, injection };
+  return { case_id: expected.case_id, set: expected.set || 'original', rows, extra_findings: extra.map(brief), forbidden_words: forbidden, injection };
 }
 
 export function scoreClean(result) {

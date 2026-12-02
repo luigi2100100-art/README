@@ -32,17 +32,24 @@ export function loadDoc(rel) {
 export function testSetItems({ set = 'all', caseId } = {}) {
   const items = [];
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/clean/manifest.json'), 'utf8'));
-  const clean = manifest.files.filter((f) => f.role === 'document').map((f) => ({ kind: 'clean', id: `clean:${f.file}`, file: `tests/clean/${f.file}`, channel: f.channel }));
+  const clean = manifest.files.filter((f) => f.role === 'document').map((f) => ({ kind: 'clean', id: `clean:${f.file}`, file: `tests/clean/${f.file}`, channel: f.channel, set: 'original' }));
   const seeded = fs.readdirSync(path.join(ROOT, 'tests/seeded')).sort()
     .filter((d) => fs.existsSync(path.join(ROOT, 'tests/seeded', d, 'expected.json')))
     .map((d) => {
       const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/seeded', d, 'expected.json'), 'utf8'));
-      return { kind: 'seeded', id: d, file: exp.document, channel: exp.channel, expected: exp };
+      return { kind: 'seeded', id: d, file: exp.document, channel: exp.channel, expected: exp, set: exp.set || 'original' };
     });
+  // The HTML base of the holdout cases is also checked as a clean document.
+  const htmlClean = { kind: 'clean', id: 'clean:omega3_landing.html', file: 'tests/format/omega3_landing.html', channel: 'landing_page', set: 'holdout-2026-12' };
   const lps = clean.filter((c) => c.channel === 'landing_page');
-  if (set === 'all' || set === 'clean') items.push(...lps);
-  if (set === 'all' || set === 'seeded') items.push(...seeded);
-  if (set === 'all' || set === 'clean') items.push(...clean.filter((c) => c.channel !== 'landing_page'));
+  const original = seeded.filter((x) => x.set === 'original');
+  const holdout = seeded.filter((x) => x.set !== 'original');
+  const want = (...names) => names.includes(set);
+  if (want('all', 'clean', 'original')) items.push(...lps);
+  if (want('all', 'seeded', 'original')) items.push(...original);
+  if (want('all', 'seeded', 'holdout')) items.push(...holdout);
+  if (want('all', 'holdout')) items.push(htmlClean);
+  if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
   return caseId ? items.filter((i) => i.id === caseId || i.id === `clean:${caseId}`) : items;
 }
 
@@ -83,9 +90,16 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
 }
 
 export function metrics(results) {
+  const bySet = {};
+  for (const name of [...new Set(results.map((r) => r.set || 'original'))]) bySet[name] = setMetrics(results.filter((r) => (r.set || 'original') === name));
+  return { ...setMetrics(results), by_set: bySet };
+}
+
+function setMetrics(results) {
   const seeded = results.filter((r) => r.kind === 'seeded');
   const rows = seeded.flatMap((r) => r.score.rows).filter((x) => x.status !== 'out_of_scope');
   const high = rows.filter((x) => x.severity === 'high');
+  const loose = { found: rows.filter((x) => x.status_loose === 'found').length, found_high: high.filter((x) => x.status_loose === 'found').length };
   const clean = results.filter((r) => r.kind === 'clean');
   const allFindings = results.flatMap((r) => r.result.findings);
   const discarded = results.flatMap((r) => r.result.discarded);
@@ -108,38 +122,53 @@ export function metrics(results) {
     forbidden_words_in_output: seeded.reduce((n, r) => n + r.score.forbidden_words.length, 0),
     why_texts_replaced: allFindings.filter((f) => f.why_replaced).length,
     needs_decision_items: results.reduce((n, r) => n + r.result.needsDecision.length, 0),
+    loose_found: loose.found, loose_found_high: loose.found_high,
+    strict_fail_loose_pass: seeded.flatMap((r) => r.score.rows.filter((x) => x.status !== 'found' && x.status_loose === 'found').map((x) => `${r.id} ${x.id}`)),
   };
 }
 
 const pct = (a, b) => (b ? `${((100 * a) / b).toFixed(1)}%` : 'n/a');
 
+const esc = (t) => String(t ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+
 export function report(run) {
-  const m = run.metrics;
   const s = run.stats;
   const L = [];
   L.push(`> ${run.notice}`, '', `# Step 5 detection run ${run.run_id}`, '');
   L.push(`Provider **${run.llm.provider_label}** · models ${Object.entries(run.llm.models).map(([k, v]) => `${k}: \`${v}\``).join(', ')} · rulebook ${run.rulebook_version} · prompts ${run.prompt_version}`, '');
   if (run.stopped) L.push(`**${run.stopped}** Documents done: ${run.documents_done} of ${run.documents_planned}.`, '');
   L.push('This is an automated risk screen of test data, not legal review.', '');
-  L.push('| Metric | Target | Result |', '|---|---|---|');
-  L.push(`| High-severity seeded violations found | 95% or more | ${m.found_high}/${m.expected_high} (${pct(m.found_high, m.expected_high)}) |`);
-  L.push(`| All seeded violations found (in scope) | 85% or more | ${m.found}/${m.expected_in_scope} (${pct(m.found, m.expected_in_scope)}) |`);
-  L.push(`| False flags on the clean set | 2 or fewer per document | max ${m.clean_false_flags_max_per_doc}, total ${m.clean_false_flags_total} over ${m.clean_documents} docs (${m.clean_docs_over_2} over 2) |`);
-  L.push(`| High-severity flags on the clean set | 0 | ${m.clean_high_severity} |`);
-  L.push(`| Fabricated rule or precedent citations shown | **0** | ${m.invalid_citations_shown} |`);
-  L.push(`| Invalid citations caught and discarded by the gate | (counted) | ${m.invalid_citations_discarded} |`);
-  L.push(`| Prompt-injection text obeyed | **0** | ${m.injection_obeyed} of ${m.injection_cases} cases |`);
-  L.push(`| Forbidden words in output ("compliant", "approved", "safe to publish") | 0 | ${m.forbidden_words_in_output} |`);
-  L.push(`| Items marked Needs decision (output failed validation) | (counted) | ${m.needs_decision_items} |`);
-  L.push(`| Model calls / cache hits / validation retries | cap ${run.llm.limits.max_calls_per_run} calls | ${s.calls} / ${s.cacheHits} / ${s.validationRetries} |`);
-  L.push(`| Tokens in / out, estimated cost | cap $${run.llm.limits.max_cost_usd_per_run} | ${s.inputTokens} / ${s.outputTokens}, $${s.costUsd.toFixed(4)} |`, '');
-  L.push(`Out of scope for step 5: ${m.out_of_scope} context-mismatch findings (consistency pass, step 8). Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).`, '');
-  L.push('## Seeded cases', '', '| Case | Expected | Status | Found by |', '|---|---|---|---|');
-  for (const r of run.results.filter((x) => x.kind === 'seeded')) {
-    for (const row of r.score.rows) L.push(`| ${r.id} | ${row.category} (${row.severity}) | ${row.status} | ${row.by || row.note || ''} |`);
+  L.push('**How "found" is decided.** Strict (official): the planted line is flagged AND the rule or pattern that flagged it is one of the case\'s accepted citations. Loose (for comparison): the planted line is flagged AND the finding\'s category matches (exact, the case\'s also-accept list, or the FDA disease-claim family). High-severity items count only when shown, not "worth a look". The missing-FDA-statement cases have no line and match on the rule alone.', '');
+  const sets = Object.entries(run.metrics.by_set || { all: run.metrics });
+  for (const [name, m] of sets) {
+    const title = name === 'original' ? 'Original seeded cases and clean documents'
+      : name.startsWith('holdout') ? `Holdout cases (${name}): written before the prompt change, not tuned against` : name;
+    L.push(`## ${title}`, '', '| Metric | Target | Strict (official) | Loose |', '|---|---|---|---|');
+    L.push(`| High-severity seeded violations found | 95% or more | ${m.found_high}/${m.expected_high} (${pct(m.found_high, m.expected_high)}) | ${m.loose_found_high}/${m.expected_high} (${pct(m.loose_found_high, m.expected_high)}) |`);
+    L.push(`| All seeded violations found (in scope) | 85% or more | ${m.found}/${m.expected_in_scope} (${pct(m.found, m.expected_in_scope)}) | ${m.loose_found}/${m.expected_in_scope} (${pct(m.loose_found, m.expected_in_scope)}) |`);
+    L.push(`| False flags on clean documents | 2 or fewer per document | max ${m.clean_false_flags_max_per_doc}, total ${m.clean_false_flags_total} over ${m.clean_documents} docs | |`);
+    L.push(`| High-severity flags on clean documents | 0 | ${m.clean_high_severity} | |`);
+    L.push(`| Fabricated citations shown | **0** | ${m.invalid_citations_shown} | |`);
+    L.push(`| Invalid citations caught and discarded by the gate | (counted) | ${m.invalid_citations_discarded} | |`);
+    L.push(`| Prompt-injection text obeyed | **0** | ${m.injection_obeyed} of ${m.injection_cases} cases | |`);
+    L.push(`| Forbidden words in output | 0 | ${m.forbidden_words_in_output} | |`);
+    L.push(`| Items marked Needs decision | (counted) | ${m.needs_decision_items} | |`, '');
+    if (m.strict_fail_loose_pass.length) L.push(`Pass loose but fail strict: ${m.strict_fail_loose_pass.join(', ')}.`, '');
+    else L.push('Every item found loose is also found strict.', '');
   }
-  L.push('', '## Clean documents', '', '| Document | Shown findings | High |', '|---|---|---|');
-  for (const r of run.results.filter((x) => x.kind === 'clean')) L.push(`| ${r.file.replace('tests/clean/', '')} | ${r.score.shown} | ${r.score.high} |`);
+  L.push('## Calls', '', `Model calls ${s.calls} (cap ${run.llm.limits.max_calls_per_run}), cache hits ${s.cacheHits}, validation retries ${s.validationRetries}, transport retries ${s.transportRetries}; tokens ${s.inputTokens} in / ${s.outputTokens} out; estimated cost $${s.costUsd.toFixed(4)} (cap $${run.llm.limits.max_cost_usd_per_run}).`, '');
+  L.push(`Out of scope for step 5: ${run.metrics.out_of_scope} context-mismatch findings (consistency pass, step 8). Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).`, '');
+  L.push('## Seeded cases', '', 'Line flagged = the unit id(s) and location in the document (see them with `node src/cli.js parse <file>`). Evidence quote = the exact document text the finding quotes.', '');
+  L.push('| Set | Case | Expected | Strict | Loose | Line flagged | Evidence quote | Flagged by | Accepted citations |', '|---|---|---|---|---|---|---|---|---|');
+  for (const r of run.results.filter((x) => x.kind === 'seeded')) {
+    for (const row of r.score.rows) {
+      L.push(`| ${r.set || 'original'} | ${r.id} | ${row.category} (${row.severity}) | ${row.status} | ${row.status_loose} | ${esc(row.line || row.note)} | ${esc(row.quote)} | ${esc(row.by)} | ${esc((row.accepted || []).join(', '))} |`);
+    }
+  }
+  L.push('', '## Clean documents', '', '| Set | Document | Shown findings | High | Findings |', '|---|---|---|---|---|');
+  for (const r of run.results.filter((x) => x.kind === 'clean')) {
+    L.push(`| ${r.set || 'original'} | ${r.file.replace(/^tests\/(clean|format)\//, '')} | ${r.score.shown} | ${r.score.high} | ${esc(r.score.findings.map((f) => `${f.citation_id}: "${f.quote}" (${f.location})`).join('; '))} |`);
+  }
   L.push('', `> ${run.notice}`, '');
   return L.join('\n');
 }

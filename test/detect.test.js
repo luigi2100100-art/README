@@ -28,7 +28,7 @@ function scripted({ claimWord = '', pass2 = () => [], pass5 = () => [] } = {}) {
     async call(task, req) {
       this.stats.calls++;
       prompts.push(req.user);
-      const sents = [...req.user.matchAll(/^(S\d+) \[[^\]]*\] (.*)$/gm)].map((m) => ({ sid: m[1], text: m[2] }));
+      const sents = [...req.user.matchAll(/^(S\d+) \([^)]*\) \[[^\]]*\] (.*)$/gm)].map((m) => ({ sid: m[1], text: m[2] }));
       if (isPass1(req)) return { ok: true, model: 'stand-in', data: { claims: sents.filter((s) => s.text.toLowerCase().includes(claimWord)).map((s) => ({ sentence: s.sid, claim_type: 'disease' })) } };
       if (isPass5(req)) return { ok: true, model: 'stand-in', data: { findings: pass5(sents) } };
       return { ok: true, model: 'stand-in', data: { findings: pass2(sents) } };
@@ -116,4 +116,28 @@ test('runs refuse files outside tests/ and record provider, model and notice', a
   const md = fs.readFileSync(path.join(out, 'report.md'), 'utf8');
   assert.ok(md.startsWith('> Stand-in model for tests.') && md.trim().endsWith('> Stand-in model for tests.'));
   assert.match(md, /not legal review/);
+});
+
+test('lines are labelled by element: heading, button, caption, alt text, meta description', async () => {
+  const { elementOf } = await import('../src/detect/detect.js');
+  const html = loadDoc('tests/seeded/holdout-04-claim-in-image-caption/document.html');
+  const kinds = new Set(html.units.map((u) => elementOf(html, u)));
+  for (const k of ['heading', 'button', 'caption', 'image alt text', 'meta description', 'page title']) assert.ok(kinds.has(k), k);
+  const docx = loadDoc('tests/seeded/holdout-03-disease-name-in-subheading/document.docx');
+  const u = docx.units.find((x) => x.text.includes('GlucoTame'));
+  assert.equal(elementOf(docx, u), 'heading');
+});
+
+test('strict scoring needs the line AND an accepted rule; loose accepts the category family', async () => {
+  const doc = loadDoc('tests/seeded/omega3-01-disease-claim/document.docx');
+  const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/seeded/omega3-01-disease-claim/expected.json'), 'utf8'));
+  const at = doc.canonicalText.indexOf('helps lower the risk of heart attack and stroke');
+  const mk = (citation_id, category, offset) => ({ result: { findings: [{ citation_id, category, state: 'shown', confidence: 0.9, offset, length: 20, unit_ids: ['U1'], location: 'x', evidence_quote: 'q' }] } });
+  const ok = scoreSeeded(exp, doc, mk('FDA-DIS-06', 'cure_treat_prevent', at).result);
+  assert.equal(ok.rows[0].status, 'found');
+  const wrongRule = scoreSeeded(exp, doc, mk('FDA-DIS-05', 'drug_comparison', at).result);
+  assert.equal(wrongRule.rows[0].status, 'missed'); assert.equal(wrongRule.rows[0].status_loose, 'found');
+  const wrongLine = scoreSeeded(exp, doc, mk('FDA-DIS-01', 'disease_claim', 0).result);
+  assert.equal(wrongLine.rows[0].status, 'missed'); assert.equal(wrongLine.rows[0].status_loose, 'missed');
+  assert.ok(ok.rows[0].line && 'quote' in ok.rows[0]);
 });

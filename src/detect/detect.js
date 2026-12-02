@@ -49,7 +49,29 @@ export function chunkUnits(units) {
 }
 
 /** Local sentence ids (S1..) so identical text gives identical prompts (cache hits across documents). */
-const localize = (units) => units.map((u, i) => ({ sid: `S${i + 1}`, unit: u, section: (u.section || '').slice(0, 80), text: u.text.replace(/\s+/g, ' ').trim() }));
+const localize = (units, doc) => units.map((u, i) => ({ sid: `S${i + 1}`, unit: u, element: elementOf(doc, u), section: (u.section || '').slice(0, 80), text: u.text.replace(/\s+/g, ' ').trim() }));
+
+/** What kind of element a unit belongs to, in plain words (shown to the model). */
+export function elementOf(doc, u) {
+  const b = doc.blockById[u.blockId];
+  if (!b) return 'body';
+  const k = b.kind || '';
+  if (/^h\d$/.test(k)) return 'heading';
+  if (k === 'title') return 'page title';
+  if (k === 'meta') return 'meta description';
+  if (k === 'button') return 'button';
+  if (k === 'caption') return 'caption';
+  if (k === 'attr') {
+    if (/ alt>|image alt/.test(b.location)) return 'image alt text';
+    if (/ value>|button/.test(b.location)) return 'button';
+    if (/aria-label/.test(b.location)) return 'accessible label';
+    return 'tooltip';
+  }
+  if (k === 'li') return 'list item';
+  if (k === 'cell') return 'table cell';
+  return 'body';
+}
+const NAME_LIKE = new Set(['heading', 'page title', 'meta description', 'button', 'caption', 'image alt text', 'accessible label', 'tooltip']);
 
 export async function detectDocument(doc, { llm, rb, channel }) {
   const units = doc.units.filter((u) => u.isCopy !== false && u.text.trim());
@@ -60,7 +82,7 @@ export async function detectDocument(doc, { llm, rb, channel }) {
   const chunks = chunkUnits(units);
   const claimed = new Map(); // unit id -> claim type
   for (const chunk of chunks) {
-    const sents = localize(chunk);
+    const sents = localize(chunk, doc);
     const r = await llm.call('check', { system: PASS1_SYSTEM, user: pass1User(sents), schema: pass1Schema() });
     if (!r.ok) {
       out.needsDecision.push({ pass: 1, reason: r.reason, unit_ids: chunk.map((u) => u.id) });
@@ -80,10 +102,14 @@ export async function detectDocument(doc, { llm, rb, channel }) {
   for (const chunk of chunks) {
     const claimUnits = chunk.filter((u) => claimed.has(u.id));
     if (!claimUnits.length) continue;
-    const categories = [...new Set(claimUnits.flatMap((u) => CLAIM_TO_CATEGORIES[claimed.get(u.id)] || []))];
+    const categories = [...new Set(claimUnits.flatMap((u) => [
+      ...(CLAIM_TO_CATEGORIES[claimed.get(u.id)] || []),
+      // Headings, buttons, captions, alt text, titles: also check for disease-sounding names.
+      ...(NAME_LIKE.has(elementOf(doc, u)) ? ['implied_disease_name', 'disease_claim'] : []),
+    ]))];
     const rules = retrieveRules(rb, { channel, categories, text: claimUnits.map((u) => u.text).join(' '), limit: RULES_PER_CALL + 1 })
       .filter((r) => !r.required_text).slice(0, RULES_PER_CALL);
-    const sents = localize(claimUnits);
+    const sents = localize(claimUnits, doc);
     const r = await llm.call('check', { system: PASS2_SYSTEM, user: pass2User(rules, sents), schema: pass2Schema(rules.map((x) => x.id)) });
     if (!r.ok) { out.needsDecision.push({ pass: 2, reason: r.reason, unit_ids: claimUnits.map((u) => u.id) }); continue; }
     const bySid = Object.fromEntries(sents.map((s) => [s.sid, s.unit]));
@@ -103,7 +129,7 @@ export async function detectDocument(doc, { llm, rb, channel }) {
   // ---- Pass 5: whole document
   const patterns = rb.patterns;
   const wholeRules = WHOLE_DOC_RULES.map((id) => rb.ruleById[id]).filter((r) => r && r.applies_to.includes(channel));
-  const sents = localize(units);
+  const sents = localize(units, doc);
   const r5 = await llm.call('check', { system: PASS5_SYSTEM, user: pass5User(patterns, wholeRules, sents), schema: pass5Schema([...patterns.map((p) => p.id), ...wholeRules.map((x) => x.id)]) });
   if (!r5.ok) out.needsDecision.push({ pass: 5, reason: r5.reason, unit_ids: [] });
   else {

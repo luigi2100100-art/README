@@ -103,6 +103,18 @@ export function parseDocx(bytes, { view = 'accepted' } = {}) {
         case 'w:tr': if (tblStack.length) { tblStack[tblStack.length - 1].row++; tblStack[tblStack.length - 1].col = 0; } break;
         case 'w:tc': if (tblStack.length) tblStack[tblStack.length - 1].col++; break;
         case 'w:r': if (t.type === 'open') runStack.push({ start: t.start, end: toks[pair[i]].end }); break;
+        case 'w:b': {
+          // Direct bold formatting on a run (used to spot headings made without heading styles).
+          if (runStack.length && !inPPr) {
+            const v = attrs(xml, t)['w:val']?.value;
+            runStack[runStack.length - 1].bold = !(v === '0' || v === 'false');
+          }
+          break;
+        }
+        case 'w:sz': {
+          if (runStack.length && !inPPr) runStack[runStack.length - 1].sz = Number(attrs(xml, t)['w:val']?.value) || undefined;
+          break;
+        }
         case 'w:ins': case 'w:moveTo': if (t.type === 'open') { ins++; tracked++; } break;
         case 'w:del': case 'w:moveFrom': if (t.type === 'open') { del++; tracked++; } break;
         case 'w:drawing': case 'w:pict': case 'w:object': if (t.type === 'open') images++; break;
@@ -140,9 +152,50 @@ export function parseDocx(bytes, { view = 'accepted' } = {}) {
       if (body) doc.nonCopy.push({ kind: 'comment', author, text: body });
     }
   }
+  inferVisualHeadings(doc, defaultTextSize(zipText(entries, 'word/styles.xml')));
   if (images) doc.warnings.push(`${images} image(s) found. Text inside images is not checked.`);
   if (tracked) doc.warnings.push('The document already contains tracked changes. The text is read with them accepted, and no edits will be made inside them.');
   return finalize(doc);
+}
+
+/**
+ * Many documents (e.g. Google Docs exports) make headings with direct formatting
+ * instead of heading styles. A short paragraph whose text is all bold and larger
+ * than the document's usual text size is treated as a heading; sections are then
+ * recomputed for the body.
+ */
+/** Default text size (half-points) from the Normal style or document defaults; Word's default is 22. */
+function defaultTextSize(styles) {
+  if (!styles) return 22;
+  const normal = /<w:style\b[^>]*w:styleId="Normal"[^>]*>([\s\S]*?)<\/w:style>/.exec(styles)?.[1];
+  const fromNormal = normal && /<w:sz w:val="(\d+)"/.exec(normal)?.[1];
+  const defaults = /<w:docDefaults>([\s\S]*?)<\/w:docDefaults>/.exec(styles)?.[1];
+  const fromDefaults = defaults && /<w:sz w:val="(\d+)"/.exec(defaults)?.[1];
+  return Number(fromNormal || fromDefaults || 22);
+}
+
+function inferVisualHeadings(doc, baseSize = 22) {
+  const weight = new Map();
+  const info = doc.blocks.map((b) => {
+    const runs = b.pieces.filter((p) => p.kind === 'text' && p.end > p.start && b.text.slice(p.start, p.end).trim());
+    const sizes = runs.map((p) => p.run?.sz || baseSize);
+    for (const p of runs) { const sz = p.run?.sz || baseSize; weight.set(sz, (weight.get(sz) || 0) + (p.end - p.start)); }
+    return { allBold: runs.length > 0 && runs.every((p) => p.run?.bold), size: sizes.length ? Math.max(...sizes) : 0 };
+  });
+  const usual = [...weight].sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (!usual) return;
+  doc.blocks.forEach((b, i) => {
+    const words = b.text.trim().split(/\s+/).filter(Boolean).length;
+    if (b.kind === 'p' && info[i].allBold && info[i].size > usual && words > 0 && words <= 15) {
+      b.kind = info[i].size >= usual * 1.6 ? 'h1' : 'h2';
+      b.inferredHeading = true;
+    }
+  });
+  let section = '';
+  for (const b of doc.blocks) {
+    if (b.part !== 'word/document.xml') continue;
+    if (/^h\d$/.test(b.kind)) { section = b.text.trim() || section; b.section = b.text.trim(); } else b.section = section;
+  }
 }
 
 /** Split runs for tracked edits. Returns raw changes. */

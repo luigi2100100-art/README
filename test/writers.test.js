@@ -68,6 +68,7 @@ test('docx: every seeded quote can be removed with a logged tracked change', () 
   let n = 0;
   for (const d of dirs) {
     const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/seeded', d, 'expected.json'), 'utf8'));
+    if (!exp.document.endsWith('.docx')) continue; // HTML holdout cases are covered by the html writer tests
     const doc = load(exp.document);
     const edits = [];
     for (const f of exp.expected_findings) {

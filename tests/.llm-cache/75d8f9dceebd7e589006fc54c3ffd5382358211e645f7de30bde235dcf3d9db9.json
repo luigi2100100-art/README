@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Using vague qualifiers like may doesn't fix a claim if repeated multiple times.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Repeating hedged claims across the page reads as a promise and violates qualification rules.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Repetition of a hedged claim makes it read like a promise.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

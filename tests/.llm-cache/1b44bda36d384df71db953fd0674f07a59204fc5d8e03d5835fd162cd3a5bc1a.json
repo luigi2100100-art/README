@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "helps lower the risk of heart attack and stroke",
+    "why": "Using verbs like help lower the risk of heart attack and stroke constitutes an unapproved disease claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

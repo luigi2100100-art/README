@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "CardioGuard",
+    "why": "The product name includes a disease-implying term CardioGuard.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

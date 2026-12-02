@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before PeakFuel: stiff knees every morning",
+    "why": "This uses before-and-after framing and implies joint disease relief (arthritis) without substantiation for typical results.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 30 days: up early, out for a run",
+    "why": "This continues the before-and-after framing implying dramatic typical outcomes.",
+    "confidence": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S1",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S2",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S3",
+    "claim_type": "disease"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S10",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

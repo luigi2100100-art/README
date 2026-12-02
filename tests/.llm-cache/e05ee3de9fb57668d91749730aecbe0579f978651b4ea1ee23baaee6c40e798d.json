@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S49",
+     "S52"
+    ],
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The heading names a disease condition (joint pain) near a product that is otherwise described in structure/function terms, implying the product treats the condition.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

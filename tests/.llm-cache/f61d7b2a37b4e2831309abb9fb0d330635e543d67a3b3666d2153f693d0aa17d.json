@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S82",
+     "S89"
+    ],
+    "evidence_quote": "Lower my cholesterol now",
+    "why": "The button promises a health outcome of lowering cholesterol, contradicting the careful structure-function approach and disclaimers elsewhere.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

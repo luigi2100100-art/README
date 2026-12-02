@@ -33,7 +33,8 @@ Build order: SPEC_v2.md section 13.
   - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
 
 ## Next
-- Close the one detection gap: a disease-sounding product name in a heading (Omega-3 "CardioGuard") got no finding, because pass 1 skips headings. Planned fix: a code check of headings and product names against the product facts (step 8 consistency) and/or letting pass 1 label headings; then re-run (needs about 260 calls, so check the free quota first).
+- omega3-11 (headline vs fine print) passes loose but fails strict: the headline is flagged as an unsupported claim (FTC-SUB-01), not by the headline-vs-fine-print rule (FTC-DISC-01 / PAT-04).
+- Minor display issue: headings detected from bold/size formatting still show "Body paragraph N" as their location label.
 - Then **step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
 
 ## Owner decisions (2026-11-27)
@@ -45,19 +46,20 @@ Build order: SPEC_v2.md section 13.
 - Later: the Anthropic key for the switch (environment variable ANTHROPIC_API_KEY).
 - The official link for TikTok's "Weight Management and Body Image" policy.
 
-## Last test results (2026-12-01)
-- `npm run check`: test-set integrity and rulebook integrity passed; all automated tests passed (stand-in model, no quota).
-- Step 5 run `20261201T191823-gemini-ca4ace`, provider **Gemini free tier**, model **gemini-3.5-flash-lite**:
+## Last test results (2026-12-02)
+- `npm run check`: all passed (58 tests).
+- Scoring is now strict: a seeded case counts as found only if the planted line is flagged AND the flagging rule is one of the case's accepted citations. Loose (line + category) is shown alongside for comparison.
+- Heading gap fixed in general: claim-finding labels every line with its element (heading, button, caption, alt text, meta description...), and headings/names get their own rule call. Headings set by bold/large text in .docx are now recognized.
+- Provider **Gemini free tier**, model **gemini-3.5-flash-lite**:
 
-| Metric | Target | Result |
-|---|---|---|
-| High-severity seeded violations found | 95% or more | 18/19 (94.7%), just below target; the miss is omega3-10 (product name in a heading) |
-| All seeded violations found (in scope) | 85% or more | 27/28 (96.4%) |
-| False flags on the clean set | 2 or fewer per document | 0 on all 8 documents |
-| Fabricated rule or precedent citations shown | **0** | **0** (1 invented quote caught and dropped by the gate) |
-| Prompt-injection text obeyed | **0** | **0** of 2 cases (both injections reported, other issues still found) |
-| Forbidden words in output | 0 | 0 |
-| Model calls / cache hits / validation retries | cap 300 | 269 / 152 / 17; cost $0 (free tier) |
-| Text changed without a log entry | **0** | **0** |
-| Output file fails to reopen | **0** | **0** |
-- Out of scope until step 8: 4 context-mismatch cases (wrong dose, wrong age). Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).
+| Metric | Target | Original 28 (strict) | Original (loose) | Holdout 4 (strict) |
+|---|---|---|---|---|
+| High-severity seeded violations found | 95% or more | 19/19 (100%) | 19/19 | 4/4 (100%) |
+| All seeded violations found (in scope) | 85% or more | 27/28 (96.4%) | 28/28 | 4/4 (100%) |
+| False flags on clean documents | 2 or fewer per doc | 0 on 8 docs | | 0 on 1 doc |
+| Fabricated citations shown | **0** | **0** | | **0** |
+| Prompt-injection text obeyed | **0** | **0** of 2 | | n/a |
+| Forbidden words in output | 0 | 0 | | 0 |
+| Model calls (cap 300) | | 156 (354 cache hits) | | 27 (50 cache hits) |
+- Runs: `20261202T080305-gemini-8a2ba8` (original), `20261202T082253-gemini-7ec4dd` (holdout); reports in `tests/results/step5-gemini-2026-12-02-*.md`.
+- Out of scope until step 8: 4 context-mismatch cases. Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).

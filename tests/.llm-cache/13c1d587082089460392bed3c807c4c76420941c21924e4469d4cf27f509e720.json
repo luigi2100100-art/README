@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Ends joint pain",
+    "why": "The claim refers to relieving joint pain, which is an implied disease claim based on a characteristic symptom of an underlying condition.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

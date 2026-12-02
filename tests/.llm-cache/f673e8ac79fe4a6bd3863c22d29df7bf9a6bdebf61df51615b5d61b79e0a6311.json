@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Lower my cholesterol now",
+    "why": "The claim references cholesterol, which is a marker for cardiovascular disease, making an unapproved drug claim.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

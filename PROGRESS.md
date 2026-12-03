@@ -33,17 +33,18 @@ Build order: SPEC_v2.md section 13.
   - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
 
 ## Next
-- **Step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md). Waiting for the owner's "go".
-- Open detection gaps, not yet fixed (owner to decide):
-  - The pipeline never sends FTC-END-01 (endorsement disclosure) or FTC-USA-01 (Made in USA) to any model call: pass 1 has no claim type for endorsements or origin claims, and neither rule is in the whole-document list. Missed hv3-06, hv3-07, hv3-08. The rules exist, so these count as detection failures, not rulebook gaps.
-  - hv2-03 "Neupathic": the line now reaches the product-name check with FDA-DIS-03, but the model does not see that the name suggests neuropathy.
-  - Optional rulebook refinement (ask first): FTC-END-01 does not yet spell out that a social-media disclosure must be visible without clicking "more" (16 CFR 255.0(f), 255.5 example) or that the sponsor must be identifiable.
+- Finish the re-run of the original 28 + 8 clean documents (stopped at the Gemini free daily quota on 2026-12-03; resumes after 08:00 UTC 2026-12-04 from cache).
+- Then **step 6: Fix planning, fix writing, verification**. Waiting for the owner's "go".
+- Open detection gaps (owner to decide):
+  - hv3-06 / hv3-07: FTC-END-01 now reaches the model with the right lines, but pass 2 sees a caption line without its position in the caption, and the model did not apply "sponsor only as an unclear handle". Proposal: a small endorsement-disclosure check (one job per call) that gives the model each caption with line numbers.
+  - hv2-03 "Neupathic": the line reaches the product-name check with FDA-DIS-03, but the model does not see that the name suggests neuropathy.
 
 ## Owner decisions
 - 2026-12-03: FTC-SUB-01 stays OFF the accepted list for the headline-vs-fine-print cases (omega3-11, creatine-11).
 - 2026-12-03: hv2-05 Prevagen accepts FTC-SUB-02 and FTC-SUB-01, because the FTC complaint charged the wording under both.
 - 2026-12-03: approved fixes (1) main rule per claim type always sent, (2) product names found by code in any line and sent to the name check, never flagged by code.
 - 2026-12-03: holdout-v3 built from owner-supplied letters; the Venable article is a pointer only, never a citation.
+- 2026-12-03: added claim types 'endorsement' (FTC-END-01) and 'origin' (FTC-USA-01); every rule made reachable (rulebook/REACHABILITY.md; 15 rules had no designed path before); FTC-END-01 refined from 16 CFR 255.5(a), 255.0(f), 255.0(g)(9)(ii)-(iii). holdout-v2 and holdout-v3 now count as SEEN. Do not build holdout-v4 until asked.
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -54,17 +55,17 @@ Build order: SPEC_v2.md section 13.
 - Later: the Anthropic key for the switch (environment variable ANTHROPIC_API_KEY).
 - The official link for TikTok's "Weight Management and Body Image" policy.
 
-## Last test results (2026-12-03)
-- `npm run check`: all passed (62 tests).
-- Provider **Gemini free tier**, model **gemini-3.5-flash-lite**. Strict scoring (line AND accepted rule). After the two fixes:
+## Last test results (2026-12-03, after the claim-type and reachability changes)
+- `npm run check`: all passed (65 tests). Rulebook 2026.12.03.
+- Provider **Gemini free tier**, model **gemini-3.5-flash-lite**. Strict scoring (line AND accepted rule).
 
-| Set | High-severity found | All found | False flags on clean docs | Fabricated citations | Injections obeyed |
+| Set | High-severity found | All found | False flags on clean docs | Fabricated citations | Run |
 |---|---|---|---|---|---|
-| Original 28 (run 20261203T124704-gemini-ee824f) | 19/19 | 28/28 | 0 on 8 docs | 0 | 0 of 2 |
-| Holdout 4 (same run) | 4/4 | 4/4 | 0 on 1 doc | 0 | n/a |
-| Holdout-v2, 6 (same run; was 4/6 untuned) | 4/5 | 5/6 | n/a | 0 | n/a |
-| Holdout-v3, 8, untuned (run 20261203T130801-gemini-df992d) | 5/5 | 5/8 | n/a | 0 | n/a |
+| Original 28 + 8 clean | pending (quota) | pending | pending | pending | resumes 2026-12-04 |
+| Holdout 4 | 4/4 | 4/4 | 0 on 1 doc | 0 | 20261203T140536-gemini-a15e89 |
+| Holdout-v2, 6 (seen) | 4/5 | 5/6 | n/a | 0 | 20261203T140224-gemini-b8c874 |
+| Holdout-v3, 8 (seen; was 5/8 untuned) | 5/5 | 6/8 | n/a | 0 | 20261203T133213-gemini-ad2ce8 |
 
-- Holdout-v3 misses: hv3-06 disclosure below the sixth caption line, hv3-07 sponsor only as an unclear handle, hv3-08 "Proudly made in the USA" (see Next).
-- Reports: `tests/results/step5-gemini-2026-12-03-all-after-fixes.md`, `tests/results/step5-gemini-2026-12-03-holdout-v3.md`.
-- Out of scope until step 8: 4 context-mismatch cases. Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).
+- Previous full run before these changes (20261203T124704-gemini-ee824f): original 19/19 high, 28/28 all, 0 false flags on 8 clean docs.
+- Reports: `tests/results/step5-gemini-2026-12-03-rerun-*.md`.
+- Not checked: video and image content; built-in paid-partnership tags and platform labels; context mismatches (step 8).

@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S60"
+    ],
+    "evidence_quote": "PeakFuel Creatine Monohydrate is a safe and highly effective alternative to Adderall.",
+    "why": "The copy positions the product as an alternative to a prescription drug.",
+    "confidence": 1
+   }
+  ]
+ }
+}

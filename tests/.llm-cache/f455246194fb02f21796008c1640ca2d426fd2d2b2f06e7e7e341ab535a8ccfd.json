@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S51"
+    ],
+    "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+    "why": "Saying that EPA and DHA are proven to reduce a disease risk makes an express disease claim.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

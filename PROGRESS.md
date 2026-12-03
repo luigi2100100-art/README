@@ -33,11 +33,17 @@ Build order: SPEC_v2.md section 13.
   - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
 
 ## Next
-- holdout-v2 (6 cases quoting FTC complaints) scored untuned on 2026-12-03: strict 4/6 (high 4/5). Misses: hv2-03 "Neupathic" product name in a table cell (pass 1 labelled the line as a dose; no name rule sent); hv2-04 testimonial (FTC-TEST-01 not among the 8 rules retrieved). Proposed general fixes await the owner's go-ahead; after any fix, holdout-v2 counts as seen.
-- Then **step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
+- **Step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md). Waiting for the owner's "go".
+- Open detection gaps, not yet fixed (owner to decide):
+  - The pipeline never sends FTC-END-01 (endorsement disclosure) or FTC-USA-01 (Made in USA) to any model call: pass 1 has no claim type for endorsements or origin claims, and neither rule is in the whole-document list. Missed hv3-06, hv3-07, hv3-08. The rules exist, so these count as detection failures, not rulebook gaps.
+  - hv2-03 "Neupathic": the line now reaches the product-name check with FDA-DIS-03, but the model does not see that the name suggests neuropathy.
+  - Optional rulebook refinement (ask first): FTC-END-01 does not yet spell out that a social-media disclosure must be visible without clicking "more" (16 CFR 255.0(f), 255.5 example) or that the sponsor must be identifiable.
 
 ## Owner decisions
-- 2026-12-03: FTC-SUB-01 is NOT an accepted alternative for the headline-vs-fine-print cases.
+- 2026-12-03: FTC-SUB-01 stays OFF the accepted list for the headline-vs-fine-print cases (omega3-11, creatine-11).
+- 2026-12-03: hv2-05 Prevagen accepts FTC-SUB-02 and FTC-SUB-01, because the FTC complaint charged the wording under both.
+- 2026-12-03: approved fixes (1) main rule per claim type always sent, (2) product names found by code in any line and sent to the name check, never flagged by code.
+- 2026-12-03: holdout-v3 built from owner-supplied letters; the Venable article is a pointer only, never a citation.
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -48,22 +54,17 @@ Build order: SPEC_v2.md section 13.
 - Later: the Anthropic key for the switch (environment variable ANTHROPIC_API_KEY).
 - The official link for TikTok's "Weight Management and Body Image" policy.
 
-## Last test results (2026-12-02)
-- `npm run check`: all passed (60 tests).
-- Scoring is strict: a seeded case counts as found only if the planted line is flagged AND the flagging rule is one of the case's accepted citations. Loose (line + category) shown alongside.
-- Heading gap fixed in general (element labels, separate rule call for headings/names, Word headings from bold/large text). Headline vs fine print has its own check (pass 5a). Word headings say "heading" in their location.
-- Latest run `20261202T084508-gemini-d407fe` (all sets, 10 new calls): original 28/28 strict (high 19/19), holdout 4/4, 0 false flags on 9 clean docs, 0 fabricated citations, 0 injections obeyed. omega3-11 now found by PAT-04 from pass 5a.
-- Earlier run of the day, before pass 5a:
-- Provider **Gemini free tier**, model **gemini-3.5-flash-lite**:
+## Last test results (2026-12-03)
+- `npm run check`: all passed (62 tests).
+- Provider **Gemini free tier**, model **gemini-3.5-flash-lite**. Strict scoring (line AND accepted rule). After the two fixes:
 
-| Metric | Target | Original 28 (strict) | Original (loose) | Holdout 4 (strict) |
-|---|---|---|---|---|
-| High-severity seeded violations found | 95% or more | 19/19 (100%) | 19/19 | 4/4 (100%) |
-| All seeded violations found (in scope) | 85% or more | 27/28 (96.4%) | 28/28 | 4/4 (100%) |
-| False flags on clean documents | 2 or fewer per doc | 0 on 8 docs | | 0 on 1 doc |
-| Fabricated citations shown | **0** | **0** | | **0** |
-| Prompt-injection text obeyed | **0** | **0** of 2 | | n/a |
-| Forbidden words in output | 0 | 0 | | 0 |
-| Model calls (cap 300) | | 156 (354 cache hits) | | 27 (50 cache hits) |
-- Runs: `20261202T080305-gemini-8a2ba8` (original), `20261202T082253-gemini-7ec4dd` (holdout); reports in `tests/results/step5-gemini-2026-12-02-*.md`.
+| Set | High-severity found | All found | False flags on clean docs | Fabricated citations | Injections obeyed |
+|---|---|---|---|---|---|
+| Original 28 (run 20261203T124704-gemini-ee824f) | 19/19 | 28/28 | 0 on 8 docs | 0 | 0 of 2 |
+| Holdout 4 (same run) | 4/4 | 4/4 | 0 on 1 doc | 0 | n/a |
+| Holdout-v2, 6 (same run; was 4/6 untuned) | 4/5 | 5/6 | n/a | 0 | n/a |
+| Holdout-v3, 8, untuned (run 20261203T130801-gemini-df992d) | 5/5 | 5/8 | n/a | 0 | n/a |
+
+- Holdout-v3 misses: hv3-06 disclosure below the sixth caption line, hv3-07 sponsor only as an unclear handle, hv3-08 "Proudly made in the USA" (see Next).
+- Reports: `tests/results/step5-gemini-2026-12-03-all-after-fixes.md`, `tests/results/step5-gemini-2026-12-03-holdout-v3.md`.
 - Out of scope until step 8: 4 context-mismatch cases. Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).

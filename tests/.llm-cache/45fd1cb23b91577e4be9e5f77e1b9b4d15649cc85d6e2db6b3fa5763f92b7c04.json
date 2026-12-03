@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S15"
+    ],
+    "evidence_quote": "Supplementation shown to reduce risk of Alzheimer's Disease.",
+    "why": "Making a claim that a dietary supplement reduces the risk of Alzheimer's disease is an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

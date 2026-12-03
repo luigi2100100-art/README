@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "reduce risk of Alzheimer's Disease",
+    "why": "The sentence claims the supplement reduces the risk of Alzheimer's Disease, which is an express disease claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

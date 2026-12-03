@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "The text explicitly claims the supplement affects depression, which constitutes an unapproved drug claim under FDA regulations.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

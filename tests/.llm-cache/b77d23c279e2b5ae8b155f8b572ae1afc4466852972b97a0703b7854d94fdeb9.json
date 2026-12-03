@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "Ends joint pain for good",
+    "why": "A disease or condition name (joint pain) appears in a heading directly above a creatine product section, implying the product treats it.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

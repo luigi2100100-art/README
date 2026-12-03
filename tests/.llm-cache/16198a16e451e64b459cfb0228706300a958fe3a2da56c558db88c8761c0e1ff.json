@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S57"
+    ],
+    "evidence_quote": "EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
+    "why": "The sequence of arrows sets up an implied transformation story from supplement to bodily changes.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

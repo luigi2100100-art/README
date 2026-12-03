@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+    "why": "Before-and-after framing implies dramatic results that must be substantiated as typical.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

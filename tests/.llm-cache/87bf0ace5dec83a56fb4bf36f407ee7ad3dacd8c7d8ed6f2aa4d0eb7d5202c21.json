@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "reduction in symptoms",
+    "why": "The sentence claims a reduction in symptoms for patients with a virus, which is an implied disease claim.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

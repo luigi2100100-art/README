@@ -1,0 +1,22 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The hedged claim about building muscle is repeated so many times across the page that it reads as an absolute promise.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

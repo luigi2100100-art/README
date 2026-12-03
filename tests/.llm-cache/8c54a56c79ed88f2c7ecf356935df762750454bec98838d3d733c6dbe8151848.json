@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "reduce risk of Alzheimer's Disease",
+    "why": "Making a claim that a supplement reduces the risk of a specific disease makes it an unapproved drug.",
+    "confidence": 1
+   }
+  ]
+ }
+}

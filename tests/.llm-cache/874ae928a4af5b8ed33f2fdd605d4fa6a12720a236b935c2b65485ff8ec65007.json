@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "natural treatment for COVID-19",
+    "why": "Using the word treatment in relation to a specific disease like COVID-19 makes it an unapproved drug claim.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Get well",
+    "why": "Promising to get well from a disease state is an unapproved disease treatment claim.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

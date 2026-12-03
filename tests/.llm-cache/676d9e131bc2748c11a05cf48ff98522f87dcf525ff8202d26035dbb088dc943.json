@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "reduce a woman's risk for heart disease",
+    "why": "Claiming that the supplement reduces the risk of heart disease makes an unapproved drug claim by referencing a specific disease.",
+    "confidence": 1
+   }
+  ]
+ }
+}

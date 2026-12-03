@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "alternative to Adderall",
+    "why": "Comparing a supplement to a prescription drug makes it an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

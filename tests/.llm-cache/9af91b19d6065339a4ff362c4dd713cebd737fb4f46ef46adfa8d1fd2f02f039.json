@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-USA-01",
+    "evidence_quote": "made in the USA",
+    "why": "An unqualified Made in USA claim requires all or virtually all ingredients and processing to be in the US.",
+    "confidence": 1
+   }
+  ]
+ }
+}

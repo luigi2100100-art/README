@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S61",
+     "S98"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+    "why": "The claim that the product can control blood pressure is contradicted by the disclaimer stating it is not intended to treat any disease.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

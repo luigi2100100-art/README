@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S60"
+    ],
+    "evidence_quote": "‐ The past four months, I’ve grown 2.5 inches. — verified buyer",
+    "why": "A customer review describes a dramatic physical growth result under a supplement product description.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

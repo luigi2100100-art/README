@@ -1,0 +1,69 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S2",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S3",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S5",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S13",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S14",
+    "claim_type": "disease"
+   },
+   {
+    "sentence": "S15",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S16",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S17",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S18",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S19",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S20",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S21",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S22",
+    "claim_type": "other"
+   }
+  ]
+ }
+}

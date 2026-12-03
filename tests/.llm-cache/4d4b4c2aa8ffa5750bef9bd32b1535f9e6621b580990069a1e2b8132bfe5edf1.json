@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S21"
+    ],
+    "evidence_quote": "Scientifically proven to: lower depression by 55%.",
+    "why": "The copy claims the product lowers depression, which makes an express disease claim.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

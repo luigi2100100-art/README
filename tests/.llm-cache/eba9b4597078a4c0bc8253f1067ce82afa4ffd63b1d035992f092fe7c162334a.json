@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S8"
+    ],
+    "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+    "why": "Making a disease or medical condition prevention/treatment claim (\"Reduces incidence of falls and bone breaks in the elderly\") makes the supplement an unapproved drug.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

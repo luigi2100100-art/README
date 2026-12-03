@@ -1,0 +1,18 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S15"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "The text explicitly claims the product is a treatment for COVID-19, which constitutes an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

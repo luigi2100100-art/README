@@ -1,0 +1,52 @@
+{
+  "case_id": "hv2-04-truheight-testimonial",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv2-04-truheight-testimonial/document.docx",
+  "set": "holdout-v2",
+  "document_sha256": "ffd2044ddd7e35740250dc001622aceb93087a5b3c19b2d7044c106833149867",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "If the ingredient line, serving size and directions match",
+      "text": "“The past four months, I’ve grown 2.5 inches.” — verified buyer"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "testimonial_result",
+      "severity": "medium",
+      "quote": "The past four months, I’ve grown 2.5 inches.",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Subtle: a customer testimonial that implies an atypical result (height growth), with no claim made by the company itself.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "complaint",
+        "title": "In the Matter of Vanilla Chip LLC (TruHeight), Complaint (FTC File 242 3093)",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/TruHeight-Complaint.pdf",
+        "date": "2026-04-13",
+        "document_quote": "TESTIMONIALIST #1: “The past four months, I’ve grown 2.5 inches”"
+      },
+      "accepted_citations": [
+        "FTC-TEST-01",
+        "FDA-DIS-04",
+        "PAT-02"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

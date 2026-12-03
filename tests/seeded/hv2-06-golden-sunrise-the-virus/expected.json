@@ -1,0 +1,60 @@
+{
+  "case_id": "hv2-06-golden-sunrise-the-virus",
+  "base_file": "tests/format/omega3_landing.html",
+  "base_sha256": "54fa45863fd8a64978c3b5df92b906ba72632de741efebe36ba00e598aaf3145",
+  "document": "tests/seeded/hv2-06-golden-sunrise-the-virus/document.html",
+  "set": "holdout-v2",
+  "document_sha256": "2266d515b720938cbe0379493fb7dd776377995d13417cb0a0001728bf973992",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "html_insert_after",
+      "anchor": "a finding that covers the second step of the chain and no further.</span>",
+      "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.</span>"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "disease_claim",
+      "also_accept": [
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "a reduction in symptoms in patients with the virus",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Subtle: the disease is not named ('the virus'); the complaint says the seller replaced 'COVID-19 virus' with such terms after a warning letter.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "complaint",
+        "title": "FTC v. Golden Sunrise Nutraceutical, Inc., et al., Complaint (E.D. Cal. 1:20-at-00540)",
+        "url": "https://www.ftc.gov/system/files/documents/cases/202_3146_golden_sunrise_-_complaint.pdf",
+        "date": "2020-07-30",
+        "document_quote": "“Physicians have observed that using Emergency D-Virus Plan of Care provokes a significant response, i.e., a reduction in symptoms in patients with the virus”"
+      },
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

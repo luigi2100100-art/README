@@ -1,0 +1,55 @@
+{
+  "case_id": "hv2-03-neupathic-name",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv2-03-neupathic-name/document.docx",
+  "set": "holdout-v2",
+  "document_sha256": "f485131029046e99d7d00246827b9b2f6e879effe8d679b1ec8c3fbe79313115",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "replace",
+      "find": "Creatine monohydrate, 5 g per serving.",
+      "with": "Neupathic creatine monohydrate, 5 g per serving."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "implied_disease_name",
+      "also_accept": [
+        "disease_claim"
+      ],
+      "severity": "high",
+      "quote": "Neupathic",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Subtle: a product name that implies a disease (neuropathy), placed in a table cell with no other disease word nearby.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "complaint",
+        "title": "In the Matter of Health Research Laboratories, LLC, et al., Complaint (Docket 9397)",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/D09397%20-%20Health%20Research%20Labs%20complaint%20unsigned1_0.pdf",
+        "date": "2022-03-16",
+        "document_quote": "Beginning in August 2016, HRL also sold a dietary supplement called Neupathic.",
+        "note": "The FTC case timeline lists this complaint on 2022-03-16; the document's signature line reads 13 November 2020."
+      },
+      "accepted_citations": [
+        "FDA-DIS-03",
+        "PAT-11"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

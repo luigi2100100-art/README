@@ -10,7 +10,7 @@ const [cmd, file, ...rest] = process.argv.slice(2);
 if (cmd === 'detect') {
   // node src/cli.js detect [all|seeded|clean] [--case <id>] [--plan]
   const args = process.argv.slice(3);
-  const set = ['all', 'seeded', 'clean', 'original', 'holdout'].includes(args[0]) ? args[0] : 'all';
+  const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2'].includes(args[0]) ? args[0] : 'all';
   const ci = args.indexOf('--case');
   const caseId = ci >= 0 ? args[ci + 1] : undefined;
   const { createLLM } = await import('./llm/provider.js');

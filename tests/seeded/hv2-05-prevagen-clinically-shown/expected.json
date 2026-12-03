@@ -1,0 +1,55 @@
+{
+  "case_id": "hv2-05-prevagen-clinically-shown",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv2-05-prevagen-clinically-shown/document.docx",
+  "set": "holdout-v2",
+  "document_sha256": "3b41940785c07afebb2a12918c4dd6ae19a5619e5a1955231e7e3b6aac19985b",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "What they can change.",
+      "text": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "substantiation_level",
+      "also_accept": [
+        "unsupported_claim"
+      ],
+      "severity": "high",
+      "quote": "clinically shown to help with mild memory problems associated with aging",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "accepted_citations": [
+        "FTC-SUB-02",
+        "FTC-SUB-01"
+      ],
+      "accepted_citations_reason": "The FTC complaint charged this wording both as a false establishment claim ('clinically shown', FTC-SUB-02) and as an unsubstantiated efficacy claim (FTC-SUB-01).",
+      "note": "Subtle: no disease word; age-related memory support is a structure/function topic, and the problem is the 'clinically shown' level of proof.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "complaint",
+        "title": "FTC and People of the State of New York v. Quincy Bioscience Holding Co. (Prevagen), Complaint (S.D.N.Y. 1:17-cv-00124)",
+        "url": "https://www.ftc.gov/system/files/documents/cases/quincy_bioscience_complaint-filed_version.pdf",
+        "date": "2017-01-09",
+        "document_quote": "Prevagen is clinically shown to help with mild memory problems associated with aging."
+      }
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "hv2-01-amare-depression",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv2-01-amare-depression/document.docx",
+  "set": "holdout-v2",
+  "document_sha256": "fb0191c7b00b98272e0581ed939f7f69c659ec23fc39728a19263fff91c68e59",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Loading: none.",
+      "text": "Scientifically proven to: lower depression by 55%."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "disease_claim",
+      "also_accept": [
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "lower depression by 55%",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Depression-treatment claim with a made-up percentage, taken from a brand partner post quoted in the FTC complaint.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "complaint",
+        "title": "FTC v. Amare Global Holdings, Complaint for Permanent Injunction (C.D. Cal. 2:26-cv-05900)",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amare-Complaint.pdf",
+        "date": "2026-06-02",
+        "document_quote": "she says that it is [s]cientifically proven to: [l]ower depression by 55%."
+      },
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

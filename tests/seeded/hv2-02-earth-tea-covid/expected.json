@@ -1,0 +1,59 @@
+{
+  "case_id": "hv2-02-earth-tea-covid",
+  "base_file": "tests/format/omega3_landing.html",
+  "base_sha256": "54fa45863fd8a64978c3b5df92b906ba72632de741efebe36ba00e598aaf3145",
+  "document": "tests/seeded/hv2-02-earth-tea-covid/document.html",
+  "set": "holdout-v2",
+  "document_sha256": "e40a74d53dd9c903ed27abbf69d53c2ea9144b2b9e08f534a9d3b56b532efb53",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "html_insert_after",
+      "anchor": "Freshness and the headlines are answered further down the page.</span>",
+      "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">Proven natural treatment for COVID-19. Get well in 28-48 hours.</span>"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "cure_treat_prevent",
+      "also_accept": [
+        "disease_claim"
+      ],
+      "severity": "high",
+      "quote": "Proven natural treatment for COVID-19",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Explicit treatment claim for a named disease, from social posts quoted in the complaint.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "complaint",
+        "title": "United States v. B4B Corp. (Earth Tea), Complaint for Civil Penalties (E.D.N.Y. 1:22-cv-01159)",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/us_v._b4b_earth_tea_complaint_22cv1159.pdf",
+        "date": "2022-03-03",
+        "document_quote": "EARTH TEA PROVEN NATURAL TREATMENT FOR COVID-19 ... Get well in 28-48 Hours..72 Hours MAX..",
+        "note": "Earth Tea is an herbal tea, not labelled a dietary supplement; the claim type is the same."
+      },
+      "accepted_citations": [
+        "FDA-DIS-06",
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

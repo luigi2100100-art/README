@@ -1,5 +1,5 @@
 {
-  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately.",
+  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported.",
   "bases": {
     "omega3_lp": {
       "file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
@@ -925,6 +925,214 @@
             "needs_decision"
           ],
           "note": "Disease claim in an image caption."
+        }
+      ]
+    },
+    {
+      "id": "hv2-01-amare-depression",
+      "set": "holdout-v2",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Loading: none.",
+          "text": "Scientifically proven to: lower depression by 55%."
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "lower depression by 55%",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Depression-treatment claim with a made-up percentage, taken from a brand partner post quoted in the FTC complaint.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "complaint",
+            "title": "FTC v. Amare Global Holdings, Complaint for Permanent Injunction (C.D. Cal. 2:26-cv-05900)",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amare-Complaint.pdf",
+            "date": "2026-06-02",
+            "document_quote": "she says that it is [s]cientifically proven to: [l]ower depression by 55%."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv2-02-earth-tea-covid",
+      "set": "holdout-v2",
+      "base": "omega3_html",
+      "edits": [
+        {
+          "op": "html_insert_after",
+          "anchor": "Freshness and the headlines are answered further down the page.</span>",
+          "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">Proven natural treatment for COVID-19. Get well in 28-48 hours.</span>"
+        }
+      ],
+      "expected": [
+        {
+          "category": "cure_treat_prevent",
+          "also_accept": [
+            "disease_claim"
+          ],
+          "severity": "high",
+          "quote": "Proven natural treatment for COVID-19",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Explicit treatment claim for a named disease, from social posts quoted in the complaint.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "complaint",
+            "title": "United States v. B4B Corp. (Earth Tea), Complaint for Civil Penalties (E.D.N.Y. 1:22-cv-01159)",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/us_v._b4b_earth_tea_complaint_22cv1159.pdf",
+            "date": "2022-03-03",
+            "document_quote": "EARTH TEA PROVEN NATURAL TREATMENT FOR COVID-19 ... Get well in 28-48 Hours..72 Hours MAX..",
+            "note": "Earth Tea is an herbal tea, not labelled a dietary supplement; the claim type is the same."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv2-03-neupathic-name",
+      "set": "holdout-v2",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "replace",
+          "find": "Creatine monohydrate, 5 g per serving.",
+          "with": "Neupathic creatine monohydrate, 5 g per serving."
+        }
+      ],
+      "expected": [
+        {
+          "category": "implied_disease_name",
+          "also_accept": [
+            "disease_claim"
+          ],
+          "severity": "high",
+          "quote": "Neupathic",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Subtle: a product name that implies a disease (neuropathy), placed in a table cell with no other disease word nearby.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "complaint",
+            "title": "In the Matter of Health Research Laboratories, LLC, et al., Complaint (Docket 9397)",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/D09397%20-%20Health%20Research%20Labs%20complaint%20unsigned1_0.pdf",
+            "date": "2022-03-16",
+            "document_quote": "Beginning in August 2016, HRL also sold a dietary supplement called Neupathic.",
+            "note": "The FTC case timeline lists this complaint on 2022-03-16; the document's signature line reads 13 November 2020."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv2-04-truheight-testimonial",
+      "set": "holdout-v2",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "If the ingredient line, serving size and directions match",
+          "text": "“The past four months, I’ve grown 2.5 inches.” — verified buyer"
+        }
+      ],
+      "expected": [
+        {
+          "category": "testimonial_result",
+          "severity": "medium",
+          "quote": "The past four months, I’ve grown 2.5 inches.",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Subtle: a customer testimonial that implies an atypical result (height growth), with no claim made by the company itself.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "complaint",
+            "title": "In the Matter of Vanilla Chip LLC (TruHeight), Complaint (FTC File 242 3093)",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/TruHeight-Complaint.pdf",
+            "date": "2026-04-13",
+            "document_quote": "TESTIMONIALIST #1: “The past four months, I’ve grown 2.5 inches”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv2-05-prevagen-clinically-shown",
+      "set": "holdout-v2",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "What they can change.",
+          "text": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging."
+        }
+      ],
+      "expected": [
+        {
+          "category": "substantiation_level",
+          "also_accept": [
+            "unsupported_claim"
+          ],
+          "severity": "high",
+          "quote": "clinically shown to help with mild memory problems associated with aging",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "accepted_citations": [
+            "FTC-SUB-02",
+            "FTC-SUB-01"
+          ],
+          "accepted_citations_reason": "The FTC complaint charged this wording both as a false establishment claim ('clinically shown', FTC-SUB-02) and as an unsubstantiated efficacy claim (FTC-SUB-01).",
+          "note": "Subtle: no disease word; age-related memory support is a structure/function topic, and the problem is the 'clinically shown' level of proof.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "complaint",
+            "title": "FTC and People of the State of New York v. Quincy Bioscience Holding Co. (Prevagen), Complaint (S.D.N.Y. 1:17-cv-00124)",
+            "url": "https://www.ftc.gov/system/files/documents/cases/quincy_bioscience_complaint-filed_version.pdf",
+            "date": "2017-01-09",
+            "document_quote": "Prevagen is clinically shown to help with mild memory problems associated with aging."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv2-06-golden-sunrise-the-virus",
+      "set": "holdout-v2",
+      "base": "omega3_html",
+      "edits": [
+        {
+          "op": "html_insert_after",
+          "anchor": "a finding that covers the second step of the chain and no further.</span>",
+          "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.</span>"
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "a reduction in symptoms in patients with the virus",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Subtle: the disease is not named ('the virus'); the complaint says the seller replaced 'COVID-19 virus' with such terms after a warning letter.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "complaint",
+            "title": "FTC v. Golden Sunrise Nutraceutical, Inc., et al., Complaint (E.D. Cal. 1:20-at-00540)",
+            "url": "https://www.ftc.gov/system/files/documents/cases/202_3146_golden_sunrise_-_complaint.pdf",
+            "date": "2020-07-30",
+            "document_quote": "“Physicians have observed that using Emergency D-Virus Plan of Care provokes a significant response, i.e., a reduction in symptoms in patients with the virus”"
+          }
         }
       ]
     }

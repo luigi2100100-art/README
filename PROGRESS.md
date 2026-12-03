@@ -34,9 +34,10 @@ Build order: SPEC_v2.md section 13.
 
 ## Next
 - Finish the re-run of the original 28 + 8 clean documents (stopped at the Gemini free daily quota on 2026-12-03; resumes after 08:00 UTC 2026-12-04 from cache).
-- Then **step 6: Fix planning, fix writing, verification**. Waiting for the owner's "go".
+- **Step 6, code-only verification checks: done** (2026-12-03, no model calls). `src/verify.js`: diff check, protected-span check, required-statement check, number check, format round-trip check, and `verifyEdits` as the gate (any failure = show no edits). 28 tests in `test/verify.test.js` over .docx, .xlsx, .html and .md, including unlogged change, brand-name edit, FDA statement altered, number changed or added, missing/extra audit entry, damaged output file, and no false alarms on every test-set file. Zero-tolerance targets and how code checks each: `VERIFICATION.md`.
+- **Step 6, model-dependent parts** (fix planning, rewrite candidates, claims re-check, meaning check): NOT started. Waiting for the owner's "go".
 - Open detection gaps (owner to decide):
-  - hv3-06 / hv3-07: FTC-END-01 now reaches the model with the right lines, but pass 2 sees a caption line without its position in the caption, and the model did not apply "sponsor only as an unclear handle". Proposal: a small endorsement-disclosure check (one job per call) that gives the model each caption with line numbers.
+  - hv3-06 / hv3-07 **caption position and sponsor handle**: FTC-END-01 reaches the model, but pass 2 sees a caption line without its position in the caption, and the model did not apply "sponsor only as an unclear handle". **Decision (2026-12-03): solve as part of the social channel work, with code computing the facts and the model only confirming.** Code computes: the caption's line numbers, the line where the disclosure first appears, whether that line is above the "more" cut for the channel (a per-channel constant), and whether the named sponsor handle matches the brand or a known brand name. The model gets these facts with the rule record and only confirms or rejects the finding (one job per call).
   - hv2-03 "Neupathic": the line reaches the product-name check with FDA-DIS-03, but the model does not see that the name suggests neuropathy.
 
 ## Owner decisions

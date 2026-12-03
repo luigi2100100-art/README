@@ -105,7 +105,11 @@ export function roundTrip(doc, edits, out) {
   // 2. Parts that weren't edited are byte-identical (zip formats).
   let reparsed;
   if (f.zip) {
-    const entries = readZip(out.bytes);
+    let entries;
+    try { entries = readZip(out.bytes); } catch (e) {
+      problems.push(`the output file does not open: ${e.message}`);
+      return { ok: false, problems };
+    }
     const allowed = new Set([...Object.keys(doc.parts).filter((n) => out.parts[n] !== doc.parts[n]), ...Object.keys(out.extraParts || {})]);
     for (const [name, data] of Object.entries(doc.entries)) {
       if (!allowed.has(name) && !sameBytes(entries[name], data)) problems.push(`${name} changed but was not edited`);

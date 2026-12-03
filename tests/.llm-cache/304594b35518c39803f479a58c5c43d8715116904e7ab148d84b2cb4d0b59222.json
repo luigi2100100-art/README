@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before PeakFuel: stiff knees every morning",
+    "why": "The text uses a before-and-after framing implying dramatic joint and energy benefits that require substantiation as typical.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 30 days: up early, out for a run",
+    "why": "The after portion of the framing implies dramatic relief and results that must be substantiated.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

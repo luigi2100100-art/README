@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S12",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "Using the disease verb cures regarding a condition like dry eye is an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

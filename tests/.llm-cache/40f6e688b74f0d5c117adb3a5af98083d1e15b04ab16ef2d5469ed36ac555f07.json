@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A customer testimonial about a dramatic performance result implies typical results without proper substantiation.",
+    "confidence": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe and save 15%.",
+    "why": "The subscription offer fails to clearly display all material renewal terms before billing details are taken.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "cancelled in writing",
+    "why": "Cancellation requires writing rather than providing a simple online or accessible method to stop recurring charges.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

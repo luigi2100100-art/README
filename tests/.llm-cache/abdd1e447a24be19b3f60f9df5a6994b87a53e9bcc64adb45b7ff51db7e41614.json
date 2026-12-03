@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "sharpens memory and focus",
+    "why": "Objective health benefit claims need competent and reliable scientific evidence.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The sentence claims an effect on joint pain, which is an abnormal condition or symptom representing an implied disease claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

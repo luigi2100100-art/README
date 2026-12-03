@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lower depression",
+    "why": "Claiming the supplement lowers depression makes an express disease claim, which is an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FEW = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/detection_examples.json'), 'utf8'));
 
-export const CLAIM_TYPES = ['structure_function', 'disease', 'safety', 'comparative', 'dose', 'population', 'testimonial', 'scientific_support', 'offer_terms', 'other'];
+export const CLAIM_TYPES = ['structure_function', 'disease', 'safety', 'comparative', 'dose', 'population', 'testimonial', 'endorsement', 'origin', 'scientific_support', 'offer_terms', 'other'];
 
 /** One document line as the model sees it: id, element, section, text. */
 const line = (s) => `${s.sid} (${s.element}) [${s.section}] ${s.text}`;
@@ -20,6 +20,7 @@ const NO_VERDICT = 'Never describe copy as "compliant", "approved" or "safe to p
 export const PASS1_SYSTEM = [
   'You label sentences from supplement marketing copy.',
   'Job: list every line that makes a claim about the product: a benefit, an effect on the body, safety, a comparison, an amount or dose, who it is for, scientific support, or offer/subscription terms.',
+  'Also list endorsement lines (claim_type endorsement): a person, expert or organisation recommending the product, a paid partnership or sponsor tag, a review, or a disclosure such as #ad or #sponsored. And origin lines (claim_type origin): where the product is made or sourced, such as Made in USA.',
   'Check every line, whatever it is: headings, taglines, product names, button labels, image captions, image alt text, page titles and meta descriptions often carry claims. Each line is labelled with its element in parentheses.',
   'A product name or heading that suggests a health benefit or a disease (for example a name built from a disease, organ or condition) is a claim: use claim_type disease.',
   'Skip only lines with no claim. Use the line ids exactly as given (S1, S2, ...).',

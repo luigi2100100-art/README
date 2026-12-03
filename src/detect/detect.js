@@ -5,25 +5,31 @@ import { retrieveRules, citationExists, requiredStatements } from '../rulebook.j
 import { PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, HEADLINE_SYSTEM, pass1User, pass2User, pass5User, headlineUser, pass1Schema, pass2Schema, pass5Schema, headlineSchema } from './prompts.js';
 
 const CHUNK = 24;           // sentences per pass 1/2 call (chunks end at section boundaries)
-const RULES_PER_CALL = 8;
+export const RULES_PER_CALL = 8;
 const SHOW_CONFIDENCE = 0.6;
 const FORBIDDEN = /\b(compliant|approved|safe to publish)\b/i;
 
-// Claim types -> rulebook categories used for retrieval.
-const CLAIM_TO_CATEGORIES = {
-  disease: ['disease_claim', 'cure_treat_prevent', 'drug_comparison'],
-  structure_function: ['structure_function', 'unsupported_claim', 'implied_claim'],
-  safety: ['safety_overclaim'],
+// Claim types -> rulebook categories used for retrieval. Every rule category is
+// reachable from at least one claim type, a whole-document check or code
+// (see src/detect/reachability.js and rulebook/REACHABILITY.md).
+export const CLAIM_TO_CATEGORIES = {
+  disease: ['disease_claim', 'cure_treat_prevent', 'drug_comparison', 'platform_incurable_disease', 'platform_restricted_drug_terms'],
+  structure_function: ['structure_function', 'unsupported_claim', 'implied_claim', 'ingredient_status', 'platform_unapproved_substance', 'platform_weight_claims', 'platform_body_image'],
+  safety: ['safety_overclaim', 'fda_approval_claim'],
   comparative: ['drug_comparison', 'unsupported_claim'],
-  testimonial: ['testimonial_result', 'before_after'],
-  scientific_support: ['substantiation_level', 'study_mismatch'],
-  offer_terms: ['hidden_subscription_terms', 'fake_urgency'],
+  testimonial: ['testimonial_result', 'before_after', 'fake_reviews'],
+  endorsement: ['endorsement_disclosure', 'expert_endorsement', 'fake_reviews'],
+  origin: ['made_in_usa'],
+  scientific_support: ['substantiation_level', 'study_mismatch', 'third_party_literature', 'traditional_use', 'fda_approval_claim'],
+  offer_terms: ['hidden_subscription_terms', 'fake_urgency', 'platform_clickbait', 'fake_reviews'],
   population: ['platform_age_targeting', 'unsupported_claim'],
   dose: ['study_mismatch'],
   other: ['unsupported_claim'],
 };
-// Rules that need several sentences together go to pass 5.
-const WHOLE_DOC_RULES = ['FTC-DISC-01', 'FTC-QUAL-01', 'FTC-BA-01', 'FDA-DIS-03', 'FDA-DIS-04', 'FTC-NEG-01', 'FTC-URG-01', 'FTC-SAFE-01', 'FDA-DIS-01'];
+// Rules that need several lines together go to pass 5 (whole document).
+export const WHOLE_DOC_RULES = ['FTC-DISC-01', 'FTC-QUAL-01', 'FTC-BA-01', 'FDA-DIS-03', 'FDA-DIS-04', 'FTC-NEG-01', 'FTC-URG-01', 'FTC-SAFE-01', 'FDA-DIS-01', 'FDA-DISC-02', 'FTC-END-01'];
+// Categories the product-name check (pass 2, name-like lines) may send.
+export const NAME_CATEGORIES = ['implied_disease_name', 'disease_claim', 'cure_treat_prevent'];
 
 export const norm = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
 
@@ -71,7 +77,7 @@ export function elementOf(doc, u) {
   if (k === 'cell') return 'table cell';
   return 'body';
 }
-const NAME_LIKE = new Set(['heading', 'page title', 'meta description', 'button', 'caption', 'image alt text', 'accessible label', 'tooltip']);
+export const NAME_LIKE = new Set(['heading', 'page title', 'meta description', 'button', 'caption', 'image alt text', 'accessible label', 'tooltip']);
 
 // Headline vs fine print (one job per call). Prominent lines: name-like lines and the
 // opening lines of the document. Fine print: lines that qualify or take back a claim,
@@ -93,10 +99,10 @@ export function headlineCandidates(doc, units, claimed, requiredTexts = []) {
 
 // The main rule for each claim type. It is always sent to the rule pass when that
 // claim type is present, before the remaining slots are filled by retrieval.
-const MAIN_RULE = {
+export const MAIN_RULE = {
   disease: 'FDA-DIS-01', structure_function: 'FTC-SUB-01', safety: 'FTC-SAFE-01', comparative: 'FDA-DIS-05',
   testimonial: 'FTC-TEST-01', scientific_support: 'FTC-SUB-02', offer_terms: 'FTC-NEG-01', population: 'FTC-SUB-01',
-  dose: 'FTC-SUB-03', other: 'FTC-SUB-01',
+  dose: 'FTC-SUB-03', other: 'FTC-SUB-01', endorsement: 'FTC-END-01', origin: 'FTC-USA-01',
 };
 
 // Product names found by code. A word right after the brand, or right before the
@@ -167,7 +173,7 @@ export async function detectDocument(doc, { llm, rb, channel, product = null }) 
     const bodyUnits = claimUnits.filter((u) => !NAME_LIKE.has(elementOf(doc, u)));
     if (!nameUnits.length && !bodyUnits.length) continue;
     const groups = [
-      { units: nameUnits, categories: ['implied_disease_name', 'disease_claim', 'cure_treat_prevent'], limit: 5 },
+      { units: nameUnits, categories: NAME_CATEGORIES, limit: 5 },
       { units: bodyUnits, categories: [...new Set(bodyUnits.flatMap((u) => CLAIM_TO_CATEGORIES[claimed.get(u.id)] || []))], limit: RULES_PER_CALL },
     ];
     for (const g of groups) {

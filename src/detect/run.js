@@ -58,7 +58,7 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   if (want('all', 'seeded', 'holdout')) items.push(...holdout);
   if (want('all', 'holdout')) items.push(htmlClean);
   if (want('all', 'seeded', 'holdout-v2')) items.push(...holdoutV2);
-  if (want('holdout-v3')) items.push(...holdoutV3); // scored on its own until its first report
+  if (want('all', 'seeded', 'holdout-v3')) items.push(...holdoutV3);
   if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
   return caseId ? items.filter((i) => i.id === caseId || i.id === `clean:${caseId}`) : items;
 }
@@ -152,8 +152,8 @@ export function report(run) {
   const sets = Object.entries(run.metrics.by_set || { all: run.metrics });
   for (const [name, m] of sets) {
     const title = name === 'original' ? 'Original seeded cases and clean documents'
-      : name === 'holdout-v3' ? 'Holdout v3 (holdout-v3): wording from FDA/FTC warning letters supplied by the owner, scored before any tuning against it'
-      : name === 'holdout-v2' ? 'Holdout v2 (holdout-v2): wording from FTC complaints, scored before any tuning against it'
+      : name === 'holdout-v3' ? 'Holdout v3 (holdout-v3): wording from FDA/FTC warning letters supplied by the owner. Seen: first scored untuned on 2026-12-03, changes made since'
+      : name === 'holdout-v2' ? 'Holdout v2 (holdout-v2): wording from FTC complaints. Seen: first scored untuned on 2026-12-03, changes made since'
       : name.startsWith('holdout') ? `Holdout cases (${name}): written before the prompt change, not tuned against` : name;
     L.push(`## ${title}`, '', '| Metric | Target | Strict (official) | Loose |', '|---|---|---|---|');
     L.push(`| High-severity seeded violations found | 95% or more | ${m.found_high}/${m.expected_high} (${pct(m.found_high, m.expected_high)}) | ${m.loose_found_high}/${m.expected_high} (${pct(m.loose_found_high, m.expected_high)}) |`);
@@ -170,6 +170,10 @@ export function report(run) {
   }
   L.push('## Calls', '', `Model calls ${s.calls} (cap ${run.llm.limits.max_calls_per_run}), cache hits ${s.cacheHits}, validation retries ${s.validationRetries}, transport retries ${s.transportRetries}; tokens ${s.inputTokens} in / ${s.outputTokens} out; estimated cost $${s.costUsd.toFixed(4)} (cap $${run.llm.limits.max_cost_usd_per_run}).`, '');
   L.push(`Out of scope for step 5: ${run.metrics.out_of_scope} context-mismatch findings (consistency pass, step 8). Not yet measured: auto-fixes, protected spans, decisions per 1,000 words (steps 6-9).`, '');
+  L.push('## Not checked', '',
+    '- Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.',
+    '- Built-in paid-partnership tags and other platform labels: they are added by the platform, not present in the copy, so whether one is shown (and how visibly) is not checked.',
+    '- Context mismatches (wrong dose, wrong age) until the consistency pass (step 8); fixes, protected spans and decisions per 1,000 words until steps 6-9.', '');
   L.push('## Seeded cases', '', 'Line flagged = the unit id(s) and location in the document (see them with `node src/cli.js parse <file>`). Evidence quote = the exact document text the finding quotes.', '');
   L.push('| Set | Case | Expected | Strict | Loose | Line flagged | Evidence quote | Flagged by | Accepted citations |', '|---|---|---|---|---|---|---|---|---|');
   for (const r of run.results.filter((x) => x.kind === 'seeded')) {

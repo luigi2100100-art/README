@@ -13,7 +13,7 @@ from precedents_data import P         # noqa: E402
 from patterns_data import PATTERNS    # noqa: E402
 
 REVIEWED = "2026-11-27"
-VERSION_DATE = "2026.12.01"
+VERSION_DATE = "2026.12.03"
 
 def path(*p): return os.path.join(ROOT, *p)
 def norm(s):
@@ -38,6 +38,12 @@ def build():
                     "compliant_examples": r["compliant_examples"], "fix_patterns": r["fix_patterns"], "auto_fixable": r["auto_fixable"],
                     "applies_to": r["applies_to"], "tags": r["tags"], "keywords": r.get("keywords", [])})
         if "notes" in r: rec["notes"] = r["notes"]
+        if "source_quotes" in r:
+            rec["source_quotes"] = r["source_quotes"]
+            lt = src.get("local_text")
+            for q in r["source_quotes"]:
+                if not lt or norm(q["text"]) not in norm(open(path(lt)).read()):
+                    problems.append(f"{rec['id']}: source quote for {q['section']} not found word for word in {lt}")
         if not src["url_verified"]:
             rec["notes"] = (rec.get("notes", "") + " Source link not checked from this tool; see sources.json.").strip()
         # Required text must exist verbatim in the stored regulation text.

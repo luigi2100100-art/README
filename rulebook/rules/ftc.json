@@ -413,23 +413,27 @@
     "scope": "FTC",
     "title": "Disclose material connections with endorsers",
     "category": "endorsement_disclosure",
-    "rule_summary": "If an endorser is paid, given free product, is an employee or relative, or has any connection consumers wouldn't expect, the ad must say so clearly and conspicuously, in each post, in words people understand ('#ad', 'Paid partnership', 'my company's'). A platform's built-in tag may not be enough on its own.",
+    "rule_summary": "If an endorser is paid, given free product, is an employee or relative, or has any connection consumers wouldn't expect, the ad must say so clearly and conspicuously, in each post, in words people understand ('#ad', 'Paid partnership', 'my company's'). On social media the disclosure must be unavoidable: visible without clicking 'more', so not buried below the first lines of a caption. It must make the connection, and who the sponsor is, understandable: a handle most viewers would not recognise does not identify the sponsor. A platform's built-in tag may not be enough on its own.",
     "source_ref": "SRC-CFR-16-255",
     "source_url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
     "source_title": "16 CFR Part 255 Guides Concerning the Use of Endorsements and Testimonials in Advertising",
     "source_date": "2023-07-26",
-    "citation": "16 CFR 255.5; FTC Endorsement Guides FAQ (2023)",
+    "citation": "16 CFR 255.5(a); 16 CFR 255.0(f); 16 CFR 255.0(g)(9)(ii)-(iii)",
     "last_reviewed": "2026-11-27",
     "severity": "medium",
     "violating_examples": [
       "Influencer post praising the product with no mention of free product.",
-      "Employee review with no disclosure."
+      "Employee review with no disclosure.",
+      "Dietitian's caption praising the product with '#sponsored' only on line 7, below the 'more' cut.",
+      "'Paid partnership with @xyz_nutr' where most viewers won't know who @xyz_nutr is."
     ],
     "compliant_examples": [
-      "#ad I was sent this tub for free."
+      "#ad I was sent this tub for free.",
+      "Paid partnership with PeakFuel Nutrition (the maker of this product): ..."
     ],
     "fix_patterns": [
-      "Add a clear disclosure at the start of the post or caption."
+      "Add a clear disclosure at the start of the post or caption.",
+      "Name the sponsor in words viewers recognise, at the start."
     ],
     "auto_fixable": false,
     "applies_to": [
@@ -443,15 +447,40 @@
     "tags": [
       "influencer",
       "material connection",
-      "#ad"
+      "#ad",
+      "social media"
     ],
     "keywords": [
       "partner",
+      "partnership",
       "ambassador",
       "gifted",
       "#ad",
       "sponsored",
-      "influencer"
+      "influencer",
+      "dietitian"
+    ],
+    "source_quotes": [
+      {
+        "section": "16 CFR 255.0(f)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.0",
+        "text": "In any communication using an interactive electronic medium, such as social media or the internet, the disclosure should be unavoidable."
+      },
+      {
+        "section": "16 CFR 255.0(g)(9)(ii)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.0",
+        "text": "If the endorsement is visible without having to click on the link labeled “more,” but the disclosure is not visible without doing so, then the disclosure is not unavoidable and thus is not clear and conspicuous."
+      },
+      {
+        "section": "16 CFR 255.0(g)(9)(iii)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.0",
+        "text": "Assume now that the influencer relies solely upon a social media platform's built-in disclosure tool for one of these posts."
+      },
+      {
+        "section": "16 CFR 255.5(a)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5",
+        "text": "A disclosure of a material connection does not require the complete details of the connection, but it must clearly communicate the nature of the connection sufficiently for consumers to evaluate its significance."
+      }
     ]
   },
   {

@@ -225,3 +225,36 @@ test('unfamiliar product names are found by code in any line and sent to the nam
   const { unfamiliarNames } = await import('../src/detect/detect.js');
   assert.equal(unfamiliarNames(clean.units, omega).size, 0, 'no unfamiliar names in the clean omega-3 page');
 });
+
+test('every rule is reachable by some pass, and rulebook/REACHABILITY.md is current', async () => {
+  const { reachability, reachabilityMarkdown } = await import('../src/detect/reachability.js');
+  const rows = reachability(rb);
+  assert.deepEqual(rows.filter((x) => !x.reachable).map((x) => x.id), []);
+  for (const id of ['FTC-REV-01', 'FTC-END-01', 'FTC-USA-01']) assert.ok(rows.find((x) => x.id === id).reachable, id);
+  assert.equal(fs.readFileSync(path.join(ROOT, 'rulebook/REACHABILITY.md'), 'utf8'), reachabilityMarkdown(rb), 'run: node src/cli.js reachability');
+});
+
+test('endorsement and origin claim types send FTC-END-01 and FTC-USA-01 as main rules', async () => {
+  const { CLAIM_TYPES } = await import('../src/detect/prompts.js');
+  assert.ok(CLAIM_TYPES.includes('endorsement') && CLAIM_TYPES.includes('origin'));
+  for (const [type, word, rule] of [['endorsement', 'sponsored', 'FTC-END-01'], ['origin', 'made in the usa', 'FTC-USA-01']]) {
+    const doc = loadDoc(type === 'origin' ? 'tests/seeded/hv3-08-lucky-bar-made-in-usa/document.docx' : 'tests/seeded/hv3-06-csi-disclosure-below-sixth-line/document.docx');
+    const sent = [];
+    const llm = scripted({ claimWord: word });
+    llm.call = (orig => async (task, req) => {
+      if (/check marketing sentences/.test(req.system)) sent.push(req.user);
+      const r = await orig(task, req);
+      if (r.data?.claims) r.data.claims = r.data.claims.map((c) => ({ ...c, claim_type: type }));
+      return r;
+    })(llm.call.bind(llm));
+    await detectDocument(doc, { llm, rb, channel: type === 'origin' ? 'landing_page' : 'ad_meta' });
+    assert.ok(sent.some((u) => new RegExp(`^${rule}:`, 'm').test(u)), `${rule} sent for ${type}`);
+  }
+});
+
+test('FTC-END-01 cites 16 CFR 255 subsections whose text is in the stored regulation', () => {
+  const r = rb.ruleById['FTC-END-01'];
+  assert.match(r.citation, /255\.0\(f\)/);
+  const text = fs.readFileSync(path.join(ROOT, 'rulebook/sources/regulations/16-CFR-255.txt'), 'utf8').replace(/[“”]/g, '"').replace(/\s+/g, ' ');
+  for (const q of r.source_quotes) assert.ok(text.includes(q.text.replace(/[“”]/g, '"')), q.section);
+});

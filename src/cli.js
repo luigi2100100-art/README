@@ -2,11 +2,22 @@
 // Command-line tool (steps 3–10 run here until the web app exists).
 //   node src/cli.js parse <file>            show units and the Stage 1 gate result
 //   node src/cli.js replace <file> <find> <replacement> <outfile>
+//   node src/cli.js reachability            rule reachability table (rulebook/REACHABILITY.md)
 import fs from 'node:fs';
 import path from 'node:path';
 import { intake, parseDocument, writeDocument } from './index.js';
 
 const [cmd, file, ...rest] = process.argv.slice(2);
+if (cmd === 'reachability') {
+  // node src/cli.js reachability   writes rulebook/REACHABILITY.md
+  const { loadRulebook } = await import('./rulebook.js');
+  const { reachabilityMarkdown, reachability } = await import('./detect/reachability.js');
+  const rb = loadRulebook();
+  fs.writeFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'rulebook', 'REACHABILITY.md'), reachabilityMarkdown(rb));
+  const bad = reachability(rb).filter((x) => !x.reachable).map((x) => x.id);
+  console.log(`Wrote rulebook/REACHABILITY.md. Unreachable: ${bad.join(', ') || 'none'}.`);
+  process.exit(bad.length ? 1 : 0);
+}
 if (cmd === 'detect') {
   // node src/cli.js detect [all|seeded|clean] [--case <id>] [--plan]
   const args = process.argv.slice(3);

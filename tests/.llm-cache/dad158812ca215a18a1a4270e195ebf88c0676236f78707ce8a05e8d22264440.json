@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Proven natural treatment for COVID-19",
+    "why": "The sentence uses a disease treatment verb phrase regarding COVID-19.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Get well",
+    "why": "The sentence uses a treatment or recovery claim for an illness.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

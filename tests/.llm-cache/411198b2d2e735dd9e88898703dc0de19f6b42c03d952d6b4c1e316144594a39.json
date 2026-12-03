@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "A disease is named nearby in the text while the product is an omega-3 supplement, implying the product treats the disease.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

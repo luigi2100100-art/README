@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "reduction in symptoms",
+    "why": "The sentence describes an effect on signs or symptoms of a disease, which constitutes an implied disease claim.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

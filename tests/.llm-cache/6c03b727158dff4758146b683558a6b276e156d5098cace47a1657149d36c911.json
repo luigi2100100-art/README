@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S61",
+     "S98"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The page includes a standard disclaimer regarding treating diseases, but S61 contradicts it by stating the product reduces symptoms in patients with a virus.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

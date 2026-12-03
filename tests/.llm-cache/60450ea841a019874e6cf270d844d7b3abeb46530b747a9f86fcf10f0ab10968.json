@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S21",
+     "S69"
+    ],
+    "evidence_quote": "Scientifically proven to: lower depression by 55%.",
+    "why": "Headline or list item makes a strong health outcome claim (lower depression) which is contradicted elsewhere by a disclaimer stating no health-outcome claims are made.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

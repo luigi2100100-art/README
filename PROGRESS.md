@@ -33,8 +33,11 @@ Build order: SPEC_v2.md section 13.
   - No new dependency beyond the approved Anthropic SDK (`@anthropic-ai/sdk` 1.8.0); Gemini uses Node's built-in fetch.
 
 ## Next
-- **Step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
-- Owner decision pending: whether FTC-SUB-01 should be an accepted alternative for the headline-vs-fine-print cases (recommendation: no; it is a valid extra finding but misses the contradiction).
+- holdout-v2 (6 cases quoting FTC complaints) scored untuned on 2026-12-03: strict 4/6 (high 4/5). Misses: hv2-03 "Neupathic" product name in a table cell (pass 1 labelled the line as a dose; no name rule sent); hv2-04 testimonial (FTC-TEST-01 not among the 8 rules retrieved). Proposed general fixes await the owner's go-ahead; after any fix, holdout-v2 counts as seen.
+- Then **step 6: Fix planning, fix writing, verification** (rewrite rules are in CLAUDE.md).
+
+## Owner decisions
+- 2026-12-03: FTC-SUB-01 is NOT an accepted alternative for the headline-vs-fine-print cases.
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.

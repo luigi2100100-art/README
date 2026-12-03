@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lower depression",
+    "why": "Depression is a disease, and claiming to lower or affect a disease makes the supplement an unapproved drug.",
+    "confidence": 1
+   }
+  ]
+ }
+}

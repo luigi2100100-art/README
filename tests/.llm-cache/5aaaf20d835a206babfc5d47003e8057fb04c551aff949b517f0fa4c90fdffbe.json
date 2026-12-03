@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S51",
+     "S69"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+    "why": "The headline claims a specific health outcome regarding memory problems, while the body quietly disclaims any health-outcome claims.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

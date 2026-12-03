@@ -192,3 +192,36 @@ test('Word headings say "heading" in their location', () => {
   const doc = loadDoc('tests/seeded/holdout-01-claim-in-heading/document.docx');
   assert.match(doc.units.find((u) => u.text.startsWith('Ends joint pain')).location, /^Body heading, paragraph \d+$/);
 });
+
+test('the main rule for each claim type is always sent to the rule pass', async () => {
+  const doc = loadDoc('tests/seeded/hv2-04-truheight-testimonial/document.docx');
+  const sent = [];
+  const llm = scripted({ claimWord: 'grown' });
+  const base = llm.call.bind(llm);
+  llm.call = async (task, req) => { if (/check marketing sentences/.test(req.system)) sent.push(req.user); return base(task, req); };
+  // pass 1 here labels the line 'disease'; relabel as testimonial through a wrapper
+  llm.call = (orig => async (task, req) => {
+    const r = await orig(task, req);
+    if (r.data?.claims) r.data.claims = r.data.claims.map((c) => ({ ...c, claim_type: 'testimonial' }));
+    return r;
+  })(llm.call);
+  await detectDocument(doc, { llm, rb, channel: 'landing_page' });
+  assert.ok(sent.some((u) => /^FTC-TEST-01:/m.test(u) && /grown 2\.5 inches/.test(u)), 'FTC-TEST-01 sent with the testimonial line');
+});
+
+test('unfamiliar product names are found by code in any line and sent to the name check, never flagged by code', async () => {
+  const doc = loadDoc('tests/seeded/hv2-03-neupathic-name/document.docx');
+  const product = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/products/creatine.json'), 'utf8'));
+  const named = [];
+  const llm = scripted({ claimWord: 'zzz-no-claims' });
+  const base = llm.call.bind(llm);
+  llm.call = async (task, req) => { if (/check marketing sentences/.test(req.system) && /^FDA-DIS-03:/m.test(req.user)) named.push(req.user); return base(task, req); };
+  const r = await detectDocument(doc, { llm, rb, channel: 'landing_page', product });
+  assert.ok(r.unfamiliar_names.some((n) => n.name === 'Neupathic'));
+  assert.ok(named.some((u) => /Neupathic creatine monohydrate/.test(u)), 'table-cell name sent to the name check');
+  assert.equal(r.findings.length, 0, 'code alone flags nothing');
+  const clean = loadDoc('tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx');
+  const omega = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/products/omega3.json'), 'utf8'));
+  const { unfamiliarNames } = await import('../src/detect/detect.js');
+  assert.equal(unfamiliarNames(clean.units, omega).size, 0, 'no unfamiliar names in the clean omega-3 page');
+});

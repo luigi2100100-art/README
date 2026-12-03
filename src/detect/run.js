@@ -28,19 +28,25 @@ export function loadDoc(rel) {
   return parseDocument(intake({ name: path.basename(real), bytes: fs.readFileSync(real) }));
 }
 
+/** Product facts (tests/products/<id>.json), or null. */
+export function productFacts(id) {
+  const f = id && path.join(ROOT, 'tests/products', `${id}.json`);
+  return f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+
 /** The documents in a test-set run, clean landing pages first (they share text with the seeded copies). */
 export function testSetItems({ set = 'all', caseId } = {}) {
   const items = [];
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/clean/manifest.json'), 'utf8'));
-  const clean = manifest.files.filter((f) => f.role === 'document').map((f) => ({ kind: 'clean', id: `clean:${f.file}`, file: `tests/clean/${f.file}`, channel: f.channel, set: 'original' }));
+  const clean = manifest.files.filter((f) => f.role === 'document').map((f) => ({ kind: 'clean', id: `clean:${f.file}`, file: `tests/clean/${f.file}`, channel: f.channel, product: f.product, set: 'original' }));
   const seeded = fs.readdirSync(path.join(ROOT, 'tests/seeded')).sort()
     .filter((d) => fs.existsSync(path.join(ROOT, 'tests/seeded', d, 'expected.json')))
     .map((d) => {
       const exp = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/seeded', d, 'expected.json'), 'utf8'));
-      return { kind: 'seeded', id: d, file: exp.document, channel: exp.channel, expected: exp, set: exp.set || 'original' };
+      return { kind: 'seeded', id: d, file: exp.document, channel: exp.channel, expected: exp, product: exp.product, set: exp.set || 'original' };
     });
   // The HTML base of the holdout cases is also checked as a clean document.
-  const htmlClean = { kind: 'clean', id: 'clean:omega3_landing.html', file: 'tests/format/omega3_landing.html', channel: 'landing_page', set: 'holdout-2026-12' };
+  const htmlClean = { kind: 'clean', id: 'clean:omega3_landing.html', file: 'tests/format/omega3_landing.html', channel: 'landing_page', product: 'omega3', set: 'holdout-2026-12' };
   const lps = clean.filter((c) => c.channel === 'landing_page');
   const original = seeded.filter((x) => x.set === 'original');
   const holdout = seeded.filter((x) => x.set === 'holdout-2026-12');
@@ -68,7 +74,7 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
   for (const item of items) {
     const doc = loadDoc(item.file);
     try {
-      const r = await detectDocument(doc, { llm, rb, channel: item.channel });
+      const r = await detectDocument(doc, { llm, rb, channel: item.channel, product: productFacts(item.product) });
       const score = item.kind === 'seeded' ? scoreSeeded(item.expected, doc, r) : scoreClean(r);
       results.push({ ...item, expected: undefined, result: r, score });
       log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
@@ -193,6 +199,6 @@ export async function planTestSet({ set = 'all', caseId, llm }) {
       return { ok: true, data: { findings: [] } };
     },
   };
-  for (const item of testSetItems({ set, caseId })) await detectDocument(loadDoc(item.file), { llm: planner, rb, channel: item.channel });
+  for (const item of testSetItems({ set, caseId })) await detectDocument(loadDoc(item.file), { llm: planner, rb, channel: item.channel, product: productFacts(item.product) });
   return { needed, cached, cap: llm.config.limits.max_calls_per_run };
 }

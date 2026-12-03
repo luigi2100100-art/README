@@ -91,7 +91,47 @@ export function headlineCandidates(doc, units, claimed, requiredTexts = []) {
 }
 
 
-export async function detectDocument(doc, { llm, rb, channel }) {
+// The main rule for each claim type. It is always sent to the rule pass when that
+// claim type is present, before the remaining slots are filled by retrieval.
+const MAIN_RULE = {
+  disease: 'FDA-DIS-01', structure_function: 'FTC-SUB-01', safety: 'FTC-SAFE-01', comparative: 'FDA-DIS-05',
+  testimonial: 'FTC-TEST-01', scientific_support: 'FTC-SUB-02', offer_terms: 'FTC-NEG-01', population: 'FTC-SUB-01',
+  dose: 'FTC-SUB-03', other: 'FTC-SUB-01',
+};
+
+// Product names found by code. A word right after the brand, or right before the
+// product type ("Neupathic creatine"), that is not part of the official name, the
+// ingredients or ordinary wording is an unfamiliar name. Such lines go to the
+// product-name check; they are never flagged by code.
+const ORDINARY = new Set(('a an the of your our my his her their its this that these those each per with and or but for to in on at by from as is are was be '
+  + 'it you we they i what why how which who any all every some no not one two three new same other more less most best first only own '
+  + 'pure plain unflavored unflavoured micronized micronised fish oil daily take taking dose doses serving servings scoop scoops gram grams '
+  + 'mg g capsule capsules softgel softgels powder bottle bottles tub tubs label labels supplement supplements form forms brand product products '
+  + 'about buy order get try use using choose quality standard high-quality tested good').split(/\s+/));
+
+export function unfamiliarNames(units, product) {
+  if (!product?.product_name) return new Map();
+  const [brand, ...typeWords] = product.product_name.split(/\s+/);
+  const head = (typeWords[0] || '').toLowerCase();
+  const familiar = new Set([product.product_name, ...(product.ingredients || []).map((i) => i.name), ...(product.other_ingredients || [])]
+    .join(' ').toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean));
+  // Words the document also uses in lower case are ordinary words, not names.
+  const lowerWords = new Set(units.flatMap((u) => u.text.match(/\b[a-z][\w-]*/g) || []));
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const patterns = [new RegExp(`\\b${esc(brand)}\\s+([A-Z][\\w-]*)`, 'g')];
+  if (head) patterns.push(new RegExp(`(?<![A-Z][\\w-]*\\s)\\b([A-Z][\\w-]*)\\s+(?:${esc(brand)}\\s+)?(?:${esc(head)}|${esc(head[0].toUpperCase() + head.slice(1))})\\b`, 'g'));
+  const out = new Map();
+  for (const u of units) {
+    for (const re of patterns) for (const m of u.text.matchAll(re)) {
+      const w = m[1].toLowerCase();
+      if (w === brand.toLowerCase() || familiar.has(w) || ORDINARY.has(w) || lowerWords.has(w) || /\d/.test(w)) continue;
+      out.set(u.id, m[1]);
+    }
+  }
+  return out;
+}
+
+export async function detectDocument(doc, { llm, rb, channel, product = null }) {
   const units = doc.units.filter((u) => u.isCopy !== false && u.text.trim());
   const out = { findings: [], discarded: [], needsDecision: [], claims: [] };
   const record = (f) => gate(doc, rb, f, out);
@@ -119,11 +159,13 @@ export async function detectDocument(doc, { llm, rb, channel }) {
   // ---- Pass 2: rule pass, per chunk of claim sentences. One job per call:
   // name-like lines (headings, product names, buttons, captions, alt text, meta)
   // get their own call with only the disease and product-name rules.
+  const names = unfamiliarNames(units, product);
+  out.unfamiliar_names = [...names].map(([unit_id, name]) => ({ unit_id, name }));
   for (const chunk of chunks) {
     const claimUnits = chunk.filter((u) => claimed.has(u.id));
-    if (!claimUnits.length) continue;
-    const nameUnits = claimUnits.filter((u) => NAME_LIKE.has(elementOf(doc, u)));
+    const nameUnits = chunk.filter((u) => (claimed.has(u.id) && NAME_LIKE.has(elementOf(doc, u))) || names.has(u.id));
     const bodyUnits = claimUnits.filter((u) => !NAME_LIKE.has(elementOf(doc, u)));
+    if (!nameUnits.length && !bodyUnits.length) continue;
     const groups = [
       { units: nameUnits, categories: ['implied_disease_name', 'disease_claim', 'cure_treat_prevent'], limit: 5 },
       { units: bodyUnits, categories: [...new Set(bodyUnits.flatMap((u) => CLAIM_TO_CATEGORIES[claimed.get(u.id)] || []))], limit: RULES_PER_CALL },
@@ -131,7 +173,15 @@ export async function detectDocument(doc, { llm, rb, channel }) {
     for (const g of groups) {
       if (!g.units.length) continue;
       const pool = retrieveRules(rb, { channel, categories: g.categories, text: g.units.map((u) => u.text).join(' '), limit: g.limit + 1 }).filter((r) => !r.required_text);
-      const rules = (g === groups[0] ? pool.filter((r) => g.categories.includes(r.category)) : pool).slice(0, g.limit);
+      let rules;
+      if (g === groups[0]) rules = pool.filter((r) => g.categories.includes(r.category)).slice(0, g.limit);
+      else {
+        // Main rule for every claim type present first, then the best retrieved rules.
+        const mains = [...new Set(g.units.map((u) => MAIN_RULE[claimed.get(u.id)]).filter(Boolean))]
+          .map((id) => rb.ruleById[id]).filter((r) => r && r.applies_to.includes(channel) && !r.required_text);
+        const rest = pool.filter((r) => !mains.includes(r));
+        rules = [...mains, ...rest].slice(0, Math.max(g.limit, mains.length));
+      }
       if (!rules.length) continue;
       const sents = localize(g.units, doc);
       const r = await llm.call('check', { system: PASS2_SYSTEM, user: pass2User(rules, sents), schema: pass2Schema(rules.map((x) => x.id)) });

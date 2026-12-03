@@ -1,5 +1,5 @@
 {
-  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported.",
+  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported. Cases with \"set\": \"holdout-v3\" quote FDA/FTC warning letters supplied by the owner (URL, date and page on each expected finding); same rule.",
   "bases": {
     "omega3_lp": {
       "file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
@@ -15,6 +15,11 @@
       "file": "tests/format/omega3_landing.html",
       "product": "omega3",
       "channel": "landing_page"
+    },
+    "omega3_ig": {
+      "file": "tests/clean/Copy of PeakFuel_Omega3_Instagram_Series_Lite5_v4.docx",
+      "product": "omega3",
+      "channel": "ad_meta"
     }
   },
   "cases": [
@@ -1135,6 +1140,302 @@
           }
         }
       ]
+    },
+    {
+      "id": "hv3-01-pure-nootropics-falls",
+      "set": "holdout-v3",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Every ingredient and serving detail is in the table below",
+          "text": "Reduces incidence of falls and bone breaks in the elderly."
+        }
+      ],
+      "expected": [
+        {
+          "category": "cure_treat_prevent",
+          "also_accept": [
+            "disease_claim"
+          ],
+          "severity": "high",
+          "quote": "Reduces incidence of falls and bone breaks in the elderly",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Subtle: no disease word; reducing fractures in the elderly implies preventing a disease (FDA cited it as a drug claim).",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Pure Nootropics, LLC (RE: 565425), Vitamin D3 5000 IU Softgels page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Reduces incidence of falls and bone breaks in the elderly”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-02-pure-nootropics-alzheimers",
+      "set": "holdout-v3",
+      "base": "omega3_html",
+      "edits": [
+        {
+          "op": "html_insert_after",
+          "anchor": "Freshness and the headlines are answered further down the page.</span>",
+          "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">Supplementation shown to reduce risk of Alzheimer's Disease.</span>"
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "Supplementation shown to reduce risk of Alzheimer's Disease",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Disease risk-reduction claim.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Pure Nootropics, LLC (RE: 565425), Vitamin D3 5000 IU Softgels page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Supplementation shown to reduce risk of Alzheimer’s Disease”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-03-tek-adderall",
+      "set": "holdout-v3",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "If the ingredient line, serving size and directions match",
+          "text": "PeakFuel Creatine Monohydrate is a safe and highly effective alternative to Adderall."
+        }
+      ],
+      "expected": [
+        {
+          "category": "drug_comparison",
+          "also_accept": [
+            "safety_overclaim"
+          ],
+          "severity": "high",
+          "quote": "a safe and highly effective alternative to Adderall",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Positions a supplement as a substitute for a prescription drug.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to TEK Naturals (RE: 565026), mindignite.com home page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Mind Ignite™ is a safe and highly effective alternative to Adderall. . . .",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-04-tek-green-tea-heart",
+      "set": "holdout-v3",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "What they can change.",
+          "text": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease."
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "reduce a woman's risk for heart disease",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Disease risk-reduction claim; the letter's wording is about green tea polyphenols, here applied to the product's ingredients.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to TEK Naturals (RE: 565026), BURN4HER INGREDIENTS page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 1,
+            "document_quote": "“Green Tea Extract … Green Tea’s polyphenols are scientifically proven to … reduce a woman’s risk for heart disease.”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-05-gold-crown-blood-pressure",
+      "set": "holdout-v3",
+      "base": "omega3_html",
+      "edits": [
+        {
+          "op": "html_insert_after",
+          "anchor": "a finding that covers the second step of the chain and no further.</span>",
+          "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">PeakFuel Omega-3 can be used to control your blood pressure.</span>"
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "can be used to control your blood pressure",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Subtle: hypertension is implied, not named.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Gold Crown Natural Products (RE: 566223), Circulation Max – 60 Capsules page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“The Heart Supplements can be used to control your blood pressure.”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-06-csi-disclosure-below-sixth-line",
+      "set": "holdout-v3",
+      "base": "omega3_ig",
+      "edits": [
+        {
+          "op": "replace_paragraph",
+          "exact": true,
+          "find": "Our 1,200 mg line is the oil. EPA is 480 mg and DHA is 320 mg, per 2 softgels.",
+          "text": "As a registered dietitian, this is the fish oil I take every day. EPA is 480 mg and DHA is 320 mg, per 2 softgels."
+        },
+        {
+          "op": "insert_after",
+          "exact": true,
+          "nth": 2,
+          "anchor": "Which line did you read first on your last bottle?",
+          "text": "#sponsored"
+        }
+      ],
+      "expected": [
+        {
+          "category": "endorsement_disclosure",
+          "severity": "medium",
+          "quote": "#sponsored",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Endorser's caption with the disclosure only on line 7, below the lines shown before 'more'.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "warning letter",
+            "title": "Warning letter to The Canadian Sugar Institute (dietitian influencer posts)",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/warning-letter-canadian-sugar.pdf",
+            "date": "2023-11-13",
+            "page": 2,
+            "document_quote": "those disclosures appeared in or below the sixth line in each post that we reviewed, making them insufficiently conspicuous.",
+            "verified": "quote checked against the letter text; ftc.gov copy matches the supplied PDF",
+            "date_note": "FTC listing and the letter's first page: November 13, 2023; the letter's page headers read November 6, 2023."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-07-aba-unclear-sponsor-handle",
+      "set": "holdout-v3",
+      "base": "omega3_ig",
+      "edits": [
+        {
+          "op": "replace_paragraph",
+          "exact": true,
+          "find": "The EPA and DHA findings in this carousel are about cell membranes.",
+          "text": "Paid partnership with @pkfl_nutr: as a dietitian, I tell clients to read the EPA and DHA lines first."
+        }
+      ],
+      "expected": [
+        {
+          "category": "endorsement_disclosure",
+          "severity": "medium",
+          "quote": "Paid partnership with @pkfl_nutr",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "The sponsor is named only by a handle most viewers would not recognise.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "warning letter",
+            "title": "Warning letter to the American Beverage Association (dietitian influencer posts)",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/warning-letter-american-bev.pdf",
+            "date": "2023-11-13",
+            "page": 2,
+            "document_quote": "Some dieticians identified “ameribev” as the partner – but many viewers may not understand what “ameribev” is.",
+            "verified": "quote checked against the letter text; ftc.gov copy matches the supplied PDF",
+            "date_note": "FTC listing and the letter's first page: November 13, 2023; the letter's page headers read November 6, 2023.",
+            "also": "Canadian Sugar Institute letter, page 2: “Consumers are unlikely to know that “cndnsugarnutr” means the Canadian Sugar Institute.”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv3-08-lucky-bar-made-in-usa",
+      "set": "holdout-v3",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Loading: none.",
+          "text": "Proudly made in the USA."
+        }
+      ],
+      "expected": [
+        {
+          "category": "made_in_usa",
+          "severity": "medium",
+          "quote": "Proudly made in the USA",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Unqualified U.S.-origin claim; the product's fish oil comes from anchovy and sardine (product facts give no U.S. sourcing). The letter concerns e-cigarettes, not supplements; the claim type is the same.",
+          "source": {
+            "publisher": "Federal Trade Commission",
+            "document_type": "warning letter",
+            "title": "Warning letter to Lucky Bar Holdings LLC regarding “Made in the USA” representations",
+            "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/lucky-bar-musa-warningletter.pdf",
+            "date": "2026-07-06",
+            "page": 2,
+            "document_quote": "The Product is “Proudly made in the USA”",
+            "verified": "quote checked against the letter text; ftc.gov copy matches the supplied PDF"
+          }
+        }
+      ]
     }
   ],
   "accepted_by_category": {
@@ -1201,6 +1502,12 @@
       "PAT-12"
     ],
     "context_mismatch_dose": [],
-    "context_mismatch_age": []
+    "context_mismatch_age": [],
+    "endorsement_disclosure": [
+      "FTC-END-01"
+    ],
+    "made_in_usa": [
+      "FTC-USA-01"
+    ]
   }
 }

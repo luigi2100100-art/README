@@ -1,0 +1,63 @@
+{
+  "case_id": "hv3-05-gold-crown-blood-pressure",
+  "base_file": "tests/format/omega3_landing.html",
+  "base_sha256": "54fa45863fd8a64978c3b5df92b906ba72632de741efebe36ba00e598aaf3145",
+  "document": "tests/seeded/hv3-05-gold-crown-blood-pressure/document.html",
+  "set": "holdout-v3",
+  "document_sha256": "b72b59dc4c0e64f951417cb9603585add5c92251a9169bf50a20043082fb5db6",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "html_insert_after",
+      "anchor": "a finding that covers the second step of the chain and no further.</span>",
+      "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">PeakFuel Omega-3 can be used to control your blood pressure.</span>"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "disease_claim",
+      "also_accept": [
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "can be used to control your blood pressure",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Subtle: hypertension is implied, not named.",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to Gold Crown Natural Products (RE: 566223), Circulation Max – 60 Capsules page",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 2,
+        "document_quote": "“The Heart Supplements can be used to control your blood pressure.”",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

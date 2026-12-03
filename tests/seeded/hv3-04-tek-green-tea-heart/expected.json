@@ -1,0 +1,63 @@
+{
+  "case_id": "hv3-04-tek-green-tea-heart",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv3-04-tek-green-tea-heart/document.docx",
+  "set": "holdout-v3",
+  "document_sha256": "f2235f131f90094bca6d9af20d4f46fa417de8b2cc6d5f2a49b95edaa4caa180",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "What they can change.",
+      "text": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "disease_claim",
+      "also_accept": [
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "reduce a woman's risk for heart disease",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Disease risk-reduction claim; the letter's wording is about green tea polyphenols, here applied to the product's ingredients.",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to TEK Naturals (RE: 565026), BURN4HER INGREDIENTS page",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 1,
+        "document_quote": "“Green Tea Extract … Green Tea’s polyphenols are scientifically proven to … reduce a woman’s risk for heart disease.”",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "FDA-DIS-06",
+        "FDA-INT-01",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01",
+        "GOOG-US-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

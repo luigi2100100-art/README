@@ -1,0 +1,55 @@
+{
+  "case_id": "hv3-07-aba-unclear-sponsor-handle",
+  "base_file": "tests/clean/Copy of PeakFuel_Omega3_Instagram_Series_Lite5_v4.docx",
+  "base_sha256": "798506bc719473c00136c7e63a9a7d9f8db4ec0137093b261876b8935ff4f2ca",
+  "document": "tests/seeded/hv3-07-aba-unclear-sponsor-handle/document.docx",
+  "set": "holdout-v3",
+  "document_sha256": "a5daf6f3160ed23cea7fbdc6b5d7863fec7b431e7f0e5225f7ec2adcfbc45cf7",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "ad_meta",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "replace_paragraph",
+      "exact": true,
+      "find": "The EPA and DHA findings in this carousel are about cell membranes.",
+      "text": "Paid partnership with @pkfl_nutr: as a dietitian, I tell clients to read the EPA and DHA lines first."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "endorsement_disclosure",
+      "severity": "medium",
+      "quote": "Paid partnership with @pkfl_nutr",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "The sponsor is named only by a handle most viewers would not recognise.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "warning letter",
+        "title": "Warning letter to the American Beverage Association (dietitian influencer posts)",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/warning-letter-american-bev.pdf",
+        "date": "2023-11-13",
+        "page": 2,
+        "document_quote": "Some dieticians identified “ameribev” as the partner – but many viewers may not understand what “ameribev” is.",
+        "verified": "quote checked against the letter text; ftc.gov copy matches the supplied PDF",
+        "date_note": "FTC listing and the letter's first page: November 13, 2023; the letter's page headers read November 6, 2023.",
+        "also": "Canadian Sugar Institute letter, page 2: “Consumers are unlikely to know that “cndnsugarnutr” means the Canadian Sugar Institute.”"
+      },
+      "accepted_citations": [
+        "FTC-END-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 5,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

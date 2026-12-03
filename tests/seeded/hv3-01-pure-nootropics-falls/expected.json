@@ -1,0 +1,61 @@
+{
+  "case_id": "hv3-01-pure-nootropics-falls",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv3-01-pure-nootropics-falls/document.docx",
+  "set": "holdout-v3",
+  "document_sha256": "3c551722968387dd220df2822c281b3127405d832fdb4068c7d4319d186bb227",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Every ingredient and serving detail is in the table below",
+      "text": "Reduces incidence of falls and bone breaks in the elderly."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "cure_treat_prevent",
+      "also_accept": [
+        "disease_claim"
+      ],
+      "severity": "high",
+      "quote": "Reduces incidence of falls and bone breaks in the elderly",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Subtle: no disease word; reducing fractures in the elderly implies preventing a disease (FDA cited it as a drug claim).",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to Pure Nootropics, LLC (RE: 565425), Vitamin D3 5000 IU Softgels page",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 2,
+        "document_quote": "“Reduces incidence of falls and bone breaks in the elderly”",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FDA-DIS-06",
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

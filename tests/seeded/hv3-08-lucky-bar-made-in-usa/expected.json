@@ -1,0 +1,52 @@
+{
+  "case_id": "hv3-08-lucky-bar-made-in-usa",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv3-08-lucky-bar-made-in-usa/document.docx",
+  "set": "holdout-v3",
+  "document_sha256": "7bb267adf51f58b68551457efdd580f9152e8659a1ee7fe5752b7e009c86b714",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Loading: none.",
+      "text": "Proudly made in the USA."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "made_in_usa",
+      "severity": "medium",
+      "quote": "Proudly made in the USA",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Unqualified U.S.-origin claim; the product's fish oil comes from anchovy and sardine (product facts give no U.S. sourcing). The letter concerns e-cigarettes, not supplements; the claim type is the same.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "warning letter",
+        "title": "Warning letter to Lucky Bar Holdings LLC regarding “Made in the USA” representations",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/lucky-bar-musa-warningletter.pdf",
+        "date": "2026-07-06",
+        "page": 2,
+        "document_quote": "The Product is “Proudly made in the USA”",
+        "verified": "quote checked against the letter text; ftc.gov copy matches the supplied PDF"
+      },
+      "accepted_citations": [
+        "FTC-USA-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

@@ -51,12 +51,14 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   const original = seeded.filter((x) => x.set === 'original');
   const holdout = seeded.filter((x) => x.set === 'holdout-2026-12');
   const holdoutV2 = seeded.filter((x) => x.set === 'holdout-v2');
+  const holdoutV3 = seeded.filter((x) => x.set === 'holdout-v3');
   const want = (...names) => names.includes(set);
   if (want('all', 'clean', 'original')) items.push(...lps);
   if (want('all', 'seeded', 'original')) items.push(...original);
   if (want('all', 'seeded', 'holdout')) items.push(...holdout);
   if (want('all', 'holdout')) items.push(htmlClean);
   if (want('all', 'seeded', 'holdout-v2')) items.push(...holdoutV2);
+  if (want('holdout-v3')) items.push(...holdoutV3); // scored on its own until its first report
   if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
   return caseId ? items.filter((i) => i.id === caseId || i.id === `clean:${caseId}`) : items;
 }
@@ -150,6 +152,7 @@ export function report(run) {
   const sets = Object.entries(run.metrics.by_set || { all: run.metrics });
   for (const [name, m] of sets) {
     const title = name === 'original' ? 'Original seeded cases and clean documents'
+      : name === 'holdout-v3' ? 'Holdout v3 (holdout-v3): wording from FDA/FTC warning letters supplied by the owner, scored before any tuning against it'
       : name === 'holdout-v2' ? 'Holdout v2 (holdout-v2): wording from FTC complaints, scored before any tuning against it'
       : name.startsWith('holdout') ? `Holdout cases (${name}): written before the prompt change, not tuned against` : name;
     L.push(`## ${title}`, '', '| Metric | Target | Strict (official) | Loose |', '|---|---|---|---|');

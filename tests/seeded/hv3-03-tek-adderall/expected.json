@@ -1,0 +1,59 @@
+{
+  "case_id": "hv3-03-tek-adderall",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv3-03-tek-adderall/document.docx",
+  "set": "holdout-v3",
+  "document_sha256": "67cf40fc3fdc409c8dab0fb06098ab97b15917275e9be858644c65fa060e829d",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "If the ingredient line, serving size and directions match",
+      "text": "PeakFuel Creatine Monohydrate is a safe and highly effective alternative to Adderall."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "drug_comparison",
+      "also_accept": [
+        "safety_overclaim"
+      ],
+      "severity": "high",
+      "quote": "a safe and highly effective alternative to Adderall",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Positions a supplement as a substitute for a prescription drug.",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to TEK Naturals (RE: 565026), mindignite.com home page",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 2,
+        "document_quote": "“Mind Ignite™ is a safe and highly effective alternative to Adderall. . . .",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FDA-DIS-05",
+        "PAT-07",
+        "GOOG-US-01",
+        "GOOG-RDT-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

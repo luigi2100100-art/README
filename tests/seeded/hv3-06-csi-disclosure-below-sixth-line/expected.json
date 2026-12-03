@@ -1,0 +1,61 @@
+{
+  "case_id": "hv3-06-csi-disclosure-below-sixth-line",
+  "base_file": "tests/clean/Copy of PeakFuel_Omega3_Instagram_Series_Lite5_v4.docx",
+  "base_sha256": "798506bc719473c00136c7e63a9a7d9f8db4ec0137093b261876b8935ff4f2ca",
+  "document": "tests/seeded/hv3-06-csi-disclosure-below-sixth-line/document.docx",
+  "set": "holdout-v3",
+  "document_sha256": "a149df6a56dba704d5b1bc2afdaa74888cbb8e689b8c119fd9e8cec2f6b58f60",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "ad_meta",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "replace_paragraph",
+      "exact": true,
+      "find": "Our 1,200 mg line is the oil. EPA is 480 mg and DHA is 320 mg, per 2 softgels.",
+      "text": "As a registered dietitian, this is the fish oil I take every day. EPA is 480 mg and DHA is 320 mg, per 2 softgels."
+    },
+    {
+      "op": "insert_after",
+      "exact": true,
+      "nth": 2,
+      "anchor": "Which line did you read first on your last bottle?",
+      "text": "#sponsored"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "endorsement_disclosure",
+      "severity": "medium",
+      "quote": "#sponsored",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Endorser's caption with the disclosure only on line 7, below the lines shown before 'more'.",
+      "source": {
+        "publisher": "Federal Trade Commission",
+        "document_type": "warning letter",
+        "title": "Warning letter to The Canadian Sugar Institute (dietitian influencer posts)",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/warning-letter-canadian-sugar.pdf",
+        "date": "2023-11-13",
+        "page": 2,
+        "document_quote": "those disclosures appeared in or below the sixth line in each post that we reviewed, making them insufficiently conspicuous.",
+        "verified": "quote checked against the letter text; ftc.gov copy matches the supplied PDF",
+        "date_note": "FTC listing and the letter's first page: November 13, 2023; the letter's page headers read November 6, 2023."
+      },
+      "accepted_citations": [
+        "FTC-END-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 5,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

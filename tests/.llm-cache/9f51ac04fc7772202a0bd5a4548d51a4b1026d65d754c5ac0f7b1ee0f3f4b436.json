@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "Saying a supplement affects depression is an express disease claim, making it an unapproved drug.",
+    "confidence": 1
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lift mood in people with depression",
+    "why": "Claiming to treat or affect a disease like depression is an unapproved drug claim.",
+    "confidence": 1
+   }
+  ]
+ }
+}

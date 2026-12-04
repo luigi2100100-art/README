@@ -212,11 +212,14 @@ function deletionFor(doc, unit, block, fs, units, unitIndex) {
     const rest = (block.text.slice(0, start) + block.text.slice(end)).replace(/^[\s\-–—•*]+|\s+$/g, '');
     if (!rest) return { reason: 'deleting the sentence would leave the paragraph empty' };
     if (/\?["”’)]?$/.test(rest) && !/[.!]["”’)]?\s/.test(rest)) return { reason: 'deleting the sentence would leave only a question with its answer removed' };
+    const place = structuralPlace(doc, block, unit);
+    if (place) return { reason: `the deletion would be inside ${place}; removing text there can break the structure, so it is a decision` };
     if (leans) return { reason: leans };
     if (/\s/.test(block.text[end] || '')) { while (/\s/.test(block.text[end] || '')) end++; } else { while (start > 0 && /\s/.test(block.text[start - 1])) start--; }
     return { type: 'D1', edit: { start, end } };
   }
   // D2: the quoted phrase is a separable clause or list element.
+  const place = structuralPlace(doc, block, unit);
   for (const f of inUnit) {
     const qs = f.offset - unit.offset;
     const qe = qs + f.length;
@@ -226,10 +229,29 @@ function deletionFor(doc, unit, block, fs, units, unitIndex) {
     if (!sep || !/^\s*([.!?,;]|$)/.test(after)) continue;
     const remaining = sentence.slice(0, qs - sep[1].length) + after;
     if (words(remaining).length < 3) continue;
+    if (place) return { reason: `the deletion would be inside ${place}; removing text there can break the structure, so it is a decision` };
     if (leans) return { reason: leans };
     return { type: 'D2', edit: { start: unit.start + qs - sep[1].length, end: unit.start + qe } };
   }
   return { reason: 'a deletion would leave a broken sentence; it needs a rewrite' };
+}
+
+const QUESTION_END = /\?["”’)]?\s*$/;
+/**
+ * Owner guard (2026-12-04): no automatic deletion inside an FAQ answer, a list item or a table cell.
+ * An FAQ answer is a paragraph under a heading that is a question or an FAQ section, right after a
+ * question line, or a paragraph that opens with a question before this sentence.
+ */
+export function structuralPlace(doc, block, unit) {
+  if (block.kind === 'li') return 'a list item';
+  if (block.kind === 'cell') return 'a table cell';
+  if (QUESTION_END.test(block.section || '') || /\b(FAQ|FAQs|frequently asked|questions)\b/i.test(block.section || '')) return 'an FAQ answer';
+  const i = doc.blocks.indexOf(block);
+  const prev = doc.blocks.slice(0, i).reverse().find((b) => b.part === block.part && b.text.trim());
+  if (prev && QUESTION_END.test(prev.text)) return 'an FAQ answer';
+  const first = doc.units.filter((u) => u.blockId === block.id).sort((a, b) => a.start - b.start)[0];
+  if (first && first.id !== unit.id && QUESTION_END.test(first.text)) return 'an FAQ answer';
+  return null;
 }
 
 function protectedOptions(hit, ids, ruleOf, keep) {

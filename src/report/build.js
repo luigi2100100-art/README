@@ -68,7 +68,10 @@ export function cardOptions(issue, rb) {
   const pick = issue.citation_ids.some((id) => SOFTEN.has(id)) ? opts.find((o) => /structure\/function|^Replace/i.test(o.label))
     : del ? opts.find((o) => /^(Delete|Remove)/i.test(o.label)) : null;
   (pick || opts[0]).recommended = true;
-  return opts.concat({ label: 'Keep as is', recommended: false, risk: clean(riskOf('Keep as is', issue)) });
+  const all = opts.concat({ label: 'Keep as is', recommended: false, risk: clean(riskOf('Keep as is', issue)) });
+  // "Remember my choice" starts off when the choice is to keep a high-severity line (owner decision 2026-12-04).
+  for (const o of all) o.remember_default = !(o.label === 'Keep as is' && issue.severity === 'high');
+  return all;
 }
 
 function whyOf(issue, rb) {
@@ -97,7 +100,7 @@ function isFooterLine(doc, block, requiredTexts) {
  * Build the report for one document.
  * @returns report object (also the source of the HTML page and the audit log).
  */
-export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at }) {
+export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null }) {
   // Report gate: never show an item whose quote is not in the document or whose ids are not in the rulebook.
   let gateDropped = 0;
   const passes = (i) => {
@@ -106,12 +109,27 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     if (!okIds || !okQuote) gateDropped++;
     return okIds && okQuote;
   };
-  const issues = fix.issues.filter(passes);
+  const issues = fix.issues.filter(passes).map((i) => ({ ...i }));
   const unitOf = (i) => doc.units.find((u) => detection.findings.some((f) => i.finding_ids.includes(f.id) && (f.unit_ids || [])[0] === u.id));
   const blockOf = (i) => { const u = unitOf(i); return u ? doc.blockById[u.blockId] : null; };
 
   // Decision cards: one per claim (same rules + same wording = one card with all its locations),
   // and one grouped card for several decisions on the same footer line.
+  // Earlier "Keep as is" choices the client asked us to remember (SPEC section 8). Applied only while valid:
+  // same company, same wording and rule, at most 12 months old, and the rule not reviewed since.
+  const keptEarlier = [];
+  const askAgain = new Map();
+  for (const i of issues.filter((x) => x.state === 'needs_decision')) {
+    const match = clientRules.find((c) => c.decision === 'keep' && (!c.company || !company || c.company === company) && norm(c.claim) === norm(i.quote) && (c.rule_ids || []).some((id) => i.citation_ids.includes(id)));
+    if (!match) continue;
+    const ageDays = (new Date(at) - new Date(match.date)) / 86400000;
+    const reviewedSince = (match.rule_ids || []).map((id) => rb.ruleById[id]?.last_reviewed).filter(Boolean).find((d) => d > match.date.slice(0, 10));
+    if (ageDays > 365) { askAgain.set(i.id, `Your earlier choice to keep this line (${match.date.slice(0, 10)}) is more than 12 months old, so we ask again.`); continue; }
+    if (reviewedSince) { askAgain.set(i.id, `The rule was reviewed on ${reviewedSince}, after your earlier choice to keep this line (${match.date.slice(0, 10)}), so we ask again.`); continue; }
+    i.state = 'kept_earlier';
+    keptEarlier.push({ issue_id: i.id, rule_ids: i.citation_ids, severity: i.severity, location: i.location, quote: i.quote, decided_on: match.date, who: match.who || 'client',
+      note: `Kept because of your earlier choice on ${match.date.slice(0, 10)}. You can undo it (in the web app, step 11).` });
+  }
   const decisions = issues.filter((i) => i.state === 'needs_decision');
   const groups = new Map();
   for (const i of decisions) {
@@ -126,14 +144,16 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     const lead = members[0];
     const footer = key.startsWith('footer:') && members.length > 1;
     const { why, precedent } = whyOf(lead, rb);
+    const options = cardOptions({ ...lead, severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity }, rb);
     return {
       id: `D${++n}`, grouped: footer, group_reason: footer ? `${members.length} findings point to the same footer line; one decision covers them all.` : null,
       severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity,
       issue_ids: members.map((m) => m.id), rule_ids: [...new Set(members.flatMap((m) => m.citation_ids))],
       lines: members.map((m) => ({ issue_id: m.id, quote: m.quote, location: m.location })),
       why, precedent,
-      reasons: [...new Set(members.flatMap((m) => m.reasons))].map((x) => cap(clean(x))),
-      options: cardOptions(lead, rb), remember_choice: true,
+      reasons: [...new Set([...members.map((m) => askAgain.get(m.id)).filter(Boolean), ...members.flatMap((m) => m.reasons)])].map((x) => cap(clean(x))),
+      options, remember_choice: options.find((o) => o.recommended).remember_default,
+      softening_pending: options.some((o) => o.recommended && o.rewrite === null),
       confidence: Math.max(...members.map((m) => m.confidence || 0)),
     };
   }).sort((a, b) => (SEVERITY_ORDER[a.severity] ?? 3) - (SEVERITY_ORDER[b.severity] ?? 3));
@@ -147,7 +167,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   const worthALook = detection.findings.filter((f) => f.state !== 'shown').map((f) => ({ finding_id: f.id, rule_id: f.citation_id, location: f.location, quote: f.evidence_quote, confidence: f.confidence }));
   const docWords = doc.blocks.reduce((s, b) => s + words(b.text), 0);
   const counts = { fixed: fixed.length, decisions: cards.length, left_untouched: untouched.length };
-  const issueCount = fixed.length + decisions.length + untouched.length;
+  const issueCount = fixed.length + decisions.length + untouched.length + keptEarlier.length;
   return {
     meta: {
       document: documentName, format: doc.format, channel, product: product?.product_name || null,
@@ -155,12 +175,12 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at,
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
     },
-    summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched.`,
-    counts: { ...counts, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
-    decisions: cards, fixed, left_untouched: untouched, context_mismatches: [], worth_a_look: worthALook,
+    summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
+    counts: { ...counts, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
+    decisions: cards, fixed, left_untouched: untouched, kept_earlier: keptEarlier, context_mismatches: [], worth_a_look: worthALook,
     not_checked: notChecked({ fixedCount: fixed.length }),
     files: fix.out ? ['edited document (tracked changes in Word)', 'audit log (JSON and CSV)', 'report (web page)'] : ['audit log (JSON and CSV)', 'report (web page)'],
-    audit_log: auditLog({ issues, fix, cards, at }),
+    audit_log: auditLog({ issues, fix, cards, at, keptEarlier }),
   };
 }
 
@@ -168,7 +188,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
  * The audit log (SPEC section 7, files 2): one entry per issue, append-only.
  * Fields: id, location, before, after, rule or precedent, reason, state, who decided, at.
  */
-export function auditLog({ issues, fix, cards, at }) {
+export function auditLog({ issues, fix, cards, at, keptEarlier = [] }) {
   const out = [];
   let n = 0;
   for (const i of issues) {
@@ -178,9 +198,11 @@ export function auditLog({ issues, fix, cards, at }) {
       id: `A${String(++n).padStart(3, '0')}`, issue_id: i.id, finding_ids: i.finding_ids, edit_id: e?.id || null,
       location: i.location, before: e ? e.before : i.quote, after: e ? e.after : '',
       rule_or_precedent: i.citation_ids.join(' '),
-      reason: clean(i.state === 'fixed' ? `auto-fix ${i.edit_type} on the closed list` : i.reasons[0] || ''),
-      state: { fixed: 'Fixed', needs_decision: 'Needs decision', left_untouched: 'Left untouched' }[i.state],
-      who_decided: i.state === 'fixed' ? `tool (auto-fix ${i.edit_type})` : i.state === 'left_untouched' ? 'tool (left untouched)' : `awaiting client decision${card ? ` (card ${card.id})` : ''}`,
+      reason: clean(i.state === 'fixed' ? `auto-fix ${i.edit_type} on the closed list` : i.state === 'kept_earlier' ? 'kept because of the client\'s earlier choice' : i.reasons[0] || ''),
+      state: { fixed: 'Fixed', needs_decision: 'Needs decision', left_untouched: 'Left untouched', kept_earlier: 'Kept (earlier choice)' }[i.state],
+      who_decided: i.state === 'fixed' ? `tool (auto-fix ${i.edit_type})` : i.state === 'left_untouched' ? 'tool (left untouched)'
+        : i.state === 'kept_earlier' ? (() => { const k = keptEarlier.find((x) => x.issue_id === i.id); return `${k.who} (earlier choice, ${k.decided_on.slice(0, 10)})`; })()
+        : `awaiting client decision${card ? ` (card ${card.id})` : ''}`,
       at,
     });
   }

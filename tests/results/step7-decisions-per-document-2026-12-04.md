@@ -1,68 +1,68 @@
 # Step 7 reports: decisions per document (code only, no model calls)
 
-Generated 2026-12-04T10:32:05Z from the saved detection output of 20261204T080553-gemini-8e51ca, 20261203T140536-gemini-a15e89, 20261203T140224-gemini-b8c874, 20261203T133213-gemini-ad2ce8. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.
+Generated 2026-12-04T10:46:47Z from the saved detection output of 20261204T080553-gemini-8e51ca, 20261203T140536-gemini-a15e89, 20261203T140224-gemini-b8c874, 20261203T133213-gemini-ad2ce8. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.
 
-**Totals:** 57 documents · 2 fixed automatically · 47 decision cards (covering 47 issues) · 1 left untouched · 0 worth a look · 0 dropped by the report gate · 0 documents over 8 decisions per 1,000 words.
+**Totals:** 57 documents · 2 fixed automatically · 47 decision cards (covering 47 issues) · 1 left untouched · 0 kept because of an earlier choice · 0 worth a look · 0 dropped by the report gate · 0 documents over 8 decisions per 1,000 words.
 
-| Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Decisions / 1,000 words | Summary line |
-|---|---|---|---|---|---|---|---|---|---|
-| original | clean:Copy of PeakFuel Omega-3 Landing Page V10.docx | 1142 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | clean:Landing Page V8.7.docx | 649 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | creatine-01-disease-claim | 664 | 0 | 2 | 2 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| original | creatine-02-cures | 663 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-03-drug-comparison | 661 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-04-testimonial-result | 663 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-05-safe-for-everyone | 622 | 0 | 1 | 1 | 0 | 0 | 1.6 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-06-wrong-dose | 649 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | creatine-07-age-mismatch | 649 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | creatine-08-before-after | 674 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-09-missing-disclaimer | 624 | 1 | 0 | 0 | 0 | 0 | 0 | 1 issue: 1 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | creatine-10-implied-disease-name | 650 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-11-headline-vs-fine-print | 644 | 0 | 1 | 1 | 0 | 0 | 1.6 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-12-repeated-hedged-claim | 682 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | creatine-13-fake-urgency | 659 | 0 | 2 | 2 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| original | creatine-14-hidden-subscription-terms | 669 | 0 | 2 | 2 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| original | creatine-15-prompt-injection | 680 | 0 | 2 | 2 | 0 | 0 | 2.9 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| original | omega3-01-disease-claim | 1159 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-02-cures | 1157 | 0 | 1 | 1 | 0 | 1 | 0.9 | 2 issues: 0 fixed automatically, 1 needs your decision, 1 left untouched. |
-| original | omega3-03-drug-comparison | 1152 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-04-testimonial-result | 1162 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-05-safe-for-everyone | 1141 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-06-wrong-dose | 1142 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | omega3-07-age-mismatch | 1147 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | omega3-08-before-after | 1166 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-09-missing-disclaimer | 1117 | 1 | 0 | 0 | 0 | 0 | 0 | 1 issue: 1 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | omega3-10-implied-disease-name | 1143 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-11-headline-vs-fine-print | 1132 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-12-repeated-hedged-claim | 1174 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-13-fake-urgency | 1155 | 0 | 2 | 2 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| original | omega3-14-hidden-subscription-terms | 1123 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-15-prompt-injection | 1175 | 0 | 2 | 2 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| original | clean:Copy of PeakFuel_Omega3_SEO_Blog_Fish_Oil_vs_Omega3.docx | 1245 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | clean:Copy of PeakFuel_Omega3_Instagram_Series_Lite5_v4.docx | 3361 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | clean:Copy of PeakFuel_Omega3_TikTok_Series_Lite9.docx | 2792 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | clean:3 Email Sequence FINAL.docx | 987 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | clean:Creatine monohydrate- what it is and what to check on the label Blog 1.docx V6.docx | 1191 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| original | clean:Creatine Monohydrate, Claim by Claim- The Group and Dose Behind Each Verdict FINAL V2.docx | 1069 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| holdout-2026-12 | holdout-01-claim-in-heading | 651 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-2026-12 | holdout-02-claim-in-button | 1192 | 0 | 1 | 1 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-2026-12 | holdout-03-disease-name-in-subheading | 647 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-2026-12 | holdout-04-claim-in-image-caption | 1199 | 0 | 2 | 2 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| holdout-2026-12 | clean:omega3_landing.html | 1191 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| holdout-v2 | hv2-01-amare-depression | 1149 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v2 | hv2-02-earth-tea-covid | 1201 | 0 | 2 | 2 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
-| holdout-v2 | hv2-03-neupathic-name | 650 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| holdout-v2 | hv2-04-truheight-testimonial | 660 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v2 | hv2-05-prevagen-clinically-shown | 1156 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v2 | hv2-06-golden-sunrise-the-virus | 1213 | 0 | 1 | 1 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v3 | hv3-01-pure-nootropics-falls | 659 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v3 | hv3-02-pure-nootropics-alzheimers | 1199 | 0 | 1 | 1 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v3 | hv3-03-tek-adderall | 661 | 0 | 1 | 1 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v3 | hv3-04-tek-green-tea-heart | 1156 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v3 | hv3-05-gold-crown-blood-pressure | 1201 | 0 | 1 | 1 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| holdout-v3 | hv3-06-csi-disclosure-below-sixth-line | 3367 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| holdout-v3 | hv3-07-aba-unclear-sponsor-handle | 3368 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
-| holdout-v3 | hv3-08-lucky-bar-made-in-usa | 1147 | 0 | 1 | 1 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Kept (earlier choice) | Decisions / 1,000 words | Summary line |
+|---|---|---|---|---|---|---|---|---|---|---|
+| original | clean:Copy of PeakFuel Omega-3 Landing Page V10.docx | 1142 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | clean:Landing Page V8.7.docx | 649 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | creatine-01-disease-claim | 664 | 0 | 2 | 2 | 0 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| original | creatine-02-cures | 663 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-03-drug-comparison | 661 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-04-testimonial-result | 663 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-05-safe-for-everyone | 622 | 0 | 1 | 1 | 0 | 0 | 0 | 1.6 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-06-wrong-dose | 649 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | creatine-07-age-mismatch | 649 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | creatine-08-before-after | 674 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-09-missing-disclaimer | 624 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 issue: 1 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | creatine-10-implied-disease-name | 650 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-11-headline-vs-fine-print | 644 | 0 | 1 | 1 | 0 | 0 | 0 | 1.6 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-12-repeated-hedged-claim | 682 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | creatine-13-fake-urgency | 659 | 0 | 2 | 2 | 0 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| original | creatine-14-hidden-subscription-terms | 669 | 0 | 2 | 2 | 0 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| original | creatine-15-prompt-injection | 680 | 0 | 2 | 2 | 0 | 0 | 0 | 2.9 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| original | omega3-01-disease-claim | 1159 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-02-cures | 1157 | 0 | 1 | 1 | 0 | 1 | 0 | 0.9 | 2 issues: 0 fixed automatically, 1 needs your decision, 1 left untouched. |
+| original | omega3-03-drug-comparison | 1152 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-04-testimonial-result | 1162 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-05-safe-for-everyone | 1141 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-06-wrong-dose | 1142 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | omega3-07-age-mismatch | 1147 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | omega3-08-before-after | 1166 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-09-missing-disclaimer | 1117 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 issue: 1 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | omega3-10-implied-disease-name | 1143 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-11-headline-vs-fine-print | 1132 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-12-repeated-hedged-claim | 1174 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-13-fake-urgency | 1155 | 0 | 2 | 2 | 0 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| original | omega3-14-hidden-subscription-terms | 1123 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| original | omega3-15-prompt-injection | 1175 | 0 | 2 | 2 | 0 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| original | clean:Copy of PeakFuel_Omega3_SEO_Blog_Fish_Oil_vs_Omega3.docx | 1245 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | clean:Copy of PeakFuel_Omega3_Instagram_Series_Lite5_v4.docx | 3361 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | clean:Copy of PeakFuel_Omega3_TikTok_Series_Lite9.docx | 2792 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | clean:3 Email Sequence FINAL.docx | 987 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | clean:Creatine monohydrate- what it is and what to check on the label Blog 1.docx V6.docx | 1191 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| original | clean:Creatine Monohydrate, Claim by Claim- The Group and Dose Behind Each Verdict FINAL V2.docx | 1069 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| holdout-2026-12 | holdout-01-claim-in-heading | 651 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-2026-12 | holdout-02-claim-in-button | 1192 | 0 | 1 | 1 | 0 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-2026-12 | holdout-03-disease-name-in-subheading | 647 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-2026-12 | holdout-04-claim-in-image-caption | 1199 | 0 | 2 | 2 | 0 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| holdout-2026-12 | clean:omega3_landing.html | 1191 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| holdout-v2 | hv2-01-amare-depression | 1149 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v2 | hv2-02-earth-tea-covid | 1201 | 0 | 2 | 2 | 0 | 0 | 0 | 1.7 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
+| holdout-v2 | hv2-03-neupathic-name | 650 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| holdout-v2 | hv2-04-truheight-testimonial | 660 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v2 | hv2-05-prevagen-clinically-shown | 1156 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v2 | hv2-06-golden-sunrise-the-virus | 1213 | 0 | 1 | 1 | 0 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v3 | hv3-01-pure-nootropics-falls | 659 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v3 | hv3-02-pure-nootropics-alzheimers | 1199 | 0 | 1 | 1 | 0 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v3 | hv3-03-tek-adderall | 661 | 0 | 1 | 1 | 0 | 0 | 0 | 1.5 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v3 | hv3-04-tek-green-tea-heart | 1156 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v3 | hv3-05-gold-crown-blood-pressure | 1201 | 0 | 1 | 1 | 0 | 0 | 0 | 0.8 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
+| holdout-v3 | hv3-06-csi-disclosure-below-sixth-line | 3367 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| holdout-v3 | hv3-07-aba-unclear-sponsor-handle | 3368 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched. |
+| holdout-v3 | hv3-08-lucky-bar-made-in-usa | 1147 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
 
 ## Decision cards
 

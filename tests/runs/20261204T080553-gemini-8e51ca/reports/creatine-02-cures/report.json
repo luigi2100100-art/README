@@ -13,7 +13,7 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T10:32:05Z",
+  "generated_at": "2026-12-04T10:46:47Z",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +22,7 @@
   "fixed": 0,
   "decisions": 1,
   "left_untouched": 0,
+  "kept_earlier": 0,
   "decision_issues": 1,
   "worth_a_look": 0,
   "words": 663,
@@ -67,7 +68,8 @@
      "preview": {
       "before": "- Someone over 60. PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
       "after": "- Someone over 60."
-     }
+     },
+     "remember_default": true
     },
     {
      "label": "Replace with a substantiated structure/function statement",
@@ -79,20 +81,24 @@
       "Helps maintain blood sugar levels already within the normal range.*"
      ],
      "rewrite": null,
-     "rewrite_status": "the softened wording is written in the model part of step 6 (not built yet)"
+     "rewrite_status": "the softened wording is written in the model part of step 6 (not built yet)",
+     "remember_default": true
     },
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FDA-DIS-06 / FDA-DIS-01 issue stays on the page (high severity)."
+     "risk": "The FDA-DIS-06 / FDA-DIS-01 issue stays on the page (high severity).",
+     "remember_default": false
     }
    ],
    "remember_choice": true,
+   "softening_pending": true,
    "confidence": 1
   }
  ],
  "fixed": [],
  "left_untouched": [],
+ "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
@@ -122,7 +128,7 @@
    "reason": "softening a claim needs the Claim Sheet (step 8); until then it is a decision",
    "state": "Needs decision",
    "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:32:05Z"
+   "at": "2026-12-04T10:46:47Z"
   }
  ]
 }

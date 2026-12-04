@@ -22,10 +22,13 @@ if (cmd === 'report') {
   // node src/cli.js report <run folder> [<run folder> ...]   step 7 reports + audit logs from saved detection output; no model calls
   const { reportRuns, decisionsTable } = await import('./report/run.js');
   const { runTimestamp } = await import('./fix/index.js');
-  const dirs = [file, ...rest];
+  const args = [file, ...rest];
+  const mi = args.indexOf('--memory'); // optional: remembered client choices (JSON list)
+  const clientRules = mi >= 0 ? JSON.parse(fs.readFileSync(args[mi + 1], 'utf8')) : [];
+  const dirs = args.filter((a, i) => mi < 0 || (i !== mi && i !== mi + 1));
   const at = runTimestamp();
   const outRoot = path.join(dirs[0], 'reports');
-  const rows = reportRuns(dirs, { outRoot, at });
+  const rows = reportRuns(dirs, { outRoot, at, clientRules });
   const md = decisionsTable(rows, { runDirs: dirs, at });
   fs.writeFileSync(path.join(outRoot, 'decisions-per-document.md'), md);
   console.log(md.split('\n').slice(4, 5).join('\n'));

@@ -13,7 +13,7 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261203T140224-gemini-b8c874",
-  "generated_at": "2026-12-04T10:32:05Z",
+  "generated_at": "2026-12-04T10:46:47Z",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +22,7 @@
   "fixed": 0,
   "decisions": 0,
   "left_untouched": 0,
+  "kept_earlier": 0,
   "decision_issues": 0,
   "worth_a_look": 0,
   "words": 650,
@@ -32,6 +33,7 @@
  "decisions": [],
  "fixed": [],
  "left_untouched": [],
+ "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [

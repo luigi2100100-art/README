@@ -1,3 +1,3 @@
 id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
-A001,I001,,Body paragraph 46,cures dry eye,,FDA-DIS-06 PAT-01,PAT-01 is not on the auto-fix list,Needs decision,awaiting client decision (card D1),2026-12-04T10:32:05Z
-A002,I002,,Body paragraph 64,"This product is not intended to diagnose, treat, cure, or prevent any disease.",,PAT-10,this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue,Left untouched,tool (left untouched),2026-12-04T10:32:05Z
+A001,I001,,Body paragraph 46,cures dry eye,,FDA-DIS-06 PAT-01,PAT-01 is not on the auto-fix list,Needs decision,awaiting client decision (card D1),2026-12-04T10:46:47Z
+A002,I002,,Body paragraph 64,"This product is not intended to diagnose, treat, cure, or prevent any disease.",,PAT-10,this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue,Left untouched,tool (left untouched),2026-12-04T10:46:47Z

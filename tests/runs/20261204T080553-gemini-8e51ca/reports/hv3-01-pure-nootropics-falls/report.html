@@ -10,7 +10,7 @@ h1{font-size:1.5rem}h2{font-size:1.2rem;border-top:1px solid var(--line);padding
 .card{border:1px solid var(--line);border-left:4px solid var(--medium);border-radius:8px;padding:12px;margin:12px 0;background:var(--card)}
 .card.high{border-left-color:var(--high)}.sev{text-transform:uppercase;font-size:.75rem;font-weight:700}
 blockquote{margin:8px 0;padding-left:10px;border-left:2px solid var(--line)}cite{display:block;color:var(--muted);font-size:.85rem;font-style:normal}
-fieldset{border:0;padding:0;margin:8px 0}label{display:block;margin:6px 0}small,.note{color:var(--muted)}.rec{color:var(--rec);font-weight:600}
+fieldset{border:0;padding:0;margin:8px 0}label{display:block;margin:6px 0}small,.note{color:var(--muted)}.rec{color:var(--rec);font-weight:600}.pending{color:var(--medium)}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
 button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
 footer{color:var(--muted);font-size:.85rem;margin-top:32px}
@@ -18,10 +18,10 @@ footer{color:var(--muted);font-size:.85rem;margin-top:32px}
 <h1>Review report: hv3-01-pure-nootropics-falls (document.docx)</h1>
 <p class="banner"><strong>1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.</strong></p>
 <p class="banner">Rules-only mode: claims not checked against your sources. Upload your research brief to add this.</p>
-<p>Rulebook 2026.12.03-b72f4168 (last reviewed 2026-11-27). Channel: landing_page. Generated 2026-12-04T10:32:05Z. This report is an automated risk screen. It is not legal advice.</p>
+<p>Rulebook 2026.12.03-b72f4168 (last reviewed 2026-11-27). Channel: landing_page. Generated 2026-12-04T10:46:47Z. This report is an automated risk screen. It is not legal advice.</p>
 
 <h2>Decisions (1)</h2>
-<p><button type="button" onclick="document.querySelectorAll('input[data-recommended]').forEach(function(x){x.checked=true})">Accept all recommended</button> <small>Choices are saved in the web app (step 11); this page shows them.</small></p>
+<p><button type="button" id="accept-all">Accept all recommended</button></p><p class="note"><small>On this page the button only selects the recommended option on every card. It saves nothing and changes no file; saving choices comes with the web app (step 11). On cards that recommend softening it selects “Replace with a structure/function statement”, whose wording is not written yet: no softened text is created and the line stays as it is.</small></p>
 
   <article class="card high" id="D1">
     <header><span class="sev">high</span> <strong>D1</strong> · FDA-DIS-01</header>
@@ -29,17 +29,21 @@ footer{color:var(--muted);font-size:.85rem;margin-top:32px}
     <blockquote>Reduces incidence of falls and bone breaks in the elderly.<cite>Body paragraph 10</cite></blockquote>
     <p><b>Why it matters:</b> A disease is damage to an organ, part, structure or system of the body so that it doesn't work properly, or a state of health leading to that (for example hypertension). (FDA-DIS-01) <a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/123herbals-719198-11132025">Similar language was cited in an FDA warning letter (123Herbals, 2025-11-13).</a></p>
     <fieldset><legend>Your choice</legend>
-    <label><input type="radio" name="D1" value="0"> Delete the disease reference<br><small>Risk: Removes the claim from the page; check that the section still reads well.</small></label>
-    <label><input type="radio" name="D1" value="1" checked data-recommended> Replace with a structure/function statement the company can substantiate, plus the FDA statement <span class="rec">recommended</span><br><small>Risk: Keeps the point in milder wording; the new wording must match your evidence.</small><br><small>Example wording from the rule: “Supports healthy circulation as part of a balanced diet.*”; “Helps maintain blood sugar levels already within the normal range.*”</small></label>
-    <label><input type="radio" name="D1" value="2"> Keep as is<br><small>Risk: The FDA-DIS-01 issue stays on the page (high severity).</small></label>
+    <p class="pending"><b>Softened wording is not written yet.</b> Choosing “Replace with a structure/function statement” marks this line for a softened rewrite; nothing in your document changes until the wording is written and you review it.</p>
+    <label><input type="radio" name="D1" value="0" data-remember="on"> Delete the disease reference<br><small>Risk: Removes the claim from the page; check that the section still reads well.</small></label>
+    <label><input type="radio" name="D1" value="1" data-remember="on" checked data-recommended> Replace with a structure/function statement the company can substantiate, plus the FDA statement <span class="rec">recommended</span> <span class="pending">(softened wording not written yet)</span><br><small>Risk: Keeps the point in milder wording; the new wording must match your evidence.</small><br><small>Example wording from the rule (not your product): “Supports healthy circulation as part of a balanced diet.*”; “Helps maintain blood sugar levels already within the normal range.*”</small></label>
+    <label><input type="radio" name="D1" value="2" data-remember="off"> Keep as is<br><small>Risk: The FDA-DIS-01 issue stays on the page (high severity).</small><br><small>“Remember my choice” starts off for this option: keeping a high-severity line is asked again next time unless you tick it.</small></label>
     </fieldset>
-    <label class="remember"><input type="checkbox" checked> Remember my choice</label>
+    <label class="remember"><input type="checkbox" data-remember-for="D1" checked> Remember my choice</label>
     <details><summary>Why this was not fixed automatically</summary><ul><li>Softening a claim needs the Claim Sheet (step 8); until then it is a decision</li><li>Deleting the sentence would leave the paragraph empty</li></ul></details>
   </article>
 
 <details><summary><h2 style="display:inline">What was fixed (0)</h2></summary>
 <p>Nothing was changed automatically.</p>
 </details>
+
+<h2>Kept because of your earlier choice (0)</h2>
+<p>No earlier choices applied.</p>
 
 <h2>Left untouched and context mismatches (0)</h2>
 <p>Nothing was left untouched.</p>
@@ -52,5 +56,16 @@ footer{color:var(--muted);font-size:.85rem;margin-top:32px}
 <h2>Not checked</h2>
 <ul><li>Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.</li><li>Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).</li><li>Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.</li><li>Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.</li><li>Softened wording for &quot;soften&quot; options is not written yet; the card shows the rule's examples instead.</li></ul>
 
+<script>
+(function () {
+  function sync(radio) {
+    var box = document.querySelector('input[data-remember-for="' + radio.name + '"]');
+    if (box) box.checked = radio.getAttribute('data-remember') === 'on';
+  }
+  document.querySelectorAll('input[type=radio][data-remember]').forEach(function (r) { r.addEventListener('change', function () { sync(r); }); });
+  var all = document.getElementById('accept-all');
+  if (all) all.addEventListener('click', function () { document.querySelectorAll('input[data-recommended]').forEach(function (x) { x.checked = true; sync(x); }); });
+})();
+</script>
 <footer><p>Files: audit log (JSON and CSV), report (web page). Detection run 20261203T133213-gemini-ad2ce8, Gemini free tier.</p><p>This report is an automated risk screen. It is not legal advice.</p></footer>
 </body></html>

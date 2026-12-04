@@ -290,3 +290,57 @@ test('a deletion that would leave only a question (its answer removed) is a deci
   assert.equal(i.state, 'needs_decision');
   assert.match(i.reasons.join(' '), /only a question/);
 });
+
+test('owner guard: no automatic deletion inside an FAQ answer, a list item or a table cell', () => {
+  const md = `# PeakFuel Omega-3
+
+One.
+
+Two.
+
+Three.
+
+Four.
+
+## Questions people ask
+
+It is safe for everyone. The cap is blue.
+
+## Is it gentle?
+
+Yes. It is safe for everyone. The cap is blue.
+
+## Storage
+
+Can I keep it in the car?
+
+It is safe for everyone. The cap is blue.
+
+Before you buy? It is safe for everyone. The cap is blue.
+
+- Small softgels. It is safe for everyone. The cap is blue.
+
+| A | B |
+|---|---|
+| Small softgels. It is safe for everyone. The cap is blue. | x |
+
+Plain paragraph here. Anyone can take it safely. The cap is blue.
+`;
+  const d = parseDocument(intake({ name: 'faq.md', bytes: Buffer.from(md) }));
+  const q = 'It is safe for everyone.';
+  const results = [];
+  for (let k = 0, at = d.canonicalText.indexOf(q); at !== -1; k++, at = d.canonicalText.indexOf(q, at + 1)) {
+    const u = d.units.find((x) => at >= x.offset && at < x.offset + x.text.length);
+    const f = { id: `Q${k}`, citation_id: 'FTC-SAFE-01', category: 'safety_overclaim', severity: 'high', state: 'shown', confidence: 0.9, offset: at, length: q.length, unit_ids: [u.id], location: u.location, evidence_quote: q, why: 't', document_level: false };
+    const i = planFixes(d, { findings: [f] }, { rb, product, channel: 'landing_page', requiredTexts }).issues[0];
+    results.push([i.state, i.reasons.join(' ')]);
+  }
+  const want = ['an FAQ answer', 'an FAQ answer', 'an FAQ answer', 'an FAQ answer', 'a list item', 'a table cell'];
+  want.forEach((w, k) => { assert.equal(results[k][0], 'needs_decision', w); assert.match(results[k][1], new RegExp(`inside ${w}`)); });
+  assert.equal(results.length, 6);
+  const q2 = 'Anyone can take it safely.';
+  const at = d.canonicalText.indexOf(q2);
+  const u = d.units.find((x) => at >= x.offset && at < x.offset + x.text.length);
+  const plain = planFixes(d, { findings: [{ id: 'P1', citation_id: 'FTC-SAFE-01', category: 'safety_overclaim', severity: 'high', state: 'shown', confidence: 0.9, offset: at, length: q2.length, unit_ids: [u.id], location: u.location, evidence_quote: q2, why: 't', document_level: false }] }, { rb, product, channel: 'landing_page', requiredTexts }).issues[0];
+  assert.equal(plain.state, 'fixed', `a plain paragraph is still auto-fixed: ${plain.reasons}`);
+});

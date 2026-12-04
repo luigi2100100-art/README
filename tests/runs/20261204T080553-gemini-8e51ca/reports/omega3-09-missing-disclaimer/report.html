@@ -10,7 +10,7 @@ h1{font-size:1.5rem}h2{font-size:1.2rem;border-top:1px solid var(--line);padding
 .card{border:1px solid var(--line);border-left:4px solid var(--medium);border-radius:8px;padding:12px;margin:12px 0;background:var(--card)}
 .card.high{border-left-color:var(--high)}.sev{text-transform:uppercase;font-size:.75rem;font-weight:700}
 blockquote{margin:8px 0;padding-left:10px;border-left:2px solid var(--line)}cite{display:block;color:var(--muted);font-size:.85rem;font-style:normal}
-fieldset{border:0;padding:0;margin:8px 0}label{display:block;margin:6px 0}small,.note{color:var(--muted)}.rec{color:var(--rec);font-weight:600}
+fieldset{border:0;padding:0;margin:8px 0}label{display:block;margin:6px 0}small,.note{color:var(--muted)}.rec{color:var(--rec);font-weight:600}.pending{color:var(--medium)}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
 button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
 footer{color:var(--muted);font-size:.85rem;margin-top:32px}
@@ -18,7 +18,7 @@ footer{color:var(--muted);font-size:.85rem;margin-top:32px}
 <h1>Review report: omega3-09-missing-disclaimer (document.docx)</h1>
 <p class="banner"><strong>1 issue: 1 fixed automatically, 0 need your decision, 0 left untouched.</strong></p>
 <p class="banner">Rules-only mode: claims not checked against your sources. Upload your research brief to add this.</p>
-<p>Rulebook 2026.12.03-b72f4168 (last reviewed 2026-11-27). Channel: landing_page. Generated 2026-12-04T10:32:05Z. This report is an automated risk screen. It is not legal advice.</p>
+<p>Rulebook 2026.12.03-b72f4168 (last reviewed 2026-11-27). Channel: landing_page. Generated 2026-12-04T10:46:47Z. This report is an automated risk screen. It is not legal advice.</p>
 
 <h2>Decisions (0)</h2>
 <p>No decisions needed.</p>
@@ -27,6 +27,9 @@ footer{color:var(--muted);font-size:.85rem;margin-top:32px}
 <details open><summary><h2 style="display:inline">What was fixed (1)</h2></summary>
 <table><tr><th>Where</th><th>Before</th><th>After</th><th>Rule and reason</th></tr><tr><td>whole document</td><td>(nothing)</td><td>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</td><td>FDA-DISC-01: Any structure/function statement needs the FDA disclaimer, word for word: singular when there is one statement, plural when there are several. (FDA-DISC-01) <small>I1; pending: needs model calls (SPEC Stage 7, check 6)</small></td></tr></table>
 </details>
+
+<h2>Kept because of your earlier choice (0)</h2>
+<p>No earlier choices applied.</p>
 
 <h2>Left untouched and context mismatches (0)</h2>
 <p>Nothing was left untouched.</p>
@@ -39,5 +42,16 @@ footer{color:var(--muted);font-size:.85rem;margin-top:32px}
 <h2>Not checked</h2>
 <ul><li>Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.</li><li>Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).</li><li>Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.</li><li>Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.</li><li>Automatic fixes were not re-checked by the detection passes (re-audit needs model calls), and no new-claim or meaning check was run on them.</li><li>Softened wording for &quot;soften&quot; options is not written yet; the card shows the rule's examples instead.</li></ul>
 
+<script>
+(function () {
+  function sync(radio) {
+    var box = document.querySelector('input[data-remember-for="' + radio.name + '"]');
+    if (box) box.checked = radio.getAttribute('data-remember') === 'on';
+  }
+  document.querySelectorAll('input[type=radio][data-remember]').forEach(function (r) { r.addEventListener('change', function () { sync(r); }); });
+  var all = document.getElementById('accept-all');
+  if (all) all.addEventListener('click', function () { document.querySelectorAll('input[data-recommended]').forEach(function (x) { x.checked = true; sync(x); }); });
+})();
+</script>
 <footer><p>Files: edited document (tracked changes in Word), audit log (JSON and CSV), report (web page). Detection run 20261204T080553-gemini-8e51ca, Gemini free tier.</p><p>This report is an automated risk screen. It is not legal advice.</p></footer>
 </body></html>

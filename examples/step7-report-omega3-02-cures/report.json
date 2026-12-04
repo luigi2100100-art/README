@@ -13,7 +13,7 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T10:32:05Z",
+  "generated_at": "2026-12-04T10:46:47Z",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +22,7 @@
   "fixed": 0,
   "decisions": 1,
   "left_untouched": 1,
+  "kept_earlier": 0,
   "decision_issues": 1,
   "worth_a_look": 0,
   "words": 1157,
@@ -62,7 +63,8 @@
     {
      "label": "Delete the disease verb phrase",
      "recommended": false,
-     "risk": "Removes the claim from the page; check that the section still reads well."
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
     },
     {
      "label": "Replace with a substantiated structure/function statement",
@@ -72,15 +74,18 @@
       "Supports muscle strength in adults who do resistance training.* (if substantiated)"
      ],
      "rewrite": null,
-     "rewrite_status": "the softened wording is written in the model part of step 6 (not built yet)"
+     "rewrite_status": "the softened wording is written in the model part of step 6 (not built yet)",
+     "remember_default": true
     },
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FDA-DIS-06 / PAT-01 issue stays on the page (high severity)."
+     "risk": "The FDA-DIS-06 / PAT-01 issue stays on the page (high severity).",
+     "remember_default": false
     }
    ],
    "remember_choice": true,
+   "softening_pending": true,
    "confidence": 1
   }
  ],
@@ -96,6 +101,7 @@
    "reason": "This is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue"
   }
  ],
+ "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
@@ -125,7 +131,7 @@
    "reason": "PAT-01 is not on the auto-fix list",
    "state": "Needs decision",
    "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:32:05Z"
+   "at": "2026-12-04T10:46:47Z"
   },
   {
    "id": "A002",
@@ -141,7 +147,7 @@
    "reason": "this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue",
    "state": "Left untouched",
    "who_decided": "tool (left untouched)",
-   "at": "2026-12-04T10:32:05Z"
+   "at": "2026-12-04T10:46:47Z"
   }
  ]
 }

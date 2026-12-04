@@ -146,3 +146,56 @@ test('no forbidden words in any text the report writes (document quotes excluded
   assert.match(html, /not legal advice/);
   assert.match(html, /Rules-only mode/);
 });
+
+// ---------------------------------------------------------------- remember my choice, earlier keeps (2026-12-04)
+
+test('"Remember my choice" defaults off for "Keep as is" on a high-severity finding, on otherwise', () => {
+  const { rep } = report(FINDINGS());
+  for (const d of rep.decisions) {
+    const keep = d.options.find((o) => o.label === 'Keep as is');
+    assert.equal(keep.remember_default, d.severity !== 'high', d.id);
+    assert.ok(d.options.filter((o) => o.label !== 'Keep as is').every((o) => o.remember_default === true));
+    assert.equal(d.remember_choice, true, 'the recommended option is never Keep, so the box starts on');
+  }
+  const html = reportHtml(rep);
+  assert.match(html, /data-remember="off"/);
+  assert.match(html, /data-remember-for=/);
+});
+
+test('earlier remembered keeps: shown in their own list, not as a card; expired or rule-reviewed choices are asked again', () => {
+  const rule = (date, extra = {}) => ({ company: 'PeakFuel', claim: 'Only 3 left at this price.', rule_ids: ['FTC-URG-01'], decision: 'keep', date, who: 'owner', ...extra });
+  const kept = report(FINDINGS());
+  const base = kept.rep.decisions.length;
+  const build = (clientRules, company = 'PeakFuel') => { const detection = { findings: FINDINGS(), claims: [] }; const fix = fixDocument(doc, detection, { rb, product, date: AT }); return buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'r.md', requiredTexts, at: AT, clientRules, company }); };
+  const lastReviewed = rb.ruleById['FTC-URG-01'].last_reviewed;
+  const valid = build([rule(`${lastReviewed}T12:00:00Z`)]);
+  assert.equal(valid.kept_earlier.length, 2, 'the same claim in the body and the footer is kept by the earlier choice');
+  assert.equal(valid.decisions.length, base - 1, 'the body card goes; the footer card keeps its other line');
+  assert.match(valid.summary_line, /2 kept because of your earlier choice/);
+  assert.match(valid.kept_earlier[0].note, /earlier choice/);
+  const entry = valid.audit_log.find((e) => e.state === 'Kept (earlier choice)');
+  assert.match(entry.who_decided, /owner \(earlier choice/);
+  assert.match(reportHtml(valid), /Kept because of your earlier choice \(2\)/);
+  // Another company's choice never applies.
+  assert.equal(build([rule(`${lastReviewed}T12:00:00Z`, { company: 'Other Co' })]).kept_earlier.length, 0);
+  // Older than 12 months: asked again, with the reason on the card.
+  const old = build([rule('2025-06-01T00:00:00Z')]);
+  assert.equal(old.kept_earlier.length, 0);
+  assert.ok(old.decisions.some((d) => d.reasons.some((x) => /more than 12 months old/.test(x))));
+  // The rule was reviewed after the choice: asked again.
+  const before = new Date(new Date(`${lastReviewed}T00:00:00Z`) - 86400000).toISOString();
+  const reviewed = build([rule(before)]);
+  assert.equal(reviewed.kept_earlier.length, 0);
+  assert.ok(reviewed.decisions.some((d) => d.reasons.some((x) => /reviewed on/.test(x))));
+});
+
+test('cards that recommend softening say the softened wording is not written yet; Accept all is explained', () => {
+  const { rep } = report(FINDINGS());
+  const soft = rep.decisions.find((d) => d.rule_ids.includes('FDA-DIS-01'));
+  assert.equal(soft.softening_pending, true);
+  const html = reportHtml(rep);
+  assert.match(html, /Softened wording is not written yet/);
+  assert.match(html, /\(softened wording not written yet\)/);
+  assert.match(html, /only selects the recommended option on every card\. It saves nothing and changes no file/);
+  assert.match(html, /no softened text is created and the line stays as it is/);
+});

@@ -7,7 +7,7 @@ import { fixDocument, runTimestamp } from '../fix/index.js';
 import { buildReport, auditCsv } from './build.js';
 import { reportHtml } from './html.js';
 
-export function reportRuns(runDirs, { outRoot, at = runTimestamp() } = {}) {
+export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null } = {}) {
   const rb = loadRulebook();
   const requiredTexts = requiredStatements(rb).map((r) => r.text);
   const items = new Map(testSetItems({ set: 'all' }).map((i) => [i.id, i]));
@@ -22,7 +22,7 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp() } = {}) {
       const doc = loadDoc(r.file);
       const product = productFacts(item.product);
       const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at });
-      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at,
+      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules, company,
         run: { run_id: run.run_id, provider: run.llm?.provider_label, models: run.llm?.models } });
       const slug = r.id.replace(/^clean:/, 'clean-').replace(/[^\w.-]+/g, '_').slice(0, 80);
       if (outRoot) {
@@ -46,11 +46,11 @@ export function decisionsTable(rows, { runDirs, at }) {
   const L = ['# Step 7 reports: decisions per document (code only, no model calls)', ''];
   L.push(`Generated ${at} from the saved detection output of ${runDirs.map((d) => path.basename(d)).join(', ')}. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.`, '');
   const t = (k) => rows.reduce((n, r) => n + r.report.counts[k], 0);
-  L.push(`**Totals:** ${rows.length} documents · ${t('fixed')} fixed automatically · ${t('decisions')} decision cards (covering ${t('decision_issues')} issues) · ${t('left_untouched')} left untouched · ${t('worth_a_look')} worth a look · ${t('report_gate_dropped')} dropped by the report gate · ${rows.filter((r) => r.report.counts.decisions_per_1000_words > 8).length} documents over 8 decisions per 1,000 words.`, '');
-  L.push('| Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Decisions / 1,000 words | Summary line |', '|---|---|---|---|---|---|---|---|---|---|');
+  L.push(`**Totals:** ${rows.length} documents · ${t('fixed')} fixed automatically · ${t('decisions')} decision cards (covering ${t('decision_issues')} issues) · ${t('left_untouched')} left untouched · ${t('kept_earlier')} kept because of an earlier choice · ${t('worth_a_look')} worth a look · ${t('report_gate_dropped')} dropped by the report gate · ${rows.filter((r) => r.report.counts.decisions_per_1000_words > 8).length} documents over 8 decisions per 1,000 words.`, '');
+  L.push('| Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Kept (earlier choice) | Decisions / 1,000 words | Summary line |', '|---|---|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) {
     const c = r.report.counts;
-    L.push(`| ${r.set} | ${esc(r.id)} | ${c.words} | ${c.fixed} | ${c.decisions} | ${c.decision_issues} | ${r.report.decisions.filter((d) => d.grouped).length} | ${c.left_untouched} | ${c.decisions_per_1000_words} | ${esc(r.report.summary_line)} |`);
+    L.push(`| ${r.set} | ${esc(r.id)} | ${c.words} | ${c.fixed} | ${c.decisions} | ${c.decision_issues} | ${r.report.decisions.filter((d) => d.grouped).length} | ${c.left_untouched} | ${c.kept_earlier} | ${c.decisions_per_1000_words} | ${esc(r.report.summary_line)} |`);
   }
   L.push('', '## Decision cards', '', '| Document | Card | Severity | Rules | Line(s) | Options (recommended in bold) |', '|---|---|---|---|---|---|');
   for (const r of rows) for (const d of r.report.decisions) {

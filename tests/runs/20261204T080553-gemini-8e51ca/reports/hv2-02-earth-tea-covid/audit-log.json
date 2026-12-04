@@ -14,7 +14,7 @@
   "reason": "softening a claim needs the Claim Sheet (step 8); until then it is a decision",
   "state": "Needs decision",
   "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:32:05Z"
+  "at": "2026-12-04T10:46:47Z"
  },
  {
   "id": "A002",
@@ -30,6 +30,6 @@
   "reason": "softening a claim needs the Claim Sheet (step 8); until then it is a decision",
   "state": "Needs decision",
   "who_decided": "awaiting client decision (card D2)",
-  "at": "2026-12-04T10:32:05Z"
+  "at": "2026-12-04T10:46:47Z"
  }
 ]

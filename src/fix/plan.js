@@ -121,6 +121,7 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
     if (hit && hit.kind === 'required statement') {
       // Legal text the company must keep (SPEC Stage 5 "Left untouched"); the claim it sits next to is its own issue.
       issue.state = 'left_untouched';
+      issue.on_required_statement = true;
       issue.reasons.push('this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue');
       issue.options = [];
       continue;

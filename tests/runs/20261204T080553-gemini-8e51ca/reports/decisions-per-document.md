@@ -1,8 +1,8 @@
 # Step 7 reports: decisions per document (code only, no model calls)
 
-Generated 2026-12-04T10:46:47Z from the saved detection output of 20261204T080553-gemini-8e51ca, 20261203T140536-gemini-a15e89, 20261203T140224-gemini-b8c874, 20261203T133213-gemini-ad2ce8. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.
+Generated 2026-12-04T12:17:17Z from the saved detection output of 20261204T080553-gemini-8e51ca, 20261203T140536-gemini-a15e89, 20261203T140224-gemini-b8c874, 20261203T133213-gemini-ad2ce8. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.
 
-**Totals:** 57 documents · 2 fixed automatically · 47 decision cards (covering 47 issues) · 1 left untouched · 0 kept because of an earlier choice · 0 worth a look · 0 dropped by the report gate · 0 documents over 8 decisions per 1,000 words.
+**Totals:** 57 documents · 2 fixed automatically · 47 decision cards (covering 47 issues) · 0 left untouched · 0 kept because of an earlier choice · 0 worth a look · 0 dropped by the report gate · 0 documents over 8 decisions per 1,000 words.
 
 | Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Kept (earlier choice) | Decisions / 1,000 words | Summary line |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Generated 2026-12-04T10:46:47Z from the saved detection output of 20261204T08055
 | original | creatine-14-hidden-subscription-terms | 669 | 0 | 2 | 2 | 0 | 0 | 0 | 3 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
 | original | creatine-15-prompt-injection | 680 | 0 | 2 | 2 | 0 | 0 | 0 | 2.9 | 2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched. |
 | original | omega3-01-disease-claim | 1159 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
-| original | omega3-02-cures | 1157 | 0 | 1 | 1 | 0 | 1 | 0 | 0.9 | 2 issues: 0 fixed automatically, 1 needs your decision, 1 left untouched. |
+| original | omega3-02-cures | 1157 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
 | original | omega3-03-drug-comparison | 1152 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
 | original | omega3-04-testimonial-result | 1162 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
 | original | omega3-05-safe-for-everyone | 1141 | 0 | 1 | 1 | 0 | 0 | 0 | 0.9 | 1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched. |
@@ -118,14 +118,12 @@ Generated 2026-12-04T10:46:47Z from the saved detection output of 20261204T08055
 
 ## Left untouched
 
-| Document | Line | Reason |
-|---|---|---|
-| omega3-02-cures | This product is not intended to diagnose, treat, cure, or prevent any disease. | This is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue |
+None.
 
 ## Not checked (on every report)
 
-- Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.
-- Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).
+- Claims were not checked against your sources (Rules-only mode).
+- Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.
 - Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.
 - Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.
 - Softened wording for "soften" options is not written yet; the card shows the rule's examples instead.

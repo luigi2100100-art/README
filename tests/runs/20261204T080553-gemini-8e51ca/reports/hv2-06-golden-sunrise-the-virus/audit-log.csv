@@ -1,2 +1,2 @@
 id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
-A001,I001,,<p> #10,reduction in symptoms,,FDA-DIS-02 FDA-DIS-04,"FDA-DIS-02, FDA-DIS-04 are not on the auto-fix list",Needs decision,awaiting client decision (card D1),2026-12-04T10:46:47Z
+A001,I001,,"Under “Plasma first, then cell membranes”",reduction in symptoms,,FDA-DIS-02 FDA-DIS-04,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 1),2026-12-04T12:17:17Z

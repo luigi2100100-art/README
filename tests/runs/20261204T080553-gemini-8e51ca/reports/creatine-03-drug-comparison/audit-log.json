@@ -7,13 +7,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 21",
+  "location": "Under “The steps between creatine and heavy exercise”",
+  "internal_location": "Body paragraph 21",
+  "edit_type": null,
   "before": "Results comparable to anabolic steroids",
   "after": "",
   "rule_or_precedent": "FDA-DIS-05 FTC-SAFE-01",
-  "reason": "deleting the sentence would leave the paragraph empty",
+  "reason": "Deleting the sentence would leave the paragraph empty.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

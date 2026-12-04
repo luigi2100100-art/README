@@ -6,13 +6,15 @@
    "F001"
   ],
   "edit_id": null,
-  "location": "Body heading, paragraph 14",
+  "location": "Heading",
+  "internal_location": "Body heading, paragraph 14",
+  "edit_type": null,
   "before": "How PeakFuel GlucoTame Creatine works",
   "after": "",
   "rule_or_precedent": "PAT-11",
-  "reason": "the problem is inside a protected brand name (\"PeakFuel\"); the tool does not change protected text",
+  "reason": "The problem is inside your brand name (“PeakFuel”), which is never changed automatically.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

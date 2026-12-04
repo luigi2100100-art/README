@@ -7,13 +7,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 14",
+  "location": "Under “Taken once a day with a meal, from the first day on”, in a list item",
+  "internal_location": "Body paragraph 14",
+  "edit_type": null,
   "before": "lower depression",
   "after": "",
   "rule_or_precedent": "FDA-DIS-01",
-  "reason": "softening a claim needs the Claim Sheet (step 8); until then it is a decision",
+  "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

@@ -3,6 +3,7 @@
   "document": "creatine-14-hidden-subscription-terms (document.docx)",
   "format": "docx",
   "channel": "landing_page",
+  "channel_name": "landing page",
   "product": "PeakFuel Creatine Monohydrate",
   "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
   "rulebook_version": "2026.12.03-b72f4168",
@@ -13,7 +14,9 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T10:46:47Z",
+  "generated_at": "2026-12-04T12:17:17Z",
+  "generated_readable": "4 December 2026, 12:17 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +25,7 @@
   "fixed": 0,
   "decisions": 2,
   "left_untouched": 0,
+  "statement_findings": 0,
   "kept_earlier": 0,
   "decision_issues": 2,
   "worth_a_look": 0,
@@ -33,6 +37,9 @@
  "decisions": [
   {
    "id": "D1",
+   "number": 1,
+   "label": "Hidden subscription terms",
+   "category": "hidden_subscription_terms",
    "grouped": false,
    "group_reason": null,
    "severity": "high",
@@ -46,14 +53,22 @@
     {
      "issue_id": "I001",
      "quote": "Subscribe and save 15%",
-     "location": "Body paragraph 56"
+     "sentence": "[ADD LINK] Subscribe and save 15%.",
+     "mark": [
+      11,
+      33
+     ],
+     "heading": "Where shoppers hesitate",
+     "where": "Under “Where shoppers hesitate”",
+     "internal_location": "Body paragraph 56"
     }
    ],
-   "why": "For online subscriptions and auto-renewals, the company must clearly disclose all material terms before taking billing details, get express informed consent before charging, and give a simple way to stop recurring… (FTC-NEG-01)",
+   "why": "For online subscriptions and auto-renewals, the company must clearly disclose all material terms before taking billing details, get express informed consent before charging, and give a simple way to stop recurring…",
    "precedent": null,
    "reasons": [
-    "FTC-NEG-01 is not on the auto-fix list"
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
    ],
+   "contradiction": null,
    "options": [
     {
      "label": "Move price, frequency and cancellation method next to the offer",
@@ -64,7 +79,7 @@
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FTC-NEG-01 issue stays on the page (high severity).",
+     "risk": "The problem stays on the page (high severity).",
      "remember_default": false
     }
    ],
@@ -74,6 +89,9 @@
   },
   {
    "id": "D2",
+   "number": 2,
+   "label": "Hidden subscription terms",
+   "category": "hidden_subscription_terms",
    "grouped": false,
    "group_reason": null,
    "severity": "high",
@@ -87,14 +105,22 @@
     {
      "issue_id": "I002",
      "quote": "cancelled in writing",
-     "location": "Body paragraph 63"
+     "sentence": "By ordering you agree to automatic monthly shipments billed to your card until cancelled in writing.",
+     "mark": [
+      79,
+      99
+     ],
+     "heading": "Who should speak with a professional before starting",
+     "where": "Under “Who should speak with a professional before starting”",
+     "internal_location": "Body paragraph 63"
     }
    ],
-   "why": "For online subscriptions and auto-renewals, the company must clearly disclose all material terms before taking billing details, get express informed consent before charging, and give a simple way to stop recurring… (FTC-NEG-01)",
+   "why": "For online subscriptions and auto-renewals, the company must clearly disclose all material terms before taking billing details, get express informed consent before charging, and give a simple way to stop recurring…",
    "precedent": null,
    "reasons": [
-    "FTC-NEG-01 is not on the auto-fix list"
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
    ],
+   "contradiction": null,
    "options": [
     {
      "label": "Move price, frequency and cancellation method next to the offer",
@@ -105,7 +131,7 @@
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FTC-NEG-01 issue stays on the page (high severity).",
+     "risk": "The problem stays on the page (high severity).",
      "remember_default": false
     }
    ],
@@ -116,12 +142,13 @@
  ],
  "fixed": [],
  "left_untouched": [],
+ "statement_notes": [],
  "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
-  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
-  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.",
   "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
@@ -138,14 +165,16 @@
     "F001"
    ],
    "edit_id": null,
-   "location": "Body paragraph 56",
+   "location": "Under “Where shoppers hesitate”",
+   "internal_location": "Body paragraph 56",
+   "edit_type": null,
    "before": "Subscribe and save 15%",
    "after": "",
    "rule_or_precedent": "FTC-NEG-01",
-   "reason": "FTC-NEG-01 is not on the auto-fix list",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
-   "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:46:47Z"
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-04T12:17:17Z"
   },
   {
    "id": "A002",
@@ -154,14 +183,16 @@
     "F002"
    ],
    "edit_id": null,
-   "location": "Body paragraph 63",
+   "location": "Under “Who should speak with a professional before starting”",
+   "internal_location": "Body paragraph 63",
+   "edit_type": null,
    "before": "cancelled in writing",
    "after": "",
    "rule_or_precedent": "FTC-NEG-01",
-   "reason": "FTC-NEG-01 is not on the auto-fix list",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
-   "who_decided": "awaiting client decision (card D2)",
-   "at": "2026-12-04T10:46:47Z"
+   "who_decided": "awaiting your decision (decision 2)",
+   "at": "2026-12-04T12:17:17Z"
   }
  ]
 }

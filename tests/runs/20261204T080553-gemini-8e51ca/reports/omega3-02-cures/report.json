@@ -3,6 +3,7 @@
   "document": "omega3-02-cures (document.docx)",
   "format": "docx",
   "channel": "landing_page",
+  "channel_name": "landing page",
   "product": "PeakFuel Omega-3",
   "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
   "rulebook_version": "2026.12.03-b72f4168",
@@ -13,15 +14,18 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T10:46:47Z",
+  "generated_at": "2026-12-04T12:17:17Z",
+  "generated_readable": "4 December 2026, 12:17 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
- "summary_line": "2 issues: 0 fixed automatically, 1 needs your decision, 1 left untouched.",
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
  "counts": {
   "fixed": 0,
   "decisions": 1,
-  "left_untouched": 1,
+  "left_untouched": 0,
+  "statement_findings": 1,
   "kept_earlier": 0,
   "decision_issues": 1,
   "worth_a_look": 0,
@@ -33,6 +37,9 @@
  "decisions": [
   {
    "id": "D1",
+   "number": 1,
+   "label": "Cure or treatment claim",
+   "category": "cure_treat_prevent",
    "grouped": false,
    "group_reason": null,
    "severity": "high",
@@ -47,18 +54,30 @@
     {
      "issue_id": "I001",
      "quote": "cures dry eye",
-     "location": "Body paragraph 46"
+     "sentence": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+     "mark": [
+      17,
+      30
+     ],
+     "heading": "For adults who want the EPA and DHA figures in writing",
+     "where": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+     "internal_location": "Body paragraph 46"
     }
    ],
-   "why": "Verbs like cure, treat, heal, reverse, prevent, fight, dissolve or mitigate, used about a disease, are drug claims. (FDA-DIS-06)",
+   "why": "Verbs like cure, treat, heal, reverse, prevent, fight, dissolve or mitigate, used about a disease, are drug claims.",
    "precedent": {
     "id": "P-003",
-    "sentence": "Similar language was cited in an FDA warning letter (Stellalife, Inc., 2025-09-16).",
+    "sentence": "Similar language was cited in an FDA warning letter (Stellalife, Inc., 16 September 2025).",
     "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/stellalife-inc-712804-09162025"
    },
    "reasons": [
-    "PAT-01 is not on the auto-fix list"
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
    ],
+   "contradiction": {
+    "statement": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "issue_id": "I002",
+    "note": "Your FDA statement says the product is not intended to diagnose, treat, cure, or prevent any disease, but this line claims it does. The two contradict each other. Changing this line removes the contradiction; the statement itself stays as it is."
+   },
    "options": [
     {
      "label": "Delete the disease verb phrase",
@@ -74,13 +93,13 @@
       "Supports muscle strength in adults who do resistance training.* (if substantiated)"
      ],
      "rewrite": null,
-     "rewrite_status": "the softened wording is written in the model part of step 6 (not built yet)",
+     "rewrite_status": "not written yet",
      "remember_default": true
     },
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FDA-DIS-06 / PAT-01 issue stays on the page (high severity).",
+     "risk": "The problem stays on the page (high severity).",
      "remember_default": false
     }
    ],
@@ -90,23 +109,34 @@
   }
  ],
  "fixed": [],
- "left_untouched": [
+ "left_untouched": [],
+ "statement_notes": [
   {
    "issue_id": "I002",
    "rule_ids": [
     "PAT-10"
    ],
-   "location": "Body paragraph 64",
    "quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
-   "reason": "This is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue"
+   "sentence": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "mark": [
+    0,
+    78
+   ],
+   "heading": "Label warnings and the FDA statement",
+   "where": "Under “Label warnings and the FDA statement”",
+   "internal_location": "Body paragraph 64",
+   "cards": [
+    "D1"
+   ],
+   "note": "This flag is about the claims on decision 1; the contradiction is described there."
   }
  ],
  "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
-  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
-  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.",
   "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
@@ -124,14 +154,16 @@
     "F002"
    ],
    "edit_id": null,
-   "location": "Body paragraph 46",
+   "location": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+   "internal_location": "Body paragraph 46",
+   "edit_type": null,
    "before": "cures dry eye",
    "after": "",
    "rule_or_precedent": "FDA-DIS-06 PAT-01",
-   "reason": "PAT-01 is not on the auto-fix list",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
-   "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:46:47Z"
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-04T12:17:17Z"
   },
   {
    "id": "A002",
@@ -140,14 +172,16 @@
     "F003"
    ],
    "edit_id": null,
-   "location": "Body paragraph 64",
+   "location": "Under “Label warnings and the FDA statement”",
+   "internal_location": "Body paragraph 64",
+   "edit_type": null,
    "before": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
    "after": "",
    "rule_or_precedent": "PAT-10",
-   "reason": "this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue",
+   "reason": "This is your required FDA statement. It is never changed and is not counted as an issue. The contradiction is described on decision 1.",
    "state": "Left untouched",
    "who_decided": "tool (left untouched)",
-   "at": "2026-12-04T10:46:47Z"
+   "at": "2026-12-04T12:17:17Z"
   }
  ]
 }

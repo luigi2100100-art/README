@@ -9,6 +9,7 @@ import { loadRulebook, requiredStatements } from '../src/rulebook.js';
 import { fixDocument } from '../src/fix/index.js';
 import { buildReport, auditCsv, choicesOf } from '../src/report/build.js';
 import { reportHtml } from '../src/report/html.js';
+import { readableDate, plainReason, INTERNAL_WORDS, RULE_CODE } from '../src/report/plain.js';
 
 const rb = loadRulebook();
 const requiredTexts = requiredStatements(rb).map((r) => r.text);
@@ -62,13 +63,14 @@ const FINDINGS = () => [
   finding('Only 3 left at this price.', 'FTC-URG-01', 1), finding('Cancel by phone only.', 'FTC-NEG-01', 1), // footer line: one grouped card
   finding('They are completely safe for everyone.', 'FTC-SAFE-01'), // auto-fix D1
   finding('Lowers your cholesterol naturally.', 'FDA-DIS-01', 0), finding('Lowers your cholesterol naturally.', 'FDA-DIS-01', 1), // same claim twice: one card, two lines
-  finding('This product is not intended to diagnose, treat, cure, or prevent any disease.', 'PAT-10'), // left untouched
+  finding('This product is not intended to diagnose, treat, cure, or prevent any disease.', 'PAT-10'), // on the FDA statement: not counted
 ];
 
 test('decision cards: one per claim, one grouped card for the same footer line, one recommended option each', () => {
   const { rep } = report(FINDINGS());
   assert.equal(rep.counts.fixed, 1);
-  assert.equal(rep.counts.left_untouched, 1);
+  assert.equal(rep.counts.left_untouched, 0, 'the FDA statement is not an issue');
+  assert.equal(rep.counts.statement_findings, 1);
   const grouped = rep.decisions.filter((d) => d.grouped);
   assert.equal(grouped.length, 1);
   assert.equal(grouped[0].lines.length, 2);
@@ -88,7 +90,7 @@ test('decision cards: one per claim, one grouped card for the same footer line, 
   assert.ok(cholesterol.options.find((o) => o.recommended).label.startsWith('Replace with a structure/function statement'));
   assert.ok(cholesterol.options.find((o) => o.recommended).examples.length > 0);
   assert.deepEqual(rep.decisions.map((d) => d.severity), [...rep.decisions.map((d) => d.severity)].sort((a, b) => (a === 'high' ? -1 : 0) - (b === 'high' ? -1 : 0)));
-  assert.match(rep.summary_line, /^\d+ issues: 1 fixed automatically, \d+ need your decision \(\d+ cards\), 1 left untouched\.$/);
+  assert.match(rep.summary_line, /^\d+ issues: 1 fixed automatically, \d+ need your decision \(\d+ cards\), 0 left untouched\.$/);
 });
 
 test('fix patterns split into separate choices', () => {
@@ -100,10 +102,11 @@ test('fix patterns split into separate choices', () => {
 test('left untouched, not checked, and the report gate', () => {
   const bad = [finding('Still more text.', 'FTC-NOT-A-RULE'), { ...finding('Lowers your cholesterol naturally.', 'FDA-DIS-01'), evidence_quote: 'a quote that is not in the document' }];
   const { rep } = report([...FINDINGS(), ...bad]);
-  assert.match(rep.left_untouched[0].reason, /required FDA statement/);
+  assert.equal(rep.left_untouched.length, 0);
+  assert.match(rep.statement_notes[0].note, /decision/);
   assert.ok(rep.not_checked.some((x) => /Video and image/.test(x)));
   assert.ok(rep.not_checked.some((x) => /paid-partnership/.test(x)));
-  assert.ok(rep.not_checked.some((x) => /re-audit/.test(x)));
+  assert.ok(rep.not_checked.some((x) => /not re-checked yet/.test(x)));
   assert.ok(rep.counts.report_gate_dropped >= 1);
   const shownIds = rep.decisions.flatMap((d) => d.rule_ids);
   assert.ok(!shownIds.includes('FTC-NOT-A-RULE'));
@@ -114,14 +117,19 @@ test('left untouched, not checked, and the report gate', () => {
 test('audit log: one entry per issue, SPEC fields, same timestamp as the tracked changes', () => {
   const { rep, fix } = report(FINDINGS());
   const log = rep.audit_log;
-  assert.equal(log.length, rep.counts.fixed + rep.counts.decision_issues + rep.counts.left_untouched);
+  assert.equal(log.length, rep.counts.fixed + rep.counts.decision_issues + rep.counts.left_untouched + rep.counts.statement_findings);
   for (const e of log) for (const k of ['id', 'location', 'before', 'after', 'rule_or_precedent', 'reason', 'state', 'who_decided', 'at']) assert.ok(k in e, k);
   assert.ok(log.every((e) => e.at === AT));
   assert.ok(fix.auditLog.every((e) => e.at === AT));
   const fixedEntry = log.find((e) => e.state === 'Fixed');
   assert.equal(fixedEntry.before, 'They are completely safe for everyone. ');
-  assert.match(fixedEntry.who_decided, /tool \(auto-fix D1\)/);
-  assert.ok(log.filter((e) => e.state === 'Needs decision').every((e) => /awaiting client decision \(card D\d+\)/.test(e.who_decided)));
+  assert.equal(fixedEntry.who_decided, 'tool (automatic fix)');
+  assert.equal(fixedEntry.edit_type, 'D1', 'the internal edit type stays in the JSON');
+  assert.match(fixedEntry.reason, /^Deleted the sentence\. Not re-checked yet\.$/);
+  assert.ok(log.filter((e) => e.state === 'Needs decision').every((e) => /awaiting your decision \(decision \d+\)/.test(e.who_decided)));
+  const st = log.find((e) => e.rule_or_precedent === 'PAT-10');
+  assert.equal(st.state, 'Left untouched');
+  assert.match(st.reason, /not counted as an issue\. The contradiction is described on decision \d+\./);
   const csv = auditCsv(log);
   assert.match(csv.split('\r\n')[0], /^id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at$/);
   assert.equal(csv.trim().split('\r\n').length, log.length + 1);
@@ -198,4 +206,74 @@ test('cards that recommend softening say the softened wording is not written yet
   assert.match(html, /\(softened wording not written yet\)/);
   assert.match(html, /only selects the recommended option on every card\. It saves nothing and changes no file/);
   assert.match(html, /no softened text is created and the line stays as it is/);
+});
+
+// ---------------------------------------------------------------- wording and layout (owner request 2026-12-04)
+
+test('each card starts with a plain label; rule codes appear only in small text', () => {
+  const { rep } = report(FINDINGS());
+  const cholesterol = rep.decisions.find((d) => d.rule_ids.includes('FDA-DIS-01'));
+  assert.equal(cholesterol.label, 'Disease claim');
+  assert.ok(rep.decisions.every((d) => d.label && !RULE_CODE.test(d.label)));
+  const html = reportHtml(rep);
+  assert.match(html, /<h3>Disease claim<\/h3>/);
+  // Strip the small code labels, attributes and the script: no rule code is left in the visible text.
+  const visible = html.replace(/<script>[\s\S]*?<\/script>/, '').replace(/<small class="codes">[^<]*<\/small>/g, '').replace(/<[^>]+>/g, ' ');
+  const quotes = [...rep.decisions.flatMap((d) => d.lines.map((l) => l.sentence)), ...rep.fixed.map((f) => f.after)].filter(Boolean);
+  let text = visible; for (const q of quotes) text = text.split(q).join(' ');
+  assert.doesNotMatch(text, RULE_CODE);
+});
+
+test('the whole sentence is shown with the phrase marked, plus the nearest heading, not "Body paragraph N"', () => {
+  const { rep } = report([finding('completely safe', 'FTC-SAFE-01', 0, { evidence_quote: 'completely safe' }), finding('Lowers your cholesterol naturally.', 'FDA-DIS-01')]);
+  const line = rep.audit_log.length && [...rep.decisions.flatMap((d) => d.lines), ...rep.fixed].find((l) => l.quote === 'completely safe');
+  assert.equal(line.sentence, 'They are completely safe for everyone.');
+  assert.equal(line.sentence.slice(...line.mark), 'completely safe');
+  assert.equal(line.heading, 'PeakFuel Omega-3');
+  assert.equal(line.where, 'Under “PeakFuel Omega-3”');
+  const html = reportHtml(rep);
+  assert.match(html, /They are <mark>completely safe<\/mark> for everyone\./);
+  assert.doesNotMatch(html, /Body paragraph/);
+  assert.ok(rep.audit_log.every((e) => !/Body paragraph/.test(e.location)));
+});
+
+test('the FDA statement is not counted; its contradiction is described on the claim card', () => {
+  const { rep } = report(FINDINGS());
+  const cholesterol = rep.decisions.find((d) => d.rule_ids.includes('FDA-DIS-01'));
+  assert.match(cholesterol.contradiction.note, /contradict/);
+  assert.ok(rep.decisions.filter((d) => d !== cholesterol).every((d) => !d.contradiction), 'only disease claims get the note');
+  assert.ok(!rep.decisions.some((d) => d.rule_ids.includes('PAT-10')));
+  assert.doesNotMatch(rep.summary_line, /1 left untouched/);
+  const html = reportHtml(rep);
+  assert.match(html, /Contradicts your FDA statement:/);
+  assert.match(html, /About your FDA statement/);
+  // With no disease claim on the page, the flag is a note only, still not counted.
+  const none = report([finding('This product is not intended to diagnose, treat, cure, or prevent any disease.', 'PAT-10')]).rep;
+  assert.equal(none.counts.left_untouched, 0);
+  assert.match(none.summary_line, /^0 issues/);
+  assert.match(none.statement_notes[0].note, /no matching claim/);
+});
+
+test('client-facing text uses plain reasons: no internal terms on the page or in the audit log reasons', () => {
+  const { rep } = report([...FINDINGS(), finding('Opening line two.', 'FTC-FDA-01'), finding('Our softgels are made with care.', 'FTC-NEG-01')]);
+  const html = reportHtml(rep).replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script>[\s\S]*?<\/script>/, '').replace(/<[^>]+>/g, ' ');
+  assert.doesNotMatch(html, INTERNAL_WORDS);
+  for (const e of rep.audit_log) { assert.doesNotMatch(e.reason, INTERNAL_WORDS, e.reason); assert.doesNotMatch(e.who_decided, INTERNAL_WORDS); }
+  for (const d of rep.decisions) for (const x of d.reasons) assert.doesNotMatch(x, RULE_CODE, x);
+  assert.ok(rep.fixed.every((f) => f.status === 'Not re-checked yet'));
+  assert.match(reportHtml(rep), /Not re-checked yet\./);
+  // Every planner reason has a plain version.
+  for (const r of ['FTC-NEG-01 is not on the auto-fix list', 'softening a claim needs the Claim Sheet (step 8); until then it is a decision', 'channel social_post: auto-fix waits for the social and ad channel work', 'the edit failed verification: number check'])
+    assert.doesNotMatch(plainReason(r), INTERNAL_WORDS, r);
+});
+
+test('tables stack as cards on narrow screens; dates are readable', () => {
+  const { rep } = report(FINDINGS());
+  const html = reportHtml(rep);
+  assert.match(html, /@media \(max-width:600px\)/);
+  assert.match(html, /<td data-label="Where">/);
+  assert.match(html, /Generated 4 December 2026, 09:15 UTC\./);
+  assert.equal(readableDate('2026-12-04'), '4 December 2026');
+  assert.equal(readableDate('2026-01-31T23:05:00Z'), '31 January 2026, 23:05 UTC');
+  assert.doesNotMatch(html, /\d{4}-\d{2}-\d{2}T/);
 });

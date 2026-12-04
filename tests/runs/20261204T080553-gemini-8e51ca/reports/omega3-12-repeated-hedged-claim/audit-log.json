@@ -7,13 +7,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 2",
+  "location": "Under “PeakFuel Omega-3”",
+  "internal_location": "Body paragraph 2",
+  "edit_type": null,
   "before": "It may support joint comfort.",
   "after": "",
   "rule_or_precedent": "PAT-04 PAT-08",
-  "reason": "PAT-04, PAT-08 are not on the auto-fix list",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

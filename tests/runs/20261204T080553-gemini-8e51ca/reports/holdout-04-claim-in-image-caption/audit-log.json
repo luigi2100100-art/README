@@ -7,14 +7,16 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "<figcaption> #1",
+  "location": "Under “PeakFuel Omega-3”",
+  "internal_location": "<figcaption> #1",
+  "edit_type": null,
   "before": "clear clogged arteries",
   "after": "",
   "rule_or_precedent": "FDA-DIS-02 PAT-04",
-  "reason": "FDA-DIS-02, PAT-04 are not on the auto-fix list",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  },
  {
   "id": "A002",
@@ -23,13 +25,15 @@
    "F003"
   ],
   "edit_id": null,
-  "location": "<p> #7",
+  "location": "Under “Plasma first, then cell membranes”",
+  "internal_location": "<p> #7",
+  "edit_type": null,
   "before": "EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
   "after": "",
   "rule_or_precedent": "PAT-03",
-  "reason": "the problem is inside a protected ingredient name (\"EPA\"); the tool does not change protected text",
+  "reason": "The problem is inside an ingredient name (“EPA”), which is never changed automatically.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D2)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

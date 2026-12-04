@@ -218,7 +218,7 @@ Start simple: tag and category filters (channel, claim type) plus keyword search
 ## 7. The report (designed for a 5-minute review)
 
 **Page 1: summary**
-- A single line: "12 issues: 7 fixed automatically, 4 need your decision, 1 left untouched."
+- A single line: "12 issues: 7 fixed automatically, 4 need your decision, 1 left untouched." (Findings on the required FDA statement are not counted.)
 - Mode banner: "Full check" or "Rules-only mode: claims not checked against your sources. Upload your research brief to add this."
 - Rulebook version and date. "This report is not legal advice."
 
@@ -229,6 +229,12 @@ Start simple: tag and category filters (channel, claim type) plus keyword search
 - A "Remember my choice" checkbox on each card, on by default, except when the choice is "Keep as is" on a high-severity finding: then it starts off (owner decision 2026-12-04). Earlier remembered keeps are not shown as cards but in a "Kept because of your earlier choice" list (same company, same wording and rule, at most 12 months old, rule not reviewed since; otherwise asked again with the reason).
 - Cards that recommend softening say that the softened wording is not written yet (until the rewrite step exists).
 - Optional free-text box: "Tell us what you prefer."
+- **Wording and layout (owner decisions 2026-12-04):**
+  - Each card starts with a plain label (for example "Disease claim"); rule codes appear only in small text.
+  - The whole sentence is shown with the flagged phrase highlighted, plus the nearest heading ("Under “Benefits”"), never an internal location such as "Body paragraph N".
+  - The required FDA statement is never counted as an issue. When a finding says it contradicts a claim, the contradiction is described on that claim's card; the statement itself is listed under "About your FDA statement".
+  - Client-facing text uses plain reasons, never internal terms (edit types, build steps, "closed list", "model calls"). Automatic fixes are marked "Not re-checked yet" until the re-check exists. Internal codes stay in the JSON.
+  - Tables stack as cards on narrow screens. Dates read as "4 December 2026, 09:15 UTC" (the audit log keeps the machine timestamp).
 
 **Page 3: what was fixed** (collapsed)
 - Before/after for each auto-fix with the reason and the rule.

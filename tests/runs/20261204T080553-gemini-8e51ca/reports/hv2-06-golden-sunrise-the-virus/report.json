@@ -3,6 +3,7 @@
   "document": "hv2-06-golden-sunrise-the-virus (document.html)",
   "format": "html",
   "channel": "landing_page",
+  "channel_name": "landing page",
   "product": "PeakFuel Omega-3",
   "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
   "rulebook_version": "2026.12.03-b72f4168",
@@ -13,7 +14,9 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261203T140224-gemini-b8c874",
-  "generated_at": "2026-12-04T10:46:47Z",
+  "generated_at": "2026-12-04T12:17:17Z",
+  "generated_readable": "4 December 2026, 12:17 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +25,7 @@
   "fixed": 0,
   "decisions": 1,
   "left_untouched": 0,
+  "statement_findings": 0,
   "kept_earlier": 0,
   "decision_issues": 1,
   "worth_a_look": 0,
@@ -33,6 +37,9 @@
  "decisions": [
   {
    "id": "D1",
+   "number": 1,
+   "label": "Disease claim",
+   "category": "disease_claim",
    "grouped": false,
    "group_reason": null,
    "severity": "high",
@@ -47,18 +54,26 @@
     {
      "issue_id": "I001",
      "quote": "reduction in symptoms",
-     "location": "<p> #10"
+     "sentence": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.",
+     "mark": [
+      94,
+      115
+     ],
+     "heading": "Plasma first, then cell membranes",
+     "where": "Under “Plasma first, then cell membranes”",
+     "internal_location": "<p> #10"
     }
    ],
-   "why": "A claim is a disease claim if it describes an effect on the characteristic signs or symptoms of a disease, in medical or everyday words, even without naming the disease. (FDA-DIS-02)",
+   "why": "A claim is a disease claim if it describes an effect on the characteristic signs or symptoms of a disease, in medical or everyday words, even without naming the disease.",
    "precedent": {
     "id": "P-001",
-    "sentence": "Similar language was cited in an FDA warning letter (Hydroxie, LLC, 2025-06-25).",
+    "sentence": "Similar language was cited in an FDA warning letter (Hydroxie, LLC, 25 June 2025).",
     "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hydroxie-llc-709661-06252025"
    },
    "reasons": [
-    "FDA-DIS-02, FDA-DIS-04 are not on the auto-fix list"
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
    ],
+   "contradiction": null,
    "options": [
     {
      "label": "Remove the symptom language or reword to a normal-function benefit the company can substantiate",
@@ -75,7 +90,7 @@
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FDA-DIS-02 / FDA-DIS-04 issue stays on the page (high severity).",
+     "risk": "The problem stays on the page (high severity).",
      "remember_default": false
     }
    ],
@@ -86,12 +101,13 @@
  ],
  "fixed": [],
  "left_untouched": [],
+ "statement_notes": [],
  "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
-  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
-  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.",
   "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
@@ -109,14 +125,16 @@
     "F002"
    ],
    "edit_id": null,
-   "location": "<p> #10",
+   "location": "Under “Plasma first, then cell membranes”",
+   "internal_location": "<p> #10",
+   "edit_type": null,
    "before": "reduction in symptoms",
    "after": "",
    "rule_or_precedent": "FDA-DIS-02 FDA-DIS-04",
-   "reason": "FDA-DIS-02, FDA-DIS-04 are not on the auto-fix list",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
-   "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:46:47Z"
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-04T12:17:17Z"
   }
  ]
 }

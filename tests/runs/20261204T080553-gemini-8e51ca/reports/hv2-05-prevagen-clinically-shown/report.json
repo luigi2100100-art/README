@@ -3,6 +3,7 @@
   "document": "hv2-05-prevagen-clinically-shown (document.docx)",
   "format": "docx",
   "channel": "landing_page",
+  "channel_name": "landing page",
   "product": "PeakFuel Omega-3",
   "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
   "rulebook_version": "2026.12.03-b72f4168",
@@ -13,7 +14,9 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261203T140224-gemini-b8c874",
-  "generated_at": "2026-12-04T10:46:47Z",
+  "generated_at": "2026-12-04T12:17:17Z",
+  "generated_readable": "4 December 2026, 12:17 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +25,7 @@
   "fixed": 0,
   "decisions": 1,
   "left_untouched": 0,
+  "statement_findings": 0,
   "kept_earlier": 0,
   "decision_issues": 1,
   "worth_a_look": 0,
@@ -33,6 +37,9 @@
  "decisions": [
   {
    "id": "D1",
+   "number": 1,
+   "label": "Claim stronger than the evidence",
+   "category": "substantiation_level",
    "grouped": false,
    "group_reason": null,
    "severity": "high",
@@ -48,18 +55,26 @@
     {
      "issue_id": "I001",
      "quote": "clinically shown",
-     "location": "Body paragraph 39"
+     "sentence": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+     "mark": [
+      20,
+      36
+     ],
+     "heading": "What PeakFuel says about EPA and DHA, in full",
+     "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+     "internal_location": "Body paragraph 39"
     }
    ],
-   "why": "Phrases like 'clinically proven', 'studies show', 'scientists agree', 'doctor recommended' or 'clinically tested ingredient' promise a specific level of proof. (FTC-SUB-02)",
+   "why": "Phrases like 'clinically proven', 'studies show', 'scientists agree', 'doctor recommended' or 'clinically tested ingredient' promise a specific level of proof.",
    "precedent": {
     "id": "P-023",
-    "sentence": "Similar language was cited in an FDA warning letter (VarunKart Group LLC dba Organic Wellnesses, 2025-11-17).",
+    "sentence": "Similar language was cited in an FDA warning letter (VarunKart Group LLC dba Organic Wellnesses, 17 November 2025).",
     "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/varunkart-group-llc-dba-organic-wellnesses-716154-11172025"
    },
    "reasons": [
-    "FTC-SUB-02, PAT-04, PAT-10 are not on the auto-fix list"
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
    ],
+   "contradiction": null,
    "options": [
     {
      "label": "Name the actual source and what it found",
@@ -76,7 +91,7 @@
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FTC-SUB-02 / PAT-04 / PAT-10 issue stays on the page (high severity).",
+     "risk": "The problem stays on the page (high severity).",
      "remember_default": false
     }
    ],
@@ -87,12 +102,13 @@
  ],
  "fixed": [],
  "left_untouched": [],
+ "statement_notes": [],
  "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
-  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
-  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.",
   "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
@@ -111,14 +127,16 @@
     "F003"
    ],
    "edit_id": null,
-   "location": "Body paragraph 39",
+   "location": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "internal_location": "Body paragraph 39",
+   "edit_type": null,
    "before": "clinically shown",
    "after": "",
    "rule_or_precedent": "FTC-SUB-02 PAT-04 PAT-10",
-   "reason": "FTC-SUB-02, PAT-04, PAT-10 are not on the auto-fix list",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
-   "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:46:47Z"
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-04T12:17:17Z"
   }
  ]
 }

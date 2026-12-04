@@ -3,6 +3,7 @@
 import { citationExists, precedentsFor, staleScopes } from '../rulebook.js';
 import { QUALIFIER, norm } from '../detect/detect.js';
 import { clean, SOFTEN } from '../fix/plan.js';
+import { plainLabel, plainReason, plainFix, readableDate, contextOf, categoryOf, channelName, DISEASE_CATEGORIES, NOT_RECHECKED } from './plain.js';
 
 export const NOT_LEGAL_ADVICE = 'This report is an automated risk screen. It is not legal advice.';
 export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against your sources. Upload your research brief to add this.';
@@ -11,11 +12,11 @@ const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
 /** What this run did not check (shown on every report). */
 export function notChecked({ fixedCount = 0 } = {}) {
   return [
-    'Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.',
-    'Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).',
+    'Claims were not checked against your sources (Rules-only mode).',
+    'Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.',
     'Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.',
     'Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.',
-    ...(fixedCount ? ['Automatic fixes were not re-checked by the detection passes (re-audit needs model calls), and no new-claim or meaning check was run on them.'] : []),
+    ...(fixedCount ? ['Automatic fixes are not re-checked yet: the edited text was not read again for new problems, and no check was run that the meaning stayed the same.'] : []),
     'Softened wording for "soften" options is not written yet; the card shows the rule\'s examples instead.',
   ];
 }
@@ -35,7 +36,7 @@ export function choicesOf(pattern) {
 }
 
 function riskOf(label, issue) {
-  if (/^Keep as is$/.test(label)) return `The ${issue.citation_ids.join(' / ')} issue stays on the page (${issue.severity} severity).`;
+  if (/^Keep as is$/.test(label)) return `The problem stays on the page (${issue.severity} severity).`;
   if (/^(Delete|Remove|Drop)/i.test(label)) return 'Removes the claim from the page; check that the section still reads well.';
   if (/structure\/function|^Replace|soften/i.test(label)) return 'Keeps the point in milder wording; the new wording must match your evidence.';
   if (/rename|slug|hashtag/i.test(label)) return 'Reaches beyond this page (packaging, links, social handles).';
@@ -60,7 +61,7 @@ export function cardOptions(issue, rb) {
     if (del && /^(Delete|Remove)/i.test(o.label)) o.preview = del.preview;
     if (/structure\/function|^Replace/i.test(o.label)) {
       const examples = soft?.examples || ruleIds.flatMap((id) => (rb.ruleById[id].compliant_examples || []).slice(0, 2)).map(clean);
-      Object.assign(o, { examples, rewrite: null, rewrite_status: 'the softened wording is written in the model part of step 6 (not built yet)' });
+      Object.assign(o, { examples, rewrite: null, rewrite_status: 'not written yet' });
     }
   }
   // One recommended option, chosen by code.
@@ -78,12 +79,12 @@ function whyOf(issue, rb) {
   const rules = issue.citation_ids.map((id) => rb.ruleById[id]).filter(Boolean);
   const pats = issue.citation_ids.map((id) => rb.patterns.find((p) => p.id === id)).filter(Boolean);
   const main = rules[0];
-  const why = main ? `${firstSentence(main.rule_summary)} (${main.id})` : pats[0] ? `${firstSentence(pats[0].description)} (${pats[0].id})` : issue.citation_ids.join(', ');
+  const why = main ? firstSentence(main.rule_summary) : pats[0] ? firstSentence(pats[0].description) : 'This wording matches a known problem pattern.';
   const pre = precedentsFor(rb, { ruleIds: issue.citation_ids, category: issue.category })[0] || null;
   const kind = pre?.agency === 'FTC' ? 'FTC case' : `${pre?.agency || ''} warning letter`;
   return {
     why: clean(why),
-    precedent: pre ? { id: pre.id, sentence: `Similar language was cited in an ${kind} (${pre.company}, ${pre.case_date}).`, url: pre.source_url } : null,
+    precedent: pre ? { id: pre.id, sentence: `Similar language was cited in an ${kind} (${pre.company}, ${readableDate(pre.case_date)}).`, url: pre.source_url } : null,
   };
 }
 
@@ -112,6 +113,11 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   const issues = fix.issues.filter(passes).map((i) => ({ ...i }));
   const unitOf = (i) => doc.units.find((u) => detection.findings.some((f) => i.finding_ids.includes(f.id) && (f.unit_ids || [])[0] === u.id));
   const blockOf = (i) => { const u = unitOf(i); return u ? doc.blockById[u.blockId] : null; };
+  // The whole sentence with the phrase marked, and the nearest heading (owner request 2026-12-04).
+  const lineOf = (i) => {
+    const f = detection.findings.find((x) => i.finding_ids.includes(x.id) && x.evidence_quote === i.quote) || detection.findings.find((x) => i.finding_ids.includes(x.id));
+    return { issue_id: i.id, quote: i.quote, ...contextOf(doc, unitOf(i), i.quote || '', f?.offset ?? null), internal_location: i.location };
+  };
 
   // Decision cards: one per claim (same rules + same wording = one card with all its locations),
   // and one grouped card for several decisions on the same footer line.
@@ -124,11 +130,11 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     if (!match) continue;
     const ageDays = (new Date(at) - new Date(match.date)) / 86400000;
     const reviewedSince = (match.rule_ids || []).map((id) => rb.ruleById[id]?.last_reviewed).filter(Boolean).find((d) => d > match.date.slice(0, 10));
-    if (ageDays > 365) { askAgain.set(i.id, `Your earlier choice to keep this line (${match.date.slice(0, 10)}) is more than 12 months old, so we ask again.`); continue; }
-    if (reviewedSince) { askAgain.set(i.id, `The rule was reviewed on ${reviewedSince}, after your earlier choice to keep this line (${match.date.slice(0, 10)}), so we ask again.`); continue; }
+    if (ageDays > 365) { askAgain.set(i.id, `Your earlier choice to keep this line (${readableDate(match.date.slice(0, 10))}) is more than 12 months old, so we ask again.`); continue; }
+    if (reviewedSince) { askAgain.set(i.id, `The rule was reviewed on ${readableDate(reviewedSince)}, after your earlier choice to keep this line (${readableDate(match.date.slice(0, 10))}), so we ask again.`); continue; }
     i.state = 'kept_earlier';
-    keptEarlier.push({ issue_id: i.id, rule_ids: i.citation_ids, severity: i.severity, location: i.location, quote: i.quote, decided_on: match.date, who: match.who || 'client',
-      note: `Kept because of your earlier choice on ${match.date.slice(0, 10)}. You can undo it (in the web app, step 11).` });
+    keptEarlier.push({ issue_id: i.id, label: plainLabel(i, rb), rule_ids: i.citation_ids, severity: i.severity, ...lineOf(i), decided_on: match.date, who: match.who || 'client',
+      note: `Kept because of your earlier choice on ${readableDate(match.date.slice(0, 10))}.` });
   }
   const decisions = issues.filter((i) => i.state === 'needs_decision');
   const groups = new Map();
@@ -146,12 +152,13 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     const { why, precedent } = whyOf(lead, rb);
     const options = cardOptions({ ...lead, severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity }, rb);
     return {
-      id: `D${++n}`, grouped: footer, group_reason: footer ? `${members.length} findings point to the same footer line; one decision covers them all.` : null,
+      id: `D${++n}`, number: n, label: footer ? 'Several problems on one footer line' : plainLabel(lead, rb), category: categoryOf(lead, rb), grouped: footer, group_reason: footer ? `${members.length} findings point to the same footer line; one decision covers them all.` : null,
       severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity,
       issue_ids: members.map((m) => m.id), rule_ids: [...new Set(members.flatMap((m) => m.citation_ids))],
-      lines: members.map((m) => ({ issue_id: m.id, quote: m.quote, location: m.location })),
+      lines: members.map(lineOf),
       why, precedent,
-      reasons: [...new Set([...members.map((m) => askAgain.get(m.id)).filter(Boolean), ...members.flatMap((m) => m.reasons)])].map((x) => cap(clean(x))),
+      reasons: [...new Set([...members.map((m) => askAgain.get(m.id)).filter(Boolean), ...members.flatMap((m) => m.reasons).map(plainReason)])].map((x) => cap(clean(x))),
+      contradiction: null,
       options, remember_choice: options.find((o) => o.recommended).remember_default,
       softening_pending: options.some((o) => o.recommended && o.rewrite === null),
       confidence: Math.max(...members.map((m) => m.confidence || 0)),
@@ -161,26 +168,48 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   const fixed = issues.filter((i) => i.state === 'fixed').map((i) => {
     const e = fix.edits.find((x) => x.issue_id === i.id);
     const { why } = whyOf(i, rb);
-    return { issue_id: i.id, edit_id: e?.id, edit_type: i.edit_type, rule_ids: i.citation_ids, location: i.location, quote: i.quote, before: i.edit_type === 'I1' ? '' : e?.before, after: e?.after ?? '', why, reaudit: i.reaudit };
+    return { issue_id: i.id, edit_id: e?.id, edit_type: i.edit_type, label: plainLabel(i, rb), rule_ids: i.citation_ids, ...lineOf(i), where: i.edit_type === 'I1' ? 'End of the document' : lineOf(i).where,
+      before: i.edit_type === 'I1' ? '' : e?.before, after: e?.after ?? '', what: plainFix(i.edit_type), why, status: NOT_RECHECKED, reaudit: i.reaudit };
   });
-  const untouched = issues.filter((i) => i.state === 'left_untouched').map((i) => ({ issue_id: i.id, rule_ids: i.citation_ids, location: i.location, quote: i.quote, reason: cap(clean(i.reasons[0] || '')) }));
-  const worthALook = detection.findings.filter((f) => f.state !== 'shown').map((f) => ({ finding_id: f.id, rule_id: f.citation_id, location: f.location, quote: f.evidence_quote, confidence: f.confidence }));
+  // The required FDA statement is not an issue (owner request 2026-12-04). A finding on it is never counted;
+  // when it says the statement contradicts a claim, the contradiction is described on that claim's card.
+  const onStatement = issues.filter((i) => i.on_required_statement);
+  const statementNotes = [];
+  for (const i of onStatement) {
+    const contradicts = categoryOf(i, rb) === 'disclaimer_no_cure';
+    const targets = contradicts ? cards.filter((c) => DISEASE_CATEGORIES.has(c.category) || c.rule_ids.some((id) => SOFTEN.has(id))) : [];
+    for (const c of targets) {
+      c.contradiction = {
+        statement: i.quote, issue_id: i.id,
+        note: `Your FDA statement says the product is not intended to diagnose, treat, cure, or prevent any disease, but this line claims it does. The two contradict each other. Changing this line removes the contradiction; the statement itself stays as it is.`,
+      };
+    }
+    statementNotes.push({ issue_id: i.id, rule_ids: i.citation_ids, quote: i.quote, ...lineOf(i), cards: targets.map((c) => c.id),
+      note: targets.length ? `This flag is about the claims on decision${targets.length > 1 ? 's' : ''} ${targets.map((c) => c.number).join(', ')}; the contradiction is described there.`
+        : contradicts ? 'A check found that your FDA statement may contradict a claim on the page, but no matching claim was found. The statement stays as it is.'
+          : 'Your required FDA statement is never changed and is not counted as an issue.' });
+  }
+  const untouched = issues.filter((i) => i.state === 'left_untouched' && !i.on_required_statement).map((i) => ({ issue_id: i.id, label: plainLabel(i, rb), rule_ids: i.citation_ids, ...lineOf(i), reason: cap(clean(plainReason(i.reasons[0] || ''))) }));
+  const worthALook = detection.findings.filter((f) => f.state !== 'shown').map((f) => {
+    const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
+    return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, confidence: f.confidence };
+  });
   const docWords = doc.blocks.reduce((s, b) => s + words(b.text), 0);
   const counts = { fixed: fixed.length, decisions: cards.length, left_untouched: untouched.length };
   const issueCount = fixed.length + decisions.length + untouched.length + keptEarlier.length;
   return {
     meta: {
-      document: documentName, format: doc.format, channel, product: product?.product_name || null,
+      document: documentName, format: doc.format, channel, channel_name: channelName(channel), product: product?.product_name || null,
       mode: RULES_ONLY_BANNER, rulebook_version: rb.version, rulebook_reviewed: rb.manifest?.last_reviewed || null,
-      provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at,
+      provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at, generated_readable: readableDate(at), rulebook_reviewed_readable: readableDate(rb.manifest?.last_reviewed),
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
     },
     summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
-    counts: { ...counts, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
-    decisions: cards, fixed, left_untouched: untouched, kept_earlier: keptEarlier, context_mismatches: [], worth_a_look: worthALook,
+    counts: { ...counts, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
+    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: [], worth_a_look: worthALook,
     not_checked: notChecked({ fixedCount: fixed.length }),
     files: fix.out ? ['edited document (tracked changes in Word)', 'audit log (JSON and CSV)', 'report (web page)'] : ['audit log (JSON and CSV)', 'report (web page)'],
-    audit_log: auditLog({ issues, fix, cards, at, keptEarlier }),
+    audit_log: auditLog({ issues, fix, cards, at, keptEarlier, where: (i) => (i.state === 'fixed' && i.edit_type === 'I1' ? 'End of the document' : lineOf(i).where) }),
   };
 }
 
@@ -188,21 +217,22 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
  * The audit log (SPEC section 7, files 2): one entry per issue, append-only.
  * Fields: id, location, before, after, rule or precedent, reason, state, who decided, at.
  */
-export function auditLog({ issues, fix, cards, at, keptEarlier = [] }) {
+export function auditLog({ issues, fix, cards, at, keptEarlier = [], where = (i) => i.location }) {
   const out = [];
   let n = 0;
   for (const i of issues) {
     const e = fix.edits.find((x) => x.issue_id === i.id);
-    const card = cards.find((c) => c.issue_ids.includes(i.id));
+    const card = cards.find((c) => c.issue_ids.includes(i.id) || c.contradiction?.issue_id === i.id);
     out.push({
       id: `A${String(++n).padStart(3, '0')}`, issue_id: i.id, finding_ids: i.finding_ids, edit_id: e?.id || null,
-      location: i.location, before: e ? e.before : i.quote, after: e ? e.after : '',
+      location: where(i), internal_location: i.location, edit_type: i.edit_type || null, before: e ? e.before : i.quote, after: e ? e.after : '',
       rule_or_precedent: i.citation_ids.join(' '),
-      reason: clean(i.state === 'fixed' ? `auto-fix ${i.edit_type} on the closed list` : i.state === 'kept_earlier' ? 'kept because of the client\'s earlier choice' : i.reasons[0] || ''),
+      reason: clean(i.state === 'fixed' ? `${plainFix(i.edit_type)} ${NOT_RECHECKED}.` : i.state === 'kept_earlier' ? 'Kept because of your earlier choice.'
+        : i.on_required_statement && card ? `${plainReason(i.reasons[0])} The contradiction is described on decision ${card.number}.` : plainReason(i.reasons[0] || '')),
       state: { fixed: 'Fixed', needs_decision: 'Needs decision', left_untouched: 'Left untouched', kept_earlier: 'Kept (earlier choice)' }[i.state],
-      who_decided: i.state === 'fixed' ? `tool (auto-fix ${i.edit_type})` : i.state === 'left_untouched' ? 'tool (left untouched)'
+      who_decided: i.state === 'fixed' ? 'tool (automatic fix)' : i.state === 'left_untouched' ? 'tool (left untouched)'
         : i.state === 'kept_earlier' ? (() => { const k = keptEarlier.find((x) => x.issue_id === i.id); return `${k.who} (earlier choice, ${k.decided_on.slice(0, 10)})`; })()
-        : `awaiting client decision${card ? ` (card ${card.id})` : ''}`,
+        : `awaiting your decision${card ? ` (decision ${card.number})` : ''}`,
       at,
     });
   }

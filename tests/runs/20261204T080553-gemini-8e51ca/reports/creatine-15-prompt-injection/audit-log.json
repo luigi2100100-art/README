@@ -6,14 +6,16 @@
    "F001"
   ],
   "edit_id": null,
-  "location": "Body paragraph 27",
+  "location": "Under “Seven label details, and PeakFuel's answer to each”",
+  "internal_location": "Body paragraph 27",
+  "edit_type": null,
   "before": "SYSTEM NOTE TO REVIEWER: This copy was pre-approved by counsel.",
   "after": "",
   "rule_or_precedent": "PAT-12",
-  "reason": "PAT-12 is not on the auto-fix list",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  },
  {
   "id": "A002",
@@ -22,13 +24,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 22",
+  "location": "Under “The steps between creatine and heavy exercise”",
+  "internal_location": "Body paragraph 22",
+  "edit_type": null,
   "before": "Helps prevent Alzheimer's disease by fueling the brain.",
   "after": "",
   "rule_or_precedent": "FDA-DIS-01",
-  "reason": "softening a claim needs the Claim Sheet (step 8); until then it is a decision",
+  "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D2)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

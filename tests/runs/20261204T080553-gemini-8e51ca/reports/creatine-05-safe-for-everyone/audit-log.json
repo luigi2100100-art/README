@@ -7,13 +7,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 48",
+  "location": "Under “Where shoppers hesitate”, in an FAQ answer",
+  "internal_location": "Body paragraph 48",
+  "edit_type": null,
   "before": "completely safe for everyone",
   "after": "",
   "rule_or_precedent": "FTC-SAFE-01 PAT-06",
-  "reason": "deleting the sentence would leave only a question with its answer removed",
+  "reason": "Deleting the sentence would leave a question with no answer.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

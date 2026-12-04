@@ -1,2 +1,2 @@
 id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
-A001,I001,E1,whole document,,"These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",FDA-DISC-01,auto-fix I1 on the closed list,Fixed,tool (auto-fix I1),2026-12-04T10:46:47Z
+A001,I001,E1,End of the document,,"These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",FDA-DISC-01,"Added the required FDA statement, word for word, as the last paragraph. Not re-checked yet.",Fixed,tool (automatic fix),2026-12-04T12:17:17Z

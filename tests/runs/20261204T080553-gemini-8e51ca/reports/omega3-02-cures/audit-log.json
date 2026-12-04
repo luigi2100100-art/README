@@ -7,14 +7,16 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 46",
+  "location": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+  "internal_location": "Body paragraph 46",
+  "edit_type": null,
   "before": "cures dry eye",
   "after": "",
   "rule_or_precedent": "FDA-DIS-06 PAT-01",
-  "reason": "PAT-01 is not on the auto-fix list",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  },
  {
   "id": "A002",
@@ -23,13 +25,15 @@
    "F003"
   ],
   "edit_id": null,
-  "location": "Body paragraph 64",
+  "location": "Under “Label warnings and the FDA statement”",
+  "internal_location": "Body paragraph 64",
+  "edit_type": null,
   "before": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
   "after": "",
   "rule_or_precedent": "PAT-10",
-  "reason": "this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue",
+  "reason": "This is your required FDA statement. It is never changed and is not counted as an issue. The contradiction is described on decision 1.",
   "state": "Left untouched",
   "who_decided": "tool (left untouched)",
-  "at": "2026-12-04T10:46:47Z"
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

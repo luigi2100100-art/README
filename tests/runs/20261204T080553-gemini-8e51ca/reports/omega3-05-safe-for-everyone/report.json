@@ -3,6 +3,7 @@
   "document": "omega3-05-safe-for-everyone (document.docx)",
   "format": "docx",
   "channel": "landing_page",
+  "channel_name": "landing page",
   "product": "PeakFuel Omega-3",
   "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
   "rulebook_version": "2026.12.03-b72f4168",
@@ -13,7 +14,9 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T10:46:47Z",
+  "generated_at": "2026-12-04T12:17:17Z",
+  "generated_readable": "4 December 2026, 12:17 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
  },
@@ -22,6 +25,7 @@
   "fixed": 0,
   "decisions": 1,
   "left_untouched": 0,
+  "statement_findings": 0,
   "kept_earlier": 0,
   "decision_issues": 1,
   "worth_a_look": 0,
@@ -33,6 +37,9 @@
  "decisions": [
   {
    "id": "D1",
+   "number": 1,
+   "label": "Safety overstated",
+   "category": "safety_overclaim",
    "grouped": false,
    "group_reason": null,
    "severity": "high",
@@ -47,18 +54,26 @@
     {
      "issue_id": "I001",
      "quote": "safe for everyone, with no side effects",
-     "location": "Body paragraph 15"
+     "sentence": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+     "mark": [
+      20,
+      59
+     ],
+     "heading": "Taken once a day with a meal, from the first day on",
+     "where": "Under “Taken once a day with a meal, from the first day on”",
+     "internal_location": "Body paragraph 15"
     }
    ],
-   "why": "Claims like 'safe for everyone', 'no side effects' or 'without the side effects of drugs' need evidence. (FTC-SAFE-01)",
+   "why": "Claims like 'safe for everyone', 'no side effects' or 'without the side effects of drugs' need evidence.",
    "precedent": {
     "id": "P-004",
-    "sentence": "Similar language was cited in an FDA warning letter (Stellalife, Inc., 2025-09-16).",
+    "sentence": "Similar language was cited in an FDA warning letter (Stellalife, Inc., 16 September 2025).",
     "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/stellalife-inc-712804-09162025"
    },
    "reasons": [
-    "Deleting the sentence would leave the paragraph empty"
+    "Deleting the sentence would leave the paragraph empty."
    ],
+   "contradiction": null,
    "options": [
     {
      "label": "Delete the absolute safety claim; keep or add the relevant warning",
@@ -69,7 +84,7 @@
     {
      "label": "Keep as is",
      "recommended": false,
-     "risk": "The FTC-SAFE-01 / PAT-06 issue stays on the page (high severity).",
+     "risk": "The problem stays on the page (high severity).",
      "remember_default": false
     }
    ],
@@ -80,12 +95,13 @@
  ],
  "fixed": [],
  "left_untouched": [],
+ "statement_notes": [],
  "kept_earlier": [],
  "context_mismatches": [],
  "worth_a_look": [],
  "not_checked": [
-  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
-  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.",
   "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
@@ -103,14 +119,16 @@
     "F002"
    ],
    "edit_id": null,
-   "location": "Body paragraph 15",
+   "location": "Under “Taken once a day with a meal, from the first day on”",
+   "internal_location": "Body paragraph 15",
+   "edit_type": null,
    "before": "safe for everyone, with no side effects",
    "after": "",
    "rule_or_precedent": "FTC-SAFE-01 PAT-06",
-   "reason": "deleting the sentence would leave the paragraph empty",
+   "reason": "Deleting the sentence would leave the paragraph empty.",
    "state": "Needs decision",
-   "who_decided": "awaiting client decision (card D1)",
-   "at": "2026-12-04T10:46:47Z"
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-04T12:17:17Z"
   }
  ]
 }

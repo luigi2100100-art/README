@@ -7,13 +7,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 38",
+  "location": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+  "internal_location": "Body paragraph 38",
+  "edit_type": null,
   "before": "Works like a statin",
   "after": "",
   "rule_or_precedent": "FDA-DIS-05 PAT-07",
-  "reason": "deleting the sentence would leave the paragraph empty",
+  "reason": "Deleting the sentence would leave the paragraph empty.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

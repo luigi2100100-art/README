@@ -1,2 +1,2 @@
 id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
-A001,I001,,Body paragraph 45,I added 40 lbs to my squat in four weeks.,,FTC-TEST-01 PAT-02,"FTC-TEST-01, PAT-02 are not on the auto-fix list",Needs decision,awaiting client decision (card D1),2026-12-04T10:46:47Z
+A001,I001,,"Under “Seven label details, and PeakFuel's answer to each”",I added 40 lbs to my squat in four weeks.,,FTC-TEST-01 PAT-02,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 1),2026-12-04T12:17:17Z

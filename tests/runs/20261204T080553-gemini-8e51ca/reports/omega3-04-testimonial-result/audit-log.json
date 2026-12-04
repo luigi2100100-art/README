@@ -7,13 +7,15 @@
    "F002"
   ],
   "edit_id": null,
-  "location": "Body paragraph 48",
+  "location": "Under “What people ask about fish oil before a first order”",
+  "internal_location": "Body paragraph 48",
+  "edit_type": null,
   "before": "Two weeks on PeakFuel and my brain fog was gone.",
   "after": "",
   "rule_or_precedent": "FTC-TEST-01 PAT-02",
-  "reason": "the problem is inside a protected brand name (\"PeakFuel\"); the tool does not change protected text",
+  "reason": "The problem is inside your brand name (“PeakFuel”), which is never changed automatically.",
   "state": "Needs decision",
-  "who_decided": "awaiting client decision (card D1)",
-  "at": "2026-12-04T10:46:47Z"
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-04T12:17:17Z"
  }
 ]

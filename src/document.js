@@ -103,11 +103,34 @@ export function checkGate(doc, decodeKind, { serializeUnchanged } = {}) {
   return { ok: problems.length === 0, problems };
 }
 
+/** A new-paragraph edit (I1): { id, kind: 'new_paragraph', afterBlockId, before: '', after: text }. */
+export const isInsert = (e) => e.kind === 'new_paragraph';
+export const textEditsOf = (edits) => edits.filter((e) => !isInsert(e));
+export const insertsOf = (edits) => edits.filter(isInsert);
+
+function validateInsert(doc, e) {
+  const b = doc.blockById[e.afterBlockId];
+  if (!b) throw new EditRefused(e.id, `unknown block ${e.afterBlockId}`);
+  if (b.rawEnd === undefined) throw new EditRefused(e.id, 'a paragraph cannot be added after that block');
+  if (e.before !== '') throw new EditRefused(e.id, 'a new paragraph has no "before" text');
+  if (typeof e.after !== 'string' || !e.after.trim()) throw new EditRefused(e.id, 'a new paragraph needs text');
+  if (/[\r\n]/.test(e.after)) throw new EditRefused(e.id, 'line breaks in a new paragraph are not supported');
+}
+
 /** Validate edits against the parsed document. Throws EditRefused. */
 export function validateEdits(doc, edits) {
   const seen = new Set();
   const byBlock = {};
-  for (const e of edits) {
+  const after = new Set();
+  for (const e of insertsOf(edits)) {
+    if (!e.id) throw new EditRefused('?', 'every edit needs an id');
+    if (seen.has(e.id)) throw new EditRefused(e.id, 'duplicate edit id');
+    seen.add(e.id);
+    validateInsert(doc, e);
+    if (after.has(e.afterBlockId)) throw new EditRefused(e.id, 'only one new paragraph per position');
+    after.add(e.afterBlockId);
+  }
+  for (const e of textEditsOf(edits)) {
     if (!e.id) throw new EditRefused('?', 'every edit needs an id');
     if (seen.has(e.id)) throw new EditRefused(e.id, 'duplicate edit id');
     seen.add(e.id);
@@ -140,7 +163,7 @@ export function validateEdits(doc, edits) {
  */
 export function singlePieceChanges(doc, edits, encode) {
   const changes = [];
-  for (const e of edits) {
+  for (const e of textEditsOf(edits)) {
     const b = doc.blockById[e.blockId];
     const host = b.pieces.find((p) => p.editable && p.map && p.start <= e.start && e.end <= p.end &&
       // a pure insertion at a boundary belongs to a piece that is editable
@@ -177,7 +200,7 @@ export function applyRawChanges(parts, changes) {
 export function intendedTexts(doc, edits) {
   const res = Object.fromEntries(doc.blocks.map((b) => [b.id, b.text]));
   const byBlock = {};
-  for (const e of edits) (byBlock[e.blockId] ||= []).push(e);
+  for (const e of textEditsOf(edits)) (byBlock[e.blockId] ||= []).push(e);
   for (const [id, list] of Object.entries(byBlock)) {
     list.sort((a, b) => b.start - a.start);
     let t = res[id];
@@ -185,4 +208,20 @@ export function intendedTexts(doc, edits) {
     res[id] = t;
   }
   return res;
+}
+
+/** The intended text of every block in order, new paragraphs included. */
+export function intendedBlockList(doc, edits) {
+  const t = intendedTexts(doc, edits);
+  const ins = insertsOf(edits);
+  return doc.blocks.flatMap((b) => [t[b.id], ...ins.filter((e) => e.afterBlockId === b.id).map((e) => e.after)]);
+}
+
+/** Index of each original block in the edited document (new paragraphs shift later blocks). */
+export function editedIndexOf(doc, edits) {
+  const ins = insertsOf(edits);
+  const m = new Map();
+  let shift = 0;
+  doc.blocks.forEach((b, i) => { m.set(b.id, i + shift); shift += ins.filter((e) => e.afterBlockId === b.id).length; });
+  return m;
 }

@@ -3,7 +3,7 @@
 // Tags and other attributes are never edited.
 import { parse } from 'parse5';
 import { alignValue, decodeWithMap } from '../align.js';
-import { finalize, validateEdits, applyRawChanges, singlePieceChanges } from '../document.js';
+import { finalize, validateEdits, applyRawChanges, singlePieceChanges, insertsOf } from '../document.js';
 
 const BLOCK = new Set(('address article aside blockquote body button caption dd details dialog div dl dt fieldset figcaption figure footer ' +
   'form h1 h2 h3 h4 h5 h6 header hgroup hr html legend li main nav ol optgroup option p pre section select summary table tbody td ' +
@@ -51,7 +51,9 @@ export function parseHtml(input) {
   const newBlock = (el, kind) => {
     const tag = el.tagName;
     counters[tag] = (counters[tag] || 0) + 1;
-    return { part, kind, tag, location: `<${tag}> #${counters[tag]}`, text: '', pieces: [], section };
+    const b = { part, kind, tag, location: `<${tag}> #${counters[tag]}`, text: '', pieces: [], section };
+    if (tag === 'p' && el.sourceCodeLocation?.endTag) b.rawEnd = el.sourceCodeLocation.endTag.endOffset; // a new paragraph (I1) may follow
+    return b;
   };
   const flush = (b) => {
     if (!b || !b.pieces.length) return;
@@ -152,6 +154,10 @@ function encodeHtml(text, piece) {
 export function writeHtml(doc, edits) {
   validateEdits(doc, edits);
   const rawChanges = singlePieceChanges(doc, edits, encodeHtml).map((c) => ({ ...c, editIds: [c.editId] }));
+  for (const e of insertsOf(edits)) {
+    const b = doc.blockById[e.afterBlockId];
+    rawChanges.push({ part: b.part, start: b.rawEnd, end: b.rawEnd, text: `\n<p>${encodeHtml(e.after, { kind: 'text' })}</p>`, editId: e.id, editIds: [e.id] });
+  }
   const parts = applyRawChanges(doc.parts, rawChanges);
   return { text: parts.html, bytes: new TextEncoder().encode(parts.html), rawChanges, parts };
 }

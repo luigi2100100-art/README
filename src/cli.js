@@ -18,6 +18,19 @@ if (cmd === 'reachability') {
   console.log(`Wrote rulebook/REACHABILITY.md. Unreachable: ${bad.join(', ') || 'none'}.`);
   process.exit(bad.length ? 1 : 0);
 }
+if (cmd === 'fix') {
+  // node src/cli.js fix <run folder> [<run folder> ...]   fix planning + verification on saved detection output; no model calls
+  const { fixRuns, fixReport } = await import('./fix/run.js');
+  const dirs = [file, ...rest];
+  const outDir = path.join(dirs[0], 'fixed');
+  const rows = fixRuns(dirs, { outDir });
+  const md = fixReport(rows, { runDirs: dirs });
+  fs.writeFileSync(path.join(dirs[0], 'fix-report.md'), md);
+  fs.writeFileSync(path.join(dirs[0], 'fix-plan.json'), JSON.stringify(rows, null, 1) + '\n');
+  console.log(md.split('\n').slice(0, 6).join('\n'));
+  console.log(`Wrote ${dirs[0]}/fix-report.md`);
+  process.exit(0);
+}
 if (cmd === 'rescore') {
   // node src/cli.js rescore <run folder> ["note"]   re-score saved model output; no model calls
   const { rescoreRun } = await import('./detect/run.js');

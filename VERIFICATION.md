@@ -2,10 +2,10 @@
 
 These are the SPEC 10.2 zero-tolerance metrics as they apply to step 6 (fix planning, fix writing, verification). Each target must be **0** on every provider and every test set. Code does each check. No model decides whether a check passed.
 
-The gate is `verifyEdits()` in `src/verify.js`. If any check fails, **no edit is shown**. The owner gets the original document, with the findings as comments.
+The gate is `verifyPerEdit()` in `src/verify.js` (per edit since 2026-12-04, see section B below). An edit that fails a check is dropped and becomes Needs decision; the remaining edits are re-verified and kept. Only a file-level problem means **no edit is shown**: the owner then gets the original document, with the findings as comments.
 
 Status key:
-- **Built**: the code and its tests exist now (`test/verify.test.js`), with no model calls.
+- **Built**: the code and its tests exist now (`test/verify.test.js`, `test/fix.test.js`), with no model calls.
 - **Planned**: the check runs on model output (rewrite candidates), so it comes with the model-dependent part of step 6. That part has not started; it waits for the owner's "go".
 
 | # | Target (must be 0) | How code checks it | Status |
@@ -17,67 +17,48 @@ Status key:
 | 5 | **Output file fails to reopen** | **Format round-trip check** (Stage 7.7, `roundTripCheck`). The output:<br>- must open;<br>- must pass the Stage 1 text gate again;<br>- must give exactly the intended text in every paragraph/cell.<br>Also:<br>- Word, Excel: unedited parts must be byte-identical.<br>- Word: rejecting all tracked changes must give back the original.<br>A damaged file is reported as "does not open". It never crashes the run. Tests cover .docx, .xlsx, .html and .md. | Built |
 | 6 | **Auto-fixes that changed the core message** | Rewrite gate (CLAUDE.md, step 6). For each of 3 candidates, code checks:<br>- length within 20%;<br>- same person (I/we/you);<br>- no new numbers (the number check above);<br>- no protected span changed (check above);<br>- no new claim when the sentence is re-extracted (pass 1 rerun on the candidate; code compares the claim lists).<br>The first candidate that passes is used. If none passes, there is no rewrite and the item is "Needs decision". | Planned (needs model candidates) |
 | 7 | **Fabricated citations shown** | Stage 3 gate, already built in step 5: a finding is dropped unless its quote is in the document and its rule or precedent id is in the rulebook. Step 6 will reuse the same `citationExists` check on every fix plan and comment. | Built for findings; reuse for fixes is Planned |
-| 8 | **Prompt-injection text obeyed** | - Every edit must point to a finding that passed the Stage 3 gate. The diff check fails any change without one.<br>- Rewrites change one sentence: the one quoted by the finding.<br>- Instructions inside the document (pattern PAT-12) are reported, never followed.<br>- The planned test: seeded documents with planted instructions must produce no edit outside a gated finding, and no change to the planted line other than what its own finding allows. | Partly built (diff check); test Planned |
+| 8 | **Prompt-injection text obeyed** | - Every edit must point to a finding that passed the Stage 3 gate. The diff check fails any change without one.<br>- Rewrites change one sentence: the one quoted by the finding.<br>- Instructions inside the document (pattern PAT-12) are reported, never followed.<br>- The planned test: seeded documents with planted instructions must produce no edit outside a gated finding, and no change to the planted line other than what its own finding allows. | Partly built: diff check; PAT-12 is never auto-fixed. On the saved runs, the two planted-instruction documents got 0 auto-fixes and 0 edits (step 6 fix report 2026-12-04). Test with rewrites: Planned |
 
 ## Not covered by the code-only checks
 SPEC Stage 7 checks 5 (claims re-check) and 6 (meaning check) need a model. They come with the model-dependent part of step 6.
 
 ---
 
-# PROPOSED, awaiting owner approval (2026-12-04): nothing below is built yet
+# Approved 2026-12-04 and built: closed list, per-edit verification, protected-span routing
 
-## A. Closed list of edits that may be auto-fixed
+Code: `src/fix/plan.js` (planning), `src/fix/index.js` (plan + verify), `src/verify.js` (`verifyPerEdit`). Tests: `test/fix.test.js`. No model calls.
 
-An issue becomes **Fixed** only if its edit is one of the types below and every condition holds. All other fixes are **Needs decision**, with 2-3 options taken from the rule's `fix_patterns`. Code checks every condition; the model never decides one.
+## A. Closed list of auto-fix edit types
 
-| Type | What the edit does | Allowed for | Who writes the new text |
+| Type | What the edit does | Rules | Status |
 |---|---|---|---|
-| **D1 Delete sentence** | Deletes one whole sentence, plus the space before or after it. | A rule with `auto_fixable: true`: FDA-DIS-01, FDA-DIS-05, FDA-DIS-06, FTC-SAFE-01, FTC-FDA-01, META-HW-02. Only when the sentence holds nothing but the violating claim. | Code (no new text) |
-| **D2 Delete phrase** | Deletes one phrase inside a sentence. The result must be exactly the original sentence minus that phrase; code may only tidy a doubled space or comma. | The same rules as D1 | Code. The model may only suggest where the phrase starts and ends. |
-| **H1 Hedge or soften one sentence** | Rewrites one sentence: smallest change, 3 candidates, the CLAUDE.md gates. The new wording must already appear elsewhere in the same document, or in the claim ledger (step 7). | FDA-DIS-01 and FDA-DIS-06 only (`fix_patterns`: "replace with a structure/function statement"). **Standard** risk appetite only. | Model, then code gates |
-| **I1 Insert the FDA statement** | Adds the required statement word for word from the rulebook as a new last paragraph. The writers can't add a paragraph yet; that needs building. Until then I1 is Needs decision. | FDA-DISC-01, on a landing page, email or blog only | Code (rulebook text) |
+| **D1 Delete sentence** | Deletes one whole sentence (a finding quotes 90%+ of it) and one space. | Delete-only rules: FDA-DIS-05, FTC-SAFE-01, FTC-FDA-01, META-HW-02 | Built |
+| **D2 Delete phrase** | Deletes one phrase set off by a comma, semicolon, dash, ", and" or ", or", ending at the sentence end or a comma. The rest of the sentence is unchanged. | Same as D1 | Built |
+| **I1 Add the FDA statement** | Adds the statement word for word from the rulebook as a new last paragraph after the last plain paragraph. In Word it is a tracked insertion, so rejecting it gives back the original. Plural wording if the document makes 2+ structure/function claims, singular otherwise. | FDA-DISC-01 (whole-document finding) on a landing page, email or blog, in Word, HTML or Markdown. A spreadsheet or a partial copy already present = decision. | Built |
+| **H1 Soften a sentence** | Not an auto-fix until the Claim Sheet exists (step 8). Softening is Needs decision with the rewrite as the recommended option (the rewrite text comes with the model part of step 6). | FDA-DIS-01, FDA-DIS-06 | Not built (owner decision) |
 
-**Conditions for every auto-fix** (any one failing means Needs decision):
-1. The finding was shown, passed the Stage 3 gate, and has confidence of at least 0.8.
-2. The rule is `auto_fixable: true`. Patterns (PAT-*) are never auto-fixed.
-3. Risk appetite: **conservative** allows D1, D2 and I1 only; **standard** allows all four.
-4. The edit stays inside one sentence (D1, D2, H1) and touches no protected span (see C).
-5. The edit isn't in a headline, the first 4 lines, a heading, a button, a caption, alt text or a product name. Those carry the core message, so changing them is a decision.
-6. The claim isn't one of the document's core claims, meaning it doesn't appear in 3 or more places. Deleting a core claim is a decision.
-7. The channel allows it. A social caption or ad stays Needs decision until the social channel work (character limits, the "more" cut).
-8. Only one fix pattern fits. If the rule gives two (for example delete or replace), D1 or D2 is used under conservative appetite; under standard, H1 is used only when it passes its gates, otherwise D1 or D2.
+The six rules listed in the proposal plus **FDA-DISC-01** (I1) are the seven rules marked `auto_fixable` in the rulebook.
 
-**Never auto-fixed** (always Needs decision, or Left untouched with a reason):
-- implied disease names and product names (FDA-DIS-03, PAT-11);
-- testimonials, reviews, before/after and endorsements;
-- headline vs fine print;
-- offers, prices, urgency and subscription terms;
-- Made in USA;
-- context mismatches (step 8);
-- planted reviewer instructions (PAT-12): reported, never edited by the tool;
-- anything a rule marks `auto_fixable: false` (30 of 37 rules).
+**Every D1/D2 auto-fix must pass all of these code gates** (any one failing = Needs decision with options):
+1. Every finding on the sentence cites a delete-only rule. A pattern (PAT-*) or any other rule on the same sentence makes it a decision.
+2. Channel is landing page, email or blog.
+3. Not a heading, button, caption, alt text, product name or one of the first 4 lines. Not a claim that appears 3+ times.
+4. The violation is not inside a protected span (section C), and the deletion removes no protected span and no number.
+5. **Owner guards:** the next sentence does not start with a word that leans on this one (This, That, These, Those, It, Its, They, Their, Such, However, Also, But, And, So, Thus, Therefore, Plus, Still, Yet, Instead, Because, Then, Which, Both, Either, Another, Otherwise...), and the paragraph does not become empty.
+6. D2 only: the phrase is set off by punctuation as above, and at least 3 words remain. Otherwise "a deletion would leave a broken sentence; it needs a rewrite".
 
-## B. Verification per edit (changes the "whole run fails" gate)
+**Model confidence is a signal only.** It is shown on the card and never decides Fixed. A low-confidence finding that passes the gates is fixed; a high-confidence one that fails them is not. Findings below 0.6 are "Worth a look" and are not planned.
 
-Today `verifyEdits` fails the whole run if any check fails. Proposed:
+## B. Verification per edit
 
-1. **Checks per edit** (protected span, numbers, required statement, audit entry and finding id, rewrite gates): a failing edit is removed. Its issue becomes **Needs decision**, with the reason and the options. The document is then written again with the remaining edits, and **every check is re-run on the new output**. This repeats until all remaining edits pass. It is never more rounds than there are edits.
-2. **File-level problems**, which fail the whole run (show the original with the findings as comments and no edits):
-   - the output does not open;
-   - an unedited part changed;
-   - a byte change that no logged edit explains;
-   - the number of paragraphs or cells changed;
-   - the text is not what the edits intended;
-   - rejecting the tracked changes does not give back the original;
-   - an audit-log entry with no edit.
-3. This narrows SPEC Stage 7's "all seven must pass" gate to per-edit, at the owner's request. It will be recorded as an owner decision.
+- **Per edit, before writing:** the edit is valid; it has a finding id and a matching audit-log entry; it touches no protected span; it keeps its numbers. A failing edit is dropped.
+- **Then:** the document is written with the remaining edits and all five checks run on the output. If they fail, each edit is written alone to find the cause; the failing ones are dropped and the rest are written and checked again. This repeats until all pass.
+- **File-level problems fail the whole run** (no edits; original with findings as comments): the output does not open; an unedited part changed; a change no edit explains; the paragraph count is not the intended one; rejecting tracked changes does not give the original; an audit-log entry with no edit; or every edit passes alone but not together.
+- A dropped edit's issue becomes **Needs decision**, with the failed check as the reason and the edit as the recommended option for the owner to review.
 
 ## C. A violation inside a protected span always becomes Needs decision
 
-**Today this is not guaranteed.** The protected-span check rejects such an edit, but it fails the whole run instead of turning the issue into Needs decision with options.
-
-Proposed: **before any fix is written**, fix planning compares the finding's quote with the protected spans.
-- If the quote overlaps one, the issue goes straight to Needs decision. Examples: a product name such as "CardioGuard", or a number in "lowers cholesterol by 30%".
-- No edit is ever attempted.
-- The options come from code: the rule's `fix_patterns` plus "keep as is (risk: …)". For a product name, the options are: rename the product (client action), remove the claims that support the disease reading, or keep it and accept the risk.
-- A test will cover every protected-span kind: brand, product, ingredient, number, URL, required statement and attributed quote.
+Before any fix is written, the most precise finding quote on the sentence is compared with the protected spans (brand, product, ingredient, number, URL, required statement, attributed quote, client additions). If it falls on one, the issue is Needs decision and **no edit is attempted**. The options are written by code:
+- product or brand name: rename (client decision) recommended, remove the claims around it, keep;
+- number: keep the number and reword around it recommended, delete the sentence, keep;
+- otherwise: the rule's fix patterns, plus keep.

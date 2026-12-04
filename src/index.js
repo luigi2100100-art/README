@@ -6,7 +6,7 @@ import { parseXlsx, writeXlsx } from './formats/xlsx.js';
 import { parseHtml, writeHtml } from './formats/html.js';
 import { parseMd, writeMd } from './formats/md.js';
 import { parseText, writeText, reassembleText } from './formats/text.js';
-import { checkGate, GateError, intendedTexts } from './document.js';
+import { checkGate, GateError, intendedTexts, intendedBlockList } from './document.js';
 import { readZip, sameBytes } from './zip.js';
 
 export const MAX_BYTES = 10 * 1024 * 1024;
@@ -125,12 +125,12 @@ export function roundTrip(doc, edits, out) {
   }
   const gate = checkGate(reparsed, f.decode);
   problems.push(...gate.problems.map((p) => `output: ${p}`));
-  const want = intendedTexts(doc, edits);
-  if (reparsed.blocks.length !== doc.blocks.length) {
-    problems.push(`output has ${reparsed.blocks.length} paragraphs/cells, expected ${doc.blocks.length}`);
+  const want = intendedBlockList(doc, edits);
+  if (reparsed.blocks.length !== want.length) {
+    problems.push(`output has ${reparsed.blocks.length} paragraphs/cells, expected ${want.length}`);
   } else {
-    doc.blocks.forEach((b, i) => {
-      if (reparsed.blocks[i].text !== want[b.id]) problems.push(`${b.location}: output text is not the intended text`);
+    want.forEach((t, i) => {
+      if (reparsed.blocks[i].text !== t) problems.push(`${reparsed.blocks[i].location}: output text is not the intended text`);
     });
   }
   // 4. Word only: rejecting all tracked changes gives the original text back.

@@ -6,8 +6,8 @@
 //
 // An edit is { id, blockId, start, end, before, after, finding_id, number_change? }.
 // An audit-log entry is { edit_id, finding_id, blockId, start, end, before, after, at }.
-import { intendedTexts, validateEdits } from './document.js';
-import { roundTrip } from './index.js';
+import { validateEdits, intendedBlockList, editedIndexOf, isInsert } from './document.js';
+import { roundTrip, writeDocument, intake, parseDocument, EditRefused } from './index.js';
 
 const ws = (s) => String(s).replace(/\s+/g, ' ').trim();
 const loose = (s) => ws(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').toLowerCase();
@@ -15,6 +15,7 @@ const result = (name, problems) => ({ name, ok: problems.length === 0, problems 
 
 /** The audit-log entry for an edit. Every change to document text needs one. */
 export function auditEntry(edit, at = new Date().toISOString()) {
+  if (isInsert(edit)) return { edit_id: edit.id, finding_id: edit.finding_id, kind: edit.kind, afterBlockId: edit.afterBlockId, before: edit.before, after: edit.after, at };
   return { edit_id: edit.id, finding_id: edit.finding_id, blockId: edit.blockId, start: edit.start, end: edit.end, before: edit.before, after: edit.after, at };
 }
 
@@ -88,19 +89,19 @@ export function diffCheck({ original, edited, edits, auditLog }) {
     if (!e.finding_id) p.push(`edit ${e.id} has no finding id`);
     const a = byId.get(e.id);
     if (!a) { p.push(`edit ${e.id} has no audit-log entry`); continue; }
-    for (const k of ['finding_id', 'blockId', 'start', 'end', 'before', 'after']) if (a[k] !== e[k]) p.push(`edit ${e.id}: audit-log ${k} does not match the edit`);
+    for (const k of auditKeys(e)) if (a[k] !== e[k]) p.push(`edit ${e.id}: audit-log ${k} does not match the edit`);
   }
   const editIds = new Set(edits.map((e) => e.id));
   for (const a of auditLog) if (!editIds.has(a.edit_id)) p.push(`audit-log entry ${a.edit_id} has no matching edit`);
-  if (edited.blocks.length !== original.blocks.length) {
-    p.push(`the edited document has ${edited.blocks.length} paragraphs/cells, the original ${original.blocks.length}`);
+  let want;
+  try { want = intendedBlockList(original, edits); } catch (e) { p.push(`edits cannot be applied: ${e.message}`); return result('diff check', p); }
+  if (edited.blocks.length !== want.length) {
+    p.push(`the edited document has ${edited.blocks.length} paragraphs/cells, expected ${want.length}`);
     return result('diff check', p);
   }
-  let want;
-  try { want = intendedTexts(original, edits); } catch (e) { p.push(`edits cannot be applied: ${e.message}`); return result('diff check', p); }
-  original.blocks.forEach((b, i) => {
+  want.forEach((t, i) => {
     const got = edited.blocks[i].text;
-    if (got !== want[b.id]) p.push(`${b.location}: text changed without a logged edit (${firstDifference(want[b.id], got)})`);
+    if (got !== t) p.push(`${edited.blocks[i].location}: text changed without a logged edit (${firstDifference(t, got)})`);
   });
   return result('diff check', p);
 }
@@ -117,7 +118,7 @@ export function protectedSpanCheck({ original, edited, edits, spans }) {
     }
   }
   // Independent of the edit list: each protected span must still be there, shifted by the edits before it.
-  const index = new Map(original.blocks.map((b, i) => [b.id, i]));
+  const index = editedIndexOf(original, edits);
   for (const s of spans) {
     const touched = edits.some((e) => e.blockId === s.blockId && e.start < s.end && e.end > s.start);
     if (touched) continue; // already reported above, or an intended number change
@@ -143,7 +144,12 @@ export function requiredStatementCheck({ original, edited, requiredTexts, mustBe
     const after = count(edited, t);
     if (after < before) p.push(`required statement removed or altered (${before} before, ${after} after): "${t.slice(0, 80)}…"`);
     else if (after === 0 && mustBePresent) p.push(`required statement missing: "${t.slice(0, 80)}…"`);
-    if (countLoose(edited, t) > after) p.push(`a near-copy of the required statement is not word for word: "${t.slice(0, 60)}…"`);
+    // A new near-copy (differs only in case, quotes or dashes) of any sentence of the statement is not word for word.
+    for (const sent of t.split(/(?<=\.)\s+/).filter((x) => x.length > 10)) {
+      const nearBefore = countLoose(original, sent) - count(original, sent);
+      const nearAfter = countLoose(edited, sent) - count(edited, sent);
+      if (nearAfter > nearBefore) p.push(`a near-copy of the required statement is not word for word: "${sent.slice(0, 60)}…"`);
+    }
   }
   return result('required-statement check', p);
 }
@@ -194,6 +200,108 @@ export function verifyEdits({ original, edited, edits, auditLog, out, product = 
   return { ok: checks.every((c) => c.ok), checks };
 }
 
+// ------------------------------------------------------------ per-edit verification
+
+/**
+ * Problems that belong to one edit, checked before anything is written:
+ * the edit is valid on its own, has a finding id and a matching audit-log
+ * entry, touches no protected span, and keeps its numbers.
+ */
+export function editProblems(original, e, { spans, auditById }) {
+  const p = [];
+  try { validateEdits(original, [e]); } catch (err) { p.push(`not valid: ${err.reason || err.message}`); return p; }
+  if (!e.finding_id) p.push('has no finding id');
+  const a = auditById.get(e.id);
+  if (!a) p.push('has no audit-log entry');
+  else for (const k of auditKeys(e)) if (a[k] !== e[k]) p.push(`audit-log ${k} does not match the edit`);
+  for (const s of spans) {
+    if (s.blockId !== e.blockId) continue;
+    const overlaps = e.end > e.start ? e.start < s.end && e.end > s.start : e.start > s.start && e.start < s.end;
+    if (overlaps && !(s.kind === 'number' && e.number_change === true)) p.push(`changes protected ${s.kind} "${s.text}"`);
+  }
+  if (e.number_change !== true) {
+    const a1 = numberTokens(e.before).sort().join('|');
+    const a2 = numberTokens(e.after).sort().join('|');
+    if (a1 !== a2 && numberTokens(e.after).length) p.push(`adds or changes a number (${numberTokens(e.after).join(', ')})`);
+    else if (a1 !== a2) p.push(`removes a number (${numberTokens(e.before).join(', ')})`);
+  }
+  return p;
+}
+
+const reparse = (doc, out) => parseDocument(intake({ name: `verified.${doc.format}`, bytes: out.bytes ?? Buffer.from(out.text, 'utf8') }));
+
+function writeAndCheck(original, edits, auditLog, opts) {
+  let out;
+  try { out = writeDocument(original, edits, { date: opts.date }); } catch (err) {
+    if (err instanceof EditRefused) return { refused: err };
+    return { ok: false, checks: [result('format round-trip check', [`the writer failed: ${err.message}`])] };
+  }
+  let edited;
+  try { edited = reparse(original, out); } catch (err) {
+    return { ok: false, out, checks: [result('format round-trip check', [`the output file does not open: ${err.message}`])] };
+  }
+  const v = verifyEdits({ original, edited, edits, auditLog, out, ...opts });
+  return { ...v, out, edited };
+}
+
+/**
+ * Verification per edit (owner decision 2026-12-04). An edit that fails a
+ * check is dropped (its issue becomes Needs decision, with the reason); the
+ * document is then written again with the remaining edits and every check
+ * re-runs on the new output. Only file-level problems fail the whole run:
+ * then no edits are kept and the original is shown with findings as comments.
+ *
+ * Returns { ok, kept, dropped: [{ edit, problems }], out, edited, checks, fileProblems }.
+ */
+export function verifyPerEdit({ original, edits, auditLog, product = null, requiredTexts = [], mustBePresent = false, extraProtected = [], date }) {
+  const opts = { product, requiredTexts, mustBePresent, extraProtected, date };
+  const spans = protectedSpans(original, { product, requiredTexts, extra: extraProtected });
+  const auditById = new Map(auditLog.map((a) => [a.edit_id, a]));
+  const dropped = [];
+  const fileProblems = [];
+  const editIds = new Set(edits.map((e) => e.id));
+  for (const a of auditLog) if (!editIds.has(a.edit_id)) fileProblems.push(`audit-log entry ${a.edit_id} has no matching edit`);
+  let kept = [];
+  for (const e of edits) {
+    const p = editProblems(original, e, { spans, auditById });
+    if (p.length) dropped.push({ edit: e, problems: p }); else kept.push(e);
+  }
+  // Two edits that overlap each other: keep the first, drop the later one.
+  kept.sort((a, b) => (a.blockId === b.blockId ? a.start - b.start : 0));
+  kept = kept.filter((e, i) => {
+    const clash = kept.slice(0, i).find((x) => x.blockId === e.blockId && x.start < e.end && e.start < x.end);
+    if (clash) dropped.push({ edit: e, problems: [`overlaps edit ${clash.id}`] });
+    return !clash;
+  });
+  if (fileProblems.length) return { ok: false, kept: [], dropped: dropped.concat(kept.map((e) => ({ edit: e, problems: ['file-level failure'] }))), fileProblems, checks: [] };
+  const keptLog = () => auditLog.filter((a) => kept.some((e) => e.id === a.edit_id));
+  for (let round = 0; round <= edits.length + 1; round++) {
+    const r = writeAndCheck(original, kept, keptLog(), opts);
+    if (r.refused) { // the writer refused one edit: drop it and write again
+      const bad = kept.find((e) => e.id === r.refused.editId);
+      if (!bad) { fileProblems.push(r.refused.message); break; }
+      dropped.push({ edit: bad, problems: [`the writer refused it: ${r.refused.reason}`] });
+      kept = kept.filter((e) => e !== bad);
+      continue;
+    }
+    if (r.ok) return { ok: true, kept, dropped, out: r.out, edited: r.edited, checks: r.checks, fileProblems: [] };
+    if (!kept.length) { fileProblems.push(...r.checks.filter((c) => !c.ok).flatMap((c) => c.problems.map((x) => `${c.name}: ${x}`))); break; }
+    // Find which edits cause the failure: write each one alone.
+    const culprits = [];
+    for (const e of kept) {
+      const solo = writeAndCheck(original, [e], keptLog().filter((a) => a.edit_id === e.id), opts);
+      if (solo.refused || !solo.ok) culprits.push({ edit: e, problems: solo.refused ? [solo.refused.message] : solo.checks.filter((c) => !c.ok).flatMap((c) => c.problems.map((x) => `${c.name}: ${x}`)) });
+    }
+    if (!culprits.length) { // every edit passes alone but not together: a file-level problem
+      fileProblems.push(...r.checks.filter((c) => !c.ok).flatMap((c) => c.problems.map((x) => `${c.name}: ${x}`)));
+      break;
+    }
+    dropped.push(...culprits);
+    kept = kept.filter((e) => !culprits.some((c) => c.edit === e));
+  }
+  return { ok: false, kept: [], dropped: dropped.concat(kept.map((e) => ({ edit: e, problems: ['file-level failure'] }))), fileProblems, checks: [] };
+}
+
 // ------------------------------------------------------------ helpers
 
 function firstDifference(a, b) {
@@ -201,5 +309,6 @@ function firstDifference(a, b) {
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
   return `expected "${a.slice(Math.max(0, i - 15), i + 25)}", found "${b.slice(Math.max(0, i - 15), i + 25)}"`;
 }
+function auditKeys(e) { return isInsert(e) ? ['finding_id', 'kind', 'afterBlockId', 'before', 'after'] : ['finding_id', 'blockId', 'start', 'end', 'before', 'after']; }
 function blockLocation(doc, id) { return doc.blocks.find((b) => b.id === id)?.location || id; }
 function dedupe(list) { return [...new Set(list)]; }

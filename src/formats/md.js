@@ -4,7 +4,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { gfm } from 'micromark-extension-gfm';
 import { gfmFromMarkdown } from 'mdast-util-gfm';
 import { alignValue } from '../align.js';
-import { finalize, validateEdits, applyRawChanges, singlePieceChanges } from '../document.js';
+import { finalize, validateEdits, applyRawChanges, singlePieceChanges, insertsOf } from '../document.js';
 
 export function parseMd(input) {
   const src = typeof input === 'string' ? input : new TextDecoder('utf-8', { ignoreBOM: true }).decode(input);
@@ -49,6 +49,7 @@ export function parseMd(input) {
   }
   function block(node, kind, location) {
     const b = { part, kind, location, text: '', pieces: [], section };
+    if (kind === 'p' && node.position) b.rawEnd = node.position.end.offset; // a new paragraph (I1) may follow a plain paragraph
     inline(node, b);
     if (kind.startsWith('h')) { section = b.text.trim() || section; b.section = section; }
     if (b.pieces.length) doc.blocks.push(b);
@@ -88,6 +89,10 @@ function encodeMd(text, piece, block) {
 export function writeMd(doc, edits) {
   validateEdits(doc, edits);
   const rawChanges = singlePieceChanges(doc, edits, encodeMd).map((c) => ({ ...c, editIds: [c.editId] }));
+  for (const e of insertsOf(edits)) {
+    const b = doc.blockById[e.afterBlockId];
+    rawChanges.push({ part: b.part, start: b.rawEnd, end: b.rawEnd, text: `\n\n${encodeMd(e.after, null, { kind: 'p' })}`, editId: e.id, editIds: [e.id] });
+  }
   const parts = applyRawChanges(doc.parts, rawChanges);
   return { text: parts.md, bytes: new TextEncoder().encode(parts.md), rawChanges, parts };
 }

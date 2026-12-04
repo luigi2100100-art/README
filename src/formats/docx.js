@@ -2,7 +2,7 @@
 // splicing only the runs they touch; every other byte stays as it was.
 import { tokenize, pairTokens, attrs, escapeXmlText, escapeXmlAttr } from '../xml.js';
 import { decodeWithMap } from '../align.js';
-import { finalize, validateEdits, applyRawChanges, EditRefused } from '../document.js';
+import { finalize, validateEdits, applyRawChanges, EditRefused, insertsOf, textEditsOf } from '../document.js';
 import { readZip, text as zipText, writeZip } from '../zip.js';
 
 const DEFAULT_AUTHOR = 'Compliance Review Tool';
@@ -64,6 +64,9 @@ export function parseDocx(bytes, { view = 'accepted' } = {}) {
       if (t.type === 'close') {
         if (name === 'w:p') {
           const b = pStack.pop();
+          if (isBody && b.kind !== 'cell' && !tblStack.length) b.rawEnd = t.end; // a new paragraph (I1) may follow
+          // A paragraph added as a tracked change (its mark is inserted) is not there before the change.
+          if (view === 'rejected' && b.markInserted && !b.text) continue;
           if (/^h\d$/.test(b.kind) && isBody) section = b.text.trim() || section;
           b.section = /^h\d$/.test(b.kind) ? b.text.trim() : section;
           doc.blocks.push(b);
@@ -115,7 +118,9 @@ export function parseDocx(bytes, { view = 'accepted' } = {}) {
           if (runStack.length && !inPPr) runStack[runStack.length - 1].sz = Number(attrs(xml, t)['w:val']?.value) || undefined;
           break;
         }
-        case 'w:ins': case 'w:moveTo': if (t.type === 'open') { ins++; tracked++; } break;
+        case 'w:ins': case 'w:moveTo':
+          if (t.type === 'open') { ins++; tracked++; } else if (t.type === 'selfclose' && inPPr && cur) { cur.markInserted = true; tracked++; }
+          break;
         case 'w:del': case 'w:moveFrom': if (t.type === 'open') { del++; tracked++; } break;
         case 'w:drawing': case 'w:pict': case 'w:object': if (t.type === 'open') images++; break;
         case 'w:t': case 'w:delText': {
@@ -204,10 +209,9 @@ function inferVisualHeadings(doc, baseSize = 22) {
 }
 
 /** Split runs for tracked edits. Returns raw changes. */
-function runRewrites(doc, byBlock, { author, date }) {
-  const changes = [];
+function changeIds(doc) {
   const nextId = {};
-  const idFor = (part) => {
+  return (part) => {
     if (nextId[part] === undefined) {
       let max = 0;
       for (const m of doc.parts[part].matchAll(/w:id="(\d+)"/g)) max = Math.max(max, +m[1]);
@@ -215,6 +219,10 @@ function runRewrites(doc, byBlock, { author, date }) {
     }
     return nextId[part]++;
   };
+}
+
+function runRewrites(doc, byBlock, { author, date, idFor }) {
+  const changes = [];
   const changeAttrs = (part) => `w:id="${idFor(part)}" w:author="${escapeXmlAttr(author)}" w:date="${date}"`;
 
   for (const [blockId, edits] of Object.entries(byBlock)) {
@@ -314,7 +322,15 @@ function runRewrites(doc, byBlock, { author, date }) {
 export function writeDocx(doc, edits, { author = DEFAULT_AUTHOR, date = new Date().toISOString().replace(/\.\d+Z$/, 'Z') } = {}) {
   if (doc.view !== 'accepted') throw new Error('write from the accepted view');
   const byBlock = validateEdits(doc, edits);
-  const rawChanges = runRewrites(doc, byBlock, { author, date });
+  const idFor = changeIds(doc);
+  const rawChanges = runRewrites(doc, byBlock, { author, date, idFor });
+  // New paragraphs (I1): a tracked insertion of the paragraph mark and its text, so rejecting it removes it.
+  for (const e of insertsOf(edits)) {
+    const b = doc.blockById[e.afterBlockId];
+    const a = () => `w:id="${idFor(b.part)}" w:author="${escapeXmlAttr(author)}" w:date="${date}"`;
+    const xml = `<w:p><w:pPr><w:rPr><w:ins ${a()}/></w:rPr></w:pPr><w:ins ${a()}><w:r><w:t xml:space="preserve">${escapeXmlText(e.after)}</w:t></w:r></w:ins></w:p>`;
+    rawChanges.push({ part: b.part, start: b.rawEnd, end: b.rawEnd, text: xml, editIds: [e.id] });
+  }
   const parts = applyRawChanges(doc.parts, rawChanges);
   const changed = Object.fromEntries(Object.entries(parts).filter(([k, v]) => v !== doc.parts[k]));
   return { bytes: writeZip(doc.entries, changed), rawChanges, parts };

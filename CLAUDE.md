@@ -16,6 +16,8 @@
 - Model output is accepted only after our own JSON-schema validation. Up to 2 retries with the validation error, then the item is "Needs decision". Never accept unvalidated output.
 - Prompts assume a weaker writer: one job per call; give the exact rule record, fix_patterns and compliant_examples; short detection prompts with a fixed schema and 2-3 examples from `tests/fewshot/` (never scored test answers).
 - Rewrites (step 6): one sentence per call, smallest change, keep every number, name and protected span, add no new claim. Generate 3 candidates; code picks the first that passes: length within 20%, same person, no new numbers, no protected span changed, no new claim on re-extraction. If none passes, no rewrite: "Needs decision" with findings and options. A rewrite that fails a check is dropped, never fixed by hand.
+- Verification is per edit (SPEC Stage 7 gate): a failing edit is dropped and becomes "Needs decision"; the remaining edits are re-verified and kept. Only file-level problems fail the whole run.
+- Auto-fix only the closed list in SPEC Stage 5 / VERIFICATION.md: D1 delete sentence, D2 delete phrase (delete-only rules, with the owner's guards), I1 add the FDA statement. Everything else, including softening (until the Claim Sheet, step 8) and any violation inside a protected span, is "Needs decision" with options. Model confidence never decides "Fixed".
 - Temperature: 0-0.2 for checks, up to 0.4 for rewrites, where the model supports it (see `config/llm.json` notes).
 - I do not code. Explain what you changed in plain language and give me one thing to test.
 

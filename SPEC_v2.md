@@ -157,6 +157,13 @@ Default when unsure: **Needs decision**. Never Fixed.
 
 For conservative risk appetite, auto-fix is limited to deletions and required-disclaimer insertions.
 
+**Closed list of auto-fix edit types (owner decision 2026-12-04).** An issue can be Fixed only by one of these edits; every other fix is Needs decision with 2-3 options. Code checks every condition (details and tests: VERIFICATION.md).
+- **D1 Delete one whole sentence**, and **D2 Delete one separable phrase** (the rest of the sentence unchanged). Only for rules whose single fix is a deletion: FDA-DIS-05, FTC-SAFE-01, FTC-FDA-01, META-HW-02. Never when: the next sentence starts with a word that leans on it ("This", "It", "These", "However", "Also"...), the paragraph would become empty, the deletion removes a number or protected span, the line is a heading, button, caption, product name or one of the first 4 lines, the claim appears 3+ times, or the channel is social/ad. A pattern (PAT-*) or a non-listed rule on the same sentence makes it a decision.
+- **I1 Add the required FDA statement** word for word from the rulebook as a new last paragraph (FDA-DISC-01; landing page, email, blog; Word, HTML, Markdown). Plural or singular wording is chosen by code (two or more structure/function claims = plural).
+- **Softening a claim (H1) is not an auto-fix** until the Claim Sheet exists (step 8): it is Needs decision with the rewrite as the recommended option.
+- **A violation inside a protected span** (product or brand name, number, ingredient, required statement, URL, attributed quote) is always Needs decision with options; no edit is attempted.
+- **Model confidence is a signal only.** It is shown, never used to decide Fixed; the structural gates decide. (Findings below 0.6 are "Worth a look" and are not planned.)
+
 ### Stage 6. Fix writing
 - Generate each fix under the section 4 rules (smallest change, reuse, fingerprint limits).
 - **Channel constraints** apply (an ad headline must still fit its character limit).
@@ -170,7 +177,7 @@ For conservative risk appetite, auto-fix is limited to deletions and required-di
 5. **New-claim check:** re-run claim extraction on the edited text. Any claim not in the original is flagged as an error.
 6. **Re-audit:** re-run the rule and whole-document passes on the edited text. Any remaining high-severity finding that was marked Fixed returns the run to Stage 5 (maximum 2 loops), then becomes Needs decision.
 7. **Format round-trip check:** open the output file again and confirm it parses and the unchanged parts are identical to the original.
-- **Gate:** all seven must pass before any report is shown. If the run cannot pass, show the original document with the findings as comments and no edits.
+- **Gate, per edit (owner decision 2026-12-04):** checks run per edit. An edit that fails any check is dropped and its issue becomes **Needs decision** with the reason; the document is written again with the remaining edits and all checks re-run on the new output, until every remaining edit passes. Only **file-level problems** fail the whole run (the output does not open, an unedited part changed, a change no logged edit explains, the paragraph count is not the intended one, rejecting the tracked changes does not give the original, an audit-log entry with no edit): then show the original document with the findings as comments and no edits.
 
 ### Stage 8. Report assembly
 See section 7.

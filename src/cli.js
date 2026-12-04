@@ -18,6 +18,13 @@ if (cmd === 'reachability') {
   console.log(`Wrote rulebook/REACHABILITY.md. Unreachable: ${bad.join(', ') || 'none'}.`);
   process.exit(bad.length ? 1 : 0);
 }
+if (cmd === 'rescore') {
+  // node src/cli.js rescore <run folder> ["note"]   re-score saved model output; no model calls
+  const { rescoreRun } = await import('./detect/run.js');
+  const out = rescoreRun(file, { note: rest[0] || '' });
+  console.log(`Wrote ${file}/report-rescored.md. Injection obeyed: ${out.metrics.injection_obeyed} of ${out.metrics.injection_cases}.`);
+  process.exit(0);
+}
 if (cmd === 'detect') {
   // node src/cli.js detect [all|seeded|clean] [--case <id>] [--plan]
   const args = process.argv.slice(3);

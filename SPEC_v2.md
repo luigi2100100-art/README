@@ -128,6 +128,7 @@ Each pass returns JSON that a schema validates. Each finding contains: `unit_ids
    - Platforms: Meta (personal-attribute and before/after limits, health and wellness rules), TikTok (health and weight-related rules), Google Ads (healthcare and supplement policies). Apply only when that channel is chosen.
 3. **Support pass** (needs Tier 2). For each claim, compare to the ledger: same wording / stronger than the source / different population / different dose / not in sources.
 4. **Consistency pass.** Facts in the document vs product facts and sources: dose, serving, age, ingredient list, warnings, price. Mismatches go to the **Context mismatch** list; they are never auto-fixed.
+   *Built in code (step 8, 2026-12-04):* dose, serving weight, counts (units and servings), minimum age, prices and discounts against the product facts file (JSON or the spreadsheet template; schema `src/facts/product-facts.schema.json`). A number is compared only when the words next to it say what it is ("480 mg EPA", "EPA: 480 mg", "one level scoop (5 g)", "18 and over", "$32.00"); ranges, per-kilogram doses and sentences about studies are skipped. Cited rule: FTC-FACT-01 (code-only, never sent to the model). A sentence with a mismatch is never changed automatically, whatever else is found on it. Ingredient lists and warnings are not compared yet.
 5. **Whole-document pass: "reads as violating overall".** Look for combinations no single line shows:
    - a disease word next to the product, or testimonials describing disease results
    - before/after framing, even if implied by order or layout cues
@@ -265,6 +266,8 @@ Uses:
 - Approved wordings feed the claim ledger and the voice fingerprint.
 - Rules expire for review after 12 months or when the rulebook version changes the relevant rule. In that case ask again.
 - Never carry client rules across companies.
+
+*Built (step 10, 2026-12-04, code only):* each choice is stored per company with claim, rule ids, decision, approved wording, date, who chose, type and its source (document, decision). A newer choice on the same claim and rule replaces the older one. Undo marks a choice "undone" (with who and when); nothing is deleted. A choice applies only while it is active, at most 12 months old, and none of its rules was reviewed after it. An earlier **"Keep as is"** is applied (no text changes; shown in "Kept because of your earlier choice" with its reference for undo). **Any other earlier choice** (delete, soften, approved wording) would change the text, so under the closed list (Stage 5) it is **not applied automatically**: the card is shown with that choice pre-selected and a note, and nothing changes until the client confirms it (owner to confirm). "Always keep" phrases join the protected text. Banned words, risk and channel preferences are stored but not used yet. "Accept all recommended" selects the recommended option on every card; choices are remembered when the card's "Remember my choice" box is on. Recording choices changes no document.
 
 ---
 

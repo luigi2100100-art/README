@@ -9,8 +9,12 @@ import { reportHtml } from './html.js';
 import { voiceProfile } from '../voice/index.js';
 import { consistencyPass } from '../facts/consistency.js';
 import { loadClientProtected } from '../voice/protected-store.js';
+import { listChoices, alwaysKeep } from '../memory/store.js';
 
-export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null, store = null } = {}) {
+export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null, store = null, choicesStore = null } = {}) {
+  // Stored client choices for this company (step 10), plus any remembered-choices list passed in.
+  const stored = choicesStore && company ? listChoices(choicesStore, company) : [];
+  const rules = [...clientRules, ...stored];
   const rb = loadRulebook();
   const requiredTexts = requiredStatements(rb).map((r) => r.text);
   const items = new Map(testSetItems({ set: 'all' }).map((i) => [i.id, i]));
@@ -25,11 +29,11 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules 
       const doc = loadDoc(r.file);
       const product = productFacts(item.product);
       // Client-protected text (remembered per company) applies to fixes and to the voice profile.
-      const extraProtected = store && company ? loadClientProtected(store, company).map((p) => p.text) : [];
+      const extraProtected = [...new Set([...(store && company ? loadClientProtected(store, company).map((p) => p.text) : []), ...alwaysKeep(stored)])];
       const mismatches = product ? consistencyPass(doc, product) : null;
       const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at, extraProtected, mismatches: mismatches || [] });
       const voice = voiceProfile(doc, r.result, { product, requiredTexts, extraProtected });
-      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules, company, voice, mismatches,
+      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules: rules, company, voice, mismatches,
         run: { run_id: run.run_id, provider: run.llm?.provider_label, models: run.llm?.models } });
       const slug = r.id.replace(/^clean:/, 'clean-').replace(/[^\w.-]+/g, '_').slice(0, 80);
       if (outRoot) {

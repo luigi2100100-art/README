@@ -14,8 +14,8 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T13:11:15Z",
-  "generated_readable": "4 December 2026, 13:11 UTC",
+  "generated_at": "2026-12-04T13:16:29Z",
+  "generated_readable": "4 December 2026, 13:16 UTC",
   "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
@@ -26,6 +26,7 @@
   "decisions": 1,
   "left_untouched": 0,
   "context_mismatches": 0,
+  "earlier_choice_cards": 0,
   "statement_findings": 1,
   "kept_earlier": 0,
   "decision_issues": 1,
@@ -79,6 +80,8 @@
     "issue_id": "I002",
     "note": "Your FDA statement says the product is not intended to diagnose, treat, cure, or prevent any disease, but this line claims it does. The two contradict each other. Changing this line removes the contradiction; the statement itself stays as it is."
    },
+   "preselected": 1,
+   "earlier_choice": null,
    "options": [
     {
      "label": "Delete the disease verb phrase",
@@ -587,7 +590,7 @@
    "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
    "who_decided": "awaiting your decision (decision 1)",
-   "at": "2026-12-04T13:11:15Z"
+   "at": "2026-12-04T13:16:29Z"
   },
   {
    "id": "A002",
@@ -605,7 +608,7 @@
    "reason": "This is your required FDA statement. It is never changed and is not counted as an issue. The contradiction is described on decision 1.",
    "state": "Left untouched",
    "who_decided": "tool (left untouched)",
-   "at": "2026-12-04T13:11:15Z"
+   "at": "2026-12-04T13:16:29Z"
   }
  ]
 }

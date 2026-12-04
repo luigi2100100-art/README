@@ -3,6 +3,7 @@
 import { citationExists, precedentsFor, staleScopes } from '../rulebook.js';
 import { QUALIFIER, norm } from '../detect/detect.js';
 import { clean, SOFTEN } from '../fix/plan.js';
+import { findChoice, choiceStatus, decisionOf as decisionOfLabel } from '../memory/store.js';
 import { plainLabel, plainReason, plainFix, readableDate, contextOf, categoryOf, channelName, DISEASE_CATEGORIES, NOT_RECHECKED } from './plain.js';
 
 export const NOT_LEGAL_ADVICE = 'This report is an automated risk screen. It is not legal advice.';
@@ -126,16 +127,25 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   // same company, same wording and rule, at most 12 months old, and the rule not reviewed since.
   const keptEarlier = [];
   const askAgain = new Map();
+  const earlier = new Map();
   for (const i of issues.filter((x) => x.state === 'needs_decision')) {
-    const match = clientRules.find((c) => c.decision === 'keep' && (!c.company || !company || c.company === company) && norm(c.claim) === norm(i.quote) && (c.rule_ids || []).some((id) => i.citation_ids.includes(id)));
+    const match = findChoice(clientRules, i, { company });
     if (!match) continue;
-    const ageDays = (new Date(at) - new Date(match.date)) / 86400000;
-    const reviewedSince = (match.rule_ids || []).map((id) => rb.ruleById[id]?.last_reviewed).filter(Boolean).find((d) => d > match.date.slice(0, 10));
-    if (ageDays > 365) { askAgain.set(i.id, `Your earlier choice to keep this line (${readableDate(match.date.slice(0, 10))}) is more than 12 months old, so we ask again.`); continue; }
-    if (reviewedSince) { askAgain.set(i.id, `The rule was reviewed on ${readableDate(reviewedSince)}, after your earlier choice to keep this line (${readableDate(match.date.slice(0, 10))}), so we ask again.`); continue; }
-    i.state = 'kept_earlier';
-    keptEarlier.push({ issue_id: i.id, label: plainLabel(i, rb), rule_ids: i.citation_ids, severity: i.severity, ...lineOf(i), decided_on: match.date, who: match.who || 'client',
-      note: `Kept because of your earlier choice on ${readableDate(match.date.slice(0, 10))}.` });
+    const st = choiceStatus(match, { at, rb });
+    const ref = match.id ? ` (reference ${match.id})` : '';
+    if (st.status === 'expired') { askAgain.set(i.id, `Your earlier choice on this line (${readableDate(st.date)})${ref} is more than 12 months old, so we ask again.`); continue; }
+    if (st.status === 'rule_reviewed') { askAgain.set(i.id, `The rule was reviewed on ${readableDate(st.reviewed)}, after your earlier choice on this line (${readableDate(st.date)})${ref}, so we ask again.`); continue; }
+    if (!st.applies) continue;
+    if (match.decision === 'keep') {
+      // Keeping changes no text, so an earlier "Keep as is" is applied: the line is listed, not asked again.
+      i.state = 'kept_earlier';
+      keptEarlier.push({ issue_id: i.id, choice_id: match.id || null, label: plainLabel(i, rb), rule_ids: i.citation_ids, severity: i.severity, ...lineOf(i), decided_on: match.date, who: match.who || 'client',
+        note: `Kept because of your earlier choice on ${readableDate(st.date)}${match.who ? ` by ${match.who}` : ''}.${match.id ? ` To undo it, ask for choice ${match.id} to be undone; it will then be asked again.` : ''}` });
+    } else {
+      // Any other earlier choice would change the text, so it is never applied automatically:
+      // the card is shown with that choice pre-selected (closed list, SPEC Stage 5).
+      earlier.set(i.id, match);
+    }
   }
   const decisions = issues.filter((i) => i.state === 'needs_decision');
   const groups = new Map();
@@ -152,6 +162,17 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     const footer = key.startsWith('footer:') && members.length > 1;
     const { why, precedent } = whyOf(lead, rb);
     const options = cardOptions({ ...lead, severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity }, rb);
+    const prior = members.map((m) => earlier.get(m.id)).find(Boolean) || null;
+    let preselected = options.findIndex((o) => o.recommended);
+    if (prior) {
+      if (prior.approved_wording) {
+        options.splice(options.length - 1, 0, { label: `Use your approved wording: “${prior.approved_wording}”`, approved_wording: prior.approved_wording, recommended: false,
+          risk: 'The wording you approved earlier. It replaces the line only after you confirm it here; it is not re-checked automatically yet.', remember_default: true });
+      }
+      const same = options.findIndex((o) => (prior.approved_wording ? o.approved_wording === prior.approved_wording : o.label === prior.option_label));
+      const byDecision = options.findIndex((o) => !o.approved_wording && decisionOfLabel(o.label) === prior.decision);
+      preselected = same >= 0 ? same : byDecision >= 0 ? byDecision : preselected;
+    }
     return {
       id: `D${++n}`, number: n, label: footer ? 'Several problems on one footer line' : plainLabel(lead, rb), category: categoryOf(lead, rb), grouped: footer, group_reason: footer ? `${members.length} findings point to the same footer line; one decision covers them all.` : null,
       severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity,
@@ -160,6 +181,9 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       why, precedent,
       reasons: [...new Set([...members.map((m) => askAgain.get(m.id)).filter(Boolean), ...members.flatMap((m) => m.reasons).map(plainReason)])].map((x) => cap(clean(x))),
       contradiction: null,
+      preselected,
+      earlier_choice: prior ? { choice_id: prior.id || null, decision: prior.decision, option_label: prior.option_label || null, approved_wording: prior.approved_wording || null, date: prior.date, who: prior.who || null,
+        note: `You chose “${options[preselected].label.replace(/^Use your approved wording: .*/, 'your approved wording')}” for this line on ${readableDate(String(prior.date).slice(0, 10))}${prior.who ? ` (${prior.who})` : ''}. It is pre-selected; nothing in your document changes until you confirm it.` } : null,
       options, remember_choice: options.find((o) => o.recommended).remember_default,
       softening_pending: options.some((o) => o.recommended && o.rewrite === null),
       confidence: Math.max(...members.map((m) => m.confidence || 0)),
@@ -223,7 +247,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
     },
     summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${cm ? `, ${cm} fact${cm === 1 ? '' : 's'} that do${cm === 1 ? 'es' : ''} not match your product` : ''}${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
-    counts: { ...counts, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
+    counts: { ...counts, earlier_choice_cards: cards.filter((c) => c.earlier_choice).length, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
     decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook,
     not_checked: notChecked({ fixedCount: fixed.length, factsGiven: mismatches !== null && Boolean(product) }),
     voice: voice ? { fingerprint: voice.fingerprint, protected: voice.protected } : null,

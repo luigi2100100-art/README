@@ -25,13 +25,14 @@ if (cmd === 'report') {
   const args = [file, ...rest];
   // Options: --memory <file.json> remembered client choices; --company <name> and --store <file> client-protected text.
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
-  const flagged = new Set(['--memory', '--company', '--store'].flatMap((n) => { const i = args.indexOf(n); return i >= 0 ? [i, i + 1] : []; }));
+  const flagged = new Set(['--memory', '--company', '--store', '--choices'].flatMap((n) => { const i = args.indexOf(n); return i >= 0 ? [i, i + 1] : []; }));
   const clientRules = opt('--memory') ? JSON.parse(fs.readFileSync(opt('--memory'), 'utf8')) : [];
   const dirs = args.filter((a, i) => !flagged.has(i));
   const at = runTimestamp();
   const outRoot = path.join(dirs[0], 'reports');
   const { DEFAULT_STORE } = await import('./voice/protected-store.js');
-  const rows = reportRuns(dirs, { outRoot, at, clientRules, company: opt('--company'), store: opt('--store') || DEFAULT_STORE });
+  const { DEFAULT_CHOICES_STORE } = await import('./memory/store.js');
+  const rows = reportRuns(dirs, { outRoot, at, clientRules, company: opt('--company'), store: opt('--store') || DEFAULT_STORE, choicesStore: opt('--choices') || DEFAULT_CHOICES_STORE });
   const md = decisionsTable(rows, { runDirs: dirs, at });
   fs.writeFileSync(path.join(outRoot, 'decisions-per-document.md'), md);
   console.log(md.split('\n').slice(4, 5).join('\n'));
@@ -65,6 +66,56 @@ if (cmd === 'facts') {
       console.log(`${f.product_name}: serving ${f.serving_size}; ${f.ingredients.length} ingredient(s); ${f.servings_per_container ?? '?'} servings; minimum age ${f.target_age_min ?? 'none'}; ${(f.prices || []).length} price(s). The file is complete.`);
     } else { console.error('Usage: facts template [out.xlsx] [--from facts.json] | facts check <file>'); process.exit(1); }
   } catch (e) { if (e instanceof FactsError) { console.error(e.message); process.exit(1); } throw e; }
+  process.exit(0);
+}
+if (cmd === 'decide') {
+  // node src/cli.js decide <report.json> --company <name> --who <name> [--accept-all] [--choose 1=2 ...] [--wording 1="text"] [--remember 1=off] [--choices file]
+  //   decision numbers are the ones on the page ("Decision 1"); option numbers start at 1 in the order shown.
+  const { decisionsFrom, recordDecisions } = await import('./memory/decide.js');
+  const { DEFAULT_CHOICES_STORE, MemoryError } = await import('./memory/store.js');
+  const { runTimestamp } = await import('./fix/index.js');
+  const args = rest;
+  const one = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+  const many = (n) => args.flatMap((a, i) => (a === n ? [args[i + 1]] : []));
+  const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const id = (num) => report.decisions.find((d) => String(d.number) === String(num))?.id || `D${num}`;
+  const choose = {};
+  for (const c of many('--choose')) { const [num, opt] = c.split('='); choose[id(num)] = { option: Number(opt) - 1 }; }
+  for (const w of many('--wording')) { const k = w.indexOf('='); const cid = id(w.slice(0, k)); choose[cid] = { ...(choose[cid] || {}), option: choose[cid]?.option ?? report.decisions.find((d) => d.id === cid)?.options.findIndex((o) => o.recommended), approved_wording: w.slice(k + 1) }; }
+  const remember = Object.fromEntries(many('--remember').map((r) => { const [num, v] = r.split('='); return [id(num), v !== 'off']; }));
+  try {
+    const decisions = decisionsFrom(report, { acceptAll: args.includes('--accept-all'), choose, remember });
+    const at = runTimestamp();
+    const { recorded, log } = recordDecisions(one('--choices') || DEFAULT_CHOICES_STORE, one('--company'), decisions, { who: one('--who'), at, document: report.meta.document });
+    const logFile = path.join(path.dirname(file), 'decisions.json');
+    const prev = fs.existsSync(logFile) ? JSON.parse(fs.readFileSync(logFile, 'utf8')) : [];
+    fs.writeFileSync(logFile, JSON.stringify([...prev, ...log], null, 1) + '\n');
+    for (const l of log) console.log(`Decision ${l.card} (${l.label}): ${l.option}${l.remembered ? ' — remembered' : ' — not remembered'}`);
+    console.log(`${recorded.length} choice(s) remembered for ${one('--company')}. Log: ${logFile}. Nothing in the document was changed.`);
+  } catch (e) { if (e instanceof MemoryError) { console.error(e.message); process.exit(1); } throw e; }
+  process.exit(0);
+}
+if (cmd === 'memory') {
+  // node src/cli.js memory list <company> [--choices file]
+  // node src/cli.js memory undo <company> <choice id> --who <name> [--choices file]
+  const { listChoices, undoChoice, choiceStatus, DEFAULT_CHOICES_STORE, MemoryError } = await import('./memory/store.js');
+  const { loadRulebook } = await import('./rulebook.js');
+  const ci = rest.indexOf('--choices'); const wi = rest.indexOf('--who');
+  const store = ci >= 0 ? rest[ci + 1] : DEFAULT_CHOICES_STORE;
+  const skip = new Set([ci, wi].filter((i) => i >= 0).flatMap((i) => [i, i + 1]));
+  const pos = rest.filter((_, i) => !skip.has(i));
+  const [company, choiceId] = pos;
+  try {
+    if (file === 'undo') {
+      const c = undoChoice(store, company, choiceId, { who: wi >= 0 ? rest[wi + 1] : null });
+      console.log(`Choice ${c.id} undone. "${c.claim}" will be asked again in the next report.`);
+    } else if (file === 'list') {
+      const rb = loadRulebook(); const at = new Date().toISOString();
+      const list = listChoices(store, company);
+      console.log(`${company}: ${list.length} stored choice(s)`);
+      for (const c of list) { const st = choiceStatus(c, { at, rb }); console.log(`- ${c.id} [${st.status}] ${c.decision}${c.approved_wording ? ` → "${c.approved_wording}"` : ''}: "${c.claim}" (${c.rule_ids.join(', ')}; ${c.date.slice(0, 10)}, ${c.who})`); }
+    } else { console.error('Usage: memory list <company> | memory undo <company> <id> --who <name>'); process.exit(1); }
+  } catch (e) { if (e instanceof MemoryError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }
 if (cmd === 'protect') {

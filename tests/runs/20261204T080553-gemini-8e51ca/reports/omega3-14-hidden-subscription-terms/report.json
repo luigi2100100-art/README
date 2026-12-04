@@ -14,8 +14,8 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T13:11:15Z",
-  "generated_readable": "4 December 2026, 13:11 UTC",
+  "generated_at": "2026-12-04T13:16:29Z",
+  "generated_readable": "4 December 2026, 13:16 UTC",
   "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
@@ -26,6 +26,7 @@
   "decisions": 1,
   "left_untouched": 0,
   "context_mismatches": 0,
+  "earlier_choice_cards": 0,
   "statement_findings": 0,
   "kept_earlier": 0,
   "decision_issues": 1,
@@ -70,6 +71,8 @@
     "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
    ],
    "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
    "options": [
     {
      "label": "Move price, frequency and cancellation method next to the offer",
@@ -542,7 +545,7 @@
    "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
    "who_decided": "awaiting your decision (decision 1)",
-   "at": "2026-12-04T13:11:15Z"
+   "at": "2026-12-04T13:16:29Z"
   }
  ]
 }

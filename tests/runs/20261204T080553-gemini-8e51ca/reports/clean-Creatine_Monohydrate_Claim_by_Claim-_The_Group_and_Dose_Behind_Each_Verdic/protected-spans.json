@@ -1,0 +1,319 @@
+{
+ "total": 34,
+ "by_kind": {
+  "ingredient name": 2,
+  "brand name": 8,
+  "number": 11,
+  "attributed quotation": 2,
+  "product fact": 8,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 8
+  },
+  {
+   "kind": "ingredient name",
+   "text": "creatine monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Creatine Monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "19",
+   "count": 4
+  },
+  {
+   "kind": "product fact",
+   "text": "5 g",
+   "count": 4
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"does not indicate\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Is this going to leave me feeling bloated?\"",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2017",
+   "count": 7
+  },
+  {
+   "kind": "number",
+   "text": "2019",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2022",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "3",
+   "count": 2
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0002",
+   "start": 0,
+   "end": 20,
+   "text": "Creatine Monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0008",
+   "start": 72,
+   "end": 80,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0012",
+   "start": 151,
+   "end": 155,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0014",
+   "start": 15,
+   "end": 19,
+   "text": "2019",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0014",
+   "start": 21,
+   "end": 25,
+   "text": "2022",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0022",
+   "start": 89,
+   "end": 93,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0026",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0030",
+   "start": 20,
+   "end": 24,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0032",
+   "start": 71,
+   "end": 79,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0034",
+   "start": 32,
+   "end": 51,
+   "text": "\"does not indicate\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0036",
+   "start": 29,
+   "end": 33,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0038",
+   "start": 60,
+   "end": 68,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0042",
+   "start": 142,
+   "end": 146,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0042",
+   "start": 0,
+   "end": 44,
+   "text": "\"Is this going to leave me feeling bloated?\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0044",
+   "start": 94,
+   "end": 102,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0048",
+   "start": 37,
+   "end": 45,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0050",
+   "start": 41,
+   "end": 45,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0050",
+   "start": 86,
+   "end": 87,
+   "text": "3",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0050",
+   "start": 88,
+   "end": 91,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0050",
+   "start": 238,
+   "end": 239,
+   "text": "3",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0050",
+   "start": 240,
+   "end": 243,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0052",
+   "start": 26,
+   "end": 29,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0054",
+   "start": 50,
+   "end": 52,
+   "text": "19",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0056",
+   "start": 60,
+   "end": 62,
+   "text": "19",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0061",
+   "start": 20,
+   "end": 28,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0061",
+   "start": 16,
+   "end": 18,
+   "text": "19",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0061",
+   "start": 43,
+   "end": 45,
+   "text": "19",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0067",
+   "start": 20,
+   "end": 24,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0081",
+   "start": 9,
+   "end": 17,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0081",
+   "start": 58,
+   "end": 78,
+   "text": "creatine monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0081",
+   "start": 43,
+   "end": 46,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0083",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0083",
+   "start": 0,
+   "end": 77,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0083",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

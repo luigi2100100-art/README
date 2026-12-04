@@ -6,8 +6,10 @@ import { loadDoc, productFacts, testSetItems } from '../detect/run.js';
 import { fixDocument, runTimestamp } from '../fix/index.js';
 import { buildReport, auditCsv } from './build.js';
 import { reportHtml } from './html.js';
+import { voiceProfile } from '../voice/index.js';
+import { loadClientProtected } from '../voice/protected-store.js';
 
-export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null } = {}) {
+export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null, store = null } = {}) {
   const rb = loadRulebook();
   const requiredTexts = requiredStatements(rb).map((r) => r.text);
   const items = new Map(testSetItems({ set: 'all' }).map((i) => [i.id, i]));
@@ -21,8 +23,11 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules 
       const item = items.get(r.id) || r;
       const doc = loadDoc(r.file);
       const product = productFacts(item.product);
-      const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at });
-      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules, company,
+      // Client-protected text (remembered per company) applies to fixes and to the voice profile.
+      const extraProtected = store && company ? loadClientProtected(store, company).map((p) => p.text) : [];
+      const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at, extraProtected });
+      const voice = voiceProfile(doc, r.result, { product, requiredTexts, extraProtected });
+      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules, company, voice,
         run: { run_id: run.run_id, provider: run.llm?.provider_label, models: run.llm?.models } });
       const slug = r.id.replace(/^clean:/, 'clean-').replace(/[^\w.-]+/g, '_').slice(0, 80);
       if (outRoot) {
@@ -32,6 +37,8 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules 
         fs.writeFileSync(path.join(d, 'report.json'), JSON.stringify(rep, null, 1) + '\n');
         fs.writeFileSync(path.join(d, 'audit-log.json'), JSON.stringify(rep.audit_log, null, 1) + '\n');
         fs.writeFileSync(path.join(d, 'audit-log.csv'), auditCsv(rep.audit_log));
+        fs.writeFileSync(path.join(d, 'fingerprint.json'), JSON.stringify(voice.fingerprint, null, 1) + '\n');
+        fs.writeFileSync(path.join(d, 'protected-spans.json'), JSON.stringify({ ...voice.protected, spans: voice.spans }, null, 1) + '\n');
         if (fix.out) fs.writeFileSync(path.join(d, `edited.${doc.format}`), fix.out.bytes ?? fix.out.text);
       }
       rows.push({ set: r.set || 'original', id: r.id, slug, channel: item.channel, report: rep });

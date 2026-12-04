@@ -101,7 +101,7 @@ function isFooterLine(doc, block, requiredTexts) {
  * Build the report for one document.
  * @returns report object (also the source of the HTML page and the audit log).
  */
-export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null }) {
+export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null, voice = null }) {
   // Report gate: never show an item whose quote is not in the document or whose ids are not in the rulebook.
   let gateDropped = 0;
   const passes = (i) => {
@@ -208,6 +208,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     counts: { ...counts, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
     decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: [], worth_a_look: worthALook,
     not_checked: notChecked({ fixedCount: fixed.length }),
+    voice: voice ? { fingerprint: voice.fingerprint, protected: voice.protected } : null,
     files: fix.out ? ['edited document (tracked changes in Word)', 'audit log (JSON and CSV)', 'report (web page)'] : ['audit log (JSON and CSV)', 'report (web page)'],
     audit_log: auditLog({ issues, fix, cards, at, keptEarlier, where: (i) => (i.state === 'fixed' && i.edit_type === 'I1' ? 'End of the document' : lineOf(i).where) }),
   };

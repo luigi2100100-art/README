@@ -3,3 +3,4 @@ node_modules/
 .env
 *.log
 tests/runs/*/run.json
+data/

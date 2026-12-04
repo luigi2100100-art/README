@@ -75,6 +75,19 @@ export function factOf(token, facts) {
  * statements, URLs, and quotations attributed to a source. `extra` holds
  * strings the client asked to protect. Returns [{ blockId, start, end, text, kind }].
  */
+/**
+ * Legal footer (SPEC 4.3, step 9): a paragraph in a footer part, or a legal notice line
+ * (copyright, trademark notice, terms/privacy links, unsubscribe and postal-address lines)
+ * in the last part of the document. Claims in fine print are not legal footers.
+ */
+const LEGAL_LINE = /©|\(c\)\s*\d{4}|\bcopyright\b|\ball rights reserved\b|\b(?:is a |are )?(?:registered )?trademarks? of\b|\bterms (?:of (?:use|service)|and conditions)\b|\bprivacy (?:policy|notice)\b|\bunsubscribe\b|\bmanage (?:your )?(?:email )?preferences\b|\byou (?:are )?receiv(?:e|ing) this (?:email|message)\b/i;
+export function isLegalFooter(doc, b) {
+  if (!b.text.trim()) return false;
+  if (/footer/i.test(`${b.area || ''} ${b.section || ''}`) && /^\(.*\)$/.test(b.section || '')) return true;
+  const i = doc.blocks.indexOf(b);
+  return i >= Math.floor(doc.blocks.length * 0.7) && LEGAL_LINE.test(b.text) && b.text.length <= 400;
+}
+
 export function protectedSpans(doc, { product = null, requiredTexts = [], extra = [] } = {}) {
   const spans = [];
   const add = (b, start, end, kind) => { if (end > start) spans.push({ blockId: b.id, start, end, text: b.text.slice(start, end), kind }); };
@@ -106,6 +119,7 @@ export function protectedSpans(doc, { product = null, requiredTexts = [], extra 
     }
     for (const m of b.text.matchAll(NUMBER)) add(b, m.index, m.index + m[0].length, factOf(ws(m[0]), facts) ? 'product fact' : 'number');
     for (const m of b.text.matchAll(URL)) add(b, m.index, m.index + m[0].length, 'URL');
+    if (isLegalFooter(doc, b)) add(b, 0, b.text.length, 'legal footer');
     if (ATTRIBUTION.test(b.text)) for (const m of b.text.matchAll(QUOTED)) add(b, m.index, m.index + m[0].length, 'attributed quotation');
   }
   return spans;

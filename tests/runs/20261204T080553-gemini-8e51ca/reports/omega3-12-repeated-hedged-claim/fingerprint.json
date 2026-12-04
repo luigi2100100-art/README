@@ -1,0 +1,230 @@
+{
+ "sample": {
+  "sentences": 77,
+  "words": 984,
+  "left_out_with_findings": 1,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 12.8,
+  "median": 11,
+  "max": 47
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 5,
+   "you": 16,
+   "third": 57
+  }
+ },
+ "contractions": {
+  "count": 4,
+  "per_100_sentences": 5.2,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 7.5,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "semicolon": {
+   "count": 11,
+   "per_100_sentences": 14.3
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "question",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "dha",
+   "count": 13
+  },
+  {
+   "term": "epa",
+   "count": 13
+  },
+  {
+   "term": "bottle",
+   "count": 12
+  },
+  {
+   "term": "fish",
+   "count": 9
+  },
+  {
+   "term": "omega-3",
+   "count": 8
+  },
+  {
+   "term": "oil",
+   "count": 7
+  },
+  {
+   "term": "softgels",
+   "count": 7
+  },
+  {
+   "term": "day",
+   "count": 6
+  },
+  {
+   "term": "cell",
+   "count": 5
+  },
+  {
+   "term": "lot",
+   "count": 5
+  },
+  {
+   "term": "peakfuel",
+   "count": 5
+  },
+  {
+   "term": "serving",
+   "count": 5
+  },
+  {
+   "term": "support",
+   "count": 5
+  },
+  {
+   "term": "calder",
+   "count": 4
+  },
+  {
+   "term": "check",
+   "count": 4
+  },
+  {
+   "term": "comfort",
+   "count": 4
+  },
+  {
+   "term": "front",
+   "count": 4
+  },
+  {
+   "term": "joint",
+   "count": 4
+  },
+  {
+   "term": "number",
+   "count": 4
+  },
+  {
+   "term": "page",
+   "count": 4
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "fish oil",
+   "count": 5
+  },
+  {
+   "term": "joint comfort",
+   "count": 4
+  },
+  {
+   "term": "lot number",
+   "count": 4
+  },
+  {
+   "term": "support joint",
+   "count": 4
+  },
+  {
+   "term": "calder swanson",
+   "count": 3
+  },
+  {
+   "term": "dietary supplements",
+   "count": 3
+  },
+  {
+   "term": "fatty acids",
+   "count": 3
+  },
+  {
+   "term": "nih ods",
+   "count": 3
+  },
+  {
+   "term": "omega-3 fatty",
+   "count": 3
+  },
+  {
+   "term": "peakfuel omega-3",
+   "count": 3
+  },
+  {
+   "term": "add link",
+   "count": 2
+  },
+  {
+   "term": "cell membranes",
+   "count": 2
+  },
+  {
+   "term": "cell signalling",
+   "count": 2
+  },
+  {
+   "term": "first bottle",
+   "count": 2
+  },
+  {
+   "term": "free standard",
+   "count": 2
+  },
+  {
+   "term": "front panel",
+   "count": 2
+  },
+  {
+   "term": "oil concentrate",
+   "count": 2
+  },
+  {
+   "term": "plasma epa",
+   "count": 2
+  },
+  {
+   "term": "purchase price",
+   "count": 2
+  },
+  {
+   "term": "supplement facts",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 14,
+  "tally": {
+   "Title Case": 1,
+   "Sentence case": 13
+  }
+ }
+}

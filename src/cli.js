@@ -23,16 +23,32 @@ if (cmd === 'report') {
   const { reportRuns, decisionsTable } = await import('./report/run.js');
   const { runTimestamp } = await import('./fix/index.js');
   const args = [file, ...rest];
-  const mi = args.indexOf('--memory'); // optional: remembered client choices (JSON list)
-  const clientRules = mi >= 0 ? JSON.parse(fs.readFileSync(args[mi + 1], 'utf8')) : [];
-  const dirs = args.filter((a, i) => mi < 0 || (i !== mi && i !== mi + 1));
+  // Options: --memory <file.json> remembered client choices; --company <name> and --store <file> client-protected text.
+  const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+  const flagged = new Set(['--memory', '--company', '--store'].flatMap((n) => { const i = args.indexOf(n); return i >= 0 ? [i, i + 1] : []; }));
+  const clientRules = opt('--memory') ? JSON.parse(fs.readFileSync(opt('--memory'), 'utf8')) : [];
+  const dirs = args.filter((a, i) => !flagged.has(i));
   const at = runTimestamp();
   const outRoot = path.join(dirs[0], 'reports');
-  const rows = reportRuns(dirs, { outRoot, at, clientRules });
+  const { DEFAULT_STORE } = await import('./voice/protected-store.js');
+  const rows = reportRuns(dirs, { outRoot, at, clientRules, company: opt('--company'), store: opt('--store') || DEFAULT_STORE });
   const md = decisionsTable(rows, { runDirs: dirs, at });
   fs.writeFileSync(path.join(outRoot, 'decisions-per-document.md'), md);
   console.log(md.split('\n').slice(4, 5).join('\n'));
   console.log(`Wrote ${outRoot}/<document>/report.html, report.json, audit-log.json, audit-log.csv and decisions-per-document.md`);
+  process.exit(0);
+}
+if (cmd === 'protect') {
+  // node src/cli.js protect add <company> "<text>" [--store file]   remember text that is never changed for this company
+  // node src/cli.js protect list <company> [--store file]            show the company's protected text
+  // node src/cli.js protect remove <company> "<text>" [--store file]
+  const { addClientProtected, loadClientProtected, removeClientProtected, DEFAULT_STORE } = await import('./voice/protected-store.js');
+  const si = rest.indexOf('--store');
+  const store = si >= 0 ? rest[si + 1] : DEFAULT_STORE;
+  const [company, text] = rest.filter((_, i) => si < 0 || (i !== si && i !== si + 1));
+  if (!company || (file !== 'list' && !text)) { console.error('Usage: protect add|remove <company> "<text>" | protect list <company>'); process.exit(1); }
+  const list = file === 'add' ? addClientProtected(store, company, text) : file === 'remove' ? removeClientProtected(store, company, text) : loadClientProtected(store, company);
+  console.log(`${company}: ${list.length} protected phrase${list.length === 1 ? '' : 's'}${list.length ? `\n${list.map((p) => `- "${p.text}" (added ${p.added.slice(0, 10)} by ${p.who})`).join('\n')}` : ''}`);
   process.exit(0);
 }
 if (cmd === 'fix') {

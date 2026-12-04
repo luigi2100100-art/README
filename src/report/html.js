@@ -15,6 +15,35 @@ function table(cols, rows) {
   return `<table class="stack"><thead><tr>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((cell, k) => `<td data-label="${esc(cols[k])}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
+const KIND_NAMES = { 'required statement': 'Required FDA statement', 'legal footer': 'Legal footer', 'product name': 'Product name', 'brand name': 'Brand name', 'ingredient name': 'Ingredient name', 'client-protected': 'Added by you', 'product fact': 'Product fact (dose, serving, count, age or price)', URL: 'Web address', 'attributed quotation': 'Quotation from a named source', number: 'Number' };
+const MARK_NAMES = { exclamation: 'exclamation marks', em_dash: 'long dashes', question: 'questions', semicolon: 'semicolons', ellipsis: 'ellipses (…)' };
+/** The measured writing style and the text that is never changed (step 9). */
+export function voiceHtml(v) {
+  const f = v.fingerprint;
+  const n = Math.max(1, f.sample.sentences);
+  const pct = (k) => Math.round((100 * f.person.sentences[k]) / n);
+  const uses = ['we', 'you'].filter((k) => pct(k) >= 10).map((k) => `“${k}” in ${pct(k)}% of sentences`);
+  const person = pct('third') >= 50 ? `mostly third person${uses.length ? `, with ${uses.join(' and ')}` : ''}` : uses.length ? uses.join(' and ') : 'third person';
+  const style = [
+    `Sentences: ${f.sentence_length.average} words on average, ${f.sentence_length.max} at most.`,
+    `Voice: ${person}.`,
+    `Contractions (“it's”, “don't”): ${f.contractions.habit === 'uses' ? 'used' : 'not used'}.`,
+    `Reading level: about school grade ${Math.max(1, Math.round(f.reading_level.grade))}.`,
+    `Punctuation: ${Object.entries(f.punctuation).filter(([, x]) => x.count).map(([k, x]) => `${MARK_NAMES[k]} ${x.count}`).join(', ') || 'plain'}. ${f.banned_punctuation.length ? `Never used: ${f.banned_punctuation.map((k) => MARK_NAMES[k]).join(', ')}.` : ''}`,
+    `Headings: ${f.headings.style}.`,
+    f.top_words.length ? `Words you use most: ${f.top_words.slice(0, 12).map((w) => esc(w.term)).join(', ')}.` : '',
+  ].filter(Boolean);
+  const kinds = v.protected.list.filter((x) => x.kind !== 'number');
+  return `<details><summary><h2 style="display:inline">Your writing style, as measured</h2></summary>
+<p class="note"><small>Measured by code from the ${f.sample.sentences} sentences with no problem found${f.sample.low_sample ? ' (a small sample, so treat it as rough)' : ''}. Any future rewrite must stay within it: length within 20%, the same voice, the same contraction habit, and no punctuation you never use.</small></p>
+<ul>${style.map((x) => `<li>${x.startsWith('Words') ? x : esc(x)}</li>`).join('')}</ul>
+</details>
+<details><summary><h2 style="display:inline">Text that is never changed (${v.protected.total})</h2></summary>
+${kinds.length ? table(['Kind', 'Text', 'Times'], kinds.map((x) => [esc(KIND_NAMES[x.kind] || x.kind), esc(x.text.length > 160 ? `${x.text.slice(0, 157)}…` : x.text), String(x.count)])) : ''}
+${v.protected.by_kind.number ? `<p><small>Plus ${v.protected.by_kind.number} other number${v.protected.by_kind.number === 1 ? '' : 's'}: a rewrite keeps every number; only a deletion of a flagged sentence may remove one, and the change is logged.</small></p>` : ''}
+</details>`;
+}
+
 export function reportHtml(r) {
   const m = r.meta;
   const card = (c) => `
@@ -84,6 +113,8 @@ ${(r.statement_notes || []).length ? `<h2>About your FDA statement</h2>
 <details><summary><h2 style="display:inline">Worth a look (${r.worth_a_look.length})</h2></summary>
 ${r.worth_a_look.length ? `<ul>${r.worth_a_look.map((w) => `<li><b>${esc(w.label)}</b>: ${sentenceHtml(w)} <small>(${esc(w.where)}; less certain)</small> ${codes([w.rule_id])}</li>`).join('')}</ul>` : '<p>No less-certain items.</p>'}
 </details>
+
+${r.voice ? voiceHtml(r.voice) : ''}
 
 <h2>Not checked</h2>
 <ul>${r.not_checked.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>

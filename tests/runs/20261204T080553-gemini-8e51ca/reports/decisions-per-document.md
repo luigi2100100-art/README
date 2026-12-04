@@ -1,6 +1,6 @@
 # Step 7 reports: decisions per document (code only, no model calls)
 
-Generated 2026-12-04T12:17:17Z from the saved detection output of 20261204T080553-gemini-8e51ca, 20261203T140536-gemini-a15e89, 20261203T140224-gemini-b8c874, 20261203T133213-gemini-ad2ce8. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.
+Generated 2026-12-04T12:23:11Z from the saved detection output of 20261204T080553-gemini-8e51ca, 20261203T140536-gemini-a15e89, 20261203T140224-gemini-b8c874, 20261203T133213-gemini-ad2ce8. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.
 
 **Totals:** 57 documents · 2 fixed automatically · 47 decision cards (covering 47 issues) · 0 left untouched · 0 kept because of an earlier choice · 0 worth a look · 0 dropped by the report gate · 0 documents over 8 decisions per 1,000 words.
 

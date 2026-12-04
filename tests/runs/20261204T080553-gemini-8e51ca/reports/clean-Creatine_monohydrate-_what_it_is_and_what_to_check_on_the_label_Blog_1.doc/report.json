@@ -14,8 +14,8 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T12:17:17Z",
-  "generated_readable": "4 December 2026, 12:17 UTC",
+  "generated_at": "2026-12-04T12:23:11Z",
+  "generated_readable": "4 December 2026, 12:23 UTC",
   "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
@@ -48,6 +48,356 @@
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
  ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 93,
+    "words": 1039,
+    "left_out_with_findings": 0,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 11.2,
+    "median": 9,
+    "max": 33
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 3,
+     "you": 13,
+     "third": 77
+    }
+   },
+   "contractions": {
+    "count": 6,
+    "per_100_sentences": 6.5,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.3,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 6,
+     "per_100_sentences": 6.5
+    },
+    "semicolon": {
+     "count": 1,
+     "per_100_sentences": 1.1
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 23
+    },
+    {
+     "term": "kreider",
+     "count": 13
+    },
+    {
+     "term": "muscle",
+     "count": 9
+    },
+    {
+     "term": "covers",
+     "count": 7
+    },
+    {
+     "term": "finding",
+     "count": 7
+    },
+    {
+     "term": "peakfuel",
+     "count": 7
+    },
+    {
+     "term": "daily",
+     "count": 6
+    },
+    {
+     "term": "report",
+     "count": 6
+    },
+    {
+     "term": "stores",
+     "count": 6
+    },
+    {
+     "term": "studied",
+     "count": 6
+    },
+    {
+     "term": "training",
+     "count": 6
+    },
+    {
+     "term": "tub",
+     "count": 6
+    },
+    {
+     "term": "use",
+     "count": 6
+    },
+    {
+     "term": "describes",
+     "count": 5
+    },
+    {
+     "term": "directions",
+     "count": 5
+    },
+    {
+     "term": "monohydrate",
+     "count": 5
+    },
+    {
+     "term": "atp",
+     "count": 4
+    },
+    {
+     "term": "body",
+     "count": 4
+    },
+    {
+     "term": "comes",
+     "count": 4
+    },
+    {
+     "term": "day",
+     "count": 4
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "creatine monohydrate",
+     "count": 4
+    },
+    {
+     "term": "creatine stores",
+     "count": 3
+    },
+    {
+     "term": "current evidence",
+     "count": 3
+    },
+    {
+     "term": "daily use",
+     "count": 3
+    },
+    {
+     "term": "finding covers",
+     "count": 3
+    },
+    {
+     "term": "healthcare professional",
+     "count": 3
+    },
+    {
+     "term": "heavy high-intensity",
+     "count": 3
+    },
+    {
+     "term": "position stand",
+     "count": 3
+    },
+    {
+     "term": "resistance training",
+     "count": 3
+    },
+    {
+     "term": "amino acids",
+     "count": 2
+    },
+    {
+     "term": "anaerobic exercise",
+     "count": 2
+    },
+    {
+     "term": "creatine comes",
+     "count": 2
+    },
+    {
+     "term": "creatine supports",
+     "count": 2
+    },
+    {
+     "term": "healthy individuals",
+     "count": 2
+    },
+    {
+     "term": "international society",
+     "count": 2
+    },
+    {
+     "term": "intramuscular creatine",
+     "count": 2
+    },
+    {
+     "term": "lean tissue",
+     "count": 2
+    },
+    {
+     "term": "muscle cells",
+     "count": 2
+    },
+    {
+     "term": "nutrition position",
+     "count": 2
+    },
+    {
+     "term": "older adults",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 10,
+    "tally": {
+     "Sentence case": 10
+    }
+   }
+  },
+  "protected": {
+   "total": 50,
+   "by_kind": {
+    "ingredient name": 5,
+    "product fact": 7,
+    "attributed quotation": 7,
+    "number": 19,
+    "product name": 2,
+    "brand name": 7,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 7
+    },
+    {
+     "kind": "ingredient name",
+     "text": "creatine monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine monohydrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "19",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "5 g",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "60 servings",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Baseline\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Do I have to load it?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Does it make you lose your hair?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"How do I know what's actually in the tub?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Is creatine bad for your kidneys?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Micronized\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Will I get bloated?\"",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 13
+    },
+    {
+     "kind": "number",
+     "text": "2019",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2022",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "3",
+     "count": 2
+    }
+   ],
+   "client_added": []
+  }
+ },
  "files": [
   "audit log (JSON and CSV)",
   "report (web page)"

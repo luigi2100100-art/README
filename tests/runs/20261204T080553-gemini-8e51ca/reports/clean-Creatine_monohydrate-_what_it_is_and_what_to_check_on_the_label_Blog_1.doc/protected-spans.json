@@ -1,0 +1,472 @@
+{
+ "total": 50,
+ "by_kind": {
+  "ingredient name": 5,
+  "product fact": 7,
+  "attributed quotation": 7,
+  "number": 19,
+  "product name": 2,
+  "brand name": 7,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "product name",
+   "text": "PeakFuel Creatine Monohydrate",
+   "count": 2
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 7
+  },
+  {
+   "kind": "ingredient name",
+   "text": "creatine monohydrate",
+   "count": 2
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Creatine monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Creatine Monohydrate",
+   "count": 2
+  },
+  {
+   "kind": "product fact",
+   "text": "19",
+   "count": 2
+  },
+  {
+   "kind": "product fact",
+   "text": "5 g",
+   "count": 4
+  },
+  {
+   "kind": "product fact",
+   "text": "60 servings",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Baseline\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Do I have to load it?\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Does it make you lose your hair?\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"How do I know what's actually in the tub?\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Is creatine bad for your kidneys?\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Micronized\"",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "\"Will I get bloated?\"",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2017",
+   "count": 13
+  },
+  {
+   "kind": "number",
+   "text": "2019",
+   "count": 2
+  },
+  {
+   "kind": "number",
+   "text": "2022",
+   "count": 2
+  },
+  {
+   "kind": "number",
+   "text": "3",
+   "count": 2
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 0,
+   "end": 20,
+   "text": "Creatine monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0003",
+   "start": 185,
+   "end": 187,
+   "text": "19",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0003",
+   "start": 0,
+   "end": 43,
+   "text": "\"How do I know what's actually in the tub?\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0007",
+   "start": 108,
+   "end": 112,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0012",
+   "start": 96,
+   "end": 100,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0016",
+   "start": 117,
+   "end": 121,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0016",
+   "start": 138,
+   "end": 142,
+   "text": "2019",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0018",
+   "start": 49,
+   "end": 53,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0018",
+   "start": 74,
+   "end": 78,
+   "text": "2022",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0018",
+   "start": 202,
+   "end": 212,
+   "text": "\"Baseline\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0026",
+   "start": 16,
+   "end": 20,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0034",
+   "start": 46,
+   "end": 50,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0038",
+   "start": 61,
+   "end": 65,
+   "text": "2019",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0038",
+   "start": 67,
+   "end": 71,
+   "text": "2022",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0040",
+   "start": 29,
+   "end": 33,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0046",
+   "start": 94,
+   "end": 114,
+   "text": "creatine monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0046",
+   "start": 78,
+   "end": 82,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0048",
+   "start": 0,
+   "end": 29,
+   "text": "PeakFuel Creatine Monohydrate",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0048",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0048",
+   "start": 9,
+   "end": 29,
+   "text": "Creatine Monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0050",
+   "start": 0,
+   "end": 12,
+   "text": "\"Micronized\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0056",
+   "start": 83,
+   "end": 91,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0056",
+   "start": 52,
+   "end": 72,
+   "text": "creatine monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0056",
+   "start": 106,
+   "end": 109,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0056",
+   "start": 128,
+   "end": 139,
+   "text": "60 servings",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0057",
+   "start": 19,
+   "end": 27,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0058",
+   "start": 40,
+   "end": 48,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0059",
+   "start": 13,
+   "end": 21,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0060",
+   "start": 18,
+   "end": 21,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0060",
+   "start": 100,
+   "end": 101,
+   "text": "3",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0060",
+   "start": 105,
+   "end": 108,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0060",
+   "start": 192,
+   "end": 196,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0062",
+   "start": 24,
+   "end": 32,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0062",
+   "start": 119,
+   "end": 123,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0062",
+   "start": 214,
+   "end": 215,
+   "text": "3",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0062",
+   "start": 219,
+   "end": 222,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0062",
+   "start": 0,
+   "end": 23,
+   "text": "\"Do I have to load it?\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0068",
+   "start": 239,
+   "end": 243,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0068",
+   "start": 0,
+   "end": 35,
+   "text": "\"Is creatine bad for your kidneys?\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0070",
+   "start": 118,
+   "end": 122,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0070",
+   "start": 0,
+   "end": 34,
+   "text": "\"Does it make you lose your hair?\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0072",
+   "start": 128,
+   "end": 132,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0072",
+   "start": 0,
+   "end": 21,
+   "text": "\"Will I get bloated?\"",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0078",
+   "start": 188,
+   "end": 190,
+   "text": "19",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0089",
+   "start": 72,
+   "end": 101,
+   "text": "PeakFuel Creatine Monohydrate",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0089",
+   "start": 72,
+   "end": 80,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0089",
+   "start": 81,
+   "end": 101,
+   "text": "Creatine Monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0091",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0091",
+   "start": 0,
+   "end": 77,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0091",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "sample": {
+  "sentences": 79,
+  "words": 1006,
+  "left_out_with_findings": 1,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 12.7,
+  "median": 11,
+  "max": 47
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 6,
+   "you": 16,
+   "third": 58
+  }
+ },
+ "contractions": {
+  "count": 4,
+  "per_100_sentences": 5.1,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 7.6,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "semicolon": {
+   "count": 11,
+   "per_100_sentences": 13.9
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "question",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "bottle",
+   "count": 16
+  },
+  {
+   "term": "dha",
+   "count": 14
+  },
+  {
+   "term": "epa",
+   "count": 14
+  },
+  {
+   "term": "omega-3",
+   "count": 12
+  },
+  {
+   "term": "fish",
+   "count": 10
+  },
+  {
+   "term": "peakfuel",
+   "count": 9
+  },
+  {
+   "term": "oil",
+   "count": 8
+  },
+  {
+   "term": "softgels",
+   "count": 8
+  },
+  {
+   "term": "lot",
+   "count": 7
+  },
+  {
+   "term": "front",
+   "count": 6
+  },
+  {
+   "term": "cell",
+   "count": 5
+  },
+  {
+   "term": "day",
+   "count": 5
+  },
+  {
+   "term": "number",
+   "count": 5
+  },
+  {
+   "term": "serving",
+   "count": 5
+  },
+  {
+   "term": "analysis",
+   "count": 4
+  },
+  {
+   "term": "calder",
+   "count": 4
+  },
+  {
+   "term": "certificate",
+   "count": 4
+  },
+  {
+   "term": "check",
+   "count": 4
+  },
+  {
+   "term": "label",
+   "count": 4
+  },
+  {
+   "term": "page",
+   "count": 4
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "peakfuel omega-3",
+   "count": 7
+  },
+  {
+   "term": "fish oil",
+   "count": 6
+  },
+  {
+   "term": "lot number",
+   "count": 5
+  },
+  {
+   "term": "front panel",
+   "count": 4
+  },
+  {
+   "term": "calder swanson",
+   "count": 3
+  },
+  {
+   "term": "dietary supplements",
+   "count": 3
+  },
+  {
+   "term": "fatty acids",
+   "count": 3
+  },
+  {
+   "term": "nih ods",
+   "count": 3
+  },
+  {
+   "term": "oil concentrate",
+   "count": 3
+  },
+  {
+   "term": "omega-3 fatty",
+   "count": 3
+  },
+  {
+   "term": "add link",
+   "count": 2
+  },
+  {
+   "term": "cell membranes",
+   "count": 2
+  },
+  {
+   "term": "cell signalling",
+   "count": 2
+  },
+  {
+   "term": "first bottle",
+   "count": 2
+  },
+  {
+   "term": "free standard",
+   "count": 2
+  },
+  {
+   "term": "plasma epa",
+   "count": 2
+  },
+  {
+   "term": "purchase price",
+   "count": 2
+  },
+  {
+   "term": "supplement facts",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 14,
+  "tally": {
+   "Title Case": 1,
+   "Sentence case": 13
+  }
+ }
+}

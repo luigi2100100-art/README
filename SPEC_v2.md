@@ -86,6 +86,7 @@ Voice is controlled by **minimal edits plus measured limits**, not by a creative
 
 ### 4.3 Protected spans (detected automatically, never edited)
 Brand and product names, numbers and units, ingredient names, required statements (e.g. the FDA disclaimer, which must stay word for word), legal footers, URLs, prices, and anything inside quotation marks that is attributed to a source. The client can add to this list once; additions are remembered.
+- *Built (step 9, 2026-12-04):* a **legal footer** is a paragraph in a document's footer part, or a legal notice line (copyright, trademark notice, terms or privacy links, unsubscribe and postal-address lines) in the last 30% of the document; claims in fine print are not legal footers and stay checkable. Client additions are stored per company and never shared across companies. The fingerprint (4.1) and the protected spans are stored with each run (`fingerprint.json`, `protected-spans.json`).
 
 ### 4.4 Voice check
 After rewriting, a separate small pass answers one question: "Would a reader of the original notice this line was edited?" Anything answered yes goes to the decision list with the original and the rewrite side by side.

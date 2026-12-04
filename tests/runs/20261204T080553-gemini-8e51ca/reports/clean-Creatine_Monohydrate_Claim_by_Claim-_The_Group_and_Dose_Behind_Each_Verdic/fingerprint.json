@@ -1,0 +1,230 @@
+{
+ "sample": {
+  "sentences": 71,
+  "words": 904,
+  "left_out_with_findings": 0,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 12.7,
+  "median": 11,
+  "max": 33
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 6,
+   "you": 9,
+   "third": 57
+  }
+ },
+ "contractions": {
+  "count": 4,
+  "per_100_sentences": 5.6,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 8.3,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 3,
+   "per_100_sentences": 4.2
+  },
+  "semicolon": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "semicolon",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "finding",
+   "count": 17
+  },
+  {
+   "term": "creatine",
+   "count": 11
+  },
+  {
+   "term": "answer",
+   "count": 8
+  },
+  {
+   "term": "peakfuel",
+   "count": 8
+  },
+  {
+   "term": "position",
+   "count": 8
+  },
+  {
+   "term": "reports",
+   "count": 8
+  },
+  {
+   "term": "stand",
+   "count": 8
+  },
+  {
+   "term": "group",
+   "count": 7
+  },
+  {
+   "term": "kreider",
+   "count": 7
+  },
+  {
+   "term": "evidence",
+   "count": 6
+  },
+  {
+   "term": "hair",
+   "count": 5
+  },
+  {
+   "term": "healthcare",
+   "count": 5
+  },
+  {
+   "term": "nothing",
+   "count": 5
+  },
+  {
+   "term": "stops",
+   "count": 5
+  },
+  {
+   "term": "water",
+   "count": 5
+  },
+  {
+   "term": "above",
+   "count": 4
+  },
+  {
+   "term": "claim",
+   "count": 4
+  },
+  {
+   "term": "condition",
+   "count": 4
+  },
+  {
+   "term": "covers",
+   "count": 4
+  },
+  {
+   "term": "dose",
+   "count": 4
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "position stand",
+   "count": 8
+  },
+  {
+   "term": "healthcare professional",
+   "count": 4
+  },
+  {
+   "term": "one-word answer",
+   "count": 4
+  },
+  {
+   "term": "stand reports",
+   "count": 4
+  },
+  {
+   "term": "water retention",
+   "count": 4
+  },
+  {
+   "term": "current evidence",
+   "count": 3
+  },
+  {
+   "term": "healthy individuals",
+   "count": 3
+  },
+  {
+   "term": "recommended doses",
+   "count": 3
+  },
+  {
+   "term": "acid derivative",
+   "count": 2
+  },
+  {
+   "term": "amino acid",
+   "count": 2
+  },
+  {
+   "term": "anabolic steroid",
+   "count": 2
+  },
+  {
+   "term": "anaerobic exercise",
+   "count": 2
+  },
+  {
+   "term": "finding covers",
+   "count": 2
+  },
+  {
+   "term": "heavy high-intensity",
+   "count": 2
+  },
+  {
+   "term": "medical condition",
+   "count": 2
+  },
+  {
+   "term": "performance finding",
+   "count": 2
+  },
+  {
+   "term": "resistance training",
+   "count": 2
+  },
+  {
+   "term": "says nothing",
+   "count": 2
+  },
+  {
+   "term": "stand kreider",
+   "count": 2
+  },
+  {
+   "term": "supplementation supports",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 11,
+  "tally": {
+   "Title Case": 1,
+   "Sentence case": 10
+  }
+ }
+}

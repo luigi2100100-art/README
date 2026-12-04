@@ -1,0 +1,228 @@
+{
+ "sample": {
+  "sentences": 93,
+  "words": 1039,
+  "left_out_with_findings": 0,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 11.2,
+  "median": 9,
+  "max": 33
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 3,
+   "you": 13,
+   "third": 77
+  }
+ },
+ "contractions": {
+  "count": 6,
+  "per_100_sentences": 6.5,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 7.3,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 6,
+   "per_100_sentences": 6.5
+  },
+  "semicolon": {
+   "count": 1,
+   "per_100_sentences": 1.1
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "creatine",
+   "count": 23
+  },
+  {
+   "term": "kreider",
+   "count": 13
+  },
+  {
+   "term": "muscle",
+   "count": 9
+  },
+  {
+   "term": "covers",
+   "count": 7
+  },
+  {
+   "term": "finding",
+   "count": 7
+  },
+  {
+   "term": "peakfuel",
+   "count": 7
+  },
+  {
+   "term": "daily",
+   "count": 6
+  },
+  {
+   "term": "report",
+   "count": 6
+  },
+  {
+   "term": "stores",
+   "count": 6
+  },
+  {
+   "term": "studied",
+   "count": 6
+  },
+  {
+   "term": "training",
+   "count": 6
+  },
+  {
+   "term": "tub",
+   "count": 6
+  },
+  {
+   "term": "use",
+   "count": 6
+  },
+  {
+   "term": "describes",
+   "count": 5
+  },
+  {
+   "term": "directions",
+   "count": 5
+  },
+  {
+   "term": "monohydrate",
+   "count": 5
+  },
+  {
+   "term": "atp",
+   "count": 4
+  },
+  {
+   "term": "body",
+   "count": 4
+  },
+  {
+   "term": "comes",
+   "count": 4
+  },
+  {
+   "term": "day",
+   "count": 4
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "creatine monohydrate",
+   "count": 4
+  },
+  {
+   "term": "creatine stores",
+   "count": 3
+  },
+  {
+   "term": "current evidence",
+   "count": 3
+  },
+  {
+   "term": "daily use",
+   "count": 3
+  },
+  {
+   "term": "finding covers",
+   "count": 3
+  },
+  {
+   "term": "healthcare professional",
+   "count": 3
+  },
+  {
+   "term": "heavy high-intensity",
+   "count": 3
+  },
+  {
+   "term": "position stand",
+   "count": 3
+  },
+  {
+   "term": "resistance training",
+   "count": 3
+  },
+  {
+   "term": "amino acids",
+   "count": 2
+  },
+  {
+   "term": "anaerobic exercise",
+   "count": 2
+  },
+  {
+   "term": "creatine comes",
+   "count": 2
+  },
+  {
+   "term": "creatine supports",
+   "count": 2
+  },
+  {
+   "term": "healthy individuals",
+   "count": 2
+  },
+  {
+   "term": "international society",
+   "count": 2
+  },
+  {
+   "term": "intramuscular creatine",
+   "count": 2
+  },
+  {
+   "term": "lean tissue",
+   "count": 2
+  },
+  {
+   "term": "muscle cells",
+   "count": 2
+  },
+  {
+   "term": "nutrition position",
+   "count": 2
+  },
+  {
+   "term": "older adults",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 10,
+  "tally": {
+   "Sentence case": 10
+  }
+ }
+}

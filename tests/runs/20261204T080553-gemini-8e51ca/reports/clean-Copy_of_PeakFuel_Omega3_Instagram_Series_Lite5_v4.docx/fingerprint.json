@@ -1,0 +1,229 @@
+{
+ "sample": {
+  "sentences": 329,
+  "words": 2933,
+  "left_out_with_findings": 0,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 8.9,
+  "median": 8,
+  "max": 41
+ },
+ "person": {
+  "main": "third",
+  "sentences": {
+   "we": 22,
+   "you": 11,
+   "third": 303
+  }
+ },
+ "contractions": {
+  "count": 6,
+  "per_100_sentences": 1.8,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 5.5,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 5,
+   "per_100_sentences": 1.5
+  },
+  "semicolon": {
+   "count": 39,
+   "per_100_sentences": 11.9
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "text",
+   "count": 43
+  },
+  {
+   "term": "dha",
+   "count": 40
+  },
+  {
+   "term": "epa",
+   "count": 40
+  },
+  {
+   "term": "oil",
+   "count": 32
+  },
+  {
+   "term": "omega-3",
+   "count": 32
+  },
+  {
+   "term": "label",
+   "count": 30
+  },
+  {
+   "term": "bottle",
+   "count": 29
+  },
+  {
+   "term": "fish",
+   "count": 26
+  },
+  {
+   "term": "line",
+   "count": 25
+  },
+  {
+   "term": "card",
+   "count": 18
+  },
+  {
+   "term": "established",
+   "count": 18
+  },
+  {
+   "term": "cell",
+   "count": 15
+  },
+  {
+   "term": "number",
+   "count": 15
+  },
+  {
+   "term": "acids",
+   "count": 14
+  },
+  {
+   "term": "fatty",
+   "count": 14
+  },
+  {
+   "term": "first",
+   "count": 14
+  },
+  {
+   "term": "front",
+   "count": 14
+  },
+  {
+   "term": "lot",
+   "count": 14
+  },
+  {
+   "term": "panel",
+   "count": 14
+  },
+  {
+   "term": "week",
+   "count": 14
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "fish oil",
+   "count": 26
+  },
+  {
+   "term": "fatty acids",
+   "count": 14
+  },
+  {
+   "term": "omega-3 fatty",
+   "count": 14
+  },
+  {
+   "term": "lot number",
+   "count": 13
+  },
+  {
+   "term": "front panel",
+   "count": 12
+  },
+  {
+   "term": "cell membranes",
+   "count": 8
+  },
+  {
+   "term": "calder swanson",
+   "count": 7
+  },
+  {
+   "term": "oil concentrate",
+   "count": 7
+  },
+  {
+   "term": "peakfuel omega-3",
+   "count": 7
+  },
+  {
+   "term": "follow label",
+   "count": 6
+  },
+  {
+   "term": "label storage",
+   "count": 6
+  },
+  {
+   "term": "light follow",
+   "count": 6
+  },
+  {
+   "term": "omega-3 oils",
+   "count": 6
+  },
+  {
+   "term": "oxygen heat",
+   "count": 6
+  },
+  {
+   "term": "storage directions",
+   "count": 6
+  },
+  {
+   "term": "well supported",
+   "count": 6
+  },
+  {
+   "term": "alt text",
+   "count": 5
+  },
+  {
+   "term": "alter membrane",
+   "count": 5
+  },
+  {
+   "term": "brand logo",
+   "count": 5
+  },
+  {
+   "term": "caption words",
+   "count": 5
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 6,
+  "tally": {
+   "mixed": 1,
+   "Sentence case": 5
+  }
+ }
+}

@@ -14,8 +14,8 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T12:17:17Z",
-  "generated_readable": "4 December 2026, 12:17 UTC",
+  "generated_at": "2026-12-04T12:23:11Z",
+  "generated_readable": "4 December 2026, 12:23 UTC",
   "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
@@ -165,6 +165,328 @@
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
  ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 55,
+    "words": 549,
+    "left_out_with_findings": 2,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 10,
+    "median": 8,
+    "max": 26
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 3,
+     "you": 7,
+     "third": 45
+    }
+   },
+   "contractions": {
+    "count": 7,
+    "per_100_sentences": 12.7,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.5,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 4,
+     "per_100_sentences": 7.3
+    },
+    "semicolon": {
+     "count": 2,
+     "per_100_sentences": 3.6
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 10
+    },
+    {
+     "term": "kreider",
+     "count": 8
+    },
+    {
+     "term": "tub",
+     "count": 6
+    },
+    {
+     "term": "serving",
+     "count": 5
+    },
+    {
+     "term": "atp",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "healthcare",
+     "count": 4
+    },
+    {
+     "term": "heavy",
+     "count": 4
+    },
+    {
+     "term": "ingredient",
+     "count": 4
+    },
+    {
+     "term": "international",
+     "count": 4
+    },
+    {
+     "term": "monohydrate",
+     "count": 4
+    },
+    {
+     "term": "nutrition",
+     "count": 4
+    },
+    {
+     "term": "position",
+     "count": 4
+    },
+    {
+     "term": "society",
+     "count": 4
+    },
+    {
+     "term": "someone",
+     "count": 4
+    },
+    {
+     "term": "sports",
+     "count": 4
+    },
+    {
+     "term": "stand",
+     "count": 4
+    },
+    {
+     "term": "stores",
+     "count": 4
+    },
+    {
+     "term": "anaerobic",
+     "count": 3
+    },
+    {
+     "term": "below",
+     "count": 3
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "creatine monohydrate",
+     "count": 4
+    },
+    {
+     "term": "international society",
+     "count": 4
+    },
+    {
+     "term": "nutrition position",
+     "count": 4
+    },
+    {
+     "term": "position stand",
+     "count": 4
+    },
+    {
+     "term": "sports nutrition",
+     "count": 4
+    },
+    {
+     "term": "stand kreider",
+     "count": 4
+    },
+    {
+     "term": "anaerobic exercise",
+     "count": 3
+    },
+    {
+     "term": "healthcare professional",
+     "count": 3
+    },
+    {
+     "term": "atp resynthesis",
+     "count": 2
+    },
+    {
+     "term": "creatine stores",
+     "count": 2
+    },
+    {
+     "term": "current evidence",
+     "count": 2
+    },
+    {
+     "term": "hair loss",
+     "count": 2
+    },
+    {
+     "term": "heavy anaerobic",
+     "count": 2
+    },
+    {
+     "term": "heavy high-intensity",
+     "count": 2
+    },
+    {
+     "term": "ingredient line",
+     "count": 2
+    },
+    {
+     "term": "medical condition",
+     "count": 2
+    },
+    {
+     "term": "muscle power",
+     "count": 2
+    },
+    {
+     "term": "phosphocreatine stores",
+     "count": 2
+    },
+    {
+     "term": "take medication",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 8,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 7
+    }
+   }
+  },
+  "protected": {
+   "total": 36,
+   "by_kind": {
+    "product name": 2,
+    "brand name": 4,
+    "ingredient name": 6,
+    "product fact": 9,
+    "number": 10,
+    "attributed quotation": 2,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 4
+    },
+    {
+     "kind": "ingredient name",
+     "text": "creatine monohydrate",
+     "count": 3
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine monohydrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "19",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "5 g",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "60",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 servings",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"How do I know what's actually in the tub?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Micronized\"",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 8
+    },
+    {
+     "kind": "number",
+     "text": "2022",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "9 tubs",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
  "files": [
   "audit log (JSON and CSV)",
   "report (web page)"
@@ -186,7 +508,7 @@
    "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
    "who_decided": "awaiting your decision (decision 1)",
-   "at": "2026-12-04T12:17:17Z"
+   "at": "2026-12-04T12:23:11Z"
   },
   {
    "id": "A002",
@@ -204,7 +526,7 @@
    "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
    "who_decided": "awaiting your decision (decision 2)",
-   "at": "2026-12-04T12:17:17Z"
+   "at": "2026-12-04T12:23:11Z"
   }
  ]
 }

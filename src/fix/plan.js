@@ -118,6 +118,13 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
     const precise = fs.filter((f) => f.offset != null).sort((a, b) => a.length - b.length)[0];
     // A plain number (not a product fact) is not a reason by itself: a deletion may remove it (logged), a rewrite must keep it.
     const hit = precise && spans.find((s) => { const [a, b] = spanCanon(s); return s.kind !== 'number' && precise.offset < b && precise.offset + precise.length > a; });
+    if (hit && hit.kind === 'required statement') {
+      // Legal text the company must keep (SPEC Stage 5 "Left untouched"); the claim it sits next to is its own issue.
+      issue.state = 'left_untouched';
+      issue.reasons.push('this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue');
+      issue.options = [];
+      continue;
+    }
     if (hit) {
       issue.reasons.push(`the problem is inside a protected ${hit.kind} ("${hit.text}"); the tool does not change protected text`);
       issue.protected = { kind: hit.kind, text: hit.text };

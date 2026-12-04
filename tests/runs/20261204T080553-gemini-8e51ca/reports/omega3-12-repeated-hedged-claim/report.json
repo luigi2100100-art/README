@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "document": "omega3-12-repeated-hedged-claim (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.03-b72f4168",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Gemini free tier",
+  "models": {
+   "check": "gemini-3.5-flash-lite",
+   "rewrite": "gemini-3.5-flash-lite"
+  },
+  "detection_run": "20261204T080553-gemini-8e51ca",
+  "generated_at": "2026-12-04T10:32:05Z",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "decision_issues": 1,
+  "worth_a_look": 0,
+  "words": 1174,
+  "decisions_per_1000_words": 0.9,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "PAT-04",
+    "PAT-08"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "It may support joint comfort.",
+     "location": "Body paragraph 2"
+    }
+   ],
+   "why": "The headline or hero line promises an outcome; the body or footer quietly takes it back. (PAT-04)",
+   "precedent": null,
+   "reasons": [
+    "PAT-04, PAT-08 are not on the auto-fix list"
+   ],
+   "options": [
+    {
+     "label": "Bring the headline down to what the fine print and evidence support",
+     "recommended": true,
+     "risk": "Needs proof on file; if it cannot be shown, the line has to go."
+    },
+    {
+     "label": "Keep the claim once with clear limits",
+     "recommended": false,
+     "risk": "Changes the wording; check that the point you want to make survives."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The PAT-04 / PAT-08 issue stays on the page (high severity)."
+    }
+   ],
+   "remember_choice": true,
+   "confidence": 0.95
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "context_mismatches": [],
+ "worth_a_look": [],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
+  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001",
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Body paragraph 2",
+   "before": "It may support joint comfort.",
+   "after": "",
+   "rule_or_precedent": "PAT-04 PAT-08",
+   "reason": "PAT-04, PAT-08 are not on the auto-fix list",
+   "state": "Needs decision",
+   "who_decided": "awaiting client decision (card D1)",
+   "at": "2026-12-04T10:32:05Z"
+  }
+ ]
+}

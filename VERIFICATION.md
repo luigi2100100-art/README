@@ -40,11 +40,11 @@ Code: `src/fix/plan.js` (planning), `src/fix/index.js` (plan + verify), `src/ver
 The six rules listed in the proposal plus **FDA-DISC-01** (I1) are the seven rules marked `auto_fixable` in the rulebook.
 
 **Every D1/D2 auto-fix must pass all of these code gates** (any one failing = Needs decision with options):
-1. Every finding on the sentence cites a delete-only rule. A pattern (PAT-*) or any other rule on the same sentence makes it a decision.
+1. Every finding on the sentence cites a delete-only rule. Any other rule on the same sentence makes it a decision. A pattern (PAT-*) follows the rule only if its `related_rules` name a listed rule that is itself found on that sentence (2026-12-04); a pattern naming a different rule makes it a decision (test: "MUST FAIL if allowed").
 2. Channel is landing page, email or blog.
 3. Not a heading, button, caption, alt text, product name or one of the first 4 lines. Not a claim that appears 3+ times.
-4. The violation is not inside a protected span (section C), and the deletion removes no protected span and no number.
-5. **Owner guards:** the next sentence does not start with a word that leans on this one (This, That, These, Those, It, Its, They, Their, Such, However, Also, But, And, So, Thus, Therefore, Plus, Still, Yet, Instead, Because, Then, Which, Both, Either, Another, Otherwise...), and the paragraph does not become empty.
+4. The violation is not inside a protected span (section C), and the deletion removes no protected span. **Numbers (2026-12-04):** digits inside names (COVID-19, Omega-3, B12, D3) are not numbers. A plain number inside the deleted violation may go; the edit is marked `deletes_violation` and the audit entry lists `removed_numbers`. A number that states a product fact (dose, serving, servings per container, count per container, minimum age, price) may never be removed: the deletion becomes a decision, and verification rejects any edit that touches one.
+5. **Owner guards:** the next sentence does not start with a word that leans on this one (This, That, These, Those, It, Its, They, Their, Such, However, Also, But, And, So, Thus, Therefore, Plus, Still, Yet, Instead, Because, Then, Which, Both, Either, Another, Otherwise...), the paragraph does not become empty, and it is not left as only a question whose answer was deleted (added 2026-12-04).
 6. D2 only: the phrase is set off by punctuation as above, and at least 3 words remain. Otherwise "a deletion would leave a broken sentence; it needs a rewrite".
 
 **Model confidence is a signal only.** It is shown on the card and never decides Fixed. A low-confidence finding that passes the gates is fixed; a high-confidence one that fails them is not. Findings below 0.6 are "Worth a look" and are not planned.
@@ -62,3 +62,7 @@ Before any fix is written, the most precise finding quote on the sentence is com
 - product or brand name: rename (client decision) recommended, remove the claims around it, keep;
 - number: keep the number and reword around it recommended, delete the sentence, keep;
 - otherwise: the rule's fix patterns, plus keep.
+
+## D. Re-audit gate (kept for when model calls are available)
+
+SPEC Stage 7 check 6: after the fixes, run the rule and whole-document passes again on the edited text. Any high-severity finding left on a Fixed item sends it back to planning (at most 2 loops), then it becomes Needs decision. This needs model calls, so it is not run yet. Every Fixed item carries `reaudit: "pending: needs model calls"`, and the report's "Not checked" section says so.

@@ -1,0 +1,19 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 2",
+  "before": "It may support joint comfort.",
+  "after": "",
+  "rule_or_precedent": "PAT-04 PAT-08",
+  "reason": "PAT-04, PAT-08 are not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

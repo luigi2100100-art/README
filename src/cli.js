@@ -18,6 +18,20 @@ if (cmd === 'reachability') {
   console.log(`Wrote rulebook/REACHABILITY.md. Unreachable: ${bad.join(', ') || 'none'}.`);
   process.exit(bad.length ? 1 : 0);
 }
+if (cmd === 'report') {
+  // node src/cli.js report <run folder> [<run folder> ...]   step 7 reports + audit logs from saved detection output; no model calls
+  const { reportRuns, decisionsTable } = await import('./report/run.js');
+  const { runTimestamp } = await import('./fix/index.js');
+  const dirs = [file, ...rest];
+  const at = runTimestamp();
+  const outRoot = path.join(dirs[0], 'reports');
+  const rows = reportRuns(dirs, { outRoot, at });
+  const md = decisionsTable(rows, { runDirs: dirs, at });
+  fs.writeFileSync(path.join(outRoot, 'decisions-per-document.md'), md);
+  console.log(md.split('\n').slice(4, 5).join('\n'));
+  console.log(`Wrote ${outRoot}/<document>/report.html, report.json, audit-log.json, audit-log.csv and decisions-per-document.md`);
+  process.exit(0);
+}
 if (cmd === 'fix') {
   // node src/cli.js fix <run folder> [<run folder> ...]   fix planning + verification on saved detection output; no model calls
   const { fixRuns, fixReport } = await import('./fix/run.js');

@@ -1,0 +1,2 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,Body paragraph 48,completely safe for everyone,,FTC-SAFE-01 PAT-06,deleting the sentence would leave only a question with its answer removed,Needs decision,awaiting client decision (card D1),2026-12-04T10:32:05Z

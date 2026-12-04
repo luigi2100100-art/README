@@ -1,0 +1,148 @@
+// Step 7: report and audit log (no model calls).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './helpers.js';
+import { intake, parseDocument } from '../src/index.js';
+import { loadRulebook, requiredStatements } from '../src/rulebook.js';
+import { fixDocument } from '../src/fix/index.js';
+import { buildReport, auditCsv, choicesOf } from '../src/report/build.js';
+import { reportHtml } from '../src/report/html.js';
+
+const rb = loadRulebook();
+const requiredTexts = requiredStatements(rb).map((r) => r.text);
+const product = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/products/omega3.json'), 'utf8'));
+const AT = '2026-12-04T09:15:00Z';
+const MD = `# PeakFuel Omega-3
+
+Opening line one.
+
+Opening line two.
+
+Opening line three.
+
+Only 3 left at this price. Cancel by phone only.
+
+Our softgels are made with care. They are completely safe for everyone. Store them in a cool place.
+
+Lowers your cholesterol naturally. The capsules are small.
+
+Lowers your cholesterol naturally. The bottle is opaque.
+
+More text here.
+
+More text here too.
+
+Still more text.
+
+The last body line.
+
+*Results may vary. Only 3 left at this price. Cancel by phone only.
+
+These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
+`;
+const doc = parseDocument(intake({ name: 'r.md', bytes: Buffer.from(MD) }));
+let fid = 0;
+function finding(quote, citation_id, nth = 0, extra = {}) {
+  let offset = -1;
+  for (let k = 0; k <= nth; k++) offset = doc.canonicalText.indexOf(quote, offset + 1);
+  assert.notEqual(offset, -1, quote);
+  const u = doc.units.find((x) => offset >= x.offset && offset < x.offset + x.text.length);
+  return { id: `F${++fid}`, citation_id, category: 'x', severity: 'high', state: 'shown', confidence: 0.9, offset, length: quote.length, unit_ids: [u.id], location: u.location, evidence_quote: quote, why: 'test', document_level: false, ...extra };
+}
+function report(findings) {
+  const detection = { findings, claims: [] };
+  const fix = fixDocument(doc, detection, { rb, product, date: AT });
+  return { fix, rep: buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'r.md', requiredTexts, at: AT, run: { run_id: 'test' } }) };
+}
+
+const FINDINGS = () => [
+  finding('Only 3 left at this price.', 'FTC-URG-01', 0), finding('Cancel by phone only.', 'FTC-NEG-01', 0), // body: two cards
+  finding('Only 3 left at this price.', 'FTC-URG-01', 1), finding('Cancel by phone only.', 'FTC-NEG-01', 1), // footer line: one grouped card
+  finding('They are completely safe for everyone.', 'FTC-SAFE-01'), // auto-fix D1
+  finding('Lowers your cholesterol naturally.', 'FDA-DIS-01', 0), finding('Lowers your cholesterol naturally.', 'FDA-DIS-01', 1), // same claim twice: one card, two lines
+  finding('This product is not intended to diagnose, treat, cure, or prevent any disease.', 'PAT-10'), // left untouched
+];
+
+test('decision cards: one per claim, one grouped card for the same footer line, one recommended option each', () => {
+  const { rep } = report(FINDINGS());
+  assert.equal(rep.counts.fixed, 1);
+  assert.equal(rep.counts.left_untouched, 1);
+  const grouped = rep.decisions.filter((d) => d.grouped);
+  assert.equal(grouped.length, 1);
+  assert.equal(grouped[0].lines.length, 2);
+  assert.match(grouped[0].group_reason, /same footer line/);
+  const body = rep.decisions.filter((d) => !d.grouped && d.lines.some((l) => /Only 3|Cancel/.test(l.quote)));
+  assert.equal(body.length, 2, 'the same two sentences in a body paragraph stay separate');
+  const cholesterol = rep.decisions.find((d) => d.rule_ids.includes('FDA-DIS-01'));
+  assert.equal(cholesterol.lines.length, 2, 'the same claim in two places is one card');
+  for (const d of rep.decisions) {
+    assert.equal(d.options.filter((o) => o.recommended).length, 1, d.id);
+    assert.ok(d.options.length >= 2 && d.options.length <= 3, d.id);
+    assert.equal(d.options.at(-1).label, 'Keep as is');
+    assert.equal(d.remember_choice, true);
+    assert.ok(d.why.length > 10);
+  }
+  // Options come from the rule's fix patterns; disease claims recommend the softened statement.
+  assert.ok(cholesterol.options.find((o) => o.recommended).label.startsWith('Replace with a structure/function statement'));
+  assert.ok(cholesterol.options.find((o) => o.recommended).examples.length > 0);
+  assert.deepEqual(rep.decisions.map((d) => d.severity), [...rep.decisions.map((d) => d.severity)].sort((a, b) => (a === 'high' ? -1 : 0) - (b === 'high' ? -1 : 0)));
+  assert.match(rep.summary_line, /^\d+ issues: 1 fixed automatically, \d+ need your decision \(\d+ cards\), 1 left untouched\.$/);
+});
+
+test('fix patterns split into separate choices', () => {
+  assert.deepEqual(choicesOf('Remove results-based testimonials, or add the generally expected results with evidence.'), ['Remove results-based testimonials', 'Add the generally expected results with evidence']);
+  assert.deepEqual(choicesOf('Flag for a decision: rename the product, change the URL slug or drop the hashtag.'), ['Rename the product', 'Change the URL slug', 'Drop the hashtag']);
+  assert.deepEqual(choicesOf('Ask the company to confirm the claim is true; otherwise remove it.'), ['Confirm the claim is true', 'Remove the line']);
+});
+
+test('left untouched, not checked, and the report gate', () => {
+  const bad = [finding('Still more text.', 'FTC-NOT-A-RULE'), { ...finding('Lowers your cholesterol naturally.', 'FDA-DIS-01'), evidence_quote: 'a quote that is not in the document' }];
+  const { rep } = report([...FINDINGS(), ...bad]);
+  assert.match(rep.left_untouched[0].reason, /required FDA statement/);
+  assert.ok(rep.not_checked.some((x) => /Video and image/.test(x)));
+  assert.ok(rep.not_checked.some((x) => /paid-partnership/.test(x)));
+  assert.ok(rep.not_checked.some((x) => /re-audit/.test(x)));
+  assert.ok(rep.counts.report_gate_dropped >= 1);
+  const shownIds = rep.decisions.flatMap((d) => d.rule_ids);
+  assert.ok(!shownIds.includes('FTC-NOT-A-RULE'));
+  for (const d of rep.decisions) for (const l of d.lines) assert.ok(!l.quote || doc.canonicalText.includes(l.quote));
+  for (const d of rep.decisions) if (d.precedent) assert.ok(rb.precedentById[d.precedent.id]);
+});
+
+test('audit log: one entry per issue, SPEC fields, same timestamp as the tracked changes', () => {
+  const { rep, fix } = report(FINDINGS());
+  const log = rep.audit_log;
+  assert.equal(log.length, rep.counts.fixed + rep.counts.decision_issues + rep.counts.left_untouched);
+  for (const e of log) for (const k of ['id', 'location', 'before', 'after', 'rule_or_precedent', 'reason', 'state', 'who_decided', 'at']) assert.ok(k in e, k);
+  assert.ok(log.every((e) => e.at === AT));
+  assert.ok(fix.auditLog.every((e) => e.at === AT));
+  const fixedEntry = log.find((e) => e.state === 'Fixed');
+  assert.equal(fixedEntry.before, 'They are completely safe for everyone. ');
+  assert.match(fixedEntry.who_decided, /tool \(auto-fix D1\)/);
+  assert.ok(log.filter((e) => e.state === 'Needs decision').every((e) => /awaiting client decision \(card D\d+\)/.test(e.who_decided)));
+  const csv = auditCsv(log);
+  assert.match(csv.split('\r\n')[0], /^id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at$/);
+  assert.equal(csv.trim().split('\r\n').length, log.length + 1);
+});
+
+test('the Word output carries the same date and time as the audit log', async () => {
+  const d = parseDocument(intake({ name: 'document.docx', bytes: fs.readFileSync(path.join(ROOT, 'tests/seeded/omega3-09-missing-disclaimer/document.docx')) }));
+  const f = { id: 'F1', citation_id: 'FDA-DISC-01', category: 'missing_disclaimer', severity: 'high', state: 'shown', confidence: 1, offset: null, length: 0, unit_ids: [], location: 'whole document', evidence_quote: '', document_level: true };
+  const fix = fixDocument(d, { findings: [f], claims: [] }, { rb, product, date: AT });
+  const { readZip } = await import('../src/zip.js');
+  const xml = Buffer.from(readZip(fix.out.bytes)['word/document.xml']).toString();
+  assert.deepEqual([...new Set([...xml.matchAll(/w:date="([^"]+)"/g)].map((m) => m[1]))], [AT]);
+  assert.equal(fix.auditLog[0].at, AT);
+});
+
+test('no forbidden words in any text the report writes (document quotes excluded)', () => {
+  const { rep } = report([...FINDINGS(), finding('Opening line two.', 'FTC-FDA-01')]);
+  const ours = JSON.stringify({ ...rep, decisions: rep.decisions.map((d) => ({ ...d, lines: [] })), fixed: rep.fixed.map((f) => ({ ...f, quote: '', before: '', after: '' })), left_untouched: rep.left_untouched.map((u) => ({ ...u, quote: '' })), audit_log: rep.audit_log.map((e) => ({ ...e, before: '', after: '' })) });
+  assert.doesNotMatch(ours, /\b(compliant|approved|safe to publish)\b/i);
+  const html = reportHtml(rep);
+  assert.match(html, /Accept all recommended/);
+  assert.match(html, /not legal advice/);
+  assert.match(html, /Rules-only mode/);
+});

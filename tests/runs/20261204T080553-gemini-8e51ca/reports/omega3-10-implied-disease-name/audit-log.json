@@ -1,0 +1,18 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001"
+  ],
+  "edit_id": null,
+  "location": "Body heading, paragraph 1",
+  "before": "CardioGuard",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-03",
+  "reason": "FDA-DIS-03 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

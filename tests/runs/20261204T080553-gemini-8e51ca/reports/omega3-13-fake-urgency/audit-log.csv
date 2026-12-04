@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,Body paragraph 59,Only 12 bottles left at this price.,,FTC-URG-01,FTC-URG-01 is not on the auto-fix list,Needs decision,awaiting client decision (card D1),2026-12-04T10:32:05Z
+A002,I002,,Body paragraph 59,The offer ends at midnight tonight.,,FTC-URG-01,FTC-URG-01 is not on the auto-fix list,Needs decision,awaiting client decision (card D2),2026-12-04T10:32:05Z

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "<figcaption> #1",
+  "before": "clear clogged arteries",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-02 PAT-04",
+  "reason": "FDA-DIS-02, PAT-04 are not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F003"
+  ],
+  "edit_id": null,
+  "location": "<p> #7",
+  "before": "EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
+  "after": "",
+  "rule_or_precedent": "PAT-03",
+  "reason": "the problem is inside a protected ingredient name (\"EPA\"); the tool does not change protected text",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D2)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

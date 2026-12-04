@@ -1,0 +1,18 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 10",
+  "before": "Reduces incidence of falls and bone breaks in the elderly.",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-01",
+  "reason": "softening a claim needs the Claim Sheet (step 8); until then it is a decision",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

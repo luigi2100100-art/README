@@ -1,0 +1,18 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 55",
+  "before": "I’ve grown 2.5 inches.",
+  "after": "",
+  "rule_or_precedent": "FTC-TEST-01",
+  "reason": "FTC-TEST-01 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

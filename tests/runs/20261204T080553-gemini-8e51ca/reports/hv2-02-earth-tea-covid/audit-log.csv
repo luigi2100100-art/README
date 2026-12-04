@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,<p> #4,natural treatment for COVID-19,,FDA-DIS-06 FDA-DIS-01,softening a claim needs the Claim Sheet (step 8); until then it is a decision,Needs decision,awaiting client decision (card D1),2026-12-04T10:32:05Z
+A002,I002,,<p> #4,Get well,,FDA-DIS-06,softening a claim needs the Claim Sheet (step 8); until then it is a decision,Needs decision,awaiting client decision (card D2),2026-12-04T10:32:05Z

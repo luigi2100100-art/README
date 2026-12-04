@@ -1,0 +1,19 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 45",
+  "before": "I added 40 lbs to my squat in four weeks.",
+  "after": "",
+  "rule_or_precedent": "FTC-TEST-01 PAT-02",
+  "reason": "FTC-TEST-01, PAT-02 are not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

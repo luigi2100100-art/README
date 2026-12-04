@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "document": "omega3-09-missing-disclaimer (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.03-b72f4168",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Gemini free tier",
+  "models": {
+   "check": "gemini-3.5-flash-lite",
+   "rewrite": "gemini-3.5-flash-lite"
+  },
+  "detection_run": "20261204T080553-gemini-8e51ca",
+  "generated_at": "2026-12-04T10:32:05Z",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 1 fixed automatically, 0 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 1,
+  "decisions": 0,
+  "left_untouched": 0,
+  "decision_issues": 0,
+  "worth_a_look": 0,
+  "words": 1117,
+  "decisions_per_1000_words": 0,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [],
+ "fixed": [
+  {
+   "issue_id": "I001",
+   "edit_id": "E1",
+   "edit_type": "I1",
+   "rule_ids": [
+    "FDA-DISC-01"
+   ],
+   "location": "whole document",
+   "quote": "",
+   "before": "",
+   "after": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "why": "Any structure/function statement needs the FDA disclaimer, word for word: singular when there is one statement, plural when there are several. (FDA-DISC-01)",
+   "reaudit": "pending: needs model calls (SPEC Stage 7, check 6)"
+  }
+ ],
+ "left_untouched": [],
+ "context_mismatches": [],
+ "worth_a_look": [],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
+  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Automatic fixes were not re-checked by the detection passes (re-audit needs model calls), and no new-claim or meaning check was run on them.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "files": [
+  "edited document (tracked changes in Word)",
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001"
+   ],
+   "edit_id": "E1",
+   "location": "whole document",
+   "before": "",
+   "after": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "rule_or_precedent": "FDA-DISC-01",
+   "reason": "auto-fix I1 on the closed list",
+   "state": "Fixed",
+   "who_decided": "tool (auto-fix I1)",
+   "at": "2026-12-04T10:32:05Z"
+  }
+ ]
+}

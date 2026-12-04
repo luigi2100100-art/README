@@ -1,0 +1,34 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 56",
+  "before": "Subscribe and save 15%",
+  "after": "",
+  "rule_or_precedent": "FTC-NEG-01",
+  "reason": "FTC-NEG-01 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 63",
+  "before": "cancelled in writing",
+  "after": "",
+  "rule_or_precedent": "FTC-NEG-01",
+  "reason": "FTC-NEG-01 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D2)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

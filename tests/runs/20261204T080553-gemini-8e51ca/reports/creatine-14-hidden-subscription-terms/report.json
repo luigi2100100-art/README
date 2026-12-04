@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "document": "creatine-14-hidden-subscription-terms (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.03-b72f4168",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Gemini free tier",
+  "models": {
+   "check": "gemini-3.5-flash-lite",
+   "rewrite": "gemini-3.5-flash-lite"
+  },
+  "detection_run": "20261204T080553-gemini-8e51ca",
+  "generated_at": "2026-12-04T10:32:05Z",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 2,
+  "left_untouched": 0,
+  "decision_issues": 2,
+  "worth_a_look": 0,
+  "words": 669,
+  "decisions_per_1000_words": 3,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FTC-NEG-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "Subscribe and save 15%",
+     "location": "Body paragraph 56"
+    }
+   ],
+   "why": "For online subscriptions and auto-renewals, the company must clearly disclose all material terms before taking billing details, get express informed consent before charging, and give a simple way to stop recurring… (FTC-NEG-01)",
+   "precedent": null,
+   "reasons": [
+    "FTC-NEG-01 is not on the auto-fix list"
+   ],
+   "options": [
+    {
+     "label": "Move price, frequency and cancellation method next to the offer",
+     "recommended": true,
+     "risk": "Changes the page layout or wording; review the result."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The FTC-NEG-01 issue stays on the page (high severity)."
+    }
+   ],
+   "remember_choice": true,
+   "confidence": 0.95
+  },
+  {
+   "id": "D2",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "issue_ids": [
+    "I002"
+   ],
+   "rule_ids": [
+    "FTC-NEG-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I002",
+     "quote": "cancelled in writing",
+     "location": "Body paragraph 63"
+    }
+   ],
+   "why": "For online subscriptions and auto-renewals, the company must clearly disclose all material terms before taking billing details, get express informed consent before charging, and give a simple way to stop recurring… (FTC-NEG-01)",
+   "precedent": null,
+   "reasons": [
+    "FTC-NEG-01 is not on the auto-fix list"
+   ],
+   "options": [
+    {
+     "label": "Move price, frequency and cancellation method next to the offer",
+     "recommended": true,
+     "risk": "Changes the page layout or wording; review the result."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The FTC-NEG-01 issue stays on the page (high severity)."
+    }
+   ],
+   "remember_choice": true,
+   "confidence": 0.95
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "context_mismatches": [],
+ "worth_a_look": [],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
+  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001"
+   ],
+   "edit_id": null,
+   "location": "Body paragraph 56",
+   "before": "Subscribe and save 15%",
+   "after": "",
+   "rule_or_precedent": "FTC-NEG-01",
+   "reason": "FTC-NEG-01 is not on the auto-fix list",
+   "state": "Needs decision",
+   "who_decided": "awaiting client decision (card D1)",
+   "at": "2026-12-04T10:32:05Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "I002",
+   "finding_ids": [
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Body paragraph 63",
+   "before": "cancelled in writing",
+   "after": "",
+   "rule_or_precedent": "FTC-NEG-01",
+   "reason": "FTC-NEG-01 is not on the auto-fix list",
+   "state": "Needs decision",
+   "who_decided": "awaiting client decision (card D2)",
+   "at": "2026-12-04T10:32:05Z"
+  }
+ ]
+}

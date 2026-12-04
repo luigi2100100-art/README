@@ -1,0 +1,19 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 13",
+  "before": "Before: 145 lbs and stuck on the same bench press for a year.",
+  "after": "",
+  "rule_or_precedent": "FTC-BA-01 PAT-03",
+  "reason": "FTC-BA-01, PAT-03 are not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 57",
+  "before": "Only 9 tubs left.",
+  "after": "",
+  "rule_or_precedent": "FTC-URG-01",
+  "reason": "FTC-URG-01 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 57",
+  "before": "This price ends at midnight tonight.",
+  "after": "",
+  "rule_or_precedent": "FTC-URG-01",
+  "reason": "FTC-URG-01 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D2)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

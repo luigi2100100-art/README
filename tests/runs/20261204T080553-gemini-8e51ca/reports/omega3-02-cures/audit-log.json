@@ -1,0 +1,35 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 46",
+  "before": "cures dry eye",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-06 PAT-01",
+  "reason": "PAT-01 is not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F003"
+  ],
+  "edit_id": null,
+  "location": "Body paragraph 64",
+  "before": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "after": "",
+  "rule_or_precedent": "PAT-10",
+  "reason": "this is the required FDA statement; the tool never changes it. Any claim it is attached to is reviewed as its own issue",
+  "state": "Left untouched",
+  "who_decided": "tool (left untouched)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

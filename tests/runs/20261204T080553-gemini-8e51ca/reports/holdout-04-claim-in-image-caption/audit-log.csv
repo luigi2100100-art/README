@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,<figcaption> #1,clear clogged arteries,,FDA-DIS-02 PAT-04,"FDA-DIS-02, PAT-04 are not on the auto-fix list",Needs decision,awaiting client decision (card D1),2026-12-04T10:32:05Z
+A002,I002,,<p> #7,EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling,,PAT-03,"the problem is inside a protected ingredient name (""EPA""); the tool does not change protected text",Needs decision,awaiting client decision (card D2),2026-12-04T10:32:05Z

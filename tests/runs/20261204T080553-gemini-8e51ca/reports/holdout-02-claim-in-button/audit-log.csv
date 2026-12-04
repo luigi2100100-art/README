@@ -1,0 +1,2 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,<button> #1,Lower my cholesterol now,,FDA-DIS-01 PAT-04 PAT-01,PAT-04 is not on the auto-fix list,Needs decision,awaiting client decision (card D1),2026-12-04T10:32:05Z

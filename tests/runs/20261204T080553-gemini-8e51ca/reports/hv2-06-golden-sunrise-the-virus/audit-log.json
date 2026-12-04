@@ -1,0 +1,19 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "<p> #10",
+  "before": "reduction in symptoms",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-02 FDA-DIS-04",
+  "reason": "FDA-DIS-02, FDA-DIS-04 are not on the auto-fix list",
+  "state": "Needs decision",
+  "who_decided": "awaiting client decision (card D1)",
+  "at": "2026-12-04T10:32:05Z"
+ }
+]

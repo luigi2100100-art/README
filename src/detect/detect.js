@@ -85,7 +85,7 @@ export const NAME_LIKE = new Set(['heading', 'page title', 'meta description', '
 const OPENING_LINES = 4;
 const MAX_FINE_PRINT = 12;
 const HEADLINE_CLAIMS = new Set(['structure_function', 'disease', 'safety', 'comparative', 'scientific_support', 'population', 'other']);
-const QUALIFIER = /^\s*[*†‡]|\b(makes? no\b[^.]*\bclaims?|no (health|medical|outcome)[- ]|not (intended|meant|a substitute|guaranteed|typical)|results (may |will )?vary|individual results|for (entertainment|informational|educational) purposes|(do|does) not (claim|promise|guarantee)|in (one|a) (small |single )?(study|trial)|based on (one|a) (small |single )?(study|trial))/i;
+export const QUALIFIER = /^\s*[*†‡]|\b(makes? no\b[^.]*\bclaims?|no (health|medical|outcome)[- ]|not (intended|meant|a substitute|guaranteed|typical)|results (may |will )?vary|individual results|for (entertainment|informational|educational) purposes|(do|does) not (claim|promise|guarantee)|in (one|a) (small |single )?(study|trial)|based on (one|a) (small |single )?(study|trial))/i;
 
 export function headlineCandidates(doc, units, claimed, requiredTexts = []) {
   const opening = new Set(units.slice(0, OPENING_LINES).map((u) => u.id));

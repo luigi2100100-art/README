@@ -1,0 +1,165 @@
+{
+ "meta": {
+  "document": "holdout-04-claim-in-image-caption (document.html)",
+  "format": "html",
+  "channel": "landing_page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.03-b72f4168",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Gemini free tier",
+  "models": {
+   "check": "gemini-3.5-flash-lite",
+   "rewrite": "gemini-3.5-flash-lite"
+  },
+  "detection_run": "20261203T140536-gemini-a15e89",
+  "generated_at": "2026-12-04T10:32:05Z",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 2,
+  "left_untouched": 0,
+  "decision_issues": 2,
+  "worth_a_look": 0,
+  "words": 1199,
+  "decisions_per_1000_words": 1.7,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-02",
+    "PAT-04"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "clear clogged arteries",
+     "location": "<figcaption> #1"
+    }
+   ],
+   "why": "A claim is a disease claim if it describes an effect on the characteristic signs or symptoms of a disease, in medical or everyday words, even without naming the disease. (FDA-DIS-02)",
+   "precedent": {
+    "id": "P-005",
+    "sentence": "Similar language was cited in an FDA warning letter (123Herbals, 2025-11-13).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/123herbals-719198-11132025"
+   },
+   "reasons": [
+    "FDA-DIS-02, PAT-04 are not on the auto-fix list"
+   ],
+   "options": [
+    {
+     "label": "Remove the symptom language or reword to a normal-function benefit the company can substantiate",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The FDA-DIS-02 / PAT-04 issue stays on the page (high severity)."
+    }
+   ],
+   "remember_choice": true,
+   "confidence": 1
+  },
+  {
+   "id": "D2",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "medium",
+   "issue_ids": [
+    "I002"
+   ],
+   "rule_ids": [
+    "PAT-03"
+   ],
+   "lines": [
+    {
+     "issue_id": "I002",
+     "quote": "EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
+     "location": "<p> #7"
+    }
+   ],
+   "why": "No 'before' or 'after' words, but the order of the text, dates or numbers set up a transformation story. (PAT-03)",
+   "precedent": null,
+   "reasons": [
+    "The problem is inside a protected ingredient name (\"EPA\"); the tool does not change protected text"
+   ],
+   "options": [
+    {
+     "label": "Remove the transformation framing or substantiate typical results and show them clearly",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The PAT-03 issue stays on the page (medium severity)."
+    }
+   ],
+   "remember_choice": true,
+   "confidence": 0.8
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "context_mismatches": [],
+ "worth_a_look": [],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode). The claim ledger comes in step 8.",
+  "Context mismatches (wrong dose, wrong age, wrong price against your product facts) are not checked until the consistency pass (step 8).",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001",
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "<figcaption> #1",
+   "before": "clear clogged arteries",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-02 PAT-04",
+   "reason": "FDA-DIS-02, PAT-04 are not on the auto-fix list",
+   "state": "Needs decision",
+   "who_decided": "awaiting client decision (card D1)",
+   "at": "2026-12-04T10:32:05Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "I002",
+   "finding_ids": [
+    "F003"
+   ],
+   "edit_id": null,
+   "location": "<p> #7",
+   "before": "EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
+   "after": "",
+   "rule_or_precedent": "PAT-03",
+   "reason": "the problem is inside a protected ingredient name (\"EPA\"); the tool does not change protected text",
+   "state": "Needs decision",
+   "who_decided": "awaiting client decision (card D2)",
+   "at": "2026-12-04T10:32:05Z"
+  }
+ ]
+}

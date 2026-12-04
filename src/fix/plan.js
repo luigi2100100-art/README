@@ -35,7 +35,9 @@ const words = (s) => (String(s).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []);
  * Plan fixes for one document.
  * @returns {{ issues: object[], edits: object[], summary: object }}
  */
-export function planFixes(doc, detection, { rb, product = null, channel = 'landing_page', requiredTexts = [], extraProtected = [] } = {}) {
+export function planFixes(doc, detection, { rb, product = null, channel = 'landing_page', requiredTexts = [], extraProtected = [], mismatches = [] } = {}) {
+  // Sentences with a context mismatch (step 8): never changed automatically, whatever else is found on them.
+  const mismatchUnits = new Map(mismatches.map((m) => [m.unit_id, m]));
   const ruleOf = (id) => rb.ruleById[id] || rb.patterns.find((p) => p.id === id) || null;
   const appetite = product?.risk_appetite || 'conservative';
   const spans = protectedSpans(doc, { product, requiredTexts, extra: extraProtected });
@@ -111,6 +113,7 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
 
     const unit = doc.units.find((u) => u.id === lead.unit_ids[0]);
     const block = doc.blockById[unit.blockId];
+    if (mismatchUnits.has(unit.id)) issue.reasons.push(`the sentence states a product fact that does not match the product facts ("${mismatchUnits.get(unit.id).quote}"); it is never changed automatically`);
     const qspans = fs.filter((f) => f.offset != null).map((f) => [f.offset, f.offset + f.length]);
     // C. A violation inside a protected span always goes to Needs decision, before any edit is tried.
     // The violation is the most precise quote among the merged findings (the shortest one);

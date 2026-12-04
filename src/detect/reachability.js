@@ -11,6 +11,7 @@ export function reachability(rb) {
     for (const [type, id] of Object.entries(MAIN_RULE)) if (id === r.id) always.push(`pass 2: main rule for claim type "${type}"`);
     if (WHOLE_DOC_RULES.includes(r.id)) always.push('pass 5: whole-document check (every document)');
     if (r.id === 'FTC-DISC-01') always.push('pass 5a: headline vs fine print (when both are present)');
+    if ((r.tags || []).includes('code-only') && r.category === 'context_mismatch') always.push('code: consistency pass against the product facts file (every document with product facts); never sent to the model');
     if (r.required_text) always.push('code: required statement, word for word (every document with a health claim)');
     const types = Object.entries(CLAIM_TO_CATEGORIES).filter(([, cats]) => cats.includes(r.category)).map(([t]) => t);
     if (types.length) maybe.push(`pass 2: retrieved by category for claim type ${types.map((t) => `"${t}"`).join(', ')} (competes for ${RULES_PER_CALL} slots)`);

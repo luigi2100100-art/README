@@ -38,6 +38,35 @@ if (cmd === 'report') {
   console.log(`Wrote ${outRoot}/<document>/report.html, report.json, audit-log.json, audit-log.csv and decisions-per-document.md`);
   process.exit(0);
 }
+if (cmd === 'consistency') {
+  // node src/cli.js consistency   step 8 consistency pass on the test set, scored against the answer keys; no model calls
+  const { scoreConsistency, consistencyReport } = await import('./facts/run.js');
+  const { runTimestamp } = await import('./fix/index.js');
+  const out = scoreConsistency({ set: 'all' });
+  const at = runTimestamp();
+  const file = path.join('tests/results', `step8-consistency-${at.slice(0, 10)}.md`);
+  fs.writeFileSync(file, consistencyReport(out, { at }));
+  console.log(`Expected mismatches found ${out.metrics.found}/${out.metrics.expected}; false flags ${out.metrics.false_flags}. Wrote ${file}`);
+  process.exit(out.metrics.found === out.metrics.expected && out.metrics.false_flags === 0 ? 0 : 1);
+}
+if (cmd === 'facts') {
+  // node src/cli.js facts template [out.xlsx] [--from facts.json]   write the product facts spreadsheet template (blank or filled)
+  // node src/cli.js facts check <file.xlsx|file.json>                 read and check a product facts file
+  const { loadProductFacts, templateXlsx, FactsError } = await import('./facts/load.js');
+  try {
+    if (file === 'template') {
+      const fi = rest.indexOf('--from');
+      const facts = fi >= 0 ? loadProductFacts(rest[fi + 1]) : null;
+      const out = rest.find((a, i) => (fi < 0 || (i !== fi && i !== fi + 1))) || 'product-facts-template.xlsx';
+      fs.writeFileSync(out, templateXlsx(facts));
+      console.log(`Wrote ${out}`);
+    } else if (file === 'check') {
+      const f = loadProductFacts(rest[0]);
+      console.log(`${f.product_name}: serving ${f.serving_size}; ${f.ingredients.length} ingredient(s); ${f.servings_per_container ?? '?'} servings; minimum age ${f.target_age_min ?? 'none'}; ${(f.prices || []).length} price(s). The file is complete.`);
+    } else { console.error('Usage: facts template [out.xlsx] [--from facts.json] | facts check <file>'); process.exit(1); }
+  } catch (e) { if (e instanceof FactsError) { console.error(e.message); process.exit(1); } throw e; }
+  process.exit(0);
+}
 if (cmd === 'protect') {
   // node src/cli.js protect add <company> "<text>" [--store file]   remember text that is never changed for this company
   // node src/cli.js protect list <company> [--store file]            show the company's protected text

@@ -13,7 +13,7 @@ from precedents_data import P         # noqa: E402
 from patterns_data import PATTERNS    # noqa: E402
 
 REVIEWED = "2026-11-27"
-VERSION_DATE = "2026.12.03"
+VERSION_DATE = "2026.12.04"
 
 def path(*p): return os.path.join(ROOT, *p)
 def norm(s):

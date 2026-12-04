@@ -110,6 +110,7 @@ export function retrieveRules(rb, { channel, categories = [], text = '', limit =
   const scored = [];
   for (const r of rb.rules) {
     if (channel && !r.applies_to.includes(channel)) continue;
+    if ((r.tags || []).includes('code-only')) continue; // checked by code, never sent to the model
     let score = 0;
     if (categories.includes(r.category)) score += 5;
     for (const k of r.keywords || []) if (k && lower.includes(k.toLowerCase())) score += 1;

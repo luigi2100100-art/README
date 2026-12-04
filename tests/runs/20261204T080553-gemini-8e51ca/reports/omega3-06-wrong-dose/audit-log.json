@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "A001",
+  "issue_id": "C1",
+  "finding_ids": [],
+  "edit_id": null,
+  "location": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+  "internal_location": "Body paragraph 36",
+  "edit_type": null,
+  "before": "580 mg EPA",
+  "after": "",
+  "rule_or_precedent": "FTC-FACT-01",
+  "reason": "The page says 580 mg EPA; your product facts say 480 mg (dose of EPA per serving). Never changed automatically.",
+  "state": "Context mismatch",
+  "who_decided": "awaiting your decision",
+  "at": "2026-12-04T13:11:15Z"
+ }
+]

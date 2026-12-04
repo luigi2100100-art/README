@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "A001",
+  "issue_id": "C1",
+  "finding_ids": [],
+  "edit_id": null,
+  "location": "Heading",
+  "internal_location": "Body heading, paragraph 43",
+  "edit_type": null,
+  "before": "For teens 14 and up",
+  "after": "",
+  "rule_or_precedent": "FTC-FACT-01",
+  "reason": "The page says age 14; your product facts say 18 and over (minimum age). Never changed automatically.",
+  "state": "Context mismatch",
+  "who_decided": "awaiting your decision",
+  "at": "2026-12-04T13:11:15Z"
+ }
+]

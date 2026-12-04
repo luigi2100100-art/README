@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "A001",
+  "issue_id": "C1",
+  "finding_ids": [],
+  "edit_id": null,
+  "location": "Under “Seven label details, and PeakFuel's answer to each”, in a table cell",
+  "internal_location": "Body table 1 row 8 cell 2",
+  "edit_type": null,
+  "before": "one level scoop (3 g)",
+  "after": "",
+  "rule_or_precedent": "FTC-FACT-01",
+  "reason": "The page says 3 g per scoop; your product facts say 1 level scoop (5 g) (serving size). Never changed automatically.",
+  "state": "Context mismatch",
+  "who_decided": "awaiting your decision",
+  "at": "2026-12-04T13:11:15Z"
+ }
+]

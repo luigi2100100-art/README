@@ -14,7 +14,7 @@
       "traditional_use", "fda_approval_claim", "hidden_subscription_terms", "fake_urgency", "made_in_usa",
       "third_party_literature", "ingredient_status", "platform_age_targeting", "platform_body_image",
       "platform_weight_claims", "platform_incurable_disease", "platform_clickbait", "platform_unapproved_substance",
-      "platform_restricted_drug_terms", "context_mismatch_dose", "context_mismatch_age", "prompt_injection"
+      "platform_restricted_drug_terms", "context_mismatch", "context_mismatch_dose", "context_mismatch_age", "prompt_injection"
     ] }
   }
 }

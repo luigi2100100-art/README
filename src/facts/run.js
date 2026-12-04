@@ -1,0 +1,47 @@
+// Step 8 consistency pass over the test set: scores it against the answer keys. Code only, no model calls.
+import path from 'node:path';
+import { testSetItems, loadDoc, productFacts } from '../detect/run.js';
+import { consistencyPass } from './consistency.js';
+
+/** Expected context mismatches are found when a mismatch quote overlaps the expected quote and the category matches. */
+export function scoreConsistency({ set = 'all' } = {}) {
+  const rows = [];
+  for (const item of testSetItems({ set })) {
+    const doc = loadDoc(item.file);
+    const facts = productFacts(item.product);
+    const stats = {};
+    const found = consistencyPass(doc, facts, stats);
+    const expected = (item.expected?.expected_findings || []).filter((e) => /^context_mismatch/.test(e.category));
+    const matched = new Set();
+    const hits = expected.map((e) => {
+      const m = found.find((f) => (f.quote.includes(e.quote) || e.quote.includes(f.quote)) && f.category === e.category);
+      if (m) matched.add(m);
+      return { expected: e.quote, category: e.category, found: m ? m.quote : null };
+    });
+    const falseFlags = found.filter((f) => !matched.has(f));
+    rows.push({ id: item.id, kind: item.kind, product: item.product || null, facts: Boolean(facts), stats, expected: hits, false_flags: falseFlags, found });
+  }
+  const exp = rows.flatMap((r) => r.expected);
+  return {
+    rows,
+    metrics: {
+      documents: rows.length, with_facts: rows.filter((r) => r.facts).length,
+      expected: exp.length, found: exp.filter((e) => e.found).length,
+      false_flags: rows.reduce((n, r) => n + r.false_flags.length, 0),
+      false_flags_clean: rows.filter((r) => r.kind === 'clean').reduce((n, r) => n + r.false_flags.length, 0),
+      compared: rows.reduce((acc, r) => { for (const [k, v] of Object.entries(r.stats)) acc[k] = (acc[k] || 0) + v; return acc; }, {}),
+    },
+  };
+}
+
+export function consistencyReport({ rows, metrics }, { at }) {
+  const L = ['# Step 8: consistency pass on the test set (code only, no model calls)', '',
+    `Generated ${at}. The page's doses, serving sizes, counts, minimum ages and prices are compared with the product facts file (\`tests/products/<product>.json\`). Mismatches go to the Context mismatch list and are never auto-fixed. A mismatch on any line that the answer key does not list counts as a false flag.`, '',
+    `**Expected mismatches found: ${metrics.found}/${metrics.expected}. False flags: ${metrics.false_flags} (on clean documents: ${metrics.false_flags_clean}).** Documents: ${metrics.documents} (${metrics.with_facts} with a product facts file). Numbers compared: ${Object.entries(metrics.compared).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '',
+    '| Document | Product facts | Numbers compared | Expected | Found | False flags |', '|---|---|---|---|---|---|'];
+  for (const r of rows) {
+    if (!r.facts && !r.expected.length) continue;
+    L.push(`| ${r.id} | ${r.product || '-'} | ${Object.entries(r.stats).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ') || '0'} | ${r.expected.map((e) => `"${e.expected}"`).join('; ') || '-'} | ${r.expected.map((e) => (e.found ? `"${e.found}"` : 'MISSED')).join('; ') || '-'} | ${r.false_flags.map((f) => `"${f.quote}" (${f.note})`).join('; ') || '0'} |`);
+  }
+  return L.join('\n') + '\n';
+}

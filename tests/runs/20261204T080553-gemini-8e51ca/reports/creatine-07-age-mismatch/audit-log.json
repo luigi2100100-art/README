@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "id": "A001",
+  "issue_id": "C1",
+  "finding_ids": [],
+  "edit_id": null,
+  "location": "Under “Start with the line that sounds like you”",
+  "internal_location": "Body paragraph 11",
+  "edit_type": null,
+  "before": "16 and over",
+  "after": "",
+  "rule_or_precedent": "FTC-FACT-01",
+  "reason": "The page says age 16; your product facts say 19 and over (minimum age). Never changed automatically.",
+  "state": "Context mismatch",
+  "who_decided": "awaiting your decision",
+  "at": "2026-12-04T13:11:15Z"
+ }
+]

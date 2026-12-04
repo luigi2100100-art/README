@@ -8,9 +8,9 @@ import { requiredStatements } from '../rulebook.js';
 /** The run's date and time, to the second (the form Word uses). One value for tracked changes and the audit log. */
 export const runTimestamp = (d = new Date()) => d.toISOString().replace(/\.\d+Z$/, 'Z');
 
-export function fixDocument(doc, detection, { rb, product = null, channel = 'landing_page', extraProtected = [], date = runTimestamp() } = {}) {
+export function fixDocument(doc, detection, { rb, product = null, channel = 'landing_page', extraProtected = [], mismatches = [], date = runTimestamp() } = {}) {
   const requiredTexts = requiredStatements(rb).map((r) => r.text);
-  const plan = planFixes(doc, detection, { rb, product, channel, requiredTexts, extraProtected });
+  const plan = planFixes(doc, detection, { rb, product, channel, requiredTexts, extraProtected, mismatches });
   const auditLog = plan.edits.map((e) => auditEntry(e, date));
   const v = verifyPerEdit({ original: doc, edits: plan.edits, auditLog, product, requiredTexts, extraProtected, date });
   for (const d of v.dropped) {

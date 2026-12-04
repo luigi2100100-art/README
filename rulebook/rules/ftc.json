@@ -764,6 +764,46 @@
     "notes": "Source link not checked from this tool; see sources.json."
   },
   {
+    "id": "FTC-FACT-01",
+    "scope": "FTC",
+    "title": "Doses, servings, counts, ages and prices on the page must match the product",
+    "category": "context_mismatch",
+    "rule_summary": "Advertising must be truthful and not misleading. A dose, serving size, count, minimum age or price stated on the page is a factual claim, so it must match the label and the price list. Checked by code against the product facts file; never fixed automatically, because only the company knows which side is right.",
+    "source_ref": "SRC-FTC-HPCG",
+    "source_url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+    "source_title": "Health Products Compliance Guidance (December 2022)",
+    "source_date": "2022-12-01",
+    "citation": "FTC Act Section 5 (truthful advertising), as summarised in Health Products Compliance Guidance, II.A",
+    "last_reviewed": "2026-11-27",
+    "severity": "medium",
+    "violating_examples": [
+      "580 mg EPA per serving. (the label says 480 mg)",
+      "For teens 14 and up. (the label says adults 18 and over)"
+    ],
+    "compliant_examples": [
+      "480 mg EPA and 320 mg DHA per 2-softgel serving. (matches the label)"
+    ],
+    "fix_patterns": [
+      "Correct the page to match the label, or update the product facts if the page is right."
+    ],
+    "auto_fixable": false,
+    "applies_to": [
+      "landing_page",
+      "email",
+      "blog",
+      "ad_meta",
+      "ad_tiktok",
+      "ad_google"
+    ],
+    "tags": [
+      "product facts",
+      "consistency",
+      "code-only"
+    ],
+    "keywords": [],
+    "notes": "Source link not checked from this tool; see sources.json."
+  },
+  {
     "id": "FTC-USA-01",
     "scope": "FTC",
     "title": "'Made in USA' means all or virtually all",

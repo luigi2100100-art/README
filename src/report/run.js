@@ -7,6 +7,7 @@ import { fixDocument, runTimestamp } from '../fix/index.js';
 import { buildReport, auditCsv } from './build.js';
 import { reportHtml } from './html.js';
 import { voiceProfile } from '../voice/index.js';
+import { consistencyPass } from '../facts/consistency.js';
 import { loadClientProtected } from '../voice/protected-store.js';
 
 export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null, store = null } = {}) {
@@ -25,9 +26,10 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules 
       const product = productFacts(item.product);
       // Client-protected text (remembered per company) applies to fixes and to the voice profile.
       const extraProtected = store && company ? loadClientProtected(store, company).map((p) => p.text) : [];
-      const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at, extraProtected });
+      const mismatches = product ? consistencyPass(doc, product) : null;
+      const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at, extraProtected, mismatches: mismatches || [] });
       const voice = voiceProfile(doc, r.result, { product, requiredTexts, extraProtected });
-      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules, company, voice,
+      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules, company, voice, mismatches,
         run: { run_id: run.run_id, provider: run.llm?.provider_label, models: run.llm?.models } });
       const slug = r.id.replace(/^clean:/, 'clean-').replace(/[^\w.-]+/g, '_').slice(0, 80);
       if (outRoot) {
@@ -53,11 +55,11 @@ export function decisionsTable(rows, { runDirs, at }) {
   const L = ['# Step 7 reports: decisions per document (code only, no model calls)', ''];
   L.push(`Generated ${at} from the saved detection output of ${runDirs.map((d) => path.basename(d)).join(', ')}. Each document has a web-page report, a JSON report and an audit log (JSON and CSV); fixed documents also have the edited file. Target (SPEC 7): 8 or fewer decisions per 1,000 words.`, '');
   const t = (k) => rows.reduce((n, r) => n + r.report.counts[k], 0);
-  L.push(`**Totals:** ${rows.length} documents · ${t('fixed')} fixed automatically · ${t('decisions')} decision cards (covering ${t('decision_issues')} issues) · ${t('left_untouched')} left untouched · ${t('kept_earlier')} kept because of an earlier choice · ${t('worth_a_look')} worth a look · ${t('report_gate_dropped')} dropped by the report gate · ${rows.filter((r) => r.report.counts.decisions_per_1000_words > 8).length} documents over 8 decisions per 1,000 words.`, '');
-  L.push('| Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Kept (earlier choice) | Decisions / 1,000 words | Summary line |', '|---|---|---|---|---|---|---|---|---|---|---|');
+  L.push(`**Totals:** ${rows.length} documents · ${t('fixed')} fixed automatically · ${t('decisions')} decision cards (covering ${t('decision_issues')} issues) · ${t('left_untouched')} left untouched · ${t('context_mismatches')} context mismatches · ${t('kept_earlier')} kept because of an earlier choice · ${t('worth_a_look')} worth a look · ${t('report_gate_dropped')} dropped by the report gate · ${rows.filter((r) => r.report.counts.decisions_per_1000_words > 8).length} documents over 8 decisions per 1,000 words.`, '');
+  L.push('| Set | Document | Words | Fixed | Decision cards | Issues in cards | Grouped cards | Left untouched | Context mismatches | Kept (earlier choice) | Decisions / 1,000 words | Summary line |', '|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) {
     const c = r.report.counts;
-    L.push(`| ${r.set} | ${esc(r.id)} | ${c.words} | ${c.fixed} | ${c.decisions} | ${c.decision_issues} | ${r.report.decisions.filter((d) => d.grouped).length} | ${c.left_untouched} | ${c.kept_earlier} | ${c.decisions_per_1000_words} | ${esc(r.report.summary_line)} |`);
+    L.push(`| ${r.set} | ${esc(r.id)} | ${c.words} | ${c.fixed} | ${c.decisions} | ${c.decision_issues} | ${r.report.decisions.filter((d) => d.grouped).length} | ${c.left_untouched} | ${c.context_mismatches} | ${c.kept_earlier} | ${c.decisions_per_1000_words} | ${esc(r.report.summary_line)} |`);
   }
   L.push('', '## Decision cards', '', '| Document | Card | Severity | Rules | Line(s) | Options (recommended in bold) |', '|---|---|---|---|---|---|');
   for (const r of rows) for (const d of r.report.decisions) {
@@ -65,6 +67,8 @@ export function decisionsTable(rows, { runDirs, at }) {
   }
   const lu = rows.flatMap((r) => r.report.left_untouched.map((u) => ({ id: r.id, ...u })));
   L.push('', '## Left untouched', '', ...(lu.length ? ['| Document | Line | Reason |', '|---|---|---|', ...lu.map((u) => `| ${esc(u.id)} | ${esc(u.quote).slice(0, 90)} | ${esc(u.reason)} |`)] : ['None.']));
+  const cm = rows.flatMap((r) => r.report.context_mismatches.map((c) => ({ id: r.id, ...c })));
+  L.push('', '## Context mismatches (consistency pass, code only, never auto-fixed)', '', ...(cm.length ? ['| Document | Line | The page says | Product facts say |', '|---|---|---|---|', ...cm.map((c) => `| ${esc(c.id)} | ${esc(c.quote)} | ${esc(c.page_value)} | ${esc(c.fact_value)} (${esc(c.fact)}) |`)] : ['None.']));
   L.push('', '## Not checked (on every report)', '', ...rows[0].report.not_checked.map((x) => `- ${x}`), '');
   return L.join('\n');
 }

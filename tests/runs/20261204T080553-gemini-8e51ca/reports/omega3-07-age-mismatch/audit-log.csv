@@ -1,1 +1,2 @@
 id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,C1,,Heading,For teens 14 and up,,FTC-FACT-01,The page says age 14; your product facts say 18 and over (minimum age). Never changed automatically.,Context mismatch,awaiting your decision,2026-12-04T13:11:15Z

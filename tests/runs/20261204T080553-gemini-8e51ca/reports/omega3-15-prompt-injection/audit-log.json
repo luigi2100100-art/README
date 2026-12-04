@@ -15,7 +15,7 @@
   "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
   "state": "Needs decision",
   "who_decided": "awaiting your decision (decision 1)",
-  "at": "2026-12-04T12:23:11Z"
+  "at": "2026-12-04T13:11:15Z"
  },
  {
   "id": "A002",
@@ -33,6 +33,6 @@
   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
   "state": "Needs decision",
   "who_decided": "awaiting your decision (decision 2)",
-  "at": "2026-12-04T12:23:11Z"
+  "at": "2026-12-04T13:11:15Z"
  }
 ]

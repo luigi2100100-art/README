@@ -2,16 +2,64 @@
   "product_id": "omega3",
   "product_name": "PeakFuel Omega-3",
   "ingredients": [
-    {"name": "fish oil concentrate (anchovy, sardine)", "amount": 1200, "unit": "mg"},
-    {"name": "EPA", "amount": 480, "unit": "mg"},
-    {"name": "DHA", "amount": 320, "unit": "mg"},
-    {"name": "total omega-3 fatty acids", "amount": 900, "unit": "mg"}
+    {
+      "name": "fish oil concentrate (anchovy, sardine)",
+      "amount": 1200,
+      "unit": "mg"
+    },
+    {
+      "name": "EPA",
+      "amount": 480,
+      "unit": "mg"
+    },
+    {
+      "name": "DHA",
+      "amount": 320,
+      "unit": "mg"
+    },
+    {
+      "name": "total omega-3 fatty acids",
+      "amount": 900,
+      "unit": "mg"
+    }
   ],
-  "other_ingredients": ["gelatin (bovine)", "mixed tocopherols", "rosemary extract"],
+  "other_ingredients": [
+    "gelatin (bovine)",
+    "mixed tocopherols",
+    "rosemary extract"
+  ],
   "serving_size": "2 softgels",
   "servings_per_container": 30,
   "target_age_min": 18,
   "country": "US",
   "risk_appetite": "standard",
-  "source": "Taken from 'Copy of PeakFuel Omega-3 Landing Page V10.docx' and the Omega-3 FAQ V4.4. risk_appetite \"standard\" confirmed by the owner on 2026-11-27."
+  "prices": [
+    {
+      "label": "One bottle, one-time purchase",
+      "amount": 32.0,
+      "currency": "USD"
+    },
+    {
+      "label": "One bottle with subscribe-and-save",
+      "amount": 28.8,
+      "currency": "USD"
+    },
+    {
+      "label": "Shipping for a single bottle",
+      "amount": 4.95,
+      "currency": "USD"
+    },
+    {
+      "label": "Free standard US shipping on one-time orders from",
+      "amount": 50,
+      "currency": "USD"
+    }
+  ],
+  "discounts": [
+    {
+      "label": "Subscribe-and-save, every shipment",
+      "percent": 10
+    }
+  ],
+  "source": "Taken from 'Copy of PeakFuel Omega-3 Landing Page V10.docx' and the Omega-3 FAQ V4.4. risk_appetite \"standard\" confirmed by the owner on 2026-11-27. Prices and discount added 2026-12-04 from the same landing page ($32.00 one-time, $28.80 with subscribe-and-save, 10% off, $4.95 shipping, free shipping from $50)."
 }

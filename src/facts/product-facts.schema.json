@@ -1,0 +1,45 @@
+{
+  "$id": "product-facts.json",
+  "title": "Product facts (Tier 1): what the label and the price list say",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["product_name", "serving_size", "ingredients"],
+  "properties": {
+    "product_id": { "type": "string" },
+    "product_name": { "type": "string", "minLength": 2 },
+    "brand": { "type": "string" },
+    "ingredients": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "amount", "unit"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "amount": { "type": "number", "exclusiveMinimum": 0 },
+          "unit": { "enum": ["mg", "g", "mcg", "µg", "IU", "billion CFU", "CFU", "mL"] },
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 2 } }
+        }
+      }
+    },
+    "other_ingredients": { "type": "array", "items": { "type": "string" } },
+    "serving_size": { "type": "string", "pattern": "\\d", "description": "As printed on the label, e.g. '2 softgels' or '1 level scoop (5 g)'." },
+    "servings_per_container": { "type": "integer", "minimum": 1 },
+    "target_age_min": { "type": "integer", "minimum": 0, "maximum": 120 },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["label", "amount"],
+        "properties": { "label": { "type": "string" }, "amount": { "type": "number", "minimum": 0 }, "currency": { "enum": ["USD"] } }
+      }
+    },
+    "discounts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["label", "percent"],
+        "properties": { "label": { "type": "string" }, "percent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 } }
+      }
+    },
+    "country": { "type": "string" },
+    "risk_appetite": { "enum": ["conservative", "standard"] },
+    "source": { "type": "string" }
+  }
+}

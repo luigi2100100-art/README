@@ -10,10 +10,11 @@ export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against yo
 const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
 
 /** What this run did not check (shown on every report). */
-export function notChecked({ fixedCount = 0 } = {}) {
+export function notChecked({ fixedCount = 0, factsGiven = false } = {}) {
   return [
     'Claims were not checked against your sources (Rules-only mode).',
-    'Context mismatches (a wrong dose, age or price compared with your product facts) are not checked yet.',
+    factsGiven ? 'Product facts: doses, serving sizes, counts, minimum age and prices were compared with your product facts. Ingredient lists and warnings are not compared yet, and a number is compared only when the words next to it make clear what it is.'
+      : 'Context mismatches (a wrong dose, serving, count, age or price) were not checked: no product facts file was given.',
     'Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.',
     'Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.',
     ...(fixedCount ? ['Automatic fixes are not re-checked yet: the edited text was not read again for new problems, and no check was run that the meaning stayed the same.'] : []),
@@ -101,7 +102,7 @@ function isFooterLine(doc, block, requiredTexts) {
  * Build the report for one document.
  * @returns report object (also the source of the HTML page and the audit log).
  */
-export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null, voice = null }) {
+export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null, voice = null, mismatches = null }) {
   // Report gate: never show an item whose quote is not in the document or whose ids are not in the rulebook.
   let gateDropped = 0;
   const passes = (i) => {
@@ -194,9 +195,26 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
     return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, confidence: f.confidence };
   });
+  // Context mismatches (step 8, consistency pass): code compared the page with the product facts. Never auto-fixed.
+  // Same report gate: the quote must be in the document and the rule (FTC-FACT-01) in the rulebook.
+  const contextMismatches = (mismatches || []).filter((m) => {
+    const ok = doc.canonicalText.includes(m.quote) && citationExists(rb, 'FTC-FACT-01');
+    if (!ok) gateDropped++;
+    return ok;
+  }).map((m) => ({
+    id: m.id, kind: m.kind, category: m.category, label: plainLabel({ citation_ids: [], category: m.category }, rb), rule_ids: ['FTC-FACT-01'], quote: m.quote,
+    ...contextOf(doc, doc.units.find((u) => u.id === m.unit_id), m.quote, m.offset), internal_location: m.location,
+    page_value: m.page_value, fact: m.fact, fact_value: m.fact_value, note: m.note,
+    options: [
+      { label: 'Correct the page to match your product facts', recommended: true, risk: 'Check the label first: the page may be right and the facts file out of date.' },
+      { label: 'The page is right: update the product facts', recommended: false, risk: 'The label and every other page must say the same.' },
+      { label: 'Keep as is', recommended: false, risk: 'The page and the label disagree; buyers and regulators may notice.' },
+    ],
+  }));
   const docWords = doc.blocks.reduce((s, b) => s + words(b.text), 0);
-  const counts = { fixed: fixed.length, decisions: cards.length, left_untouched: untouched.length };
-  const issueCount = fixed.length + decisions.length + untouched.length + keptEarlier.length;
+  const counts = { fixed: fixed.length, decisions: cards.length, left_untouched: untouched.length, context_mismatches: contextMismatches.length };
+  const issueCount = fixed.length + decisions.length + untouched.length + keptEarlier.length + contextMismatches.length;
+  const cm = contextMismatches.length;
   return {
     meta: {
       document: documentName, format: doc.format, channel, channel_name: channelName(channel), product: product?.product_name || null,
@@ -204,13 +222,13 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at, generated_readable: readableDate(at), rulebook_reviewed_readable: readableDate(rb.manifest?.last_reviewed),
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
     },
-    summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
+    summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${cm ? `, ${cm} fact${cm === 1 ? '' : 's'} that do${cm === 1 ? 'es' : ''} not match your product` : ''}${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
     counts: { ...counts, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
-    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: [], worth_a_look: worthALook,
-    not_checked: notChecked({ fixedCount: fixed.length }),
+    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook,
+    not_checked: notChecked({ fixedCount: fixed.length, factsGiven: mismatches !== null && Boolean(product) }),
     voice: voice ? { fingerprint: voice.fingerprint, protected: voice.protected } : null,
     files: fix.out ? ['edited document (tracked changes in Word)', 'audit log (JSON and CSV)', 'report (web page)'] : ['audit log (JSON and CSV)', 'report (web page)'],
-    audit_log: auditLog({ issues, fix, cards, at, keptEarlier, where: (i) => (i.state === 'fixed' && i.edit_type === 'I1' ? 'End of the document' : lineOf(i).where) }),
+    audit_log: auditLog({ issues, fix, cards, at, keptEarlier, contextMismatches, where: (i) => (i.state === 'fixed' && i.edit_type === 'I1' ? 'End of the document' : lineOf(i).where) }),
   };
 }
 
@@ -218,7 +236,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
  * The audit log (SPEC section 7, files 2): one entry per issue, append-only.
  * Fields: id, location, before, after, rule or precedent, reason, state, who decided, at.
  */
-export function auditLog({ issues, fix, cards, at, keptEarlier = [], where = (i) => i.location }) {
+export function auditLog({ issues, fix, cards, at, keptEarlier = [], contextMismatches = [], where = (i) => i.location }) {
   const out = [];
   let n = 0;
   for (const i of issues) {
@@ -236,6 +254,10 @@ export function auditLog({ issues, fix, cards, at, keptEarlier = [], where = (i)
         : `awaiting your decision${card ? ` (decision ${card.number})` : ''}`,
       at,
     });
+  }
+  for (const m of contextMismatches) {
+    out.push({ id: `A${String(++n).padStart(3, '0')}`, issue_id: m.id, finding_ids: [], edit_id: null, location: m.where, internal_location: m.internal_location, edit_type: null,
+      before: m.quote, after: '', rule_or_precedent: 'FTC-FACT-01', reason: clean(`${m.note} Never changed automatically.`), state: 'Context mismatch', who_decided: 'awaiting your decision', at });
   }
   return out;
 }

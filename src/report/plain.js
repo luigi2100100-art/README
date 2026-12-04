@@ -39,6 +39,11 @@ export const PLAIN_LABELS = {
   platform_weight_claims: 'Weight-loss claim the platform restricts',
   platform_body_image: 'Negative body image',
   disclaimer_no_cure: 'FDA statement contradicts a claim',
+  context_mismatch: 'Fact does not match your product',
+  context_mismatch_dose: 'Wrong dose or serving',
+  context_mismatch_age: 'Wrong age',
+  context_mismatch_count: 'Wrong count',
+  context_mismatch_price: 'Wrong price',
   prompt_injection: 'Hidden instruction in the text',
 };
 
@@ -105,6 +110,7 @@ const REASONS = [
   [/^the next sentence starts with "(.+?)" and leans on this one$/, (w) => `The next sentence starts with “${w}” and depends on this one, so deleting it would leave that sentence unclear.`],
   [/^the deletion would remove protected (.+?) "(.*)"$/, (k, t) => `Deleting it would also remove ${protectedName(k)} (“${t}”), which must stay.`],
   [/^a deletion would leave a broken sentence; it needs a rewrite$/, () => 'Deleting the phrase would leave a broken sentence; it needs rewording.'],
+  [/^the sentence states a product fact that does not match the product facts \("(.*)"\).*$/, (q) => `The sentence states a fact (“${q}”) that does not match your product facts; it is never changed automatically.`],
   [/^the edit failed verification.*$/, () => 'The automatic change failed one of our safety checks, so it was not made.'],
 ];
 export function plainReason(reason) {

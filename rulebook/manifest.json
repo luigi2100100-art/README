@@ -1,15 +1,15 @@
 {
-  "version": "2026.12.03-b72f4168",
+  "version": "2026.12.04-f33cfbf3",
   "last_reviewed": "2026-11-27",
   "counts": {
-    "rules": 37,
+    "rules": 38,
     "precedents": 30,
     "patterns": 12,
     "sources": 35
   },
   "rules_by_scope": {
     "fda": 11,
-    "ftc": 18,
+    "ftc": 19,
     "google": 2,
     "meta": 3,
     "tiktok": 3
@@ -23,6 +23,6 @@
     "rulebook/rules/meta.json",
     "rulebook/rules/tiktok.json"
   ],
-  "content_sha256": "b72f4168cc6671e48bf7738e08a9fadc58426c992edc03cf3610c84f49dfd3d3",
+  "content_sha256": "f33cfbf318aba39e12f4ebd392c1e8aed3c2183b783fb09698b2fbf9cbf3bfcc",
   "staleness_days": 90
 }

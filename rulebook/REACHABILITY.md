@@ -1,6 +1,6 @@
 # Rule reachability
 
-Generated from `src/detect/detect.js` by `node src/cli.js reachability` (rulebook 2026.12.03-b72f4168). A test fails if this file is out of date or any rule is unreachable.
+Generated from `src/detect/detect.js` by `node src/cli.js reachability` (rulebook 2026.12.04-f33cfbf3). A test fails if this file is out of date or any rule is unreachable.
 
 "Always sent" means the rule reaches the model whenever that pass runs on a document of a listed channel. "May be sent" means it is offered when a matching claim is found, subject to the slot limit.
 
@@ -35,6 +35,7 @@ Unreachable rules: none.
 | FTC-FDA-01 | rule | fda_approval_claim | landing_page, email, blog, ad_meta, ad_tiktok, ad_google | - | pass 2: retrieved by category for claim type "safety", "scientific_support" (competes for 8 slots) |
 | FTC-NEG-01 | rule | hidden_subscription_terms | landing_page, email, blog, ad_meta, ad_tiktok, ad_google | pass 2: main rule for claim type "offer_terms"; pass 5: whole-document check (every document) | pass 2: retrieved by category for claim type "offer_terms" (competes for 8 slots) |
 | FTC-URG-01 | rule | fake_urgency | landing_page, email, blog, ad_meta, ad_tiktok, ad_google | pass 5: whole-document check (every document) | pass 2: retrieved by category for claim type "offer_terms" (competes for 8 slots) |
+| FTC-FACT-01 | rule | context_mismatch | landing_page, email, blog, ad_meta, ad_tiktok, ad_google | code: consistency pass against the product facts file (every document with product facts); never sent to the model | - |
 | FTC-USA-01 | rule | made_in_usa | landing_page, email, blog, ad_meta, ad_tiktok, ad_google | pass 2: main rule for claim type "origin" | pass 2: retrieved by category for claim type "origin" (competes for 8 slots) |
 | FTC-TPL-01 | rule | third_party_literature | landing_page, email, blog, ad_meta, ad_tiktok, ad_google | - | pass 2: retrieved by category for claim type "scientific_support" (competes for 8 slots) |
 | GOOG-US-01 | rule | platform_unapproved_substance | ad_google | - | pass 2: retrieved by category for claim type "structure_function" (competes for 8 slots) |

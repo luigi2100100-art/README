@@ -103,9 +103,13 @@ ${(r.kept_earlier || []).length ? table(['Problem', 'Where', 'Line', 'Your earli
     `<b>${esc(k.label)}</b> ${codes(k.rule_ids)}`, esc(k.where), sentenceHtml(k), `Kept (${esc(SEVERITY[k.severity] || k.severity)}). ${esc(k.note)}`])) : '<p>No earlier choices applied.</p>'}
 
 <h2>Left untouched and context mismatches (${r.left_untouched.length + r.context_mismatches.length})</h2>
+${r.context_mismatches.length ? `<h3>Facts that do not match your product (${r.context_mismatches.length})</h3>
+<p class="note"><small>Compared by code with your product facts. These are never changed automatically: only you know whether the page or the facts file is right.</small></p>
+${table(['Problem', 'Where', 'Line', 'The page says', 'Your product facts say'], r.context_mismatches.map((c) => [
+    `<b>${esc(c.label)}</b> ${codes(c.rule_ids)}`, esc(c.where), sentenceHtml(c), esc(c.page_value), `${esc(c.fact_value)} <small>(${esc(c.fact)})</small>`]))}` : ''}
 ${r.left_untouched.length ? table(['Problem', 'Where', 'Line', 'Why it was left'], r.left_untouched.map((u) => [
     `<b>${esc(u.label)}</b> ${codes(u.rule_ids)}`, esc(u.where), sentenceHtml(u), esc(u.reason)])) : '<p>Nothing was left untouched.</p>'}
-<p><small>Context mismatches are not checked yet.</small></p>
+${r.context_mismatches.length ? '' : `<p><small>${r.not_checked.some((x) => /^Product facts:/.test(x)) ? 'No fact on the page contradicts your product facts.' : 'Context mismatches were not checked: no product facts file was given.'}</small></p>`}
 ${(r.statement_notes || []).length ? `<h2>About your FDA statement</h2>
 <p>Your required FDA statement is never changed and is not counted as an issue.</p>
 <ul>${r.statement_notes.map((s) => `<li>${sentenceHtml(s)} <small>(${esc(s.where)})</small><br>${esc(s.note)} ${codes(s.rule_ids)}</li>`).join('')}</ul>` : ''}

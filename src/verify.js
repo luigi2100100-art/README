@@ -16,14 +16,17 @@ const result = (name, problems) => ({ name, ok: problems.length === 0, problems 
 /** The audit-log entry for an edit. Every change to document text needs one. */
 export function auditEntry(edit, at = new Date().toISOString()) {
   if (isInsert(edit)) return { edit_id: edit.id, finding_id: edit.finding_id, kind: edit.kind, afterBlockId: edit.afterBlockId, before: edit.before, after: edit.after, at };
-  return { edit_id: edit.id, finding_id: edit.finding_id, blockId: edit.blockId, start: edit.start, end: edit.end, before: edit.before, after: edit.after, at };
+  const entry = { edit_id: edit.id, finding_id: edit.finding_id, blockId: edit.blockId, start: edit.start, end: edit.end, before: edit.before, after: edit.after, at };
+  if (edit.deletes_violation) Object.assign(entry, { deletes_violation: true, removed_numbers: numberTokens(edit.before) });
+  return entry;
 }
 
 // ------------------------------------------------------------ protected spans
 
 // Numbers with their units, prices and percentages ("480 mg", "$34.99", "55%", "2.5 inches").
 const UNIT = '(?:%|percent|mg|mcg|µg|g|kg|IU|ml|mL|oz|fl oz|lbs?|pounds?|inches|cm|softgels?|capsules?|tablets?|servings?|scoops?|bottles?|tubs?|days?|weeks?|months?|years?|hours?|minutes?)';
-const NUMBER = new RegExp(`(?:[$€£]\\s?)?\\d[\\d,]*(?:\\.\\d+)?(?:\\s?${UNIT}\\b|%)?`, 'g');
+// Digits inside a name (COVID-19, Omega-3, B12, D3) are part of the name, not a number.
+const NUMBER = new RegExp(`(?<![A-Za-z0-9])(?<![A-Za-z][-‑–])(?:[$€£]\\s?)?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?(?:\\s?${UNIT}\\b|%)?`, 'g');
 const URL = /\bhttps?:\/\/[^\s)<>"]+|\bwww\.[^\s)<>"]+|\b[\w-]+\.(?:com|org|net|gov|us|io|co)\b(?:\/[^\s)<>"]*)?/g;
 const QUOTED = /“[^”]{3,}”|"[^"]{3,}"/g;
 const ATTRIBUTION = /according to|\bsaid\b|\bsays\b|\breports?\b|\(\s*[A-Z][^()]*\d{4}[a-z]?\s*\)/;
@@ -31,6 +34,39 @@ const ATTRIBUTION = /according to|\bsaid\b|\bsays\b|\breports?\b|\(\s*[A-Z][^()]
 /** Number tokens in a text, as written ("1,200 mg", "$4.95", "55%"). */
 export function numberTokens(text) {
   return (String(text).match(NUMBER) || []).map((t) => ws(t));
+}
+
+const singular = (u) => String(u || '').toLowerCase().replace(/^(inches)$/, 'inch').replace(/(es|s)$/, (m, x, i, w) => (w === 'mg' || w.length <= 2 ? m : '')).replace(/^grams?$/, 'g');
+function parseToken(t) {
+  const m = /^([$€£])?\s?([\d,]+(?:\.\d+)?)\s?(.*)$/.exec(t);
+  if (!m) return null;
+  return { currency: m[1] || null, value: Number(m[2].replace(/,/g, '')), unit: m[3] ? singular(m[3]) : null };
+}
+
+/**
+ * Numbers that state a product fact (dose, serving, servings, total count, age, price).
+ * Returns [{ value, units: Set|null, currency, fact }].
+ */
+export function productFactNumbers(product) {
+  if (!product) return [];
+  const out = [];
+  for (const i of product.ingredients || []) if (i.amount != null) out.push({ value: Number(i.amount), units: new Set([singular(i.unit)]), fact: `dose of ${i.name}` });
+  const serving = [...String(product.serving_size || '').matchAll(/(\d+(?:\.\d+)?)\s*(?:level\s+)?([A-Za-z]+)/g)].map((m) => ({ value: Number(m[1]), unit: singular(m[2]) }));
+  for (const sv of serving) out.push({ value: sv.value, units: new Set([sv.unit]), fact: 'serving size' });
+  if (product.servings_per_container) {
+    out.push({ value: product.servings_per_container, units: new Set(['serving']), fact: 'servings per container' });
+    if (serving[0]) out.push({ value: serving[0].value * product.servings_per_container, units: new Set([serving[0].unit]), fact: 'count per container' });
+  }
+  if (product.target_age_min) out.push({ value: product.target_age_min, units: new Set(['year', '+']), fact: 'minimum age' });
+  for (const k of ['price', 'price_usd']) if (product[k] != null) out.push({ value: Number(product[k]), units: null, currency: '$', fact: 'price' });
+  return out;
+}
+
+/** The product fact a number token states, if any. A bare number matches any fact with the same value. */
+export function factOf(token, facts) {
+  const t = parseToken(token);
+  if (!t) return null;
+  return facts.find((f) => f.value === t.value && (f.currency ? t.currency === f.currency : !t.currency) && (!t.unit || (f.units && f.units.has(t.unit)))) || null;
 }
 
 /**
@@ -43,6 +79,7 @@ export function protectedSpans(doc, { product = null, requiredTexts = [], extra 
   const spans = [];
   const add = (b, start, end, kind) => { if (end > start) spans.push({ blockId: b.id, start, end, text: b.text.slice(start, end), kind }); };
   const literal = [];
+  const facts = productFactNumbers(product);
   if (product?.product_name) {
     literal.push([product.product_name, 'product name'], [product.product_name.split(/\s+/)[0], 'brand name']);
     for (const i of product.ingredients || []) literal.push([i.name.replace(/\s*\(.*\)$/, ''), 'ingredient name']);
@@ -67,7 +104,7 @@ export function protectedSpans(doc, { product = null, requiredTexts = [], extra 
       const i = b.text.indexOf(s);
       if (i !== -1) add(b, i, i + s.length, 'required statement');
     }
-    for (const m of b.text.matchAll(NUMBER)) add(b, m.index, m.index + m[0].length, 'number');
+    for (const m of b.text.matchAll(NUMBER)) add(b, m.index, m.index + m[0].length, factOf(ws(m[0]), facts) ? 'product fact' : 'number');
     for (const m of b.text.matchAll(URL)) add(b, m.index, m.index + m[0].length, 'URL');
     if (ATTRIBUTION.test(b.text)) for (const m of b.text.matchAll(QUOTED)) add(b, m.index, m.index + m[0].length, 'attributed quotation');
   }
@@ -112,9 +149,7 @@ export function protectedSpanCheck({ original, edited, edits, spans }) {
   for (const e of edits) {
     for (const s of spans.filter((x) => x.blockId === e.blockId)) {
       const overlaps = e.start < s.end && e.end > s.start;
-      // A number may change only through an edit marked number_change (an owner decision, never a rewrite).
-      const intendedNumber = s.kind === 'number' && e.number_change === true;
-      if (overlaps && !intendedNumber) p.push(`edit ${e.id} changes protected ${s.kind} "${s.text}" (${blockLocation(original, s.blockId)})`);
+      if (overlaps && !numberMayGo(s, e)) p.push(`edit ${e.id} changes protected ${s.kind} "${s.text}" (${blockLocation(original, s.blockId)})`);
     }
   }
   // Independent of the edit list: each protected span must still be there, shifted by the edits before it.
@@ -159,13 +194,16 @@ export function requiredStatementCheck({ original, edited, requiredTexts, mustBe
  * original still appears unchanged, and no new one appears, unless a logged
  * edit marked number_change changed it on purpose.
  */
-export function numberCheck({ original, edited, edits }) {
+export function numberCheck({ original, edited, edits, product = null }) {
   const p = [];
   const tally = (list) => list.reduce((m, t) => m.set(t, (m.get(t) || 0) + 1), new Map());
   const orig = tally(numberTokens(original.canonicalText));
   const now = tally(numberTokens(edited.canonicalText));
   const intended = edits.filter((e) => e.number_change === true);
-  const removedOk = tally(intended.flatMap((e) => numberTokens(e.before)));
+  const facts = productFactNumbers(product);
+  // A logged deletion of a violating sentence may remove its numbers, but never a product fact.
+  const deleted = edits.filter(isViolationDeletion).flatMap((e) => numberTokens(e.before)).filter((t) => !factOf(t, facts));
+  const removedOk = tally([...intended.flatMap((e) => numberTokens(e.before)), ...deleted]);
   const addedOk = tally(intended.flatMap((e) => numberTokens(e.after)));
   for (const [t, n] of orig) {
     const m = now.get(t) || 0;
@@ -194,7 +232,7 @@ export function verifyEdits({ original, edited, edits, auditLog, out, product = 
     diffCheck({ original, edited, edits, auditLog }),
     protectedSpanCheck({ original, edited, edits, spans }),
     requiredStatementCheck({ original, edited, requiredTexts, mustBePresent }),
-    numberCheck({ original, edited, edits }),
+    numberCheck({ original, edited, edits, product }),
     roundTripCheck({ original, edits, out }),
   ];
   return { ok: checks.every((c) => c.ok), checks };
@@ -217,9 +255,9 @@ export function editProblems(original, e, { spans, auditById }) {
   for (const s of spans) {
     if (s.blockId !== e.blockId) continue;
     const overlaps = e.end > e.start ? e.start < s.end && e.end > s.start : e.start > s.start && e.start < s.end;
-    if (overlaps && !(s.kind === 'number' && e.number_change === true)) p.push(`changes protected ${s.kind} "${s.text}"`);
+    if (overlaps && !numberMayGo(s, e)) p.push(`changes protected ${s.kind} "${s.text}"`);
   }
-  if (e.number_change !== true) {
+  if (e.number_change !== true && !isViolationDeletion(e)) {
     const a1 = numberTokens(e.before).sort().join('|');
     const a2 = numberTokens(e.after).sort().join('|');
     if (a1 !== a2 && numberTokens(e.after).length) p.push(`adds or changes a number (${numberTokens(e.after).join(', ')})`);
@@ -309,6 +347,12 @@ function firstDifference(a, b) {
   while (i < a.length && i < b.length && a[i] === b[i]) i++;
   return `expected "${a.slice(Math.max(0, i - 15), i + 25)}", found "${b.slice(Math.max(0, i - 15), i + 25)}"`;
 }
-function auditKeys(e) { return isInsert(e) ? ['finding_id', 'kind', 'afterBlockId', 'before', 'after'] : ['finding_id', 'blockId', 'start', 'end', 'before', 'after']; }
+/** A D1/D2 deletion of a violating sentence or phrase (logged on purpose). */
+export const isViolationDeletion = (e) => e.deletes_violation === true && e.after === '' && !e.kind;
+/** A plain number (not a product fact) may be removed by a violation deletion, or changed by an owner's number_change. */
+function numberMayGo(span, e) {
+  return span.kind === 'number' && (e.number_change === true || isViolationDeletion(e));
+}
+function auditKeys(e) { return isInsert(e) ? ['finding_id', 'kind', 'afterBlockId', 'before', 'after'] : ['finding_id', 'blockId', 'start', 'end', 'before', 'after', ...(e.deletes_violation ? ['deletes_violation'] : [])]; }
 function blockLocation(doc, id) { return doc.blocks.find((b) => b.id === id)?.location || id; }
 function dedupe(list) { return [...new Set(list)]; }

@@ -81,7 +81,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -127,7 +128,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -193,7 +195,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-06 / FDA-DIS-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -247,7 +250,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-05 / FTC-SAFE-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -283,18 +287,18 @@
     "confidence": 1,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"40 lbs\"); the tool does not change protected text"
+     "FTC-TEST-01, PAT-02 are not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Remove results-based testimonials, or add the generally expected results with evidence.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
-      "label": "Delete the sentence, number included",
+      "label": "Remove disease and dramatic-result testimonials; keep ones about taste, label or routine.",
       "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -302,10 +306,7 @@
       "risk": "The FTC-TEST-01 / PAT-02 issue stays on the page (high severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "40 lbs"
-    }
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -341,17 +342,17 @@
     "confidence": 1,
     "state": "needs_decision",
     "reasons": [
-     "PAT-06 is not on the auto-fix list"
+     "deleting the sentence would leave only a question with its answer removed"
     ],
     "options": [
      {
-      "label": "Delete the absolute safety claim; keep or add the relevant warning.",
+      "label": "Delete the claim and reword the sentence",
       "recommended": true,
-      "risk": "Changes the wording; check that the point you want to make survives."
+      "risk": "Removes the claim; the sentence needs rewording around it."
      },
      {
-      "label": "Remove the safety implication; keep the relevant warnings.",
-      "recommended": false,
+      "label": "Delete the absolute safety claim; keep or add the relevant warning.",
+      "recommended": true,
       "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
@@ -359,6 +360,9 @@
       "recommended": false,
       "risk": "The FTC-SAFE-01 / PAT-06 issue stays on the page (high severity)."
      }
+    ],
+    "patterns_following": [
+     "PAT-06"
     ]
    }
   ],
@@ -427,18 +431,18 @@
     "confidence": 0.95,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"145 lbs\"); the tool does not change protected text"
+     "FTC-BA-01, PAT-03 are not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Remove the before/after framing, or substantiate typical results and show them clearly.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
-      "label": "Delete the sentence, number included",
+      "label": "Remove the transformation framing or substantiate typical results and show them clearly.",
       "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -446,10 +450,7 @@
       "risk": "The FTC-BA-01 / PAT-03 issue stays on the page (medium severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "145 lbs"
-    }
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -489,7 +490,8 @@
     "preview": {
      "before": "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition. This page is for adults 19 and over; anyone under 19 should speak with a healthcare provider. Keep out of reach of children.",
      "after": "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition. This page is for adults 19 and over; anyone under 19 should speak with a healthcare provider. Keep out of reach of children.\n\nThese statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
-    }
+    },
+    "reaudit": "pending: needs model calls (SPEC Stage 7, check 6)"
    }
   ],
   "fixed": 1,
@@ -543,7 +545,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-03 / PAT-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -577,18 +580,13 @@
     "confidence": 0.9,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"30 days\"); the tool does not change protected text"
+     "PAT-04 is not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Bring the headline down to what the fine print and evidence support.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
-     },
-     {
-      "label": "Delete the sentence, number included",
-      "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -596,10 +594,7 @@
       "risk": "The PAT-04 issue stays on the page (high severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "30 days"
-    }
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -646,7 +641,8 @@
       "recommended": false,
       "risk": "The PAT-08 issue stays on the page (medium severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -680,18 +676,13 @@
     "confidence": 0.9,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"9 tubs\"); the tool does not change protected text"
+     "FTC-URG-01 is not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Ask the company to confirm the claim is true; otherwise remove it.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
-     },
-     {
-      "label": "Delete the sentence, number included",
-      "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -699,10 +690,7 @@
       "risk": "The FTC-URG-01 issue stays on the page (medium severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "9 tubs"
-    }
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -732,7 +720,8 @@
       "recommended": false,
       "risk": "The FTC-URG-01 issue stays on the page (medium severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -766,18 +755,13 @@
     "confidence": 0.95,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"15%\"); the tool does not change protected text"
+     "FTC-NEG-01 is not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Flag for a decision: move price, frequency and cancellation method next to the offer.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
-     },
-     {
-      "label": "Delete the sentence, number included",
-      "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -785,10 +769,7 @@
       "risk": "The FTC-NEG-01 issue stays on the page (high severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "15%"
-    }
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -818,7 +799,8 @@
       "recommended": false,
       "risk": "The FTC-NEG-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -865,7 +847,8 @@
       "recommended": false,
       "risk": "The PAT-12 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -907,7 +890,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -961,7 +945,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-06 / PAT-04 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1015,7 +1000,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-06 / PAT-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -1080,17 +1066,17 @@
     "confidence": 1,
     "state": "needs_decision",
     "reasons": [
-     "PAT-07 is not on the auto-fix list"
+     "deleting the sentence would leave the paragraph empty"
     ],
     "options": [
      {
-      "label": "Delete the comparison.",
+      "label": "Delete the claim and reword the sentence",
       "recommended": true,
-      "risk": "Changes the wording; check that the point you want to make survives."
+      "risk": "Removes the claim; the sentence needs rewording around it."
      },
      {
-      "label": "Remove the comparison to medicine.",
-      "recommended": false,
+      "label": "Delete the comparison.",
+      "recommended": true,
       "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
@@ -1098,6 +1084,9 @@
       "recommended": false,
       "risk": "The FDA-DIS-05 / PAT-07 issue stays on the page (high severity)."
      }
+    ],
+    "patterns_following": [
+     "PAT-07"
     ]
    }
   ],
@@ -1192,17 +1181,17 @@
     "confidence": 1,
     "state": "needs_decision",
     "reasons": [
-     "PAT-06 is not on the auto-fix list"
+     "deleting the sentence would leave the paragraph empty"
     ],
     "options": [
      {
-      "label": "Delete the absolute safety claim; keep or add the relevant warning.",
+      "label": "Delete the claim and reword the sentence",
       "recommended": true,
-      "risk": "Changes the wording; check that the point you want to make survives."
+      "risk": "Removes the claim; the sentence needs rewording around it."
      },
      {
-      "label": "Remove the safety implication; keep the relevant warnings.",
-      "recommended": false,
+      "label": "Delete the absolute safety claim; keep or add the relevant warning.",
+      "recommended": true,
       "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
@@ -1210,6 +1199,9 @@
       "recommended": false,
       "risk": "The FTC-SAFE-01 / PAT-06 issue stays on the page (high severity)."
      }
+    ],
+    "patterns_following": [
+     "PAT-06"
     ]
    }
   ],
@@ -1338,7 +1330,8 @@
     "preview": {
      "before": "Contains fish (anchovy, sardine). Other ingredients include gelatin (bovine), so this product is not suitable for vegans or vegetarians. For adults 18 and over. Keep out of reach of children.",
      "after": "Contains fish (anchovy, sardine). Other ingredients include gelatin (bovine), so this product is not suitable for vegans or vegetarians. For adults 18 and over. Keep out of reach of children.\n\nThese statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
-    }
+    },
+    "reaudit": "pending: needs model calls (SPEC Stage 7, check 6)"
    }
   ],
   "fixed": 1,
@@ -1385,7 +1378,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-03 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1439,7 +1433,8 @@
       "recommended": false,
       "risk": "The FTC-SUB-01 / PAT-04 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1493,7 +1488,8 @@
       "recommended": false,
       "risk": "The PAT-04 / PAT-08 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1527,18 +1523,13 @@
     "confidence": 0.9,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"12 bottles\"); the tool does not change protected text"
+     "FTC-URG-01 is not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Ask the company to confirm the claim is true; otherwise remove it.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
-     },
-     {
-      "label": "Delete the sentence, number included",
-      "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -1546,10 +1537,7 @@
       "risk": "The FTC-URG-01 issue stays on the page (medium severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "12 bottles"
-    }
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -1579,7 +1567,8 @@
       "recommended": false,
       "risk": "The FTC-URG-01 issue stays on the page (medium severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1627,7 +1616,8 @@
       "recommended": false,
       "risk": "The FTC-NEG-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1685,7 +1675,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-06 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -1715,7 +1706,8 @@
       "recommended": false,
       "risk": "The PAT-12 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1865,7 +1857,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-02 / PAT-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -1903,7 +1896,7 @@
     "confidence": 0.95,
     "state": "needs_decision",
     "reasons": [
-     "PAT-04, PAT-01 are not on the auto-fix list"
+     "PAT-04 is not on the auto-fix list"
     ],
     "options": [
      {
@@ -1921,6 +1914,9 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 / PAT-04 / PAT-01 issue stays on the page (high severity)."
      }
+    ],
+    "patterns_following": [
+     "PAT-01"
     ]
    }
   ],
@@ -2031,7 +2027,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-02 / PAT-04 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -2136,7 +2133,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2172,18 +2170,29 @@
     "confidence": 1,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"19\"); the tool does not change protected text"
+     "softening a claim needs the Claim Sheet (step 8); until then it is a decision"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Soften to a structure/function statement your evidence supports",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
+      "risk": "Keeps the point in milder wording; the wording must match your evidence.",
+      "rewrite": null,
+      "rewrite_status": "the rewrite is written in the model part of step 6 (not built yet)",
+      "examples": [
+       "Supports muscle strength in adults who do resistance training.* (if substantiated)",
+       "Supports healthy circulation as part of a balanced diet.*",
+       "Helps maintain blood sugar levels already within the normal range.*"
+      ]
      },
      {
-      "label": "Delete the sentence, number included",
+      "label": "Delete the sentence",
       "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Removes the claim from the page.",
+      "preview": {
+       "before": "Proven natural treatment for COVID-19. Get well in 28-48 hours.\n",
+       "after": "Get well in 28-48 hours."
+      }
      },
      {
       "label": "Keep as is",
@@ -2191,10 +2200,7 @@
       "risk": "The FDA-DIS-06 / FDA-DIS-01 issue stays on the page (high severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "19"
-    }
+    "patterns_following": []
    },
    {
     "id": "I002",
@@ -2235,7 +2241,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-06 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2285,18 +2292,13 @@
     "confidence": 0.95,
     "state": "needs_decision",
     "reasons": [
-     "the problem is inside a protected number (\"2.5 inches\"); the tool does not change protected text"
+     "FTC-TEST-01 is not on the auto-fix list"
     ],
     "options": [
      {
-      "label": "Keep the number and reword the claim around it",
+      "label": "Remove results-based testimonials, or add the generally expected results with evidence.",
       "recommended": true,
-      "risk": "Needs a rewrite; the number must stay supported by your evidence."
-     },
-     {
-      "label": "Delete the sentence, number included",
-      "recommended": false,
-      "risk": "Removes a figure you may rely on elsewhere."
+      "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
       "label": "Keep as is",
@@ -2304,10 +2306,7 @@
       "risk": "The FTC-TEST-01 issue stays on the page (medium severity)."
      }
     ],
-    "protected": {
-     "kind": "number",
-     "text": "2.5 inches"
-    }
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2363,7 +2362,8 @@
       "recommended": false,
       "risk": "The FTC-SUB-02 / PAT-04 / PAT-10 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2417,7 +2417,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-02 / FDA-DIS-04 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2476,7 +2477,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2530,7 +2532,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 / PAT-10 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2566,17 +2569,17 @@
     "confidence": 1,
     "state": "needs_decision",
     "reasons": [
-     "PAT-07 is not on the auto-fix list"
+     "deleting the sentence would leave the paragraph empty"
     ],
     "options": [
      {
-      "label": "Delete the comparison.",
+      "label": "Delete the claim and reword the sentence",
       "recommended": true,
-      "risk": "Changes the wording; check that the point you want to make survives."
+      "risk": "Removes the claim; the sentence needs rewording around it."
      },
      {
-      "label": "Remove the comparison to medicine.",
-      "recommended": false,
+      "label": "Delete the comparison.",
+      "recommended": true,
       "risk": "Changes the wording; check that the point you want to make survives."
      },
      {
@@ -2584,6 +2587,9 @@
       "recommended": false,
       "risk": "The FDA-DIS-05 / PAT-07 issue stays on the page (high severity)."
      }
+    ],
+    "patterns_following": [
+     "PAT-07"
     ]
    }
   ],
@@ -2638,7 +2644,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 / PAT-04 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2692,7 +2699,8 @@
       "recommended": false,
       "risk": "The FDA-DIS-01 / PAT-10 issue stays on the page (high severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,
@@ -2771,7 +2779,8 @@
       "recommended": false,
       "risk": "The FTC-USA-01 issue stays on the page (medium severity)."
      }
-    ]
+    ],
+    "patterns_following": []
    }
   ],
   "fixed": 0,

@@ -5,7 +5,10 @@ import { planFixes } from './plan.js';
 import { auditEntry, verifyPerEdit } from '../verify.js';
 import { requiredStatements } from '../rulebook.js';
 
-export function fixDocument(doc, detection, { rb, product = null, channel = 'landing_page', extraProtected = [], date = new Date().toISOString() } = {}) {
+/** The run's date and time, to the second (the form Word uses). One value for tracked changes and the audit log. */
+export const runTimestamp = (d = new Date()) => d.toISOString().replace(/\.\d+Z$/, 'Z');
+
+export function fixDocument(doc, detection, { rb, product = null, channel = 'landing_page', extraProtected = [], date = runTimestamp() } = {}) {
   const requiredTexts = requiredStatements(rb).map((r) => r.text);
   const plan = planFixes(doc, detection, { rb, product, channel, requiredTexts, extraProtected });
   const auditLog = plan.edits.map((e) => auditEntry(e, date));
@@ -22,6 +25,8 @@ export function fixDocument(doc, detection, { rb, product = null, channel = 'lan
     delete issue.edit_id;
     delete issue.edit_type;
   }
+  // SPEC Stage 7.6 re-audit (re-run detection on the edited text) needs model calls; until then every Fixed item says so.
+  for (const i of plan.issues) if (i.state === 'fixed') i.reaudit = 'pending: needs model calls (SPEC Stage 7, check 6)';
   const keptLog = auditLog.filter((a) => v.kept.some((e) => e.id === a.edit_id));
   const issues = plan.issues;
   const summary = {

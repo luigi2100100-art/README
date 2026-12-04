@@ -32,6 +32,10 @@ Works like a statin.
 
 It is safe for anyone at all. This means anyone can take it.
 
+What about my kidneys? It is safe for every single person.
+
+Our tests run for 14 days. In 14 days it is safe for everyone. The cap is blue.
+
 Each bottle holds 60 softgels and is safe for everyone. Keep the lid closed.
 
 Lowers your cholesterol naturally. The capsules are small.
@@ -103,15 +107,12 @@ test('a violation inside a protected span (product name, number) is always Needs
   assert.ok(name.options.length >= 2 && name.options.some((o) => o.recommended && /Rename/.test(o.label)));
   const num = only([finding('60 softgels', 'FTC-SAFE-01')]);
   assert.equal(num.state, 'needs_decision');
-  assert.equal(num.protected.kind, 'number');
-  // Even an auto-fixable rule never edits a protected span.
-  for (const kind of ['product name', 'brand name', 'number']) assert.ok([name, num].some((x) => x.protected.kind === kind) || kind === 'brand name');
+  assert.equal(num.protected.kind, 'product fact'); // 60 softgels = 2 per serving x 30 servings
 });
 
 test('headings, the first 4 lines, other channels, patterns and non-listed rules -> Needs decision', () => {
   assert.equal(only([finding('Opening line two.')]).state, 'needs_decision');
   assert.equal(only([finding('They are completely safe for everyone.')], { channel: 'ad_meta' }).state, 'needs_decision');
-  assert.equal(only([finding('They are completely safe for everyone.'), finding('They are completely safe for everyone.', 'PAT-06')]).state, 'needs_decision');
   assert.equal(only([finding('They are completely safe for everyone.', 'FTC-URG-01')]).state, 'needs_decision');
 });
 
@@ -224,4 +225,68 @@ test('I1: a new paragraph with no audit entry is dropped; rejecting the Word cha
   const ok = verifyPerEdit({ original: d, edits: [e], auditLog: [auditEntry(e, DATE)], product, requiredTexts, date: DATE });
   assert.equal(ok.ok, true);
   assert.deepEqual(ok.kept.map((x) => x.id), ['E1']); // the round-trip check includes "reject all changes = original"
+});
+
+// ---------------------------------------------------------------- number protection (2026-12-04)
+
+test('digits inside names (COVID-19, Omega-3, B12, D3) are not numbers', async () => {
+  const { numberTokens } = await import('../src/verify.js');
+  assert.deepEqual(numberTokens('COVID-19, Omega-3s, vitamin B12 and D3; 1,200 mg, $34.99, 18-35'), ['1,200 mg', '$34.99', '18', '35']);
+});
+
+test('a plain number inside a deleted violating sentence may be removed, and the audit log records it', () => {
+  const r = fixDocument(doc, { findings: [finding('In 14 days it is safe for everyone.')] }, { rb, product, date: DATE });
+  assert.equal(r.summary.fixed, 1);
+  assert.equal(r.verification.ok, true);
+  assert.deepEqual(r.auditLog[0].removed_numbers, ['14 days']);
+  assert.equal(r.auditLog[0].deletes_violation, true);
+  assert.match(r.out.text, /Our tests run for 14 days\. The cap is blue\./); // the other "14 days" stays
+});
+
+test('a number that states a product fact (dose, serving, count, age, price) blocks the deletion', async () => {
+  const { productFactNumbers, factOf } = await import('../src/verify.js');
+  const facts = productFactNumbers({ ...product, price: 34.99 });
+  for (const t of ['480 mg', '2 softgels', '30 servings', '60 softgels', '18', '$34.99']) assert.ok(factOf(t, facts), t);
+  for (const t of ['14 days', '55%', '12 bottles', '$9.99']) assert.equal(factOf(t, facts), null, t);
+  const i = only([finding('Each bottle holds 60 softgels and is safe for everyone.')]);
+  assert.equal(i.state, 'needs_decision');
+  assert.match(i.reasons.join(' '), /product fact/);
+});
+
+test('a hand-made edit that removes a number without being a violation deletion still fails', () => {
+  const d = load('tests/format/omega3_landing.md');
+  const b = d.blocks.find((x) => x.text.includes('within 30 days of delivery'));
+  const s0 = b.text.indexOf('within 30 days of delivery');
+  const e = { id: 'E1', blockId: b.id, start: s0, end: s0 + 26, before: 'within 30 days of delivery', after: 'soon', finding_id: 'F1' };
+  const v = verifyPerEdit({ original: d, edits: [e], auditLog: [auditEntry(e, DATE)], product, requiredTexts, date: DATE });
+  assert.equal(v.kept.length, 0);
+});
+
+// ---------------------------------------------------------------- patterns that name the rule (2026-12-04)
+
+test('a pattern that names the same auto-fixable rule found on the sentence follows the rule', () => {
+  const i = only([finding('They are completely safe for everyone.'), finding('They are completely safe for everyone.', 'PAT-06')]); // PAT-06 names FTC-SAFE-01
+  assert.equal(i.state, 'fixed');
+  assert.deepEqual(i.patterns_following, ['PAT-06']);
+  const j = only([finding('it works like a statin', 'FDA-DIS-05'), finding('it works like a statin', 'PAT-07')]); // PAT-07 names FDA-DIS-05
+  assert.equal(j.state, 'fixed');
+});
+
+test('MUST FAIL if allowed: a pattern naming a different rule blocks the auto-fix', () => {
+  // PAT-07 names FDA-DIS-05 and GOOG-RDT-01, not FTC-SAFE-01.
+  const i = only([finding('They are completely safe for everyone.'), finding('They are completely safe for everyone.', 'PAT-07')]);
+  assert.equal(i.state, 'needs_decision');
+  assert.match(i.reasons.join(' '), /PAT-07 is not on the auto-fix list/);
+  // A pattern alone, even one naming a listed rule, never auto-fixes: the rule itself must be found.
+  assert.equal(only([finding('They are completely safe for everyone.', 'PAT-06')]).state, 'needs_decision');
+  // Every pattern that does not name FTC-SAFE-01 blocks it.
+  for (const pat of rb.patterns.filter((x) => !x.related_rules.includes('FTC-SAFE-01'))) {
+    assert.equal(only([finding('They are completely safe for everyone.'), finding('They are completely safe for everyone.', pat.id)]).state, 'needs_decision', pat.id);
+  }
+});
+
+test('a deletion that would leave only a question (its answer removed) is a decision', () => {
+  const i = only([finding('It is safe for every single person.')]);
+  assert.equal(i.state, 'needs_decision');
+  assert.match(i.reasons.join(' '), /only a question/);
 });

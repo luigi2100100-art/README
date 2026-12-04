@@ -9,7 +9,7 @@
 // softening is Needs decision with the rewrite as the recommended option.
 // The model's confidence is shown as a signal only; the structural gates decide.
 import { elementOf, NAME_LIKE, norm } from '../detect/detect.js';
-import { protectedSpans, numberTokens } from '../verify.js';
+import { protectedSpans } from '../verify.js';
 
 /** Rules whose only fix is a deletion: D1 / D2 may be auto-applied. */
 export const DELETE_ONLY = new Set(['FDA-DIS-05', 'FTC-SAFE-01', 'FTC-FDA-01', 'META-HW-02']);
@@ -116,7 +116,8 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
     // The violation is the most precise quote among the merged findings (the shortest one);
     // a longer quote of the whole sentence may include a name without the name being the problem.
     const precise = fs.filter((f) => f.offset != null).sort((a, b) => a.length - b.length)[0];
-    const hit = precise && spans.find((s) => { const [a, b] = spanCanon(s); return precise.offset < b && precise.offset + precise.length > a; });
+    // A plain number (not a product fact) is not a reason by itself: a deletion may remove it (logged), a rewrite must keep it.
+    const hit = precise && spans.find((s) => { const [a, b] = spanCanon(s); return s.kind !== 'number' && precise.offset < b && precise.offset + precise.length > a; });
     if (hit) {
       issue.reasons.push(`the problem is inside a protected ${hit.kind} ("${hit.text}"); the tool does not change protected text`);
       issue.protected = { kind: hit.kind, text: hit.text };
@@ -124,11 +125,17 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
       continue;
     }
 
-    // Rule gate: the closed list.
-    const allDelete = ids.every((id) => DELETE_ONLY.has(id));
-    const soften = ids.some((id) => SOFTEN.has(id)) && ids.every((id) => SOFTEN.has(id) || DELETE_ONLY.has(id));
+    // Rule gate: the closed list. A pattern follows the rule when it names (related_rules) a rule
+    // that is itself found on this sentence and is on the list (owner decision 2026-12-04).
+    // A pattern naming a different rule still makes the issue a decision.
+    const ruleIds = ids.filter((id) => rb.ruleById[id]);
+    const follows = (id) => { const pat = rb.patterns.find((x) => x.id === id); return Boolean(pat && pat.related_rules.some((r) => ruleIds.includes(r) && (DELETE_ONLY.has(r) || SOFTEN.has(r)))); };
+    const governing = ids.filter((id) => !follows(id));
+    issue.patterns_following = ids.filter(follows);
+    const allDelete = governing.every((id) => DELETE_ONLY.has(id));
+    const soften = governing.some((id) => SOFTEN.has(id)) && governing.every((id) => SOFTEN.has(id) || DELETE_ONLY.has(id));
     if (!allDelete && !soften) {
-      const not = ids.filter((id) => !DELETE_ONLY.has(id) && !SOFTEN.has(id));
+      const not = governing.filter((id) => !DELETE_ONLY.has(id) && !SOFTEN.has(id));
       issue.reasons.push(`${not.join(', ')} ${not.length > 1 ? 'are' : 'is'} not on the auto-fix list`);
       issue.options = fromPatterns();
       continue;
@@ -146,9 +153,8 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
     const del = deletionFor(doc, unit, block, fs, units, unitIndex);
     if (del.reason) issue.reasons.push(del.reason);
     if (del.edit) {
-      const removed = block.text.slice(del.edit.start, del.edit.end);
-      if (numberTokens(removed).length) issue.reasons.push(`the deletion would remove a number (${numberTokens(removed).join(', ')})`);
-      const p = spans.find((s) => s.blockId === block.id && s.start < del.edit.end && s.end > del.edit.start);
+      // Plain numbers inside the deleted violation may go (logged); product facts and other protected spans may not.
+      const p = spans.find((s) => s.kind !== 'number' && s.blockId === block.id && s.start < del.edit.end && s.end > del.edit.start);
       if (p) issue.reasons.push(`the deletion would remove protected ${p.kind} "${p.text}"`);
     }
 
@@ -166,7 +172,7 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
       issue.options = [deleteOption ? { ...deleteOption, recommended: true } : { label: 'Delete the claim and reword the sentence', recommended: true, risk: 'Removes the claim; the sentence needs rewording around it.' }, ...fromPatterns().filter((o) => o.label !== 'Keep as is').slice(0, 1), keep()];
       continue;
     }
-    const edit = { id: `E${++n}`, blockId: block.id, start: del.edit.start, end: del.edit.end, before: block.text.slice(del.edit.start, del.edit.end), after: '', finding_id: lead.id, issue_id: issue.id, edit_type: del.type };
+    const edit = { id: `E${++n}`, blockId: block.id, start: del.edit.start, end: del.edit.end, before: block.text.slice(del.edit.start, del.edit.end), after: '', finding_id: lead.id, issue_id: issue.id, edit_type: del.type, deletes_violation: true };
     edits.push(edit);
     issue.state = 'fixed';
     issue.edit_type = del.type;
@@ -198,6 +204,7 @@ function deletionFor(doc, unit, block, fs, units, unitIndex) {
     let end = unit.start + sentence.trimEnd().length;
     const rest = (block.text.slice(0, start) + block.text.slice(end)).replace(/^[\s\-–—•*]+|\s+$/g, '');
     if (!rest) return { reason: 'deleting the sentence would leave the paragraph empty' };
+    if (/\?["”’)]?$/.test(rest) && !/[.!]["”’)]?\s/.test(rest)) return { reason: 'deleting the sentence would leave only a question with its answer removed' };
     if (leans) return { reason: leans };
     if (/\s/.test(block.text[end] || '')) { while (/\s/.test(block.text[end] || '')) end++; } else { while (start > 0 && /\s/.test(block.text[start - 1])) start--; }
     return { type: 'D1', edit: { start, end } };
@@ -223,7 +230,7 @@ function protectedOptions(hit, ids, ruleOf, keep) {
   if (hit.kind === 'product name' || hit.kind === 'brand name') {
     base.push({ label: 'Rename the product or the line (your decision; may affect packaging and trademarks)', recommended: true, risk: 'A name change reaches beyond this page.' });
     base.push({ label: 'Remove the claims around the name that support the disease reading', recommended: false, risk: 'The name may still read as a disease claim on its own.' });
-  } else if (hit.kind === 'number') {
+  } else if (hit.kind === 'product fact') {
     base.push({ label: 'Keep the number and reword the claim around it', recommended: true, risk: 'Needs a rewrite; the number must stay supported by your evidence.' });
     base.push({ label: 'Delete the sentence, number included', recommended: false, risk: 'Removes a figure you may rely on elsewhere.' });
   } else {

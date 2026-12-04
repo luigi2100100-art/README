@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadRulebook } from '../rulebook.js';
 import { loadDoc, productFacts, testSetItems } from '../detect/run.js';
-import { fixDocument } from './index.js';
+import { fixDocument, runTimestamp } from './index.js';
 
-export function fixRuns(runDirs, { outDir, date = '2026-01-01T00:00:00Z' } = {}) {
+export function fixRuns(runDirs, { outDir, date = runTimestamp() } = {}) {
   const rb = loadRulebook();
   const items = new Map(testSetItems({ set: 'all' }).map((i) => [i.id, i]));
   const rows = [];
@@ -33,7 +33,7 @@ const esc = (t) => String(t ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').tr
 
 export function fixReport(rows, { runDirs }) {
   const L = ['# Step 6 fix planning and verification (code only, no model calls)', ''];
-  L.push(`Source: saved detection output of ${runDirs.map((d) => path.basename(d)).join(', ')}. Auto-fix types built: D1 (delete sentence), D2 (delete phrase), I1 (add the FDA statement as the last paragraph). Softening (H1) is Needs decision until the Claim Sheet (step 8).`, '');
+  L.push(`Source: saved detection output of ${runDirs.map((d) => path.basename(d)).join(', ')}. Auto-fix types built: D1 (delete sentence), D2 (delete phrase), I1 (add the FDA statement as the last paragraph). Softening (H1) is Needs decision until the Claim Sheet (step 8). Patterns that name an auto-fixable rule found on the same sentence follow that rule. Re-audit of fixed items (SPEC Stage 7, check 6) is pending: it needs model calls.`, '');
   const t = (k) => rows.reduce((n, r) => n + r[k], 0);
   L.push(`**Totals:** ${rows.length} documents, ${rows.reduce((n, r) => n + r.issues.length, 0)} issues: **${t('fixed')} auto-fixed**, **${t('needs_decision')} need a decision**, ${t('left_untouched')} left untouched; ${t('worth_a_look')} worth-a-look items (not planned); ${t('edits_dropped_by_verification')} edits dropped by verification; ${rows.filter((r) => r.file_level_failure).length} file-level failures.`, '');
   L.push('## Per document', '', '| Set | Document | Channel | Issues | Auto-fixed | Needs decision | Dropped by verification | File-level failure |', '|---|---|---|---|---|---|---|---|');

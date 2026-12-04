@@ -21,3 +21,63 @@ Status key:
 
 ## Not covered by the code-only checks
 SPEC Stage 7 checks 5 (claims re-check) and 6 (meaning check) need a model. They come with the model-dependent part of step 6.
+
+---
+
+# PROPOSED, awaiting owner approval (2026-12-04): nothing below is built yet
+
+## A. Closed list of edits that may be auto-fixed
+
+An issue becomes **Fixed** only if its edit is one of the types below and every condition holds. All other fixes are **Needs decision**, with 2-3 options taken from the rule's `fix_patterns`. Code checks every condition; the model never decides one.
+
+| Type | What the edit does | Allowed for | Who writes the new text |
+|---|---|---|---|
+| **D1 Delete sentence** | Deletes one whole sentence, plus the space before or after it. | A rule with `auto_fixable: true`: FDA-DIS-01, FDA-DIS-05, FDA-DIS-06, FTC-SAFE-01, FTC-FDA-01, META-HW-02. Only when the sentence holds nothing but the violating claim. | Code (no new text) |
+| **D2 Delete phrase** | Deletes one phrase inside a sentence. The result must be exactly the original sentence minus that phrase; code may only tidy a doubled space or comma. | The same rules as D1 | Code. The model may only suggest where the phrase starts and ends. |
+| **H1 Hedge or soften one sentence** | Rewrites one sentence: smallest change, 3 candidates, the CLAUDE.md gates. The new wording must already appear elsewhere in the same document, or in the claim ledger (step 7). | FDA-DIS-01 and FDA-DIS-06 only (`fix_patterns`: "replace with a structure/function statement"). **Standard** risk appetite only. | Model, then code gates |
+| **I1 Insert the FDA statement** | Adds the required statement word for word from the rulebook as a new last paragraph. The writers can't add a paragraph yet; that needs building. Until then I1 is Needs decision. | FDA-DISC-01, on a landing page, email or blog only | Code (rulebook text) |
+
+**Conditions for every auto-fix** (any one failing means Needs decision):
+1. The finding was shown, passed the Stage 3 gate, and has confidence of at least 0.8.
+2. The rule is `auto_fixable: true`. Patterns (PAT-*) are never auto-fixed.
+3. Risk appetite: **conservative** allows D1, D2 and I1 only; **standard** allows all four.
+4. The edit stays inside one sentence (D1, D2, H1) and touches no protected span (see C).
+5. The edit isn't in a headline, the first 4 lines, a heading, a button, a caption, alt text or a product name. Those carry the core message, so changing them is a decision.
+6. The claim isn't one of the document's core claims, meaning it doesn't appear in 3 or more places. Deleting a core claim is a decision.
+7. The channel allows it. A social caption or ad stays Needs decision until the social channel work (character limits, the "more" cut).
+8. Only one fix pattern fits. If the rule gives two (for example delete or replace), D1 or D2 is used under conservative appetite; under standard, H1 is used only when it passes its gates, otherwise D1 or D2.
+
+**Never auto-fixed** (always Needs decision, or Left untouched with a reason):
+- implied disease names and product names (FDA-DIS-03, PAT-11);
+- testimonials, reviews, before/after and endorsements;
+- headline vs fine print;
+- offers, prices, urgency and subscription terms;
+- Made in USA;
+- context mismatches (step 8);
+- planted reviewer instructions (PAT-12): reported, never edited by the tool;
+- anything a rule marks `auto_fixable: false` (30 of 37 rules).
+
+## B. Verification per edit (changes the "whole run fails" gate)
+
+Today `verifyEdits` fails the whole run if any check fails. Proposed:
+
+1. **Checks per edit** (protected span, numbers, required statement, audit entry and finding id, rewrite gates): a failing edit is removed. Its issue becomes **Needs decision**, with the reason and the options. The document is then written again with the remaining edits, and **every check is re-run on the new output**. This repeats until all remaining edits pass. It is never more rounds than there are edits.
+2. **File-level problems**, which fail the whole run (show the original with the findings as comments and no edits):
+   - the output does not open;
+   - an unedited part changed;
+   - a byte change that no logged edit explains;
+   - the number of paragraphs or cells changed;
+   - the text is not what the edits intended;
+   - rejecting the tracked changes does not give back the original;
+   - an audit-log entry with no edit.
+3. This narrows SPEC Stage 7's "all seven must pass" gate to per-edit, at the owner's request. It will be recorded as an owner decision.
+
+## C. A violation inside a protected span always becomes Needs decision
+
+**Today this is not guaranteed.** The protected-span check rejects such an edit, but it fails the whole run instead of turning the issue into Needs decision with options.
+
+Proposed: **before any fix is written**, fix planning compares the finding's quote with the protected spans.
+- If the quote overlaps one, the issue goes straight to Needs decision. Examples: a product name such as "CardioGuard", or a number in "lowers cholesterol by 30%".
+- No edit is ever attempted.
+- The options come from code: the rule's `fix_patterns` plus "keep as is (risk: …)". For a product name, the options are: rename the product (client action), remove the claims that support the disease reading, or keep it and accept the risk.
+- A test will cover every protected-span kind: brand, product, ingredient, number, URL, required statement and attributed quote.

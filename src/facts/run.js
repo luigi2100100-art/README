@@ -6,7 +6,8 @@ import { consistencyPass } from './consistency.js';
 /** Expected context mismatches are found when a mismatch quote overlaps the expected quote and the category matches. */
 export function scoreConsistency({ set = 'all' } = {}) {
   const rows = [];
-  for (const item of testSetItems({ set })) {
+  const items = set === 'all' ? [...testSetItems({ set: 'all' }), ...testSetItems({ set: 'facts' })] : testSetItems({ set });
+  for (const item of items) {
     const doc = loadDoc(item.file);
     const facts = productFacts(item.product);
     const stats = {};
@@ -19,11 +20,18 @@ export function scoreConsistency({ set = 'all' } = {}) {
       return { expected: e.quote, category: e.category, found: m ? m.quote : null };
     });
     const falseFlags = found.filter((f) => !matched.has(f));
-    rows.push({ id: item.id, kind: item.kind, product: item.product || null, facts: Boolean(facts), stats, expected: hits, false_flags: falseFlags, found });
+    rows.push({ id: item.id, set: item.set, kind: item.kind, product: item.product || null, facts: Boolean(facts), stats, expected: hits, false_flags: falseFlags, found });
   }
   const exp = rows.flatMap((r) => r.expected);
+  const bySet = {};
+  for (const name of [...new Set(rows.map((r) => r.set))]) {
+    const rs = rows.filter((r) => r.set === name);
+    const e = rs.flatMap((r) => r.expected);
+    bySet[name] = { documents: rs.length, expected: e.length, found: e.filter((x) => x.found).length, false_flags: rs.reduce((n, r) => n + r.false_flags.length, 0) };
+  }
   return {
     rows,
+    by_set: bySet,
     metrics: {
       documents: rows.length, with_facts: rows.filter((r) => r.facts).length,
       expected: exp.length, found: exp.filter((e) => e.found).length,
@@ -34,14 +42,16 @@ export function scoreConsistency({ set = 'all' } = {}) {
   };
 }
 
-export function consistencyReport({ rows, metrics }, { at }) {
+export function consistencyReport({ rows, metrics, by_set: bySet = {} }, { at }) {
   const L = ['# Step 8: consistency pass on the test set (code only, no model calls)', '',
     `Generated ${at}. The page's doses, serving sizes, counts, minimum ages and prices are compared with the product facts file (\`tests/products/<product>.json\`). Mismatches go to the Context mismatch list and are never auto-fixed. A mismatch on any line that the answer key does not list counts as a false flag.`, '',
     `**Expected mismatches found: ${metrics.found}/${metrics.expected}. False flags: ${metrics.false_flags} (on clean documents: ${metrics.false_flags_clean}).** Documents: ${metrics.documents} (${metrics.with_facts} with a product facts file). Numbers compared: ${Object.entries(metrics.compared).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '',
-    '| Document | Product facts | Numbers compared | Expected | Found | False flags |', '|---|---|---|---|---|---|'];
+    '| Set | Documents | Expected mismatches | Found | False flags |', '|---|---|---|---|---|',
+    ...Object.entries(bySet).map(([k, v]) => `| ${k === 'facts-v1' ? 'facts-v1 (new: price, discount, servings, count)' : k} | ${v.documents} | ${v.expected} | ${v.found} | ${v.false_flags} |`), '',
+    '| Set | Document | Product facts | Numbers compared | Expected | Found | False flags |', '|---|---|---|---|---|---|---|'];
   for (const r of rows) {
     if (!r.facts && !r.expected.length) continue;
-    L.push(`| ${r.id} | ${r.product || '-'} | ${Object.entries(r.stats).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ') || '0'} | ${r.expected.map((e) => `"${e.expected}"`).join('; ') || '-'} | ${r.expected.map((e) => (e.found ? `"${e.found}"` : 'MISSED')).join('; ') || '-'} | ${r.false_flags.map((f) => `"${f.quote}" (${f.note})`).join('; ') || '0'} |`);
+    L.push(`| ${r.set} | ${r.id} | ${r.product || '-'} | ${Object.entries(r.stats).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(', ') || '0'} | ${r.expected.map((e) => `"${e.expected}"`).join('; ') || '-'} | ${r.expected.map((e) => (e.found ? `"${e.found}"` : 'MISSED')).join('; ') || '-'} | ${r.false_flags.map((f) => `"${f.quote}" (${f.note})`).join('; ') || '0'} |`);
   }
   return L.join('\n') + '\n';
 }

@@ -14,8 +14,9 @@ const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
 export function notChecked({ fixedCount = 0, factsGiven = false } = {}) {
   return [
     'Claims were not checked against your sources (Rules-only mode).',
-    factsGiven ? 'Product facts: doses, serving sizes, counts, minimum age and prices were compared with your product facts. Ingredient lists and warnings are not compared yet, and a number is compared only when the words next to it make clear what it is.'
-      : 'Context mismatches (a wrong dose, serving, count, age or price) were not checked: no product facts file was given.',
+    factsGiven ? 'Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.'
+      : 'Context mismatches (a wrong dose, serving, count, age, price or discount) were not checked: no product facts file was given.',
+    'Ingredient lists and warnings are not compared with your product facts or your label.',
     'Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.',
     'Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.',
     ...(fixedCount ? ['Automatic fixes are not re-checked yet: the edited text was not read again for new problems, and no check was run that the meaning stayed the same.'] : []),

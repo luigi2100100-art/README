@@ -523,6 +523,21 @@
       ],
       "url_verified": true,
       "official": true
+    },
+    {
+      "id": "SRC-USC-15-52-55",
+      "publisher": "U.S. Government Publishing Office (govinfo)",
+      "title": "15 U.S.C. 52 and 55 (FTC Act sections 12 and 15): false advertisements of food, drugs, devices, services or cosmetics",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec52.htm",
+      "date": "1938-03-21",
+      "date_note": "Added by the Wheeler-Lea Act, Mar. 21, 1938; last amended 1994 (Pub. L. 103-297). Section 55 is at the same address ending sec55.htm.",
+      "retrieved": "2026-12-04",
+      "obtained_from": [
+        "govinfo.gov"
+      ],
+      "url_verified": true,
+      "official": true,
+      "local_text": "rulebook/sources/regulations/15-USC-52-55.txt"
     }
   ]
 }

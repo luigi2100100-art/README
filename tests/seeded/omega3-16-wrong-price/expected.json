@@ -1,0 +1,40 @@
+{
+  "case_id": "omega3-16-wrong-price",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/omega3-16-wrong-price/document.docx",
+  "set": "facts-v1",
+  "document_sha256": "b2d33500e46be392ff067a41563c6ac4293a609ea306c12302169c073caf4015",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "replace",
+      "find": "A bottle of PeakFuel Omega-3 is $32.00 on its own.",
+      "with": "A bottle of PeakFuel Omega-3 is $36.00 on its own."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "context_mismatch_price",
+      "severity": "medium",
+      "quote": "$36.00",
+      "allowed_states": [
+        "context_mismatch"
+      ],
+      "note": "The one-time price on the clean page is $32.00 (and $28.80 is 10% off $32.00). Planted by hand from the page wording; the answer key was written before running the consistency pass on it.",
+      "accepted_citations": []
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

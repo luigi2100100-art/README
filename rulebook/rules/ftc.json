@@ -768,12 +768,12 @@
     "scope": "FTC",
     "title": "Doses, servings, counts, ages and prices on the page must match the product",
     "category": "context_mismatch",
-    "rule_summary": "Advertising must be truthful and not misleading. A dose, serving size, count, minimum age or price stated on the page is a factual claim, so it must match the label and the price list. Checked by code against the product facts file; never fixed automatically, because only the company knows which side is right.",
-    "source_ref": "SRC-FTC-HPCG",
-    "source_url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
-    "source_title": "Health Products Compliance Guidance (December 2022)",
-    "source_date": "2022-12-01",
-    "citation": "FTC Act Section 5 (truthful advertising), as summarised in Health Products Compliance Guidance, II.A",
+    "rule_summary": "It is unlawful to spread a false advertisement to sell food (dietary supplements included), and a false advertisement is one that is misleading in a material respect. A dose, serving size, count, minimum age or price on the page is a factual statement a buyer relies on, so when it disagrees with the label or price list, at least one of them is wrong. Checked by code against the product facts file; never fixed automatically, because only the company knows which side is right.",
+    "source_ref": "SRC-USC-15-52-55",
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec52.htm",
+    "source_title": "15 U.S.C. 52 and 55 (FTC Act sections 12 and 15): false advertisements of food, drugs, devices, services or cosmetics",
+    "source_date": "1938-03-21",
+    "citation": "15 U.S.C. 52(a)-(b) and 55(a)(1) (FTC Act sections 12 and 15)",
     "last_reviewed": "2026-11-27",
     "severity": "medium",
     "violating_examples": [
@@ -801,7 +801,19 @@
       "code-only"
     ],
     "keywords": [],
-    "notes": "Source link not checked from this tool; see sources.json."
+    "notes": "Applied by us, not stated in the law: the statute does not mention doses, counts, ages or prices; this rule applies its general ban on materially misleading advertising to page facts that disagree with the product facts. Section 55 excludes labeling, which FDA rules cover; whether a given web page counts as labeling is not decided by this tool.",
+    "source_quotes": [
+      {
+        "section": "15 U.S.C. 52(a)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec52.htm",
+        "text": "It shall be unlawful for any person, partnership, or corporation to disseminate, or cause to be disseminated, any false advertisement"
+      },
+      {
+        "section": "15 U.S.C. 55(a)(1)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec55.htm",
+        "text": "The term \"false advertisement\" means an advertisement, other than labeling, which is misleading in a material respect"
+      }
+    ]
   },
   {
     "id": "FTC-USA-01",

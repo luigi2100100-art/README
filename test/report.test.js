@@ -106,6 +106,7 @@ test('left untouched, not checked, and the report gate', () => {
   assert.match(rep.statement_notes[0].note, /decision/);
   assert.ok(rep.not_checked.some((x) => /Video and image/.test(x)));
   assert.ok(rep.not_checked.some((x) => /paid-partnership/.test(x)));
+  assert.ok(rep.not_checked.some((x) => /^Ingredient lists and warnings are not compared/.test(x)), 'on every report, with or without product facts');
   assert.ok(rep.not_checked.some((x) => /not re-checked yet/.test(x)));
   assert.ok(rep.counts.report_gate_dropped >= 1);
   const shownIds = rep.decisions.flatMap((d) => d.rule_ids);

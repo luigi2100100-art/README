@@ -7,7 +7,7 @@ import { norm } from './detect.js';
 const FAMILY = {
   disease: ['disease_claim', 'cure_treat_prevent', 'implied_disease_name', 'drug_comparison', 'platform_incurable_disease'],
 };
-const OUT_OF_SCOPE = { context_mismatch_dose: 'consistency pass, step 8', context_mismatch_age: 'consistency pass, step 8' };
+const OUT_OF_SCOPE = { context_mismatch_dose: 'consistency pass (code)', context_mismatch_age: 'consistency pass (code)', context_mismatch_price: 'consistency pass (code)', context_mismatch_count: 'consistency pass (code)' };
 
 function familyOf(cat) { return Object.entries(FAMILY).find(([, list]) => list.includes(cat))?.[0]; }
 function categoryMatches(found, exp) {

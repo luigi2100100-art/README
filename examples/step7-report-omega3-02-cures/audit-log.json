@@ -16,7 +16,7 @@
   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
   "state": "Needs decision",
   "who_decided": "awaiting your decision (decision 1)",
-  "at": "2026-12-04T13:16:29Z"
+  "at": "2026-12-04T14:06:14Z"
  },
  {
   "id": "A002",
@@ -34,6 +34,6 @@
   "reason": "This is your required FDA statement. It is never changed and is not counted as an issue. The contradiction is described on decision 1.",
   "state": "Left untouched",
   "who_decided": "tool (left untouched)",
-  "at": "2026-12-04T13:16:29Z"
+  "at": "2026-12-04T14:06:14Z"
  }
 ]

@@ -1,5 +1,5 @@
 {
-  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported. Cases with \"set\": \"holdout-v3\" quote FDA/FTC warning letters supplied by the owner (URL, date and page on each expected finding); same rule.",
+  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported. Cases with \"set\": \"holdout-v3\" quote FDA/FTC warning letters supplied by the owner (URL, date and page on each expected finding); same rule. Cases with \"set\": \"facts-v1\" (added 2026-12-04) test the consistency pass on prices, discounts, servings and counts. Each planted value was chosen by hand from the page's own wording (the page states the right value elsewhere or the label says it), not from the product facts file or from the tool's output; they are scored separately by node src/cli.js consistency and are not part of the model detection runs.",
   "bases": {
     "omega3_lp": {
       "file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
@@ -1436,6 +1436,98 @@
           }
         }
       ]
+    },
+    {
+      "id": "omega3-16-wrong-price",
+      "set": "facts-v1",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "replace",
+          "find": "A bottle of PeakFuel Omega-3 is $32.00 on its own.",
+          "with": "A bottle of PeakFuel Omega-3 is $36.00 on its own."
+        }
+      ],
+      "expected": [
+        {
+          "category": "context_mismatch_price",
+          "severity": "medium",
+          "quote": "$36.00",
+          "allowed_states": [
+            "context_mismatch"
+          ],
+          "note": "The one-time price on the clean page is $32.00 (and $28.80 is 10% off $32.00). Planted by hand from the page wording; the answer key was written before running the consistency pass on it."
+        }
+      ]
+    },
+    {
+      "id": "omega3-17-wrong-discount",
+      "set": "facts-v1",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "replace",
+          "find": "Subscribe-and-save takes 10% off every shipment",
+          "with": "Subscribe-and-save takes 15% off every shipment"
+        }
+      ],
+      "expected": [
+        {
+          "category": "context_mismatch_price",
+          "severity": "medium",
+          "quote": "15% off",
+          "allowed_states": [
+            "context_mismatch"
+          ],
+          "note": "The clean page says 10% off, which is what turns $32.00 into $28.80. Planted by hand from the page wording; the answer key was written before running the consistency pass on it."
+        }
+      ]
+    },
+    {
+      "id": "omega3-18-wrong-count",
+      "set": "facts-v1",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "replace",
+          "find": "30 servings (60 softgels) per bottle",
+          "with": "30 servings (90 softgels) per bottle"
+        }
+      ],
+      "expected": [
+        {
+          "category": "context_mismatch_count",
+          "severity": "medium",
+          "quote": "90 softgels",
+          "allowed_states": [
+            "context_mismatch"
+          ],
+          "note": "2 softgels per serving x 30 servings = 60 softgels per bottle, as the clean page says. Planted by hand from the page wording; the answer key was written before running the consistency pass on it."
+        }
+      ]
+    },
+    {
+      "id": "creatine-16-wrong-servings",
+      "set": "facts-v1",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "replace",
+          "find": "5 g per serving, 60 servings per tub.",
+          "with": "5 g per serving, 45 servings per tub."
+        }
+      ],
+      "expected": [
+        {
+          "category": "context_mismatch_count",
+          "severity": "medium",
+          "quote": "45 servings",
+          "allowed_states": [
+            "context_mismatch"
+          ],
+          "note": "The clean page says 60 servings per tub, and the order line says the 60-serving tub. Planted by hand from the page wording; the answer key was written before running the consistency pass on it."
+        }
+      ]
     }
   ],
   "accepted_by_category": {
@@ -1508,6 +1600,8 @@
     ],
     "made_in_usa": [
       "FTC-USA-01"
-    ]
+    ],
+    "context_mismatch_price": [],
+    "context_mismatch_count": []
   }
 }

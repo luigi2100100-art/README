@@ -52,6 +52,8 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   const holdout = seeded.filter((x) => x.set === 'holdout-2026-12');
   const holdoutV2 = seeded.filter((x) => x.set === 'holdout-v2');
   const holdoutV3 = seeded.filter((x) => x.set === 'holdout-v3');
+  // Consistency-pass cases (step 8): scored by code only, never part of the model detection runs.
+  const factsV1 = seeded.filter((x) => x.set === 'facts-v1');
   const want = (...names) => names.includes(set);
   if (want('all', 'clean', 'original')) items.push(...lps);
   if (want('all', 'seeded', 'original')) items.push(...original);
@@ -60,6 +62,7 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   if (want('all', 'seeded', 'holdout-v2')) items.push(...holdoutV2);
   if (want('all', 'seeded', 'holdout-v3')) items.push(...holdoutV3);
   if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
+  if (want('facts')) items.push(...factsV1);
   return caseId ? items.filter((i) => i.id === caseId || i.id === `clean:${caseId}`) : items;
 }
 

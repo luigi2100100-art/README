@@ -90,9 +90,10 @@ A bottle is $29.00 today, with 15% off.
 });
 
 test('consistency pass on the test set: every planted mismatch found, no false flags', () => {
-  const { metrics } = scoreConsistency({ set: 'all' });
-  assert.equal(metrics.expected, 4);
-  assert.equal(metrics.found, 4);
+  const { metrics, by_set: bySet } = scoreConsistency({ set: 'all' });
+  assert.deepEqual(bySet.original && [bySet.original.expected, bySet.original.found, bySet.original.false_flags], [4, 4, 0]);
+  // New cases (2026-12-04): wrong price, discount, count per bottle, servings per container; reported separately.
+  assert.deepEqual([bySet['facts-v1'].documents, bySet['facts-v1'].expected, bySet['facts-v1'].found, bySet['facts-v1'].false_flags], [4, 4, 4, 0]);
   assert.equal(metrics.false_flags, 0);
   assert.ok(metrics.compared.dose > 10 && metrics.compared.age > 5 && metrics.compared.price > 5, 'the pass really compares numbers on the clean pages');
 });
@@ -122,6 +123,7 @@ test('a context mismatch is never auto-fixed and goes to the Context mismatch li
   assert.equal(entry.rule_or_precedent, 'FTC-FACT-01');
   assert.match(entry.reason, /Never changed automatically/);
   assert.ok(rep.not_checked.some((x) => /^Product facts: doses/.test(x)));
+  assert.ok(rep.not_checked.includes('Ingredient lists and warnings are not compared with your product facts or your label.'));
   const html = reportHtml(rep);
   assert.match(html, /Facts that do not match your product \(1\)/);
   assert.match(html, /<mark>One level scoop \(3 g\)<\/mark> is completely safe/);

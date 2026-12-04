@@ -1,6 +1,6 @@
 # Rule reachability
 
-Generated from `src/detect/detect.js` by `node src/cli.js reachability` (rulebook 2026.12.04-f33cfbf3). A test fails if this file is out of date or any rule is unreachable.
+Generated from `src/detect/detect.js` by `node src/cli.js reachability` (rulebook 2026.12.04-7f2c9cb8). A test fails if this file is out of date or any rule is unreachable.
 
 "Always sent" means the rule reaches the model whenever that pass runs on a document of a listed channel. "May be sent" means it is offered when a matching claim is found, subject to the slot limit.
 

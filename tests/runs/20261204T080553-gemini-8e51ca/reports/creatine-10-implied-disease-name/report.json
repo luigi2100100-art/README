@@ -6,7 +6,7 @@
   "channel_name": "landing page",
   "product": "PeakFuel Creatine Monohydrate",
   "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
-  "rulebook_version": "2026.12.04-f33cfbf3",
+  "rulebook_version": "2026.12.04-7f2c9cb8",
   "rulebook_reviewed": "2026-11-27",
   "provider": "Gemini free tier",
   "models": {
@@ -14,8 +14,8 @@
    "rewrite": "gemini-3.5-flash-lite"
   },
   "detection_run": "20261204T080553-gemini-8e51ca",
-  "generated_at": "2026-12-04T13:16:29Z",
-  "generated_readable": "4 December 2026, 13:16 UTC",
+  "generated_at": "2026-12-04T14:06:14Z",
+  "generated_readable": "4 December 2026, 14:06 UTC",
   "rulebook_reviewed_readable": "27 November 2026",
   "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
   "stale_rules": []
@@ -111,7 +111,8 @@
  "worth_a_look": [],
  "not_checked": [
   "Claims were not checked against your sources (Rules-only mode).",
-  "Product facts: doses, serving sizes, counts, minimum age and prices were compared with your product facts. Ingredient lists and warnings are not compared yet, and a number is compared only when the words next to it make clear what it is.",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
   "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
   "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
   "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
@@ -455,7 +456,7 @@
    "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
    "state": "Needs decision",
    "who_decided": "awaiting your decision (decision 1)",
-   "at": "2026-12-04T13:16:29Z"
+   "at": "2026-12-04T14:06:14Z"
   }
  ]
 }

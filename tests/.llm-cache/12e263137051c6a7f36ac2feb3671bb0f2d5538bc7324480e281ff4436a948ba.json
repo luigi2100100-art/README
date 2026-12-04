@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Scarcity and urgency claims must be factually true and confirmed.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "This price ends at midnight tonight.",
+    "why": "Deadline claims must be factually true and accurate.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

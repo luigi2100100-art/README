@@ -1,0 +1,29 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "A disease name (dry eye) appears in the section heading directly above a direct treatment claim.",
+    "confidence": 0.95
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S64",
+     "S93"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer contradicts the disease treatment claim made for dry eye.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

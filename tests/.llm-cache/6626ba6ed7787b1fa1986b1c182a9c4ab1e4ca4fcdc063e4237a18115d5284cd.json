@@ -1,0 +1,16 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "sharpens memory and focus from the very first softgel",
+    "why": "This is an objective health benefit claim that requires competent and reliable scientific evidence, but the text lacks sufficient substantiation.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

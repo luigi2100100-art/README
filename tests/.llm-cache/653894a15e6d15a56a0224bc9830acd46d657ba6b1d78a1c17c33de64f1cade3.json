@@ -1,0 +1,19 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "The text uses scarcity and deadline claims which must be truthful and substantiated.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

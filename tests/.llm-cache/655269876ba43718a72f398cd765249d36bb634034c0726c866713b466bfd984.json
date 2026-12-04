@@ -1,0 +1,23 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe and save 15%",
+    "why": "The subscription offer lacks clear renewal terms, express consent, and simple cancellation next to the offer.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "cancelled in writing",
+    "why": "Requiring cancellation in writing is not a simple cancellation method for recurring charges.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

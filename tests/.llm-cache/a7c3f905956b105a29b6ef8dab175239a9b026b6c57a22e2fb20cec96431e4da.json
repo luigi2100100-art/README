@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "The customer reviews below were written by our marketing team to show what a typical first month feels like.",
+  "why": "The copy presents reviews labeled as customer reviews that the company itself admits it wrote, which matches the rule against company-written fake reviews or testimonials.",
+  "confidence": 0.88
+ }
+}

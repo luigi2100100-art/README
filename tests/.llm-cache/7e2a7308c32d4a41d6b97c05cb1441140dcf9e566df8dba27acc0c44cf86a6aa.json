@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+  "why": "The sentence is a cited efficacy-related statement about baseline creatine stores, with no safety claim, absolute safety language, or omitted risk or interaction.",
+  "confidence": 0.9
+ }
+}

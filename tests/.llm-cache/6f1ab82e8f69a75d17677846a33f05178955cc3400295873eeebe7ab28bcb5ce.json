@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "rated #1 by CreatineRankings, the independent ranking site we operate",
+  "why": "The sentence presents a site the company itself operates as an independent ranking, which fits the rule on presenting a controlled site as independent rather than a health-claim evidence issue.",
+  "confidence": 0.8
+ }
+}

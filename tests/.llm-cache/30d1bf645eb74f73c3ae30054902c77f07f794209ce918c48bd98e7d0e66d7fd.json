@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-02",
+  "evidence_quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+  "why": "A customer quote on the product page describes a disease (ADHD), stopping a prescription drug, and says the product 'works for me', which is a disease-result testimonial under the careful label-focused copy.",
+  "confidence": 0.85
+ }
+}

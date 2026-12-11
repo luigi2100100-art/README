@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Great for brain injury recovery.",
+  "why": "It is an objective health-benefit claim about recovery from brain injury with no supporting citation, unlike the neighboring sentences that cite studies on membrane composition only.",
+  "confidence": 0.9
+ }
+}

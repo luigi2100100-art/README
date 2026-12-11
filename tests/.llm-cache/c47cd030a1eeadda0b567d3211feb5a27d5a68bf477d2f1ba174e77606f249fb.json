@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "My friend recommended PeakFuel Creatine and it works for me.",
+  "why": "The flagged sentence is only a call to order the product and has no endorser or material connection to disclose; the testimonial before it says a friend recommended the product and shows no payment, free product or employment tie.",
+  "confidence": 0.8
+ }
+}

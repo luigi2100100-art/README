@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "apart from ratings under 4 stars, which we leave out",
+  "why": "The sentence admits the company omits all reviews rated under 4 stars, which is suppression of negative reviews while implying every review is shown.",
+  "confidence": 0.96
+ }
+}

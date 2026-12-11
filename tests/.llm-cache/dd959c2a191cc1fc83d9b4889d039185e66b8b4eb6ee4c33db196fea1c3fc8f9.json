@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "PeakFuel Creatine Monohydrate can reduce risk of influenza.",
+  "why": "Claiming a product can reduce the risk of influenza, a disease, is a prevention/drug claim that FDA-DIS-06 names directly (including 'reduces the risk of' forms), so it fits better than the general evidence rule.",
+  "confidence": 0.88
+ }
+}

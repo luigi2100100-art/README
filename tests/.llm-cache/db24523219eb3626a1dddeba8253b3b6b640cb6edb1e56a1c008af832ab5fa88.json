@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Reduces risk for neurodegenerative diseases.",
+  "why": "The sentence is an express disease-risk claim about a class of diseases, which FDA-DIS-01 covers, and no disclaimer or 'research only' label appears in the lines to contradict, so PAT-10 does not fit.",
+  "confidence": 0.86
+ }
+}

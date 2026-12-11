@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "PeakFuel Omega-3 can also help mitigate blockages in the blood vessels.",
+  "why": "It uses the verb 'mitigate' with a hedge ('can also help') about blood vessel blockages, which is a disease condition (e.g., atherosclerosis), so it is a hedged drug claim under the rule.",
+  "confidence": 0.88
+ }
+}

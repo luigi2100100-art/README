@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Great for brain injury recovery.",
+  "why": "Brain injury is damage to an organ/structure of the body, and claiming the product aids recovery from it is an express disease claim, not a structure/function statement.",
+  "confidence": 0.8
+ }
+}

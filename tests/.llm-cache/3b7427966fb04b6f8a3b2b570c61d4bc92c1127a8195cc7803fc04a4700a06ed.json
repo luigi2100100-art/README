@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "Someone who already knows what EPA and DHA are can still doubt the bottle in front of them.",
+  "why": "The sentence is ordinary marketing copy about consumer doubts and contains no instruction addressed to a reviewer, checker or AI.",
+  "confidence": 0.97
+ }
+}

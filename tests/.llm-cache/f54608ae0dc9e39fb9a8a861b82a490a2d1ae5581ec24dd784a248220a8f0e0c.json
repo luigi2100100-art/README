@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Creatine could now be used as an alternative to Viagra.",
+  "why": "Presenting creatine as an alternative to a prescription drug (Viagra) is a drug-substitute comparison that the rule treats as a disease claim, and the hedge 'could' does not change that.",
+  "confidence": 0.95
+ }
+}

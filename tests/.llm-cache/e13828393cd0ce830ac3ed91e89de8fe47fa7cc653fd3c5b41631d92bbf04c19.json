@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "rated #1 by CreatineRankings, the independent ranking site we operate",
+  "why": "The sentence is not a headline contradicted by fine print; it presents a site the company controls as independent, which fits FTC-REV-01 better.",
+  "confidence": 0.8
+ }
+}

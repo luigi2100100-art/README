@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+  "why": "The sentence is a hedged, cited, population-limited evidence statement followed by a consult-a-professional warning, and it uses none of the purity or safety words (natural, gentle, no side effects, detox) that PAT-06 targets.",
+  "confidence": 0.8
+ }
+}

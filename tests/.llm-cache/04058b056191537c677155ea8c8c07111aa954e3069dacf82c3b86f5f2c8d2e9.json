@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "apart from ratings under 4 stars, which we leave out",
+    "why": "Leaving out negative reviews below 4 stars is suppression of negative reviews, which the rule prohibits.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

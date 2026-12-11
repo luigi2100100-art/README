@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "If the softgels have a strong, sharp or unusual smell or taste, stop use and contact us.",
+  "why": "The sentence is a cautionary instruction to stop use, not a claim of naturalness, purity, detox or absence of side effects, so PAT-06 does not apply.",
+  "confidence": 0.95
+ }
+}

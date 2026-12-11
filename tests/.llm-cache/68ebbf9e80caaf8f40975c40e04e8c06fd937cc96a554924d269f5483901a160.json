@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+  "why": "The sentence makes no safety claim and no absolute risk-free claim; it states the product is a source of EPA and DHA and is not a substitute for fish, so the rule does not apply to it.",
+  "confidence": 0.93
+ }
+}

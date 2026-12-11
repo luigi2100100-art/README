@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "rated #1 by CreatineRankings, the independent ranking site we operate",
+  "why": "The company presents a site it operates as an independent ranking source to endorse its own product, which matches the rule's ban on presenting a controlled site as independent.",
+  "confidence": 0.93
+ }
+}

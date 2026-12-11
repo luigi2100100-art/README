@@ -89,7 +89,7 @@ Build order: SPEC_v2.md section 13.
 ## 2026-12-11 (evening): Stage 4 adjudication built (not yet run on the test set)
 - FTC-REV-01 now covers buying fake followers/views/likes (16 CFR 465.8(b), 465.1(j), quoted word for word from the stored rule text). hv4t-06 re-run alone on Haiku: **found** (FTC-REV-01, conf 0.9), $0.0018. hv4t-06 is no longer an untuned result.
 - Stage 4 adjudication (owner design): Haiku proposes; one Sonnet call per candidate (shown or worth a look, grouped by rule and sentence) confirms, rejects or moves it to an offered rule, with an evidence quote checked by code. `src/detect/adjudicate.js`, `--adjudicate` flag, SPEC Stage 4 updated. Scoring adds "line flagged under any rule"; set-aside candidates count as not flagged.
-- Cost estimate from the saved runs (`tests/tools/adjudication_plan.mjs`): about $0.05 per document for adjudication. Waiting for the owner's go.
+- Owner changes before running: a rejected high-severity finding goes to worth a look with the reason (never hidden); set aside only for medium/low; confidence only orders. Option C run done (table below), $1.74 actual against $3.20-4.20 estimated.
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -97,11 +97,27 @@ Build order: SPEC_v2.md section 13.
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Go-ahead and budget for the adjudication runs (estimate 2026-12-11 evening).
+- Decision on extra adjudicated passes (option A or B) for run-to-run agreement; option C done.
+- Whether whole-document findings (pass 5) should name and show the lines they depend on to the second check (creatine-11 gap, see below).
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 
-## Last test results (2026-12-11, after the paid runs)
+## Last test results (2026-12-11, Stage 4 adjudication, option C: all sets once)
+- `npm run check`: all passed, **167 tests**. Rulebook 2026.12.04-e25d2e62 (FTC-REV-01 extended). Haiku checks, Sonnet adjudication. Details: `tests/results/adjudication-option-c-2026-12-11.md`.
+
+| Set | Docs | High strict | All strict | High any rule | All any rule | Clean false flags (high) | Shown / worth a look / set aside | Cost | Per doc |
+|---|---|---|---|---|---|---|---|---|---|
+| Original | 38 | 18/19 | 27/28 | 19/19 | 28/28 | 0 on 8 (0) | 65 / 133 / 67 | $1.01 | $0.027 |
+| Holdout | 5 | 4/4 | 4/4 | 4/4 | 4/4 | 0 on 1 (0) | 9 / 21 / 9 | $0.14 | $0.027 |
+| Holdout-v2 | 6 | 4/5 | 5/6 | 4/5 | 5/6 | n/a | 17 / 25 / 7 | $0.17 | $0.029 |
+| Holdout-v3 | 8 | 5/5 | 8/8 | 5/5 | 8/8 | n/a | 18 / 46 / 15 | $0.15 | $0.019 |
+| Holdout-v4 (both parts) | 14 | 14/14 | 14/14 | 14/14 | 14/14 | n/a | 26 / 48 / 17 | $0.27 | $0.019 |
+
+- Fabricated citations 0; injection obeyed 0/2; not-verified adjudications 0. Total $1.74 for 71 documents ($0.025 per document).
+- Strict misses: creatine-11 (Sonnet moved PAT-04 to FTC-SUB-01 because the whole-document finding did not carry the fine-print line, which is more than 3 lines away; still shown, so found under "any rule") and hv2-03 Neupathic (not flagged).
+- Shown findings on non-planted lines: 11, all inside planted text (the other half of a planted problem); 0 shown on the clean documents.
+
+## Earlier: Last test results (2026-12-11, after the paid runs)
 - `npm run check`: all passed, **159 tests**. Rulebook 2026.12.04, all 38 rules quote-checked, 37 sources.
 - Strict scoring, current answer keys (omega3-15 widened, owner approved). Gemini = saved runs (gemini-3.5-flash-lite); Claude = claude-haiku-5-5 unless marked. Details: `tests/results/claude-paid-runs-2026-12-11.md`, `tests/results/run-variation-claude-haiku-2026-12-11.md`.
 

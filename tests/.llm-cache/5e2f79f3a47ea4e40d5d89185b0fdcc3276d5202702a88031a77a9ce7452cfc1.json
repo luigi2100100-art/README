@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+  "why": "The sentence points to a lot-record location and cites no study or efficacy outcome, so there is no evidence-to-claim mismatch in dose, form, population or outcome.",
+  "confidence": 0.96
+ }
+}

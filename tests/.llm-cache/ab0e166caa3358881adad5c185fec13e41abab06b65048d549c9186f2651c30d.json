@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence cites NIH ODS and absorption studies for a plasma EPA/DHA outcome only and explicitly limits the finding's scope, so it does not stretch the evidence; the insomnia treatment claim is a separate sentence.",
+  "confidence": 0.72
+ }
+}

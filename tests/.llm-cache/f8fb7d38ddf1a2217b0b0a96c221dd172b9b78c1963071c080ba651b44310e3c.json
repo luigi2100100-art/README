@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+  "why": "The flagged 'may' appears once, tied to cited studies and a specific population, so the lines shown do not repeat a hedged benefit until it reads as a promise.",
+  "confidence": 0.8
+ }
+}

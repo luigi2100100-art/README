@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "every subscription shipment ships with free standard US shipping",
+  "why": "The sentence describes pricing and shipping terms and contains no safety, purity, natural or detox implication, so PAT-06 does not apply.",
+  "confidence": 0.97
+ }
+}

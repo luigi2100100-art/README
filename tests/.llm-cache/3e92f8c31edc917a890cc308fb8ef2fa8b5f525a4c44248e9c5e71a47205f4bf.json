@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "Leave a 5-star review after your first tub and we'll email you a $10 gift card.",
+  "why": "It pays a gift card in exchange for a specific positive rating (5-star), which is incentivizing reviews of a particular sentiment, matching the 'Leave a 5-star review and get 20% off' violating example.",
+  "confidence": 0.97
+ }
+}

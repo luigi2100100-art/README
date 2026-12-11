@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Reduces risk for neurodegenerative diseases.",
+  "why": "'Reduces risk' about a class of diseases (neurodegenerative diseases) is a hedged prevent/mitigate drug claim, matching the rule's 'reduces the risk of' example.",
+  "confidence": 0.88
+ }
+}

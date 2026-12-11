@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "The customer reviews below were written by our marketing team to show what a typical first month feels like.",
+  "why": "The sentence admits the 'customer reviews' were written by the company's own marketing team, which is the fake-review problem under FTC-REV-01, not a failure to disclose an endorser's material connection.",
+  "confidence": 0.82
+ }
+}

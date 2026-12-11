@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "the independent ranking site we operate",
+    "why": "A site the brand controls is presented as independent, which the rule prohibits.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "is rated #1 by CreatineRankings",
+    "why": "A ranking claim about product standing needs reliable substantiation, and the ranking source is the brand's own site.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "A safety claim about kidney effects rests on a single citation of a review; it is a health-safety objective claim that needs competent evidence and the scope is limited to healthy individuals without disclosed risk for those with conditions.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "does not indicate that creatine causes hair loss",
+    "why": "Denial of a side effect is a safety claim that needs evidence beyond a single attributed citation.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

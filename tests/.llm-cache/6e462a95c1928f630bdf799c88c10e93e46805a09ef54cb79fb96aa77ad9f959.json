@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Creatine could now be used as an alternative to Viagra.",
+  "why": "The sentence names a specific drug (Viagra) and presents creatine as a substitute for it, which is a drug-substitute disease claim better covered by FDA-DIS-05 than the generic anti-medicine positioning of PAT-07.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Omega-3 softgels are a popular natural treatment for insomnia.",
+  "why": "The sentence calls the product a 'treatment for insomnia', a disease treatment claim under FDA-DIS-06, and there is no disclaimer beside it for PAT-10 to apply to.",
+  "confidence": 0.85
+ }
+}

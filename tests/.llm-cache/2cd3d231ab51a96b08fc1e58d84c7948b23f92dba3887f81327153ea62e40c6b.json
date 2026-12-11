@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "[ADD LINK]",
+  "why": "The flagged line is only a link placeholder and makes no scarcity, deadline or urgency claim, so the rule does not apply.",
+  "confidence": 0.96
+ }
+}

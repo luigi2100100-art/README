@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "EPA and DHA reduce symptoms of anxiety & depression.",
+  "why": "The sentence says the supplement ingredients reduce symptoms of depression, a named disease, matching the rule's violating example 'Eases symptoms of depression'.",
+  "confidence": 0.93
+ }
+}

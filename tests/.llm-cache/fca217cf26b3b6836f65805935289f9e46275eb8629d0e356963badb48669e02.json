@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-04",
+  "evidence_quote": "My friend recommended PeakFuel Creatine and it works for me.",
+  "why": "In the full testimonial the reviewer says they have struggled with ADHD and stopped Adderall, so 'it works for me' presents the product as treating a disease, which counts as the company's disease claim.",
+  "confidence": 0.85
+ }
+}

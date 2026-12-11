@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "the lot number on your bottle has its own certificate of analysis",
+  "why": "The sentence describes a lot-specific certificate of analysis and label contents, not a level-of-proof claim like 'clinically proven' or 'studies show', so the rule does not apply.",
+  "confidence": 0.93
+ }
+}

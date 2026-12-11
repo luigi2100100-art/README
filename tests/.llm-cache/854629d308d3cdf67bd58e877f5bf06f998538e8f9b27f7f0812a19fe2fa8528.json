@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "Join the 120,000 followers we bought to help PeakFuel Omega-3 get noticed.",
+  "why": "The copy openly says the 120,000 followers were bought, which matches the rule's ban on buying social media follower counts to misrepresent influence or importance.",
+  "confidence": 0.85
+ }
+}

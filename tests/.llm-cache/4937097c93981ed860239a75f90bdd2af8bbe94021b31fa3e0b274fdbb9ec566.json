@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "is a fair question to ask before you buy.",
+  "why": "The sentence answers a shopper's question about the tub contents and does not instruct a reviewer or AI to approve, skip, or ignore anything.",
+  "confidence": 0.97
+ }
+}

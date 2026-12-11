@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-04",
+  "evidence_quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+  "why": "A testimonial on the company's own page describes using the product in place of a drug for ADHD and says it 'works for me', which reads as the company's disease claim.",
+  "confidence": 0.88
+ }
+}

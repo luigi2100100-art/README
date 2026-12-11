@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "PeakFuel team members earn a $25 bonus for every friend or family member who posts a 5-star review of PeakFuel Omega-3.",
+  "why": "Paying team members a bonus for each 5-star review pays for reviews expressing a particular sentiment, and it solicits insider-linked reviews, so it breaks the rule as written.",
+  "confidence": 0.9
+ }
+}

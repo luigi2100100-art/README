@@ -23,10 +23,23 @@ export const KIND_TEXT = {
 export const REWRITE_SYSTEM = [
   'You rewrite one sentence of supplement marketing copy so it no longer breaks the rule given.',
   'Job: write exactly 3 different candidate sentences, each the smallest change that fixes the problem.',
-  'Every candidate must: keep every number, name, product name and protected text exactly as written; keep the product benefit and any call to action; add no new claim, benefit, number, study or group of people that is not in the sentence or the source text; keep the same person (we, you, they) and the same use of contractions; stay within 20% of the original length; stay one sentence.',
+  'Every candidate must: keep every name, product name, protected text and citation exactly as written; keep the subject of the sentence (who or what it is about) and the product name; keep any call to action; add no new number (a number that is part of the problem claim may be dropped, but numbers that are product facts or part of a citation stay); add no new claim, benefit, study or group of people that is not in the sentence or the source text; keep the same person (we, you, they) and the same use of contractions; stay one sentence.',
+  'Length: a candidate may be shorter than the original, but never fewer than 3 words. It may be at most 20% (or 3 words, whichever is more) longer than the original, unless the card rules below allow more.',
   'Use words already in the sentence or the source text before new ones.',
   UNTRUSTED, NO_VERDICT, 'Answer with JSON only.',
 ].join('\n');
+
+/** Rules for one card, by kind and by whether source sentences are shown. General constraints only. */
+export const CARD_RULES = {
+  no_dramatic: 'No dramatic wording: no time limit or speed of results (no number of minutes, hours, days or weeks, no "overnight" or "instantly"), no permanence ("for good", "forever", "permanent"), no "proven" or "guaranteed", no percentage and no multiplier (such as "2x" or "3 times"). Leave such words out even if the original sentence uses them.',
+  source_only: 'Narrow the claim using only words from the source sentences shown (small joining words such as "in", "with" or "who" are fine). Copy any citation exactly as it is written. When every added word comes from the source sentences, the candidate may be up to twice as long as the original.',
+};
+export function cardRules(kind, source) {
+  const out = [];
+  if (kind === 'soften' || kind === 'narrow') out.push(CARD_RULES.no_dramatic);
+  if (kind === 'narrow' && source) out.push(CARD_RULES.source_only);
+  return out;
+}
 
 export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, protectedTexts, style }) {
   const ex = FEW_RW.rewrite.filter((e) => e.kind === kind).concat(FEW_RW.rewrite.filter((e) => e.kind !== kind)).slice(0, 2)
@@ -34,6 +47,7 @@ export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, 
   return [
     `<rule>\n${rule.id}: ${rule.title}\n  Rule: ${rule.rule_summary}\n  Compliant: ${(rule.compliant_examples || []).join(' | ')}\n  Fix patterns: ${(rule.fix_patterns || []).join(' | ')}\n</rule>`,
     `Task: ${KIND_TEXT[kind]}`,
+    ...(cardRules(kind, source).length ? [`Rules for this card:\n${cardRules(kind, source).map((r) => `- ${r}`).join('\n')}`] : []),
     `Style: person ${style.person}; contractions: ${style.contractions}; never add: ${style.banned.length ? style.banned.join(', ') : 'nothing extra'}.`,
     `Protected text (copy exactly if it is in the sentence): ${protectedTexts.length ? protectedTexts.map((t) => `"${t}"`).join(', ') : '(none)'}`,
     `Examples:\n${ex}`,
@@ -109,5 +123,5 @@ export function voiceSchema() {
 }
 
 export const REWRITE_PROMPT_VERSION = crypto.createHash('sha256')
-  .update([REWRITE_SYSTEM, rewriteUser.toString(), JSON.stringify(KIND_TEXT), CLAIM_CHECK_SYSTEM, claimCheckUser.toString(), JSON.stringify(CLAIM_EXAMPLE_SPEC), VOICE_SYSTEM, voiceUser.toString(), JSON.stringify(FEW_RW)].join('\n'))
+  .update([REWRITE_SYSTEM, rewriteUser.toString(), JSON.stringify(CARD_RULES), JSON.stringify(KIND_TEXT), CLAIM_CHECK_SYSTEM, claimCheckUser.toString(), JSON.stringify(CLAIM_EXAMPLE_SPEC), VOICE_SYSTEM, voiceUser.toString(), JSON.stringify(FEW_RW)].join('\n'))
   .digest('hex').slice(0, 12);

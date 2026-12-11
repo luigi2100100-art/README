@@ -545,3 +545,32 @@ International Society of Sports Nutrition position stand (Kreider et al., 2017) 
   ]) assert.equal(check(bad).ok, false, bad);
   assert.match(check('It may help you build muscle.').said, /"\(Kreider et al\., 2017\)"/);
 });
+
+test('rewrite prompt: the new general rules are sent for the right cards and share no wording with the test set', async () => {
+  const { rewriteUser, cardRules, CARD_RULES } = await import('../src/rewrite/prompts.js');
+  const rule = { id: 'X', title: 't', rule_summary: 's', compliant_examples: [], fix_patterns: [] };
+  const style = { person: 'you', contractions: 'x', banned: [] };
+  const u = (kind, source) => rewriteUser({ kind, rule, sentence: 'S.', paragraph: 'P.', heading: '', source, protectedTexts: [], style });
+  assert.match(u('soften', null), /No dramatic wording/);
+  assert.match(u('narrow', null), /No dramatic wording/);
+  assert.doesNotMatch(u('narrow', null), /only words from the source sentences/);
+  assert.match(u('narrow', 'A source (Lee et al., 2021).'), /only words from the source sentences shown/);
+  assert.match(u('narrow', 'A source (Lee et al., 2021).'), /Copy any citation exactly/);
+  assert.doesNotMatch(u('limits', null), /Rules for this card/);
+  assert.deepEqual(cardRules('limits', 'x'), []);
+  assert.match(REWRITE_SYSTEM, /never fewer than 3 words/);
+  assert.match(REWRITE_SYSTEM, /keep the subject of the sentence/);
+  assert.match(REWRITE_SYSTEM, /add no new number/);
+  assert.doesNotMatch(REWRITE_SYSTEM, /keep every number|within 20% of the original length/);
+  // No four-word run of the new prompt text appears in a test document or answer key.
+  const texts = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(md|json|txt|html)$/.test(e.name)) texts.push(fs.readFileSync(p, 'utf8').toLowerCase().replace(/\s+/g, ' ')); } };
+  for (const d of ['tests/seeded', 'tests/clean', 'tests/format', 'tests/holdout', 'tests/holdout-v2', 'tests/holdout-v3', 'tests/holdout-v4']) if (fs.existsSync(path.join(ROOT, d))) walk(path.join(ROOT, d));
+  assert.ok(texts.length > 20, 'test-set text was read');
+  const added = [...Object.values(CARD_RULES), REWRITE_SYSTEM.split('\n')[2], REWRITE_SYSTEM.split('\n')[3]].join(' ').toLowerCase();
+  const words = added.match(/[a-z0-9%']+/g);
+  for (let k = 0; k + 4 <= words.length; k++) {
+    const run = words.slice(k, k + 4).join(' ');
+    assert.ok(!texts.some((t) => t.includes(run)), `"${run}" appears in the test set`);
+  }
+});

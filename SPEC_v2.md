@@ -377,7 +377,7 @@ After every step: run the whole test set and report the section 10.2 table.
 ## Switching providers
 
 1. Set `LLM_PROVIDER` to `gemini` or `anthropic`.
-2. Set the matching key: `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` (entered by the owner in the environment settings).
+2. Set the matching key: `GEMINI_API_KEY` or `TOOL_ANTHROPIC_KEY` (entered by the owner in the environment settings).
 3. Change model names in `config/llm.json` if needed. No model name or provider detail appears anywhere else in the code.
 4. Re-run the full test set and report section 10.2 results per provider. Every run's metadata and report record the provider and model names.
 

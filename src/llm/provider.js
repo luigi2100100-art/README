@@ -132,7 +132,15 @@ export function createLLM(options = {}) {
   let lastCall = 0;
   const stats = { calls: 0, cacheHits: 0, validationRetries: 0, transportRetries: 0, failedValidation: 0, inputTokens: 0, outputTokens: 0, costUsd: 0 };
 
-  const costOf = (u) => (u.input * p.pricing_per_million_usd.input + u.output * p.pricing_per_million_usd.output) / 1e6;
+  // Pricing is either one flat { input, output } for the provider, or keyed by model name.
+  const priceFor = (model) => {
+    const pr = p.pricing_per_million_usd || {};
+    if (typeof pr.input === 'number') return pr;
+    if (!pr[model]) throw new Error(`No price for model "${model}" in config/llm.json (providers.${provider}.pricing_per_million_usd).`);
+    return pr[model];
+  };
+  for (const m of Object.values(p.models)) priceFor(m);
+  const costOf = (u, model) => { const pr = priceFor(model); return (u.input * pr.input + u.output * pr.output) / 1e6; };
 
   async function network(req) {
     if (stats.calls >= config.limits.max_calls_per_run) {
@@ -148,7 +156,7 @@ export function createLLM(options = {}) {
       stats.calls++;
       try {
         const out = await send(req);
-        stats.inputTokens += out.usage.input; stats.outputTokens += out.usage.output; stats.costUsd += costOf(out.usage);
+        stats.inputTokens += out.usage.input; stats.outputTokens += out.usage.output; stats.costUsd += costOf(out.usage, req.model);
         return out;
       } catch (e) {
         if (!(e instanceof TransportError)) throw e;

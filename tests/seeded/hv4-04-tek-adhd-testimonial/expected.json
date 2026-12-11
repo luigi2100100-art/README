@@ -1,0 +1,60 @@
+{
+  "case_id": "hv4-04-tek-adhd-testimonial",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv4-04-tek-adhd-testimonial/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "8308af831dbace5e813454a09f7ac16efb452f9131d262dde988b40713984b8a",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "If the ingredient line, serving size and directions match",
+      "text": "“I take PeakFuel Creatine every day. I have struggled with ADHD for many years and took Adderall but stopped because of the side effects. My friend recommended PeakFuel Creatine and it works for me.”"
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "testimonial_result",
+      "also_accept": [
+        "disease_claim",
+        "drug_comparison",
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Customer testimonial describing treatment of a disease and replacing a prescription drug (FDA: testimonials are evidence of intended use).",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to TEK Naturals (RE: 565026), mindignite.com testimonial",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 4,
+        "document_quote": "“I take Mind Ignite every day. I have struggled with ADHD for many years and took Adderall but stopped because of the side effects. My friend recommended Mind Ignite and it works for me…”",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FTC-TEST-01",
+        "FDA-DIS-04",
+        "PAT-02"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

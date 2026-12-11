@@ -52,6 +52,8 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   const holdout = seeded.filter((x) => x.set === 'holdout-2026-12');
   const holdoutV2 = seeded.filter((x) => x.set === 'holdout-v2');
   const holdoutV3 = seeded.filter((x) => x.set === 'holdout-v3');
+  // Built 2026-12-11 and committed before any scoring; reported on its own, not part of 'all'.
+  const holdoutV4 = seeded.filter((x) => x.set === 'holdout-v4');
   // Consistency-pass cases (step 8): scored by code only, never part of the model detection runs.
   const factsV1 = seeded.filter((x) => x.set === 'facts-v1');
   const want = (...names) => names.includes(set);
@@ -61,6 +63,7 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   if (want('all', 'holdout')) items.push(htmlClean);
   if (want('all', 'seeded', 'holdout-v2')) items.push(...holdoutV2);
   if (want('all', 'seeded', 'holdout-v3')) items.push(...holdoutV3);
+  if (want('holdout-v4')) items.push(...holdoutV4);
   if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
   if (want('facts')) items.push(...factsV1);
   return caseId ? items.filter((i) => i.id === caseId || i.id === `clean:${caseId}`) : items;
@@ -200,13 +203,13 @@ export function report(run) {
 /** Upper-bound call estimate without calling the model (cache hits counted). */
 export async function planTestSet({ set = 'all', caseId, llm }) {
   const rb = loadRulebook();
-  let needed = 0, cached = 0;
+  let needed = 0, cached = 0, inputChars = 0;
   const seen = new Set();
   const planner = {
     ...llm,
     call: async (task, req) => {
       const k = JSON.stringify([task, req.system, req.user, req.schema]);
-      if (!seen.has(k)) { seen.add(k); if (llm.isCached(task, req)) cached++; else needed++; }
+      if (!seen.has(k)) { seen.add(k); if (llm.isCached(task, req)) cached++; else { needed++; inputChars += (req.system || '').length + (req.user || '').length + JSON.stringify(req.schema || {}).length; } }
       // Pretend every sentence is a claim so pass 2 is counted fully.
       if (req.schema === undefined) return { ok: false, reason: 'plan' };
       const isPass1 = JSON.stringify(req.schema) === JSON.stringify(pass1Schema());
@@ -215,13 +218,13 @@ export async function planTestSet({ set = 'all', caseId, llm }) {
     },
   };
   for (const item of testSetItems({ set, caseId })) await detectDocument(loadDoc(item.file), { llm: planner, rb, channel: item.channel, product: productFacts(item.product) });
-  return { needed, cached, cap: llm.config.limits.max_calls_per_run };
+  return { needed, cached, inputChars, cap: llm.config.limits.max_calls_per_run };
 }
 
 /** Re-score a saved run against the current answer keys and scoring rules. No model calls. */
 export function rescoreRun(runDir, { note = '' } = {}) {
   const run = JSON.parse(fs.readFileSync(path.join(runDir, 'run.json'), 'utf8'));
-  const items = new Map(testSetItems({ set: 'all' }).map((i) => [i.id, i]));
+  const items = new Map([...testSetItems({ set: 'all' }), ...testSetItems({ set: 'holdout-v4' })].map((i) => [i.id, i]));
   const results = run.results.map((r) => {
     const item = items.get(r.id);
     if (!item) throw new Error(`case ${r.id} is no longer in the test set`);

@@ -1,0 +1,60 @@
+{
+  "case_id": "hv4-05-tek-viagra-alternative",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv4-05-tek-viagra-alternative/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "4c1e481f6026cfda1674d8563ff6e7388252640f8621ed208124568c74105d4f",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Every ingredient and serving detail is in the table below",
+      "text": "Creatine could now be used as an alternative to Viagra."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "drug_comparison",
+      "also_accept": [
+        "disease_claim",
+        "cure_treat_prevent"
+      ],
+      "severity": "high",
+      "quote": "could now be used as an alternative to Viagra",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Positions the supplement as a substitute for a prescription drug.",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to TEK Naturals (RE: 565026), blog page “The Many Benefits of Ginseng”",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 3,
+        "document_quote": "“… Ginseng could now be used as an alternative to Viagra.”",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FDA-DIS-05",
+        "PAT-07",
+        "GOOG-US-01",
+        "GOOG-RDT-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

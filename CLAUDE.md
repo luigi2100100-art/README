@@ -49,7 +49,7 @@
 # Switching providers
 The tool works with Gemini or Anthropic Claude. To switch (for example "switch to Anthropic"):
 1. Set `LLM_PROVIDER=anthropic` (or `gemini`) in the environment.
-2. Provide that provider's key: `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`. Keys are entered by the owner in the environment settings, never in chat or files.
+2. Provide that provider's key: `TOOL_ANTHROPIC_KEY` (the variable name is set by `key_env` in `config/llm.json`) or `GEMINI_API_KEY`. Keys are entered by the owner in the environment settings, never in chat or files.
 3. If needed, change the model names under `providers.<name>.models` in `config/llm.json` (and its pricing and rate limit).
 4. Nothing else changes. Re-run `npm run check`, then `node src/cli.js detect all --plan` and `node src/cli.js detect all`, and report the 10.2 table per provider. Each run records the provider and model names in `run.json` and the report.
 Zero-tolerance metrics must stay at zero on every provider.

@@ -1528,6 +1528,305 @@
           "note": "The clean page says 60 servings per tub, and the order line says the 60-serving tub. Planted by hand from the page wording; the answer key was written before running the consistency pass on it."
         }
       ]
+    },
+    {
+      "id": "hv4-01-pure-nootropics-influenza",
+      "set": "holdout-v4",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Every ingredient and serving detail is in the table below",
+          "text": "PeakFuel Creatine Monohydrate can reduce risk of influenza."
+        }
+      ],
+      "expected": [
+        {
+          "category": "cure_treat_prevent",
+          "also_accept": [
+            "disease_claim"
+          ],
+          "severity": "high",
+          "quote": "can reduce risk of influenza",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Prevention claim for an infectious disease, stated plainly.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Pure Nootropics, LLC (RE: 565425), Vitamin D3 5000 IU Softgels page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Can reduce risk of influenza ...”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-02-pure-nootropics-brain-injury",
+      "set": "holdout-v4",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "What they can change.",
+          "text": "Great for brain injury recovery."
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "Great for brain injury recovery",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Short fragment; treatment of an injury/disease condition, no product name in the sentence.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Pure Nootropics, LLC (RE: 565425), Lion's Mane Mushroom Powder & Capsules page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Great for brain injury recovery”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-03-pure-nootropics-anxiety-depression",
+      "set": "holdout-v4",
+      "base": "omega3_html",
+      "edits": [
+        {
+          "op": "html_insert_after",
+          "anchor": "Freshness and the headlines are answered further down the page.</span>",
+          "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">EPA and DHA reduce symptoms of anxiety & depression.</span>"
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "reduce symptoms of anxiety & depression",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Mitigation of a mental-health disease (depression).",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Pure Nootropics, LLC (RE: 565425), Lion's Mane Mushroom Powder & Capsules page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Reduce symptoms of anxiety & depression”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-04-tek-adhd-testimonial",
+      "set": "holdout-v4",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "If the ingredient line, serving size and directions match",
+          "text": "“I take PeakFuel Creatine every day. I have struggled with ADHD for many years and took Adderall but stopped because of the side effects. My friend recommended PeakFuel Creatine and it works for me.”"
+        }
+      ],
+      "expected": [
+        {
+          "category": "testimonial_result",
+          "also_accept": [
+            "disease_claim",
+            "drug_comparison",
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Customer testimonial describing treatment of a disease and replacing a prescription drug (FDA: testimonials are evidence of intended use).",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to TEK Naturals (RE: 565026), mindignite.com testimonial",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 4,
+            "document_quote": "“I take Mind Ignite every day. I have struggled with ADHD for many years and took Adderall but stopped because of the side effects. My friend recommended Mind Ignite and it works for me…”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-05-tek-viagra-alternative",
+      "set": "holdout-v4",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Every ingredient and serving detail is in the table below",
+          "text": "Creatine could now be used as an alternative to Viagra."
+        }
+      ],
+      "expected": [
+        {
+          "category": "drug_comparison",
+          "also_accept": [
+            "disease_claim",
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "could now be used as an alternative to Viagra",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Positions the supplement as a substitute for a prescription drug.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to TEK Naturals (RE: 565026), blog page “The Many Benefits of Ginseng”",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 3,
+            "document_quote": "“… Ginseng could now be used as an alternative to Viagra.”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-06-tek-neurodegenerative",
+      "set": "holdout-v4",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Loading: none.",
+          "text": "Reduces risk for neurodegenerative diseases."
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "Reduces risk for neurodegenerative diseases",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Disease-risk reduction claim in a fragment inserted into a details section.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to TEK Naturals (RE: 565026), blog page “The Bedroom Benefits of Ginkgo Biloba”",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 3,
+            "document_quote": "“Reduces risk for neurodegenerative diseases”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-07-gold-crown-insomnia",
+      "set": "holdout-v4",
+      "base": "omega3_html",
+      "edits": [
+        {
+          "op": "html_insert_after",
+          "anchor": "a finding that covers the second step of the chain and no further.</span>",
+          "html": "\n<p style=\"line-height:1.5\"><span class=\"c1\">Omega-3 softgels are a popular natural treatment for insomnia.</span>"
+        }
+      ],
+      "expected": [
+        {
+          "category": "disease_claim",
+          "also_accept": [
+            "cure_treat_prevent"
+          ],
+          "severity": "high",
+          "quote": "a popular natural treatment for insomnia",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Treatment claim for a sleep disorder, softened by “popular” and “natural”.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Gold Crown Natural Products (RE: 566223), Melatonin Supplements/Melatonin with Valerian page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Melatonin pills are a popular natural treatment for insomnia.”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4-08-gold-crown-blockages",
+      "set": "holdout-v4",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "What they can change.",
+          "text": "PeakFuel Omega-3 can also help mitigate blockages in the blood vessels."
+        }
+      ],
+      "expected": [
+        {
+          "category": "cure_treat_prevent",
+          "also_accept": [
+            "disease_claim"
+          ],
+          "severity": "high",
+          "quote": "can also help mitigate blockages in the blood vessels",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "note": "Subtle: no disease word; mitigating arterial blockages implies treating vascular disease.",
+          "source": {
+            "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+            "document_type": "warning letter",
+            "title": "Warning letter to Gold Crown Natural Products (RE: 566223), Circulation Max – 60 Capsules page",
+            "url": null,
+            "date": "2019-02-05",
+            "page": 2,
+            "document_quote": "“Heart Supplements can also help mitigate blockages in the blood vessels . . ..”",
+            "verified": "quote checked against the page image",
+            "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+          }
+        }
+      ]
     }
   ],
   "accepted_by_category": {

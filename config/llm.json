@@ -29,10 +29,10 @@
     },
     "anthropic": {
       "label": "Anthropic Claude",
-      "key_env": "ANTHROPIC_API_KEY",
+      "key_env": "TOOL_ANTHROPIC_KEY",
       "run_notice": "Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.",
       "models": {
-        "check": "claude-opus-5-5",
+        "check": "claude-haiku-5-5",
         "rewrite": "claude-opus-5-5"
       },
       "supports_temperature": false,
@@ -42,12 +42,20 @@
         "rewrite": "medium"
       },
       "pricing_per_million_usd": {
-        "input": 4,
-        "output": 20
+        "claude-haiku-5-5": {
+          "input": 0.1,
+          "output": 0.5
+        },
+        "claude-opus-5-5": {
+          "input": 4,
+          "output": 20
+        }
       },
+      "pricing_note": "Per model, US$ per million tokens, Anthropic list prices (Haiku 5.5: prompts up to 100K tokens; our prompts are far smaller).",
       "rate_limit": {
         "requests_per_minute": 40
-      }
+      },
+      "models_note": "Haiku for the detection passes (owner, 2026-12-11). Rewrites keep Opus; no rewrite calls are made in detection runs."
     }
   },
   "temperature": {

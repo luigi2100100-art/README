@@ -45,10 +45,10 @@ test('model names and provider details live only in config/llm.json and src/llm/
 
 test('provider is chosen by LLM_PROVIDER; the key comes from that provider\'s variable', () => {
   assert.throws(() => createLLM({ env: { LLM_PROVIDER: 'gemini' } }), /GEMINI_API_KEY is not set/);
-  assert.throws(() => createLLM({ env: { LLM_PROVIDER: 'anthropic' } }), /ANTHROPIC_API_KEY is not set/);
+  assert.throws(() => createLLM({ env: { LLM_PROVIDER: 'anthropic' } }), /TOOL_ANTHROPIC_KEY is not set/);
   assert.throws(() => createLLM({ env: { LLM_PROVIDER: 'other', OTHER_KEY: 'x' } }), /Unknown LLM_PROVIDER/);
   const g = createLLM({ env: { LLM_PROVIDER: 'gemini', GEMINI_API_KEY: 'x' }, cacheDir: null });
-  const a = createLLM({ env: { LLM_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'x' }, cacheDir: null });
+  const a = createLLM({ env: { LLM_PROVIDER: 'anthropic', TOOL_ANTHROPIC_KEY: 'x' }, cacheDir: null });
   const cfg = loadConfig();
   assert.deepEqual(g.models, cfg.providers.gemini.models);
   assert.deepEqual(a.models, cfg.providers.anthropic.models);
@@ -161,3 +161,16 @@ test('a provider that stays unavailable stops the run cleanly (LimitReached), no
   assert.equal(llm.stats.transportRetries, loadConfig().transport_retries);
 });
 
+
+test('Anthropic: Haiku for checks, priced per model; the key is read from TOOL_ANTHROPIC_KEY and never appears in metadata', async () => {
+  const cfg = loadConfig();
+  assert.equal(cfg.providers.anthropic.key_env, 'TOOL_ANTHROPIC_KEY');
+  assert.equal(cfg.providers.anthropic.models.check, 'claude-haiku-5-5');
+  const secret = 'sk-test-should-never-appear';
+  const llm = createLLM({ env: { LLM_PROVIDER: 'anthropic', TOOL_ANTHROPIC_KEY: secret }, cacheDir: null, sleep: async () => {},
+    send: async () => ({ text: '{"n":1}', usage: { input: 1_000_000, output: 1_000_000 } }) });
+  await llm.call('check', { system: 's', user: 'u', schema });
+  const pr = cfg.providers.anthropic.pricing_per_million_usd['claude-haiku-5-5'];
+  assert.ok(Math.abs(llm.stats.costUsd - (pr.input + pr.output)) < 1e-9);
+  assert.ok(!JSON.stringify({ m: llm.metadata(), s: llm.stats, n: llm.notice }).includes(secret));
+});

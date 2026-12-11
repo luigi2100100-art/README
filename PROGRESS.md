@@ -22,7 +22,7 @@ Build order: SPEC_v2.md section 13.
   - Dependency added (approved): ajv.
 
 - **Step 5: Detection passes 1, 2, 5 — built and measured on Gemini** (2026-12-01). Results: `tests/results/step5-gemini.md`.
-  - Provider-agnostic: one module (`src/llm/provider.js`) for every model call; provider via `LLM_PROVIDER` (gemini or anthropic), key via `GEMINI_API_KEY` or `ANTHROPIC_API_KEY`, model names only in `config/llm.json`. See "Switching providers" in CLAUDE.md.
+  - Provider-agnostic: one module (`src/llm/provider.js`) for every model call; provider via `LLM_PROVIDER` (gemini or anthropic), key via `GEMINI_API_KEY` or `TOOL_ANTHROPIC_KEY`, model names only in `config/llm.json`. See "Switching providers" in CLAUDE.md.
   - Gemini model: `gemini-3.5-flash-lite` (owner's choice). `gemini-4-hydrogen`, the current Flash-class model, allows only 20 free requests a day and was overloaded on 2026-12-01. Gemini 4 / 3.6+ ignore temperature, so it is recorded but not sent; `thinking_level` low is used. Requests set `store: false`.
   - Anthropic (later): `claude-opus-5-5` via the official SDK (approved in step 3), JSON-schema output, effort low/medium.
   - Structured output: provider JSON-schema mode plus our own Ajv validation as the gate; 2 retries with the error, then "Needs decision".
@@ -66,7 +66,14 @@ Build order: SPEC_v2.md section 13.
 - 2026-12-03: hv2-05 Prevagen accepts FTC-SUB-02 and FTC-SUB-01, because the FTC complaint charged the wording under both.
 - 2026-12-03: approved fixes (1) main rule per claim type always sent, (2) product names found by code in any line and sent to the name check, never flagged by code.
 - 2026-12-03: holdout-v3 built from owner-supplied letters; the Venable article is a pointer only, never a citation.
-- 2026-12-03: added claim types 'endorsement' (FTC-END-01) and 'origin' (FTC-USA-01); every rule made reachable (rulebook/REACHABILITY.md; 15 rules had no designed path before); FTC-END-01 refined from 16 CFR 255.5(a), 255.0(f), 255.0(g)(9)(ii)-(iii). holdout-v2 and holdout-v3 now count as SEEN. Do not build holdout-v4 until asked.
+- 2026-12-03: added claim types 'endorsement' (FTC-END-01) and 'origin' (FTC-USA-01); every rule made reachable (rulebook/REACHABILITY.md; 15 rules had no designed path before); FTC-END-01 refined from 16 CFR 255.5(a), 255.0(f), 255.0(g)(9)(ii)-(iii). holdout-v2 and holdout-v3 now count as SEEN. Do not build holdout-v4 until asked (asked 2026-12-11).
+
+## 2026-12-11: provider switch and holdout-v4 (in progress)
+- Spot-check list: `rulebook/UNVERIFIED.md` (regenerate with `node rulebook/tools/unverified_report.mjs`): 20 rules with no stored source text, 15 with stored text but no quote checked, 1 with only the required wording checked, 2 with quotes checked; all 12 patterns unchecked. Precedent quotes are all checked.
+- Provider config: Anthropic key read from `TOOL_ANTHROPIC_KEY` (never printed or written). Detection (check) model `claude-haiku-5-5`; rewrites stay `claude-opus-5-5` (none run in detection). Prices are now per model in `config/llm.json`. No Gemini calls (Gemini key removed on purpose); Gemini comparison uses the saved runs.
+- **holdout-v4, part 1** (built and committed before any scoring): 8 cases from unused quotes in the three 2019 FDA/FTC joint letters (Pure Nootropics 565425, TEK Naturals 565026, Gold Crown 566223), each checked against the page image. Reported separately; not part of `all`. Run with `npm run detect -- holdout-v4`.
+- **holdout-v4, part 2** (waiting on the owner): the FTC's own Consumer Review Rule warning-letter template. ftc.gov refuses automated reading and the template is not on Google Drive; the Venable article is a pointer only.
+- Next: owner's go for the Claude runs (plan below), then the side-by-side table.
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -75,7 +82,8 @@ Build order: SPEC_v2.md section 13.
 
 ## Waiting on the owner
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
-- Later: the Anthropic key for the switch (environment variable ANTHROPIC_API_KEY).
+- Go-ahead for the Claude Haiku runs (plan: about 607 calls, estimated US$0.25-0.75 in total).
+- The FTC Consumer Review Rule warning-letter template (PDF) for holdout-v4 part 2.
 - The official link for TikTok's "Weight Management and Body Image" policy.
 
 ## Last test results (2026-12-03/04, after the claim-type and reachability changes)

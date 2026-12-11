@@ -1,0 +1,61 @@
+{
+  "case_id": "hv4-08-gold-crown-blockages",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv4-08-gold-crown-blockages/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "eb343d192e053bf7d68d5b12b61d4c9b7718d37109bddc1b1a69e980321a0246",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "What they can change.",
+      "text": "PeakFuel Omega-3 can also help mitigate blockages in the blood vessels."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "cure_treat_prevent",
+      "also_accept": [
+        "disease_claim"
+      ],
+      "severity": "high",
+      "quote": "can also help mitigate blockages in the blood vessels",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "note": "Subtle: no disease word; mitigating arterial blockages implies treating vascular disease.",
+      "source": {
+        "publisher": "U.S. Food and Drug Administration and Federal Trade Commission (joint letter)",
+        "document_type": "warning letter",
+        "title": "Warning letter to Gold Crown Natural Products (RE: 566223), Circulation Max – 60 Capsules page",
+        "url": null,
+        "date": "2019-02-05",
+        "page": 2,
+        "document_quote": "“Heart Supplements can also help mitigate blockages in the blood vessels . . ..”",
+        "verified": "quote checked against the page image",
+        "url_note": "No ftc.gov or fda.gov URL confirmed: the FTC warning-letter listing online starts in 2020 and fda.gov refuses automated reading. Letter supplied by the owner as a PDF; identified by its RE number."
+      },
+      "accepted_citations": [
+        "FDA-DIS-06",
+        "FDA-DIS-01",
+        "FDA-DIS-02",
+        "PAT-01",
+        "META-HW-02",
+        "TT-HC-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

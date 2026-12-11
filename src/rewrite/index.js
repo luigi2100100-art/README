@@ -7,8 +7,8 @@ import { intake, parseDocument } from '../index.js';
 import { norm, elementOf, detectDocument } from '../detect/detect.js';
 import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
-import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
-import { candidateChecks, passes, benefitWords, citationsIn } from './checks.js';
+import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, claimExamples, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
+import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource } from './checks.js';
 import { claimCore } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
@@ -21,6 +21,8 @@ export const KIND_BY_RULE = {
 export const NO_REWRITE = new Set(['FTC-TEST-01', 'FTC-BA-01', 'FDA-DIS-04']);
 export const kindOf = (ruleId) => NO_REWRITE.has(ruleId) ? null : Object.keys(KIND_BY_RULE).find((k) => KIND_BY_RULE[k].includes(ruleId)) || null;
 export const NARROW_NOTE = 'Check that your source covers this wording';
+export const SOURCE_NARROW_NOTE = 'Narrower than your original claim. Check that your source covers this wording';
+export const ADD_SOURCE_OPTION = 'Keep as is, and add a source that covers it';
 const RETRIES = 2;
 
 /** The document line a card's wording is written for: the line that stays (keep it once), else the first line. */
@@ -83,12 +85,19 @@ const sentenceText = (unit) => unit.text.trim();
 /** Replace the sentence but keep its surrounding spaces. */
 const replacement = (unit, text) => { const lead = unit.text.length - unit.text.trimStart().length; const tail = unit.text.length - unit.text.trimEnd().length; return unit.text.slice(0, lead) + text + unit.text.slice(unit.text.length - tail); };
 
-/** New-claim check (Part 3): model lists the claims; code verifies the quotes and decides. */
-export async function claimCheck(llm, original, candidate, { kind, doc }) {
+/**
+ * New-claim check (Part 3): the model lists the claims and how each candidate claim relates to the original; code verifies
+ * the quotes and decides. Allowed: the same claim, or a weaker structure/function claim about the same body area.
+ * Not allowed: a different body area, population, timing or outcome, or a new claim. On a substantiation card with a
+ * source, a group or timing taken word for word from the source is the narrowing the card asks for, so it is allowed.
+ */
+export async function claimCheck(llm, original, candidate, { kind, doc, rb = null, source = null, run = '' }) {
   let lastError = '';
+  const examples = rb ? claimExamples(rb) : [];
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
-    const user = attempt ? `${claimCheckUser(original, candidate)}\n\nYour previous answer failed our check: ${lastError}. Answer again.` : claimCheckUser(original, candidate);
-    const r = await llm.call('verify', { system: CLAIM_CHECK_SYSTEM, user, schema: claimCheckSchema(), cacheTag: attempt ? `claim-retry-${attempt}` : '' });
+    const base = claimCheckUser(original, candidate, examples);
+    const user = attempt ? `${base}\n\nYour previous answer failed our check: ${lastError}. Answer again.` : base;
+    const r = await llm.call('verify', { system: CLAIM_CHECK_SYSTEM, user, schema: claimCheckSchema(), cacheTag: [run, attempt ? `claim-retry-${attempt}` : ''].filter(Boolean).join('|') });
     if (!r.ok) return { ok: false, verified: false, said: `model output failed validation: ${r.reason}`, model: null };
     const { original_claims: oc, candidate_claims: cc } = r.data;
     const ids = new Set(oc.map((x) => x.id));
@@ -101,14 +110,29 @@ export async function claimCheck(llm, original, candidate, { kind, doc }) {
     const typeOf = Object.fromEntries(oc.map((x) => [x.id, x.claim_type]));
     const problems = [];
     for (const x of cc) {
-      if (!x.same_as) { if (!copiedSource(x)) problems.push(`new claim: "${x.quote}" (${x.claim_type})`); continue; }
+      if (copiedSource(x)) continue;
+      if (!x.same_as || x.relation === 'new') { problems.push(`new claim: "${x.quote}" (${x.claim_type})`); continue; }
       const from = typeOf[x.same_as];
-      const ok = from === x.claim_type || (kind === 'soften' && from === 'disease' && x.claim_type === 'structure_function');
-      if (!ok) problems.push(`"${x.quote}" changes the claim type from ${from} to ${x.claim_type}`);
+      const typeOk = from === x.claim_type || (kind === 'soften' && from === 'disease' && x.claim_type === 'structure_function');
+      if (!typeOk) { problems.push(`"${x.quote}" changes the claim type from ${from} to ${x.claim_type}`); continue; }
+      if (['same', 'weaker_same_area'].includes(x.relation)) continue;
+      const narrowing = kind === 'narrow' && source && ['different_population', 'different_timing'].includes(x.relation)
+        && fromSource(addedWords(original, x.quote), source).length === 0;
+      if (!narrowing) problems.push(`"${x.quote}": ${x.relation.replace(/_/g, ' ')}`);
     }
-    return { ok: !problems.length, verified: true, said: problems.length ? problems.join('; ') : `no new claim (${cc.length} claim${cc.length === 1 ? '' : 's'}, each restates the original)`, model: r.model, data: r.data };
+    const rel = cc.map((x) => x.relation).join(', ');
+    return { ok: !problems.length, verified: true, said: problems.length ? problems.join('; ') : `no new claim (${cc.length} claim${cc.length === 1 ? '' : 's'}: ${rel || 'none'})`, model: r.model, data: r.data };
   }
   return { ok: false, verified: false, said: `answer failed our check after ${RETRIES} retries: ${lastError}`, model: null };
+}
+
+/** The deciding new-claim check: two separate runs of the deciding model; the candidate passes only when both pass. */
+export async function claimCheckTwice(llm, original, candidate, opts) {
+  const a = await claimCheck(llm, original, candidate, { ...opts, run: 'run-1' });
+  const b = await claimCheck(llm, original, candidate, { ...opts, run: 'run-2' });
+  const agree = a.ok === b.ok;
+  return { ok: a.ok && b.ok, verified: a.verified && b.verified, agree, runs: [a, b], model: a.model || b.model,
+    said: agree ? a.said : `the two runs disagree, so it does not pass: run 1 ${a.ok ? 'pass' : 'fail'} (${a.said}); run 2 ${b.ok ? 'pass' : 'fail'} (${b.said})` };
 }
 
 /** Re-audit (Part 4): the rule and whole-document passes on the rewritten paragraph with its heading and neighbours. */
@@ -174,18 +198,22 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     const spansIn = voice.spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
     const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, element: elementOf(doc, unit), channel, original, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
     log.push(entry);
+    const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });
+    // Substantiation card with source sentences: does the source mention the original benefit? If not, the card says so.
+    const coverage = kind === 'narrow' && source && benefit.length ? sourceCoverage(benefit, source) : null;
+    entry.source_covers_benefit = coverage ? coverage.covered : null;
     const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set([...spansIn.map((s) => s.text), ...citationsIn(original)])], style }), schema: rewriteSchema() });
     entry.rewrite_model = r.model || null;
-    if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage); continue; }
-    const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });
+    if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage, coverage, Boolean(source)); continue; }
     for (const [k, c] of r.data.candidates.entries()) {
-      const checks = candidateChecks({ kind, ruleId: card.primary_rule, original, candidate: c.text, doc, unit, spans: voice.spans, fp, product, channel, element: elementOf(doc, unit), benefit });
+      const checks = candidateChecks({ kind, ruleId: card.primary_rule, source, original, candidate: c.text, doc, unit, spans: voice.spans, fp, product, channel, element: elementOf(doc, unit), benefit });
       entry.candidates.push({ n: k + 1, text: c.text, what_changed: c.what_changed, code_checks: checks, code_ok: passes(checks) });
     }
     // New-claim check on every candidate that passed the code checks (deciding model, plus the comparison model on the same candidates).
     for (const cand of entry.candidates.filter((x) => x.code_ok)) {
-      cand.claim_check = await claimCheck(verifyLLMs.decide, original, cand.text, { kind, doc });
-      if (verifyLLMs.compare) cand.claim_check_compare = await claimCheck(verifyLLMs.compare, original, cand.text, { kind, doc });
+      cand.claim_check = await claimCheckTwice(verifyLLMs.decide, original, cand.text, { kind, doc, rb, source });
+      // The comparison model is recorded in the log only; it never decides.
+      if (verifyLLMs.compare) cand.claim_check_compare = await claimCheck(verifyLLMs.compare, original, cand.text, { kind, doc, rb, source });
     }
     // The first candidate, in order, that passes the code checks, the new-claim check and the re-audit.
     for (const cand of entry.candidates.filter((x) => x.code_ok && x.claim_check?.ok)) {
@@ -197,13 +225,19 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     }
     const chosen = entry.candidates.find((x) => x.n === entry.chosen) || null;
     entry.status = chosen ? `candidate ${chosen.n} passed every check` : 'no candidate passed every check: no wording; the card stays a decision with its options';
-    attach(card, kind, chosen, entry, sourceOnPage);
+    attach(card, kind, chosen, entry, sourceOnPage, coverage, Boolean(source));
   }
   return log;
 }
 
 /** Put the wording (or its absence) on the card's option, and apply the evidence-first recommendation (Part 6). */
-function attach(card, kind, chosen, entry, sourceOnPage) {
+/** Whether the source sentences mention every benefit word of the original claim (simple word endings allowed). */
+export function sourceCoverage(benefit, source) {
+  const missing = fromSource(benefit, source);
+  return { covered: missing.length === 0, missing };
+}
+
+function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, sourceText = false) {
   const opts = card.options;
   let opt = kind === 'soften' ? opts.find((o) => /structure\/function|^Replace|^Soften/i.test(o.label))
     : kind === 'limits' ? opts.find((o) => o.keep_once) || opts.find((o) => /clear limits|once/i.test(o.label))
@@ -214,7 +248,15 @@ function attach(card, kind, chosen, entry, sourceOnPage) {
   }
   opt.rewrite = chosen ? chosen.text : null;
   opt.rewrite_status = chosen ? 'written and checked' : 'no wording passed our checks; choose another option or give your own wording';
-  if (chosen && kind !== 'soften') opt.note = NARROW_NOTE;
+  if (chosen && kind !== 'soften') opt.note = kind === 'narrow' && sourceText ? SOURCE_NARROW_NOTE : NARROW_NOTE;
+  if (coverage && !coverage.covered) {
+    card.source_coverage = { covered: false, missing: coverage.missing,
+      note: `The cited sentences on this page do not mention “${coverage.missing.join('”, “')}”, which your original claim promises. Narrower wording keeps only what they cover; to keep the original claim, add a source that covers it.` };
+    if (!opts.some((o) => o.label === ADD_SOURCE_OPTION)) {
+      opts.splice(opts.findIndex((o) => o.label === 'Keep as is'), 0, { label: ADD_SOURCE_OPTION, recommended: false, add_source: true,
+        risk: 'The claim stays as written until a source that covers it is on the page; without one, the problem stays.', remember_default: true });
+    }
+  }
   if (chosen?.voice?.noticeable) opt.side_by_side = { before: entry.original, after: chosen.text, note: 'This line may read as edited. Compare it with the original before you choose it.' };
   delete opt.examples;
   // Evidence first: a claim with a source on the page is narrowed (or given its source), never deleted, by recommendation.

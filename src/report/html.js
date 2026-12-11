@@ -54,6 +54,7 @@ export function reportHtml(r) {
     <p><b>Why it matters:</b> ${esc(c.why)}${c.precedent ? ` <a href="${esc(c.precedent.url)}">${esc(c.precedent.sentence)}</a>` : ''}</p>
     ${c.contradiction ? `<p class="contra"><b>Contradicts your FDA statement:</b> ${esc(c.contradiction.note)}</p>` : ''}
     ${(c.contradicting_lines || []).map((d) => `<div class="contra"><b>A disclaimer on the page contradicts this claim:</b><blockquote>${sentenceHtml(d)}<cite>${esc(d.where)}</cite></blockquote><small>${esc(d.note)}</small> ${codes(d.rule_ids)}</div>`).join('')}
+    ${c.source_coverage ? `<p class="note"><b>Your source:</b> ${esc(c.source_coverage.note)}</p>` : ''}
     ${(c.also_applies || []).length ? `<p class="note"><b>Also applies to this claim:</b></p><ul class="also">${c.also_applies.map((a) => `<li>${esc(a.label)}: ${esc(a.why)} ${codes([a.rule_id])}</li>`).join('')}</ul>` : ''}
     ${c.keep_once ? `<p class="note"><b>If you keep the claim once:</b> the line ${esc(c.keep_once.stays.where.replace(/^Under/, 'under'))} stays (${esc(c.keep_once.why)}); ${c.keep_once.removed.length} other line${c.keep_once.removed.length > 1 ? 's are' : ' is'} removed: ${c.keep_once.removed.map((r) => esc(r.where)).join('; ')}. Each change is logged for its own line.</p>` : ''}
     <fieldset><legend>Your choice</legend>

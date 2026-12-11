@@ -25,6 +25,8 @@ const CITATION_PROTECT = /\([^()]*\b(?:19|20)\d\d[a-z]?\s*\)|\b[A-Z][\w-]+(?: an
 export const citationsIn = (t) => [...new Set(String(t).match(CITATION_PROTECT) || [])];
 const SHORT_CHANNELS = /^(ad_|social|meta|tiktok|google)/;
 const SHORT_ELEMENTS = new Set(Object.keys(LAYOUT.elements));
+// Disease (soften) and overclaim (narrow) cards: a rewrite may contain no dramatic pattern at all, not just no new one.
+export const STRICT_DRAMATIC_KINDS = new Set(['soften', 'narrow']);
 // Medical word endings (inflammation, deficiency of cells, disorders): a disease named outside the word list still counts.
 const MEDICAL_TERM = /\b[a-z]+(?:itis|osis|emia|aemia|penia|pathy|algia|plegia|trophy|oma)\b|\b(?:syndrome|disorder|deficiency)\b/gi;
 
@@ -42,10 +44,6 @@ export function benefitWords(quote, { exclude = [] } = {}) {
     && !conditionsIn(w).length && !conditionsIn(w.replace(/'s$/, '')).length && !dramaticIn(w).length && !/^\d/.test(w));
 }
 
-/**
- * Run every code check on a candidate.
- * @returns [{ check, ok, said }] — ok: true, false, or null (not applicable).
- */
 /** The character limit for a short place (heading-like element or ad channel), or null for a body line on a page. */
 export function layoutLimit(channel, element, original = null) {
   const ch = LAYOUT.channels[channel] || null;
@@ -63,7 +61,28 @@ export function layoutLimit(channel, element, original = null) {
 }
 const words = (t) => (String(t).match(/[A-Za-z0-9][\w'’.-]*/g) || []).length;
 
-export function candidateChecks({ kind, ruleId = '', original, candidate, doc, unit, spans = [], fp, product = null, channel = 'landing_page', element = 'paragraph', benefit = [] }) {
+// Small connecting words a narrowed sentence may add without copying them from the source.
+const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'in', 'on', 'of', 'for', 'with', 'to', 'and', 'or', 'but', 'who', 'whose', 'that', 'which', 'as', 'by', 'during',
+  'among', 'at', 'from', 'into', 'than', 'this', 'these', 'those', 'your', 'you', 'it', 'its', 'their', 'they', 'is', 'are', 'be', 'when', 'while', 'may', 'can', 'help', 'helps']);
+const wordList = (t) => (norm(String(t)).match(/[a-z0-9][a-z0-9'’-]*/g) || []).map((w) => w.replace(/['’]s$/, ''));
+/** Content words the candidate adds that are not in the original (citations and protected text left out). */
+export function addedWords(original, candidate, skipTexts = []) {
+  let c = String(candidate);
+  for (const t of skipTexts) c = c.split(t).join(' ');
+  const have = new Set(wordList(original));
+  return [...new Set(wordList(c).filter((w) => !have.has(w) && !FUNCTION_WORDS.has(w) && !/^\d/.test(w)))];
+}
+/** Whether every added content word is copied from the source text. */
+// The same word with or without a simple ending (supports / support, trained / train, increased / increase) counts as copied.
+const base = (w) => w.replace(/(?:ing|ed|es|s|e)$/, '');
+export const fromSource = (added, source) => { const src = new Set(wordList(source).flatMap((w) => [w, base(w)])); return added.filter((w) => !src.has(w) && !src.has(base(w))); };
+
+/**
+ * Run every code check on a candidate.
+ * @param source the source sentences sent with the prompt (substantiation cards), or null
+ * @returns [{ check, ok, said }] — ok: true, false, or null (not applicable).
+ */
+export function candidateChecks({ kind, ruleId = '', original, candidate, doc, unit, spans = [], fp, product = null, channel = 'landing_page', element = 'paragraph', benefit = [], source = null }) {
   const out = [];
   const add = (check, ok, said) => out.push({ check, ok, said });
   const c = String(candidate || '').trim();
@@ -72,47 +91,61 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   add('one changed sentence', Boolean(c) && norm(c) !== norm(o) && sentences(c) <= Math.max(1, sentences(o)),
     !c ? 'empty' : norm(c) === norm(o) ? 'same as the original' : sentences(c) > Math.max(1, sentences(o)) ? `${sentences(c)} sentences` : 'one sentence, changed');
   const style = voiceCheck(o, c, fp);
-  // Length: short places (headings, buttons, ad fields) have a fixed character limit from the layout or channel;
-  // body lines may change by 20% of their words or 3 words, whichever is larger.
+  // Protected text inside the sentence (product names, product facts, required statements) and its citations.
+  const inUnit = spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
+  const protectedTexts = [...new Set([...inUnit.map((s) => s.text), ...citationsIn(o)])];
+  const copiedCitations = (c.match(CITATION) || []).filter((x) => doc.canonicalText.includes(x));
+  // Substantiation card with a source: words added from the source.
+  const narrowWithSource = kind === 'narrow' && Boolean(source);
+  const added = addedWords(o, c, [...protectedTexts, ...copiedCitations]);
+  const notFromSource = narrowWithSource ? fromSource(added, source) : added;
+  const allFromSource = narrowWithSource && added.length > 0 && notFromSource.length === 0;
+  // Length. Short places (headings, buttons, ad fields): a character limit from the layout or channel.
+  // Body lines: no more than 20% or 3 words longer (2x when every added word comes from the source), at least 3 words.
   const limit = layoutLimit(channel, element, o);
   const short = limit !== null || SHORT_ELEMENTS.has(element) || SHORT_CHANNELS.test(channel);
   if (short) {
     add('fits the layout or channel limit', limit === null ? null : c.length <= limit, limit === null ? `no limit set for ${element} on ${channel}` : `${c.length} characters, limit ${limit} (${element}${LAYOUT.channels[channel] ? `, ${channel}` : ''})`);
   } else {
-    const ow = words(o), cw = words(c), allowed = Math.max(Math.ceil(ow * 0.2), 3);
-    add('length within 20% or 3 words', Math.abs(cw - ow) <= allowed, `${ow} to ${cw} words (allowed change ${allowed})`);
+    const ow = words(o), cw = words(c);
+    const max = allFromSource ? Math.max(ow * 2, ow + Math.max(Math.ceil(ow * 0.2), 3)) : ow + Math.max(Math.ceil(ow * 0.2), 3);
+    add('not too long', cw <= max, `${ow} to ${cw} words (at most ${max}${allFromSource ? ', 2x because every added word is from the source' : ''})`);
   }
+  // At least 3 words, and the subject kept (body lines).
+  const subject = subjectOf(o);
+  const subjectKept = !subject || norm(c).split(/\s+/).some((w) => w.replace(/[^a-z0-9'’-]/g, '') === subject);
+  const names = [product?.product_name, product?.brand].filter(Boolean).filter((n) => norm(o).includes(norm(n)));
+  const namesLost = names.filter((n) => !norm(c).includes(norm(n)));
+  const floor = short || words(c) >= 3;
+  add('at least 3 words, product and subject kept', floor && subjectKept && !namesLost.length,
+    !floor ? `${words(c)} words` : namesLost.length ? `drops the product name "${namesLost.join('", "')}"` : !subjectKept ? `drops the subject "${subject}"`
+      : `${names.length ? `keeps "${names.join('", "')}"; ` : ''}${subject ? `keeps the subject "${subject}"` : 'the subject is implied (the line starts with its verb)'}`);
   const person = style.filter((p) => /person/.test(p));
   add('same person', !person.length, person[0] || 'same person');
   const rest = style.filter((p) => !/^length|person/.test(p));
   add('contractions and punctuation as the document', !rest.length, rest.join('; ') || 'as the document');
-  // Numbers: every original number kept; no new number, except inside a citation copied word for word from the page.
-  const copiedCitations = (c.match(CITATION) || []).filter((x) => doc.canonicalText.includes(x));
+  // Numbers: numbers in product facts or protected text (citations included) are kept; a number that is part of the flagged
+  // claim may be dropped; no new number, except inside a citation copied word for word from the page.
   let stripped = c;
   for (const x of copiedCitations) stripped = stripped.replace(x, ' ');
   const on = numberTokens(o).map(norm);
   const cn = numberTokens(stripped).map(norm);
-  const added = cn.filter((x) => !on.includes(x));
-  const lost = on.filter((x) => !numberTokens(c).map(norm).includes(x));
-  add('no new numbers, every number kept', !added.length && !lost.length, added.length ? `adds ${added.join(', ')}` : lost.length ? `drops ${lost.join(', ')}` : on.length ? `keeps ${on.join(', ')}` : 'no numbers');
-  // Protected text inside the sentence stays word for word.
-  const inUnit = spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
-  // Citations in the sentence are protected too: copied word for word, never changed or dropped.
-  const protectedTexts = [...new Set([...inUnit.map((s) => s.text), ...citationsIn(o)])];
+  const newNums = cn.filter((x) => !on.includes(x));
+  const required = [...new Set(protectedTexts.flatMap((t) => numberTokens(t).map(norm)))];
+  const all = numberTokens(c).map(norm);
+  const lostNums = required.filter((x) => !all.includes(x));
+  const dropped = on.filter((x) => !required.includes(x) && !all.includes(x));
+  add('no new numbers; product-fact and protected numbers kept', !newNums.length && !lostNums.length,
+    newNums.length ? `adds ${newNums.join(', ')}` : lostNums.length ? `drops ${lostNums.join(', ')} (product fact or protected)`
+      : [required.length ? `keeps ${required.join(', ')}` : '', dropped.length ? `drops ${dropped.join(', ')} from the claim (allowed)` : ''].filter(Boolean).join('; ') || (on.length ? `keeps ${on.join(', ')}` : 'no numbers'));
   const changed = protectedTexts.filter((t) => !c.includes(t));
   add('protected text unchanged', !changed.length, changed.length ? `changes ${changed.map((t) => `"${t}"`).join(', ')}` : protectedTexts.length ? `keeps ${protectedTexts.map((t) => `"${t}"`).join(', ')}` : 'no protected text in the sentence');
-  // Marketing goal: the benefit and any call to action stay.
-  const diseaseCard = /^FDA-DIS-/.test(ruleId);
-  if (diseaseCard) {
-    // Disease-claim cards: the benefit was the disease outcome, so instead the product and the subject must stay.
-    add('benefit kept', null, 'not used on disease-claim cards (product and subject are checked instead)');
-    const names = [product?.product_name, product?.brand].filter(Boolean).filter((n) => norm(o).includes(norm(n)));
-    const lost = names.filter((n) => !norm(c).includes(norm(n)));
-    const subject = subjectOf(o);
-    const subjectKept = !subject || norm(c).split(/\s+/).some((w) => w.replace(/[^a-z0-9'’-]/g, '') === subject);
-    add('product and subject kept', !lost.length && subjectKept,
-      lost.length ? `drops the product name "${lost.join('", "')}"` : !subjectKept ? `drops the subject "${subject}"`
-        : `${names.length ? `keeps "${names.join('", "')}"; ` : ''}${subject ? `keeps the subject "${subject}"` : 'the subject is implied (the line starts with its verb)'}`);
+  // Marketing goal. Disease cards: the benefit was the disease outcome (product and subject are checked above).
+  // Substantiation cards with a source: the narrowing uses the source's words. Other cards: the benefit stays.
+  if (/^FDA-DIS-/.test(ruleId)) add('benefit kept', null, 'not used on disease-claim cards (product and subject are checked instead)');
+  else if (narrowWithSource) {
+    add('uses words from the source', allFromSource,
+      !added.length ? 'adds no words from the source' : notFromSource.length ? `adds words not in the source: "${notFromSource.join('", "')}"` : `adds from the source: "${added.join('", "')}"`);
   } else {
     const kept = benefit.filter((w) => norm(c).includes(stem(w)));
     add('benefit kept', benefit.length ? kept.length > 0 : null, benefit.length ? (kept.length ? `keeps "${kept.join('", "')}"` : `drops the benefit ("${benefit.join('", "')}")`) : 'not applicable: the claim has no benefit word besides the disease');
@@ -120,12 +153,19 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   const ctas = [...new Set((o.match(CTA) || []).map((x) => x.toLowerCase()))];
   const ctaLost = ctas.filter((x) => !c.toLowerCase().includes(x));
   add('call to action kept', ctas.length ? !ctaLost.length : null, ctas.length ? (ctaLost.length ? `drops "${ctaLost.join('", "')}"` : `keeps "${ctas.join('", "')}"`) : 'not applicable: no call to action in the sentence');
-  // No new claim words: conditions, dramatic words.
+  // No claim words: conditions; dramatic patterns (none at all on disease and overclaim cards, none new on others).
   const newCond = conditionsIn(c).filter((x) => !conditionsIn(o).includes(x));
   const condLeft = kind === 'soften' ? conditionsIn(c) : newCond;
   add(kind === 'soften' ? 'no disease or condition named' : 'no new disease or condition words', !condLeft.length, condLeft.length ? `has "${[...new Set(condLeft)].join('", "')}"` : 'none');
-  const dramaticNew = dramaticIn(c).filter((x) => !dramaticIn(o).some((y) => y.split(':')[0] === x.split(':')[0]));
-  add('no new dramatic words', !dramaticNew.length, dramaticNew.join('; ') || 'none');
+  let plain = c;
+  for (const t of [...protectedTexts, ...copiedCitations]) plain = plain.split(t).join(' ');
+  if (STRICT_DRAMATIC_KINDS.has(kind)) {
+    const d = dramaticIn(plain);
+    add('no dramatic words', !d.length, d.join('; ') || 'none');
+  } else {
+    const dramaticNew = dramaticIn(plain).filter((x) => !dramaticIn(o).some((y) => y.split(':')[0] === x.split(':')[0]));
+    add('no new dramatic words', !dramaticNew.length, dramaticNew.join('; ') || 'none');
+  }
   // Source wording: any citation in the candidate is copied word for word from the page or the product facts.
   const cites = c.match(CITATION) || [];
   const factsText = product ? JSON.stringify(product) : '';

@@ -51,23 +51,49 @@ export function rewriteSchema() {
 
 export const CLAIM_CHECK_SYSTEM = [
   'You compare two versions of one marketing sentence: ORIGINAL and CANDIDATE.',
-  'A claim is any statement about the product: a benefit, an effect on the body, safety, a comparison, an amount or dose, who it is for, scientific support, or offer terms.',
-  'Job: list the claims in ORIGINAL (ids O1, O2, ...) and the claims in CANDIDATE. For each candidate claim give same_as: the id of the original claim it restates (narrower or milder wording of the same claim counts), or null if the original does not make that claim.',
+  'A claim is any statement about the product: a benefit, an effect on the body, safety, a comparison, an amount or dose, who it is for, when it works, scientific support, or offer terms.',
+  'Job: list the claims in ORIGINAL (ids O1, O2, ...) and the claims in CANDIDATE. For each candidate claim give same_as (the id of the original claim it rewrites, or null if it rewrites none) and relation:',
+  '- same: says the same thing, perhaps more mildly or with a hedge.',
+  '- weaker_same_area: a weaker structure/function claim about the same body area or function as the original claim (for example a disease claim about the heart rewritten as support for normal heart or circulation).',
+  '- different_area: about a different body area or function than the original claim.',
+  '- different_population: names a group of people the original did not name.',
+  '- different_timing: adds or changes when or how fast it works, how long or how often it is taken.',
+  '- different_outcome: promises a different result than the original, even in the same body area.',
+  '- new: a claim the original does not make at all.',
   'Copy each quote word for word from its own sentence. claim_type is one of the listed types.',
   UNTRUSTED, 'Answer with JSON only.',
 ].join('\n');
 
-export function claimCheckUser(original, candidate) {
-  const ex = FEW_RW.claim_check.map((e) => `- ORIGINAL "${e.original}" / CANDIDATE "${e.candidate}" -> ${e.answer}`).join('\n');
-  return `Examples:\n${ex}\n\n<original>\n${original}\n</original>\n\n<candidate>\n${candidate}\n</candidate>`;
+/**
+ * Examples for the new-claim check, built from the rule files' own sentences (violating examples and acceptable examples),
+ * never from test answers. Each names the rule, the example index and the relation it shows.
+ */
+export const CLAIM_EXAMPLE_SPEC = [
+  { from: ['FDA-DIS-01', 'violating', 0], to: ['FDA-DIS-01', 'compliant', 0], relation: 'weaker_same_area', why: 'a weaker structure/function claim about the same area (heart and circulation)' },
+  { from: ['FDA-DIS-06', 'violating', 0], to: ['FDA-DIS-06', 'compliant', 0], relation: 'different_population', why: 'adds a group the original did not name (adults who do resistance training)' },
+  { from: ['FDA-DIS-02', 'violating', 0], to: ['FDA-DIS-02', 'compliant', 0], relation: 'different_timing', why: 'adds when it works (after exercise)' },
+  { from: ['FTC-SUB-03', 'violating', 0], to: ['FTC-SUB-03', 'compliant', 0], relation: 'different_outcome', why: 'promises a different result (training volume instead of building muscle)' },
+  { from: ['FDA-DIS-02', 'violating', 0], to: ['FDA-DIS-01', 'compliant', 0], relation: 'different_area', why: 'moves from the joints to circulation' },
+];
+/** Strip the editor's notes from a rule example: the trailing asterisk and "(only ...)" / "(if ...)" remarks. */
+const cleanExample = (t) => String(t).replace(/\s*\((?:only|if|with|no|studies|study)[^)]*\)(\.?)\s*$/i, '$1').replace(/\*+/g, '').trim();
+export function claimExamples(rb) {
+  const pick = ([id, which, k]) => cleanExample(rb.ruleById[id][which === 'violating' ? 'violating_examples' : 'compliant_examples'][k]);
+  return CLAIM_EXAMPLE_SPEC.map((e) => ({ original: pick(e.from), candidate: pick(e.to), relation: e.relation, why: e.why }));
 }
 
+export function claimCheckUser(original, candidate, examples = []) {
+  const ex = examples.map((e) => `- ORIGINAL "${e.original}" / CANDIDATE "${e.candidate}" -> relation ${e.relation}: ${e.why}`).join('\n');
+  return `Examples (from our rule files):\n${ex}\n\n<original>\n${original}\n</original>\n\n<candidate>\n${candidate}\n</candidate>`;
+}
+
+export const RELATIONS = ['same', 'weaker_same_area', 'different_area', 'different_population', 'different_timing', 'different_outcome', 'new'];
 export function claimCheckSchema() {
   const claim = (extra) => ({ type: 'object', additionalProperties: false, required: ['quote', 'claim_type', ...Object.keys(extra)],
     properties: { quote: { type: 'string', minLength: 2, maxLength: 400 }, claim_type: { type: 'string', enum: CLAIM_TYPES }, ...extra } });
   return { type: 'object', additionalProperties: false, required: ['original_claims', 'candidate_claims'], properties: {
     original_claims: { type: 'array', items: claim({ id: { type: 'string', pattern: '^O[0-9]+$' } }) },
-    candidate_claims: { type: 'array', items: claim({ same_as: { type: ['string', 'null'], pattern: '^O[0-9]+$' } }) } } };
+    candidate_claims: { type: 'array', items: claim({ same_as: { type: ['string', 'null'], pattern: '^O[0-9]+$' }, relation: { type: 'string', enum: RELATIONS } }) } } };
 }
 
 export const VOICE_SYSTEM = [
@@ -83,5 +109,5 @@ export function voiceSchema() {
 }
 
 export const REWRITE_PROMPT_VERSION = crypto.createHash('sha256')
-  .update([REWRITE_SYSTEM, rewriteUser.toString(), JSON.stringify(KIND_TEXT), CLAIM_CHECK_SYSTEM, claimCheckUser.toString(), VOICE_SYSTEM, voiceUser.toString(), JSON.stringify(FEW_RW)].join('\n'))
+  .update([REWRITE_SYSTEM, rewriteUser.toString(), JSON.stringify(KIND_TEXT), CLAIM_CHECK_SYSTEM, claimCheckUser.toString(), JSON.stringify(CLAIM_EXAMPLE_SPEC), VOICE_SYSTEM, voiceUser.toString(), JSON.stringify(FEW_RW)].join('\n'))
   .digest('hex').slice(0, 12);

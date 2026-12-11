@@ -141,13 +141,21 @@ Build order: SPEC_v2.md section 13.
 - Sonnet and Haiku differed on the new-claim check for 14 of 35 compared candidates (Sonnet passed and Haiku failed 11 times).
 - Points for the owner: the chosen heading keeps "for good"; Sonnet's verdicts vary between near-identical candidates; narrowing creatine-12 to its source drops "build muscle". 199/199 tests pass.
 
+## 2026-12-11 (night): rewrite rules after the second runs (owner decisions, no paid calls)
+- Disease (soften) and overclaim (narrow) cards: a rewrite may contain no dramatic pattern at all (time limits, "for good", "proven", percentages, multipliers), not just no new one. Hedge cards: none new.
+- Numbers: product-fact numbers and numbers in protected text (citations included) are kept; a number that is part of the flagged claim may be dropped; no new numbers.
+- Length: an upper limit only (20% or 3 words longer); at least 3 words, product name and subject kept. Headings and short places keep their character limit.
+- Substantiation cards with source sentences: up to 2x longer when every added word is copied from the source (small connecting words and simple endings allowed); "uses words from the source" replaces "benefit kept"; note "Narrower than your original claim. Check that your source covers this wording". When the source does not mention the original benefit, the card says so and offers "Keep as is, and add a source that covers it".
+- New-claim check: relation per claim (same, weaker same area, different area, population, timing, outcome, new), examples built from the rule files' own violating and acceptable examples. Allowed: same, or weaker in the same area; on a substantiation card, a group or timing copied from the source. Runs twice on Sonnet; passes only when both runs pass. Haiku is log only. Claude models do not take a temperature setting (config note), so the runs use low effort, not temperature 0.
+- 205/205 tests pass.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Owner's judgment on the two rewrite runs (`tests/results/rewrite-regression-2026-12-11.md`, `tests/results/rewrite-new-cards-2026-12-11.md`). Nothing else is run until then.
+- Go for the seen-cards re-run (20 cards, in two runs: 8 cards about $0.35, at most $0.46; 12 cards about $0.52, at most $0.69).
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

@@ -1,5 +1,5 @@
 {
-  "about": "Prompt examples for the step 6 rewrite and new-claim check. Fictional PeakFuel Magnesium lines written for prompts only; never scored test answers or test-set documents (a test checks this).",
+  "about": "Prompt examples for the step 6 rewrite. Fictional PeakFuel Magnesium lines written for prompts only; never scored test answers or test-set documents (a test checks this). The new-claim check takes its examples from the rule files instead.",
   "rewrite": [
     {
       "kind": "soften",
@@ -22,13 +22,6 @@
       "sentence": "Magnesium may help you relax.",
       "rewrite": "In one small study, magnesium helped some adults relax.",
       "what_changed": "Stated the limit of the evidence plainly instead of the bare 'may'."
-    }
-  ],
-  "claim_check": [
-    {
-      "original": "PeakFuel Magnesium relieves the cramps of restless legs syndrome.",
-      "candidate": "PeakFuel Magnesium supports normal muscle function and better sleep.",
-      "answer": "The candidate adds 'better sleep', which is not in the original: a new claim."
     }
   ]
 }

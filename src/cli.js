@@ -200,8 +200,13 @@ if (cmd === 'rewrite') {
     const readLog = (f) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
     let picked;
     if (opt('--same-as')) {
-      const r = rw.sameAs(rows, readLog(opt('--same-as')));
+      // Several earlier logs may be given, separated by commas; a card in more than one is taken once.
+      const logs = opt('--same-as').split(',').map(readLog);
+      const seen = new Set();
+      const entries = logs.flatMap((l) => l.entries).filter((e) => { const k = `${e.document}|${e.original}`; if (seen.has(k)) return false; seen.add(k); return true; });
+      const r = rw.sameAs(rows, { entries });
       picked = r.picked;
+      console.log(`SEEN CARDS (already run before; a regression check, not new evidence): ${r.picked.length} with a rewrite, ${r.dropped.length} without.`);
       for (const e of r.dropped) console.log(`  no rewrite now: ${e.document} ${e.card} ${e.primary_rule}: "${e.original.slice(0, 80)}" (options only, no model call)`);
     } else if (opt('--new-after')) {
       const prev = readLog(opt('--new-after'));
@@ -212,7 +217,7 @@ if (cmd === 'rewrite') {
     const compare = !args.includes('--no-compare');
     const llm0 = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
     console.log(llm0.notice);
-    console.log(`${picked.length} cards:`);
+    console.log(`${picked.length} cards${opt('--same-as') ? ' (seen cards)' : ''}:`);
     for (const { row, t } of picked) console.log(`  ${row.id} ${t.card.id} ${t.card.primary_rule} (${t.card.severity}, ${t.kind}${t.sourceNear ? ', source on the page' : t.source ? ', cited sentences elsewhere on the page' : ''}): "${t.unit.text.trim().slice(0, 90)}"`);
     const p = rw.planRewrites(picked, { compare });
     console.log(`Plan (${llm0.label}): about $${p.typical_usd.toFixed(3)} if the first passing candidate also passes the re-check (${p.calls_typical} calls); at most $${p.worst_usd.toFixed(3)} (${p.calls_worst} calls) if every candidate is re-checked. Per-run caps: ${p.cap_calls} calls, $${p.cap_usd}.`);

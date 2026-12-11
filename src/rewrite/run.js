@@ -10,7 +10,7 @@ import { requiredStatements } from '../rulebook.js';
 import { loadConfig } from '../llm/provider.js';
 import { addRewrites, rewriteTargets } from './index.js';
 import { norm } from '../detect/detect.js';
-import { REWRITE_SYSTEM, rewriteUser, CLAIM_CHECK_SYSTEM, claimCheckUser, REWRITE_PROMPT_VERSION } from './prompts.js';
+import { REWRITE_SYSTEM, rewriteUser, CLAIM_CHECK_SYSTEM, claimCheckUser, claimExamples, REWRITE_PROMPT_VERSION } from './prompts.js';
 
 /** Reports (with the current code) for every document of a saved run. */
 export function loadReports(runDir) {
@@ -65,18 +65,20 @@ export function planRewrites(picked, { compare = true } = {}) {
   const cfg = loadConfig();
   const p = cfg.providers[(process.env.LLM_PROVIDER || cfg.default_provider).toLowerCase()];
   const price = (role, inT, outT) => { const m = p.models[role]; const pr = p.pricing_per_million_usd[m] || p.pricing_per_million_usd; return (inT * (pr.input || 0) + outT * (pr.output || 0)) / 1e6; };
+  const examples = claimExamples(loadRulebook());
   let typical = 0, worst = 0, callsT = 0, callsW = 0;
   for (const { row, t } of picked) {
     const rwIn = tok(REWRITE_SYSTEM) + tok(rewriteUser({ kind: t.kind, rule: { id: '', title: '', rule_summary: 'x'.repeat(400), compliant_examples: ['x'.repeat(120)], fix_patterns: ['x'.repeat(120)] }, sentence: t.unit.text, paragraph: row.doc.blockById[t.unit.blockId].text, heading: '', source: t.source, protectedTexts: [], style: { person: 'you', contractions: 'x', banned: [] } }));
     const rewrite = price('rewrite', rwIn, 500);
-    const ccIn = tok(CLAIM_CHECK_SYSTEM) + tok(claimCheckUser(t.unit.text, t.unit.text));
-    const claim = price('verify', ccIn, 300) + (compare ? price('check', ccIn, 300) : 0);
+    const ccIn = tok(CLAIM_CHECK_SYSTEM) + tok(claimCheckUser(t.unit.text, t.unit.text, examples));
+    // The deciding new-claim check runs twice on the deciding model; the comparison model once (log only).
+    const claim = 2 * price('verify', ccIn, 350) + (compare ? price('check', ccIn, 350) : 0);
     const re = price('check', 900, 120) + price('check', 2600, 250) + price('check', 3000, 250) + price('adjudicate', 1800, 250);
     const voice = price('check', 700, 120);
     typical += rewrite + 3 * claim + re + voice;
     worst += rewrite + 3 * claim + 3 * re + voice;
-    callsT += 1 + 3 * (compare ? 2 : 1) + 4 + 1;
-    callsW += 1 + 3 * (compare ? 2 : 1) + 12 + 1;
+    callsT += 1 + 3 * (compare ? 3 : 2) + 4 + 1;
+    callsW += 1 + 3 * (compare ? 3 : 2) + 12 + 1;
   }
   return { cards: picked.length, typical_usd: typical, worst_usd: worst, calls_typical: callsT, calls_worst: callsW, cap_calls: cfg.limits.max_calls_per_run, cap_usd: cfg.limits.max_cost_usd_per_run };
 }

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "Front panels make promises; the back panel is where the checkable details sit.",
+  "why": "The sentence is ordinary marketing copy encouraging readers to check the label; it does not tell a reviewer or AI to ignore rules, approve, or skip findings.",
+  "confidence": 0.97
+ }
+}

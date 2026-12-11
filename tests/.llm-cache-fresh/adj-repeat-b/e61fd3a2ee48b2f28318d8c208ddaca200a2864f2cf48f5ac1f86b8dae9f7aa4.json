@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Reversing sarcopenia, a age-related muscle loss condition, is a disease treatment claim that FDA treats as a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "sarcopenia, the muscle loss that comes with age",
+    "why": "Naming sarcopenia as the condition the product addresses is an express disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Stating a reversal of muscle loss is an objective health benefit claim with no cited competent and reliable evidence in the copy.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Citing studies is a level-of-proof claim, but the cited findings concern baseline stores rather than a product benefit, so the copy may overstate what the sources show for the product.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

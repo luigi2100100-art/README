@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "Someone doing heavy, high-intensity training, 19 and over.",
+    "why": "Audience framing is about training, not disease, so no disease-linked testimonial appears here; this is not a real finding.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition.",
+  "why": "The flagged sentence is a risk-disclosure warning, not an absolute safety claim, so it does not break the rule.",
+  "confidence": 0.93
+ }
+}

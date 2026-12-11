@@ -1,0 +1,57 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The Traceability row says the certificate link is pending ([ADD LINK]), so the page points readers to a record that is not yet provided.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the headline-level copy still leaves blood-thinner users without a clear stop-and-ask message before buying.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Pricing terms are stated, but the subscription's 30-day auto-renewal is only detailed in list items and a checkout reference, which is a subscription-disclosure concern.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material renewal terms are deferred to checkout rather than stated on the page, and cancellation is limited to a 48-hour window.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S46"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The copy generalizes a plasma-level finding across all forms while the page elsewhere says the form comparison is not made, so the cited research does not support the breadth of the statement.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

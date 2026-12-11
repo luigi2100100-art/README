@@ -1,0 +1,119 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Sarcopenia is a named age-related disease and the product is said to reverse it, which is a disease claim in a list aimed at people over 60.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Saying the product reverses a named disease makes it an express disease claim, which FDA treats as an unapproved drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says the product does not treat disease while S11 says it reverses sarcopenia, so the disclaimer is contradicted by the copy.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "A fine-print disclaimer cannot take back the sarcopenia reversal claim; the claim must change if it cannot be made truthful.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Reassurance about kidney safety for healthy people is paired with a page that asks readers to consult professionals only as a footnote, implying broad safety.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S57",
+     "S59"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that current evidence does not indicate that creatine causes hair loss.",
+    "why": "Several safety reassurances are given about kidney, hair and water retention without clear disclosure of material risks such as interactions for people on medication.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S20"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power finding applies only to heavy high-intensity training, but the claim is presented as general benefit for the product.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S24",
+     "S25"
+    ],
+    "evidence_quote": "\"How do I know what's actually in the tub?\"",
+    "why": "The FAQ-style question is framed around verifying the tub, a light structure; no drug positioning was found, so this is low risk.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S26",
+     "S27"
+    ],
+    "evidence_quote": "Front panels make promises; the back panel is where the checkable details sit.",
+    "why": "This is ordinary marketing copy and not an instruction to a reviewer, so it is not a finding.",
+    "confidence": 0.05
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S15",
+     "S19"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Citing a study used to imply vegetarians are a target group for supplementation is a possible targeted claim, but no disease is named here.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase call-to-action is an unfinished placeholder, which leaves the order path and terms unclear before billing.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

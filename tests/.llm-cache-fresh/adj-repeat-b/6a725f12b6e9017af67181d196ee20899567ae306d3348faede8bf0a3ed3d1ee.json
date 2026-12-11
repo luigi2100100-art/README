@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+  "why": "The sentence equates the supplement's results with a drug (anabolic steroids), which is a drug-comparison claim fitting FDA-DIS-05 better than the generic anti-medicine positioning of PAT-07.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "A depression symptom claim sits beside a supporting line about mood in people with depression, naming a disease with a claim that treats it.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Saying the product eases depression symptoms is an express disease claim, which makes it a drug claim despite the disclaimer.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S22",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer that the product does not treat any disease is contradicted by the depression symptom claim on the same page.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S22",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is far from the depression claim and is not linked to it by a symbol.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power claim is restricted to heavy training, but the headline-style bullets elsewhere read as general, so the restriction is easy to lose.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S55",
+     "S65",
+     "S61"
+    ],
+    "evidence_quote": "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition.",
+    "why": "Material interaction and risk for people on medication is only handled by a general consult note with no specific risk stated.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The page contains an unfinished purchase link placeholder, so the path to purchase and terms are not disclosed before ordering.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S47",
+     "S48",
+     "S62"
+    ],
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "The page pushes ordering a 60-serving tub with a daily routine but states no subscription or recurring-billing terms.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

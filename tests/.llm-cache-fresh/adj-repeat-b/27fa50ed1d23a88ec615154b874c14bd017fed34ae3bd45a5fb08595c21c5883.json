@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "gold-standard form",
+    "why": "The phrase 'gold-standard' implies a level of scientific consensus about the product's form, and the cited position stand does not clearly establish that level of proof for this product.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

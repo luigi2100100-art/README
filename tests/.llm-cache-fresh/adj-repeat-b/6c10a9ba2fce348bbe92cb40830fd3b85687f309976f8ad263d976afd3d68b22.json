@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+  "why": "The sentence says creatine affects depression, a specific disease, which is an express disease claim; \"has been shown\" is a weak level-of-proof phrase and the main problem is the disease claim.",
+  "confidence": 0.8
+ }
+}

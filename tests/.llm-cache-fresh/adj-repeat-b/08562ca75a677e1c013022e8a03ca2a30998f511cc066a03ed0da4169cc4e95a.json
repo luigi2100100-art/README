@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+  "why": "The claim describes a normal body function (creatine stores) with a cited source, and nothing in it claims to diagnose, treat, cure or prevent a disease; the missing disclaimer or notification is not shown in the lines given, so the rule is not shown to be broken.",
+  "confidence": 0.5
+ }
+}

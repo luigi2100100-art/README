@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The flagged sentence is the disclaimer itself, not a claim, and the rule about linking by asterisk is not broken by the disclaimer text; the real problem is the separate disease claim 'Eases symptoms of depression.'",
+  "confidence": 0.7
+ }
+}

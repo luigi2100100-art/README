@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "This structure/function-style claim shows no FDA disclaimer, asterisk, or evidence of substantiation or FDA notification in the document, and the daily-use element is not addressed by the cited position stand.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

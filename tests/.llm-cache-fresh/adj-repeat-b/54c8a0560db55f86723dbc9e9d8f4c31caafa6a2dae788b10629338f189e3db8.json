@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise",
+  "why": "The flagged claim about muscle power in heavy anaerobic exercise matches the cited ISSN position stand on creatine and the same outcome, with no stated mismatch in population, dose or form.",
+  "confidence": 0.72
+ }
+}

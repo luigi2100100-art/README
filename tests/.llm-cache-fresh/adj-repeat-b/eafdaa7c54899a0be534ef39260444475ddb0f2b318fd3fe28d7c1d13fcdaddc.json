@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+  "why": "The standard disclaimer is not itself the problem; the real violation is the headline's claim to reverse sarcopenia, a disease-treatment claim, which the disclaimer cannot cure, so FDA-DIS-06 fits better than FTC-DISC-01.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A verified-buyer review with a dramatic strength result is placed on a page whose own copy is careful, creating an outcome promise the company must substantiate as typical.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S69",
+     "S18"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on a page whose copy describes supporting muscle power and training volume, but the disclaimer does not make the performance claims truthful and the claims must be substantiated on their own terms.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S13"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The page points to a study population limited to heavy training and then cites vegetarians as more responsive, so the scope of the cited findings is used loosely to support broad consumer appeal.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged wording such as 'may' and 'supports' repeated across the page can read as a firm promise to consumers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A single dramatic performance result from a buyer is presented as a near-transformation story without typical-results disclosure.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S55",
+     "S65",
+     "S54"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Kidney safety is asserted for healthy people while the page only tells those with medication or conditions to consult a professional, leaving material risk for a subgroup under-disclosed.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S69",
+     "S68"
+    ],
+    "evidence_quote": "These statements have not been evaluated by the Food and Drug Administration.",
+    "why": "The disclaimers are placed in a separate footer section rather than next to the structure/function claims they qualify.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

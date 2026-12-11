@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The disclaimer sits on a page that claims the product 'reverses sarcopenia', a disease claim that does exactly what the disclaimer disclaims, so the disclaimer does not fix it.",
+  "confidence": 0.8
+ }
+}

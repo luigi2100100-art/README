@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+  "why": "The sentence states an ongoing discount and shipping benefit with no scarcity claim or deadline, and the surrounding lines disclose the 30-day renewal, cancellation options and checkout terms.",
+  "confidence": 0.93
+ }
+}

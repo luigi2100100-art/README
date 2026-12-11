@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "Naming depression as the condition the product affects is an express disease claim, which makes it a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "Describing easing of depression symptoms is an implied disease claim through the characteristic signs of a disease.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "people with depression",
+    "why": "Stating that creatine lifts mood in people with depression ties the product to a specific disease.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "has been shown",
+    "why": "The phrase promises study-level proof of a mood effect in depressed people, which the cited ISSN evidence does not show.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

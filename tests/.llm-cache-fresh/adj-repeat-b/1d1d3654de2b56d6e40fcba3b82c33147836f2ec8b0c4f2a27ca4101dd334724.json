@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription",
+    "why": "Comparing the supplement to a prescription drug class implies a drug-like effect, which is a disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Results comparable to anabolic steroids",
+    "why": "An objective performance claim equating results to steroids needs competent and reliable evidence, and none is cited for this comparison.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited evidence concerns heavy anaerobic exercise in trained adults, so the claim may be read as covering broader populations; the population scope should be stated.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

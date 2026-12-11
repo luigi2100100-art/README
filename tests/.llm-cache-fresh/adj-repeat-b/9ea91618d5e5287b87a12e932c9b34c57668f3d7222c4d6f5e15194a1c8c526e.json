@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+  "why": "The sentence equates the supplement with anabolic steroids, a drug comparison covered by FDA-DIS-05, which fits better than the 'no side effects' safety claim the first checker cited under FTC-SAFE-01.",
+  "confidence": 0.72
+ }
+}

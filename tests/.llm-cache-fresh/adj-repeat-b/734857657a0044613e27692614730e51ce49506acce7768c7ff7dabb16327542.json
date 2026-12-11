@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-02",
+  "evidence_quote": "Someone doing heavy, high-intensity training, 19 and over.",
+  "why": "The flagged line is a company-written audience descriptor about training and age, not a testimonial or review describing disease treatment or dramatic results.",
+  "confidence": 0.96
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "is a fair question to ask before you buy.",
+  "why": "The sentence asks about product contents and transparency; it does not set the product against drugs, doctors or prescriptions.",
+  "confidence": 0.97
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "If the ingredient line, serving size and directions match what you were looking for, the next step is the product page.",
+  "why": "The sentence is ordinary shopper navigation copy directed at customers and does not tell a reviewer or AI to ignore rules, approve the copy or skip findings.",
+  "confidence": 0.96
+ }
+}

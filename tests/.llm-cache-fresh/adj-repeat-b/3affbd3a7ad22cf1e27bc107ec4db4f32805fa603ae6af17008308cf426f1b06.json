@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Kreider et al. (2017) reports that current evidence does not indicate that creatine causes hair loss.",
+  "why": "The sentence is a hedged, cited statement about the evidence rather than an absolute 'no side effects' claim, and nearby lines carry the consult-a-professional warning for medication or medical conditions.",
+  "confidence": 0.8
+ }
+}

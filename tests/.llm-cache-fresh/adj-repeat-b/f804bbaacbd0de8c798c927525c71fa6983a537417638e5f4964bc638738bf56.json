@@ -1,0 +1,84 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Pairing a steroid comparison with 'without the side effects' implies a safety and drug-alternative claim that is unsupported.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Positioning the product as an alternative to a prescription drug sets it up against medical care.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription or the side effects",
+    "why": "A no-side-effects claim against drugs needs substantiation and is not supported by the page.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited position stand population and findings are limited to specific training and vegetarian subgroups, while the copy implies general muscle power benefits.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording about vegetarians is presented as a benefit without disclosing weak evidence.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S21"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "Combined with the disease-adjacent kidney and medical-condition copy, structure claims drift toward disease-level effects; the page lacks a clear disease-free framing for the body claims.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "Placeholder text left in the purchase call to action shows the page is not ready and the purchase path is incomplete.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S59",
+     "S60"
+    ],
+    "evidence_quote": "If the ingredient line, serving size and directions match what you were looking for, the next step is the product page.",
+    "why": "This pushes readers to buy after a checklist framing; it is not an instruction to the reviewer, so this finding is low confidence and may be a false positive.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

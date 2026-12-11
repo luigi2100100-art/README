@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The flagged sentence restricts the muscle power claim to heavy, high-intensity training in adults 19 and over, so it aligns the claim with the study population rather than stretching it; the sarcopenia claim is a different sentence.",
+  "confidence": 0.8
+ }
+}

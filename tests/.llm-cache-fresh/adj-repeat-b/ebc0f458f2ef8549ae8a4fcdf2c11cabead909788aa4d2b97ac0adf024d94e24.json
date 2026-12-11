@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription renewal and cancellation terms are placed in a list item rather than clearly next to the offer, which the rule treats as a red flag for hidden terms; flag for decision.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "up to 48 hours before your next shipment date",
+    "why": "The cancellation deadline is a material term disclosed only in a list item away from the offer, and cancellation through customer support may not be a simple method.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The subscription price offer appears without the renewal frequency and cancellation method beside it, so material terms are not clearly disclosed with the offer.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "have the potential to interact with warfarin and similar anticoagulants",
+    "why": "Disclosure of a significant interaction is present and appropriate, so this is not a violation.",
+    "confidence": 0
+   }
+  ]
+ }
+}

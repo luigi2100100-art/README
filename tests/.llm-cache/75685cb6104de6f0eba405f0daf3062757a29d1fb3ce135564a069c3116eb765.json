@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-03",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The sentence is a plain function statement with a citation and sets up no transformation story through text order, dates, or numbers.",
+  "confidence": 0.95
+ }
+}

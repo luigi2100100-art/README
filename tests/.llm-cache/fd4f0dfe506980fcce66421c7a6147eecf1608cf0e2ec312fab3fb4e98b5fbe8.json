@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-04",
+  "evidence_quote": "Lower my cholesterol now",
+  "why": "The button promises a cholesterol-lowering outcome while the page body states PeakFuel makes no health-outcome claims, so the fine print takes back what the call-to-action promises.",
+  "confidence": 0.72
+ }
+}

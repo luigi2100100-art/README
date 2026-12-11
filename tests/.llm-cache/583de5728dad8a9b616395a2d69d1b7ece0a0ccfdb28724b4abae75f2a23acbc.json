@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Two softgels a day help clear clogged arteries.",
+  "why": "Claiming a supplement helps clear clogged arteries uses a hedged 'clear' (dissolve/treat) verb about a disease condition (atherosclerosis), which is a drug claim under the rule.",
+  "confidence": 0.9
+ }
+}

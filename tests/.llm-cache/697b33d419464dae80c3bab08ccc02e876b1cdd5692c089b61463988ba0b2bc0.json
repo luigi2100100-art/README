@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment",
+    "why": "The subscription price and renewal terms are presented in a way that does not clearly show all material terms next to the offer; the 'Renewal and cancellation terms are shown at checkout' note in S9 places them elsewhere.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "up to 48 hours before your next shipment date",
+    "why": "The cancellation deadline is a material term that is not disclosed next to the subscription offer, so consumers may miss the window to stop recurring charges.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

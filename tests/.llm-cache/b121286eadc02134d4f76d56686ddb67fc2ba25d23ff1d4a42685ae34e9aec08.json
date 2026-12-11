@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The sentence contains no hedging qualifier like 'may' or 'helps' and makes no efficacy claim, so it does not break the vague-qualifier rule.",
+  "confidence": 0.96
+ }
+}

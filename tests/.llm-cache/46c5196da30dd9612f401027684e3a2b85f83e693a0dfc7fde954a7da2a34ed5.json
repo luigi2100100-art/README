@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-03",
+  "evidence_quote": "How PeakFuel GlucoTame Creatine works",
+  "why": "The product name \"GlucoTame\" suggests taming glucose, which implies a diabetes or blood sugar disease claim, even though the surrounding copy only discusses creatine and exercise.",
+  "confidence": 0.7
+ }
+}

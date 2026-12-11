@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Lower my cholesterol now",
+  "why": "The button copy promises the product will lower cholesterol, which is a disease-related treat/mitigate claim (high cholesterol) with no structure/function framing.",
+  "confidence": 0.8
+ }
+}

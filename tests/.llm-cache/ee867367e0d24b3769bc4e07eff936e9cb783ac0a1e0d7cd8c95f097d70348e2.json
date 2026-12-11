@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "If you take other supplements or any medication, check the combination with a healthcare provider before adding this one.",
+  "why": "The sentence is a risk-disclosure warning like the compliant example, not an absolute safety claim, so it does not break the rule.",
+  "confidence": 0.93
+ }
+}

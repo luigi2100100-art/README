@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-10",
+  "evidence_quote": "Lower my cholesterol now",
+  "why": "PAT-10 requires a disclaimer or 'research only' label that the copy contradicts, but no such disclaimer appears near this button; the button is a disease claim problem, not a disclaimer contradiction, and none of the other listed rules fit better.",
+  "confidence": 0.6
+ }
+}

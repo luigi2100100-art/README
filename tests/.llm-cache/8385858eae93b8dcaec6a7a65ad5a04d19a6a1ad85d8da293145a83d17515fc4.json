@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "Ends joint pain for good",
+  "why": "Joint pain is a symptom described in everyday words with no named disease, so it is an implied disease claim under the signs/symptoms rule rather than an express disease claim.",
+  "confidence": 0.6
+ }
+}

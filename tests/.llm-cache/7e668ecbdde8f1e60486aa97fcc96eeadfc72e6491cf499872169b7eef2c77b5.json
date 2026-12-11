@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The claim is modest, matches the cited ISSN position stand on creatine, and does not stretch the population, dose, outcome or permanence of the effect.",
+  "confidence": 0.8
+ }
+}

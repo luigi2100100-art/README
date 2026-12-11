@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "Ends joint pain for good",
+  "why": "The headline is a stand-alone claim about eliminating a symptom (joint pain) and the surrounding text contains no fine print taking it back, so PAT-04's headline-versus-body mismatch is not shown; the problem is better described as an implied disease claim about signs or symptoms.",
+  "confidence": 0.6
+ }
+}

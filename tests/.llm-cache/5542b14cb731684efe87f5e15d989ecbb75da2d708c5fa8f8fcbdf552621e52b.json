@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Scientifically proven to: lower depression by 55%.",
+  "why": "Claiming to lower depression names a specific disease and is an express disease claim, like the violating example 'Eases symptoms of depression.'",
+  "confidence": 0.93
+ }
+}

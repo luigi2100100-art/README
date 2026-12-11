@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "Taking with a meal may improve tolerability (NIH ODS, 2025; Alijani et al., 2025)",
+  "why": "The sentence gives cited dosing guidance on taking with a meal and uses none of the safety or purity wording PAT-06 targets (natural, gentle, no side effects, detox), and the next line keeps a check-with-provider warning.",
+  "confidence": 0.8
+ }
+}

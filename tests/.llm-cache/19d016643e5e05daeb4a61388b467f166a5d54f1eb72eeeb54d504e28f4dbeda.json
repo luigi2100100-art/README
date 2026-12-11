@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Ends joint pain for good",
+  "why": "An absolute, permanent health-benefit claim about joint pain with no supporting scientific evidence cited in context, matching the violating example 'Clears brain fog for good'.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "Two softgels a day help clear clogged arteries.",
+  "why": "Clearing clogged arteries describes an effect on a characteristic sign of atherosclerosis (arterial plaque buildup) without naming a specific disease, so the implied-disease rule fits better than the express-disease rule.",
+  "confidence": 0.72
+ }
+}

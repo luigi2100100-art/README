@@ -1,0 +1,31 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S84",
+     "S85",
+     "S88"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The subscription terms are summarized on the page but deferred to checkout, and the checkout link is still a placeholder, so the material terms may not be clearly disclosed before billing details are taken.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S56",
+     "S58",
+     "S59"
+    ],
+    "evidence_quote": "In your body, the dough is the cell membrane, and the chain above ends with that kind of shift.",
+    "why": "The analogy presents a membrane shift as the endpoint of the chain, which reads more firmly than the hedged 'possible shifts' wording the page uses elsewhere.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

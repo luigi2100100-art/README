@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited position stand describes the role of creatine in phosphocreatine and ATP resynthesis, while the product claim about muscle power and training volume goes beyond the cited evidence scope.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The hedged 'may' wording on the vegetarian benefit, combined with the muscle power finding framed as a key benefit, can read as a promise to consumers.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S20",
+     "S24"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "Daily-use claims about stores are paired with a routine framing that could suggest a transformation story, but this is weak evidence on its own.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

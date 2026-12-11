@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H2",
+    "fine_print": "F1",
+    "citation_id": "PAT-04",
+    "evidence_quote": "Two softgels a day help clear clogged arteries.",
+    "why": "The headline promises an arterial health outcome that the fine print explicitly disclaims by saying PeakFuel makes no health-outcome claims.",
+    "confidence": 0.93
+   }
+  ]
+ }
+}

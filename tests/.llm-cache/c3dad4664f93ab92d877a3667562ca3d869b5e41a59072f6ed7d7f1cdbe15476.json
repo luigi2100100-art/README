@@ -1,0 +1,101 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S6"
+    ],
+    "evidence_quote": "Two softgels a day help clear clogged arteries.",
+    "why": "Clearing clogged arteries is a disease-related claim (atherosclerosis) that makes the product a drug claim, and it is a single-sentence issue so only sentence-level detail is needed here.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S6",
+     "S73",
+     "S74"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says it makes no health-outcome claims while the caption states the product helps clear clogged arteries, so the disclaimer contradicts the copy.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S6",
+     "S98"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page while the caption claims the product clears clogged arteries, which is treatment of a disease.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S6",
+     "S98"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed far from the arterial claim and cannot make that claim truthful.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S83",
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are shown only partly and cancellation is pushed to support and a 48-hour window, and the renewal terms are deferred to checkout rather than stated up front.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S67",
+     "S69"
+    ],
+    "evidence_quote": "If not knowing what was in the softgels was part of the reason, the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "Traceability link is marked [ADD LINK] and the lot certificate is not yet linked, so the referenced record is not accessible to consumers.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S79",
+     "S80",
+     "S28"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Interaction risk with warfarin is disclosed, but the 'taken with a meal' and 'tolerability' framing with no clear stop guidance may minimise material risk.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S27",
+     "S20"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability (NIH ODS, 2025; Alijani et al., 2025), so whichever meal suits your day fits the directions.",
+    "why": "Tolerability wording implies a safety benefit that is not substantiated, and it is repeated alongside absolute claims about the product.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S1",
+     "S73"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "Meta description and page emphasise a certificate-backed product while the fine print disclaims outcomes, which is a headline-versus-footer mismatch.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

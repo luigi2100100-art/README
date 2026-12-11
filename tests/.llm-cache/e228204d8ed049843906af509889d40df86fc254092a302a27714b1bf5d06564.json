@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "GlucoTame",
+    "why": "The product name 'GlucoTame' may imply control of blood sugar, a diabetes-related condition, so the company should decide whether the name implies a disease claim.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

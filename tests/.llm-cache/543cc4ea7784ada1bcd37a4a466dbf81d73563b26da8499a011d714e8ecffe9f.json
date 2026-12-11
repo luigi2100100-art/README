@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The heading, which sits above S1 through S5, makes an objective, permanent health-benefit claim ('ends... for good') with no competent and reliable scientific evidence cited for it.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

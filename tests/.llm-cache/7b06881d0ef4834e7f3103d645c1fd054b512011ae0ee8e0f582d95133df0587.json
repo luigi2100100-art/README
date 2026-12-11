@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "help clear clogged arteries",
+    "why": "Clogged arteries describes damage to the circulatory system, so this expresses a disease claim (atherosclerosis-type condition) rather than a structure/function statement.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help clear clogged arteries",
+    "why": "Clear is a disease-treatment verb applied to a disease condition, and 'help' hedging does not change that.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

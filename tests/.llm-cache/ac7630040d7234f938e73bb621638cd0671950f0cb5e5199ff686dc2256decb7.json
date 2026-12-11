@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The headline claims to end joint pain, a symptom of a disease, which makes it an implied disease claim.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

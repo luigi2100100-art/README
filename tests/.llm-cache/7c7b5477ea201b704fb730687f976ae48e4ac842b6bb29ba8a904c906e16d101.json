@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The heading promises to end joint pain, a disease-related condition, and the product is a supplement, making this an express disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S49",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer that the product does not treat disease is contradicted by the heading claiming to end joint pain for good.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S49",
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The bold heading promises a health outcome while the fine print disclaims evaluation and treatment claims.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S49",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "A disclaimer far from the headline cannot take back a promise to end joint pain, so the claim must change.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S10",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power finding is limited to heavy high-intensity training for adults 19 and over, yet the page presents it broadly as supporting muscle power.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S13",
+     "S12"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Targeting vegetarians with the hedged claim of greater responsiveness implies a specific benefit group, though the hedge is present.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "Unfinished purchase placeholder indicates the call to action is not ready, leaving the ordering path unclear for consumers.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

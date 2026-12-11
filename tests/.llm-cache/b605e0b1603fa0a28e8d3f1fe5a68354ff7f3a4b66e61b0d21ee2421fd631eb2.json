@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "The cited evidence concerns heavy exercise contexts, and the claim about daily-use stores is not shown to match the product's dose, form, or outcome.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

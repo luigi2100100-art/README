@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S89",
+     "S72"
+    ],
+    "evidence_quote": "Lower my cholesterol now",
+    "why": "The purchase button promises a cholesterol outcome, while the FAQ body says PeakFuel makes no health-outcome claims.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S89",
+     "S97"
+    ],
+    "evidence_quote": "Lower my cholesterol now",
+    "why": "The 'not intended to diagnose, treat, cure, or prevent any disease' statement sits on a page whose button claims to lower cholesterol, a disease-related effect the disclaimer says the product does not treat.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

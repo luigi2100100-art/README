@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "According to the International Society of Sports Nutrition position stand (Kreider et al., 2017), creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+  "why": "The flagged bullet is a single, specific, cited claim about heavy anaerobic exercise; the lines shown do not repeat the same hedged benefit often enough to read as a promise.",
+  "confidence": 0.8
+ }
+}

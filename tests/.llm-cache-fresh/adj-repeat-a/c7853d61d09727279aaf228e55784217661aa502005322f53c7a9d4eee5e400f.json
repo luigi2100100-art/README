@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help you build muscle",
+    "why": "A muscle-building benefit is stated for the general reader without a cited trial matched to that population, so it lacks the competent and reliable evidence the rule requires.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help you build muscle",
+    "why": "The same unqualified muscle-building benefit is repeated for a general audience without matching substantiation.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help you build muscle",
+    "why": "The muscle-building benefit is presented for a first-time buyer, a group the cited evidence does not cover, so the claim is not supported for them.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

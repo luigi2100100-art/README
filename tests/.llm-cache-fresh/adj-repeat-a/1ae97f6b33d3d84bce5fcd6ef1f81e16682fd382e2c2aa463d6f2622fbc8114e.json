@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+  "why": "The sentence claims the supplement affects a specific disease (depression), which is a disease claim; the 'has been shown' wording is vague and cites no source, but the primary problem is the disease claim rather than a level-of-proof promise.",
+  "confidence": 0.72
+ }
+}

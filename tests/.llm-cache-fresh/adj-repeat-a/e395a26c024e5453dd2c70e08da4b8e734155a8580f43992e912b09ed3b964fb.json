@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition.",
+  "why": "The flagged sentence reports baseline creatine stores in vegetarians and makes no safety claim, and the page includes warnings and consultation advice, so the rule does not apply.",
+  "confidence": 0.9
+ }
+}

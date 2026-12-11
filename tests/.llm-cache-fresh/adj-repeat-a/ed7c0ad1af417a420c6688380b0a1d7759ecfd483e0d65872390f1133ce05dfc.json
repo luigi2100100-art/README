@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-03",
+  "evidence_quote": "For adults who want the EPA and DHA figures in writing",
+  "why": "\"Label-readers.\" is an audience descriptor in a list of who the product suits, with no sequence, dates, or numbers that set up a transformation story.",
+  "confidence": 0.96
+ }
+}

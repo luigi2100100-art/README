@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "\"Micronized\" describes the form of the powder only.",
+  "why": "The sentence only describes the powder's physical form and uses no words implying safety, purity, natural origin, or detox.",
+  "confidence": 0.96
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Taking with a meal may improve tolerability (NIH ODS, 2025; Alijani et al., 2025)",
+  "why": "This is a dosing-direction statement with citations, not an endorsement by a paid or connected endorser, so the endorser-disclosure rule does not apply.",
+  "confidence": 0.93
+ }
+}

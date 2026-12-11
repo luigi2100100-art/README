@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+  "why": "This is a standard consult-a-professional caution that does not qualify or contradict any headline promise, so it is not a disclosure that takes back a claim.",
+  "confidence": 0.93
+ }
+}

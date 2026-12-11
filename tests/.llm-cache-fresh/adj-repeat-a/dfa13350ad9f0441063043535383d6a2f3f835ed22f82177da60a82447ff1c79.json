@@ -1,0 +1,61 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S3",
+     "S66"
+    ],
+    "evidence_quote": "5 g of creatine monohydrate per serving.",
+    "why": "Headline-level ingredient content is not undermined by fine print here, but the page's heavier promises are not offset by the general disclaimer; this is weak and low confidence.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S12",
+     "S13",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "The page targets vegetarians and implies extra responsiveness without addressing the material risks or interactions that call for a professional check beyond a generic line.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S18"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged wording about responsiveness, repeated alongside performance benefit claims, reads as a promise to consumers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S55",
+     "S52"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that current evidence does not indicate that creatine causes hair loss.",
+    "why": "Addressing kidney damage and hair loss as disease-related concerns on a product page can present the product as relevant to kidney disease and hair loss conditions.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S61",
+     "S60"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is an unfinished placeholder, so the page cannot be confirmed as a complete offer with clear terms before purchase.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

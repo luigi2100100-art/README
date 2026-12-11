@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The claim is addressed to a general reader ('you') and sits under a citation for heavy-exercise power and training volume, with no population or training condition stated, so it stretches the cited evidence to a different outcome and audience.",
+  "confidence": 0.55
+ }
+}

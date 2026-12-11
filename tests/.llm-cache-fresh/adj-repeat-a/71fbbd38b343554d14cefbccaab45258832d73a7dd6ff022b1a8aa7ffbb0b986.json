@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Creatine may help you build muscle with every workout.",
+  "why": "The hedged 'may help you build muscle' claim recurs across the page (at least five times) with no stated limits on the evidence, so it reads as a promise, and 'with every workout' strengthens it.",
+  "confidence": 0.8
+ }
+}

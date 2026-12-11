@@ -1,0 +1,99 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Sarcopenia is a named age-related disease-like condition placed in an audience list for people over 60, implying the product treats it.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Stating the product reverses a named condition is an express disease claim, which FDA treats as a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page while the copy claims the product reverses a disease, which the disclaimer does not cure.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "A footer disclaimer cannot take back a disease-reversal claim; the claim itself must change.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S15",
+     "S19",
+     "S20",
+     "S22"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Hedged or supportive benefit wording repeated across the page reads as a stronger promise.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S15"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged language about vegetarians is used to suggest a benefit for a targeted group without evidence on the product.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S20"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The cited study covers heavy training, but the product claim spans a broad population, so the study population may not match the implied claim.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Kidney safety is discussed with a healthy-population limit, and the medication/condition warning is buried after it without clear interaction disclosure.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S40",
+     "S50"
+    ],
+    "evidence_quote": "Micronized powder, unflavored.",
+    "why": "Purity and quality framing across the table is not a safety claim on its own, so this finding is low confidence.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

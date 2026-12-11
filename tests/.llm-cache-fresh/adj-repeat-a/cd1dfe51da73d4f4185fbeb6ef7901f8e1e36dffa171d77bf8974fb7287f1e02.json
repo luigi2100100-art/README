@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+  "why": "The sentence says the product works like a statin for cholesterol, which is a drug comparison and a disease claim, so FDA-DIS-05 fits better than the general anti-medicine positioning in PAT-07.",
+  "confidence": 0.93
+ }
+}

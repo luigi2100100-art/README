@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The sentence is a plain statement answering the FAQ question, and no headline or hero line in the provided lines promises an outcome that the fine print takes back.",
+  "confidence": 0.88
+ }
+}

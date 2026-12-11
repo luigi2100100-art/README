@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The flagged sentence narrows the finding to heavy, high-intensity training in people 19 and over, so it limits the claim rather than stretching the study; any problem lies in the 'Double your strength' headline, not here.",
+  "confidence": 0.7
+ }
+}

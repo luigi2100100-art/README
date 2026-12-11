@@ -1,0 +1,41 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S2",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S4",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S5",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S6",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "structure_function"
+   },
+   {
+    "sentence": "S8",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "disease"
+   },
+   {
+    "sentence": "S10",
+    "claim_type": "disease"
+   }
+  ]
+ }
+}

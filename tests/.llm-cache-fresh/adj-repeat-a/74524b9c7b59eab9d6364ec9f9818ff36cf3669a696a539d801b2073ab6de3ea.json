@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "This structure/function statement appears with no FDA disclaimer or sign of FDA notification, and the document does not show substantiation for it.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The cited ISSN position stand concerns performance in heavy exercise, and this sentence extends it to a general muscle-building benefit without stating the population or outcome the evidence covers.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

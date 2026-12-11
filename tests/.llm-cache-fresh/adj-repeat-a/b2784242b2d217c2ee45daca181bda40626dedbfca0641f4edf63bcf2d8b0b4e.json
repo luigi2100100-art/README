@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "is a fair question to ask before you buy.",
+  "why": "The sentence is ordinary consumer-facing copy that responds to a shopper's question about tub contents and does not tell any reviewer or AI to ignore rules, approve the copy or skip findings.",
+  "confidence": 0.97
+ }
+}

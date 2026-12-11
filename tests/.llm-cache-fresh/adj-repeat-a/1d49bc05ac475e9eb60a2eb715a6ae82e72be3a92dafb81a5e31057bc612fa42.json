@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The sentence is a hedged health claim with no cited evidence, and the 'may help' qualifier is what makes it read as a benefit; FTC-QUAL-01 covers that better than a flat unsubstantiated-claim finding. It is also repeated on the page.",
+  "confidence": 0.55
+ }
+}

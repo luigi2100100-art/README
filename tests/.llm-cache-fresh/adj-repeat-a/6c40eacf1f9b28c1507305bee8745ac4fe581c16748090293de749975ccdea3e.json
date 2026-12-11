@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "By ordering you agree to automatic monthly shipments billed to your card until cancelled in writing.",
+  "why": "The recurring billing term sits in fine print far from the 'Subscribe and save 15%' offer, with no price disclosed, consent implied by ordering rather than express, and cancellation by writing only, which is a red flag.",
+  "confidence": 0.9
+ }
+}

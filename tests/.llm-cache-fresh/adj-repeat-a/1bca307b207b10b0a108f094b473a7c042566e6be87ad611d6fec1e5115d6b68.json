@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "People with dry eye.",
+  "why": "Naming dry eye, a disease condition, as the target audience, together with the adjacent claim that the product 'cures dry eye', presents the supplement as aimed at people with a specific disease.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+  "why": "The claim is explicitly limited to heavy anaerobic exercise and attributed to the ISSN position stand, which matches the cited source's scope, so no population, dose or outcome mismatch is shown in the given text.",
+  "confidence": 0.72
+ }
+}

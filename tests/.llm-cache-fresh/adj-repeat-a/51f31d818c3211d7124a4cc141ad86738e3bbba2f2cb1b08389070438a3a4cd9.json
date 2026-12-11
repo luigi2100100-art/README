@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+  "why": "The main problem is comparing the supplement to a drug (anabolic steroids) as an equivalent substitute, which FDA-DIS-05 covers; the 'no side effects' phrase is secondary and not a 'natural/detox' purity word as PAT-06 describes.",
+  "confidence": 0.72
+ }
+}

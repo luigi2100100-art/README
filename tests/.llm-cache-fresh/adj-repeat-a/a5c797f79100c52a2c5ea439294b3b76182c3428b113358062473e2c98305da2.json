@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+  "why": "The flagged sentence discloses the blood thinner interaction risk and is followed by advice to ask the managing clinician, matching the compliant example rather than making an unsupported safety claim.",
+  "confidence": 0.93
+ }
+}

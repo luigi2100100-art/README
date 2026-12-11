@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "According to the International Society of Sports Nutrition position stand (Kreider et al., 2017), creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+  "why": "The sentence cites a published scientific position stand, not a paid, gifted, or affiliated endorser, so there is no material connection to disclose under this rule.",
+  "confidence": 0.9
+ }
+}

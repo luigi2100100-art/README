@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "is safe for everyone, with no side effects",
+    "why": "An absolute safety claim with no side effects and no interaction warning is unsupported and omits the blood-thinner interaction risk for omega-3.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "so there's nothing to check before you start",
+    "why": "Telling consumers there is nothing to check suppresses a material risk disclosure such as the blood-thinner interaction.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

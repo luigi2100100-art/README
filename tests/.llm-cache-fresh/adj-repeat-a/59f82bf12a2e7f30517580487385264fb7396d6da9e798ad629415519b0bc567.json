@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The sentence is a plain answer to a reader's question and no headline claim on the page contradicts it, so no fine print is taking back a promise.",
+  "confidence": 0.8
+ }
+}

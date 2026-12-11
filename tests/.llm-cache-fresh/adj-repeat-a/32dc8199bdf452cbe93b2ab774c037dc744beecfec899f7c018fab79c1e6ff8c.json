@@ -1,0 +1,79 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "Comparing the product to a statin for cholesterol implies a disease-treatment effect and positions it against a prescription drug.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Setting the supplement up as a substitute for a prescription statin positions it against medical care.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S49",
+     "S75",
+     "S76"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The statin-replacement framing combined with the blood-thinner interaction warning on a separate section means the copy implies use in place of drug therapy without clear disclosure of the interaction risk.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S69",
+     "S49"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The footer-style disclaimer that no health outcomes are claimed contradicts the statin-like outcome comparison elsewhere on the page.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S49"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "A disclosure that no health outcomes are claimed cannot take back the cholesterol-lowering comparison that sits on the same page.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "The subscription price is set as 10% off including the first shipment while cancellation terms are only shown at checkout and cancellation has a 48-hour cutoff, so the material terms may not be clearly disclosed before billing.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S92",
+     "S91"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disease-treatment disclaimer sits in a separate label section far from the statin-like and cholesterol copy it should qualify.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Scarcity and deadline claims are factual and the page gives no evidence they are true, and both sit in the purchase call to action.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S18",
+     "S20",
+     "S17"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Benefit wording is repeated as support claims across the page, reading as a promise even though each is attributed to a position stand.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S18",
+     "S10"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle-power finding is limited to heavy training for ages 19 and over, but the headline benefit is presented without that population restriction on the product claim.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S5",
+     "S13",
+     "S12"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Vegetarian-specific responsiveness is hedged in body text and the segment is targeted without a clear disclosure that the evidence is limited.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

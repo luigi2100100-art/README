@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+  "why": "The sentence is a pricing statement with correct arithmetic (10% off $32.00 is $28.80) and contains no scarcity, deadline or health-fear urgency claim, so the urgency rule does not apply.",
+  "confidence": 0.93
+ }
+}

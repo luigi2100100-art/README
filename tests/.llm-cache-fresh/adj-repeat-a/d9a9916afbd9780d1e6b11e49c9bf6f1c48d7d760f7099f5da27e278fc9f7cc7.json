@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+  "why": "Using 'reverses' about sarcopenia, a medical condition, is a disease (drug) claim under FDA-DIS-06, which fits better than the general evidence rule.",
+  "confidence": 0.8
+ }
+}

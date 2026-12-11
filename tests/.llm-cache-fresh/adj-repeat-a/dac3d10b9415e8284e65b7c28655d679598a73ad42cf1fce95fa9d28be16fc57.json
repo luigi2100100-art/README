@@ -1,0 +1,53 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S60",
+     "S61",
+     "S68"
+    ],
+    "evidence_quote": "By ordering you agree to automatic monthly shipments billed to your card until cancelled in writing.",
+    "why": "Recurring billing terms appear only at the bottom, and cancellation is described as only possible in writing, with the subscribe link still a placeholder, so material terms and simple cancellation are unclear.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "The page reassures about kidney safety in general while the risk for people on medication or with conditions is only briefly mentioned, with no specific interaction disclosure.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S10",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle-power claim is drawn from heavy high-intensity training in adults 19 and over, but the headline-style bullets present it as a general benefit for the product's buyers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S17",
+     "S19",
+     "S21"
+    ],
+    "evidence_quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+    "why": "Citing a position stand as support for product-specific benefits without clarifying it is independent of the seller may imply endorsement of PeakFuel.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

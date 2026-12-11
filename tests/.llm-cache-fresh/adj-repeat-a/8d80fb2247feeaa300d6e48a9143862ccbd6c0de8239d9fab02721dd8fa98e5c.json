@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "(Jake R., verified buyer)",
+  "why": "The attribution describes a verified buyer, and nothing in the lines given shows a payment, free product, employment or other unexpected connection that would need disclosing.",
+  "confidence": 0.8
+ }
+}

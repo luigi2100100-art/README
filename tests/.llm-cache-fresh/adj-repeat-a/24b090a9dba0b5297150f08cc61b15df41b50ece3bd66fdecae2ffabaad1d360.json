@@ -1,0 +1,63 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S66",
+     "S67",
+     "S68"
+    ],
+    "evidence_quote": "I haven't missed a deadline since.",
+    "why": "The testimonial is presented as a verified buyer review without any disclosure of whether the endorser was paid or given free product, and no material connection is stated.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S81",
+     "S83",
+     "S84"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pushed to checkout and cancellation is by account page or customer support only, with the offer described mainly through a discount and free shipping, so material terms may not be clearly disclosed before billing.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S70",
+     "S71",
+     "S72"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's Q&A frame asks what PeakFuel is claiming and the answer is a disclaimer, while the header and product copy elsewhere present omega-3 benefits, so the disclaimer is not clearly reconciled with the surrounding claims.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S77",
+     "S78",
+     "S95"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in a Q&A and a long warning, while the front and body copy do not mention it, leaving the material risk less conspicuous than the product messaging.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S81",
+     "S80"
+    ],
+    "evidence_quote": "so each bottle is $28.80",
+    "why": "The discounted price is framed alongside the standard price, so its accuracy as a saving depends on the subscription terms and cannot be verified from the page alone.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

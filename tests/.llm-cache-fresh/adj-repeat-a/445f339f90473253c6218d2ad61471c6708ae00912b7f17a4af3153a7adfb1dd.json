@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "5 g of creatine monohydrate per serving.",
+  "why": "The flagged line is a plain statement of ingredient and serving size, not an outcome promise, so the later FDA disclaimer does not take anything back from it.",
+  "confidence": 0.95
+ }
+}

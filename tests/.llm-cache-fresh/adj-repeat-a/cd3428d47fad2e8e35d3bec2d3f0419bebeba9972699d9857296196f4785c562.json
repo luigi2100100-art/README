@@ -1,0 +1,103 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S64",
+     "S93"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "A disease-cure claim in the list is contradicted only by the generic 'not intended to diagnose, treat, cure, or prevent any disease' statement far away, which cannot take back an express cure claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "Stating the product cures a specific disease (dry eye) is an express disease claim that makes it a drug in FDA's view.",
+    "confidence": 0.95
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "People with dry eye.",
+    "why": "The page targets people with dry eye as the audience for the product, so the disease wording counts as an intended-use claim.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S93",
+     "S64"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the same page as copy that claims to cure dry eye, so the disclaimer is contradicted by the copy.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S70",
+     "S71"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "Reading the disclaimer alongside the dry-eye cure claim and the subject-by-subject list shows the no-outcome-claims line is taken back elsewhere on the page.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S77",
+     "S23"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants (NIH ODS, 2025; Javaid et al., 2024).",
+    "why": "Interaction risk with blood thinners is disclosed in the FAQ but the main directions and subscription copy never bring it forward next to the dosing instruction, leaving the risk spread across the page.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S80",
+     "S82"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The subscription price offer is shown alongside a cancellation deadline that is not clearly placed with the discount, so the material terms are not presented clearly at the point of offer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S81",
+     "S82",
+     "S83",
+     "S85"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are split across list items and a checkout link, and cancellation requires a 48-hour window, which reads as a hurdle rather than a clear simple cancellation.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S58",
+     "S59",
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "Label-readers.",
+    "why": "The audience list is structured so the page reads as a route from one kind of buyer to a reassuring solution, a transformation framing without stated outcomes.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

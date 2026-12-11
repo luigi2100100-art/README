@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "(Dana K., verified buyer)",
+  "why": "The testimonial is attributed to a verified buyer, and nothing in the lines shown indicates that Dana K. was paid, given free product, or has any other material connection, so there is nothing to disclose under this rule.",
+  "confidence": 0.8
+ }
+}

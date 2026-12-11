@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The flagged sentence narrows the muscle power claim to heavy, high-intensity training, which matches the population and outcome it describes, so it does not stretch a study; the sarcopenia claim is a separate line.",
+  "confidence": 0.8
+ }
+}

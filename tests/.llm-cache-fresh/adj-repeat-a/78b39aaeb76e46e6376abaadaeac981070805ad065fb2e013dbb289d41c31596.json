@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "current evidence does not indicate that creatine causes hair loss",
+  "why": "The sentence only says creatine is not linked to causing hair loss, a safety reassurance that makes no claim to treat, prevent or affect a disease, and hair loss is not framed here as a disease the product acts on.",
+  "confidence": 0.85
+ }
+}

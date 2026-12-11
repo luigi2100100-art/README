@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "help preserve stability but do not replace proper packaging, storage and quality control",
+  "why": "The sentence describes the product's ingredient stability and states a clear limit, not a hedged health claim, and it is not repeated as a vague promise.",
+  "confidence": 0.92
+ }
+}

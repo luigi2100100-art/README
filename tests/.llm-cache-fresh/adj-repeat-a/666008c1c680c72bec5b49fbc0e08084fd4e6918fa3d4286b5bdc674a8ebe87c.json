@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The flagged sentence is a plain statement that the page makes no outcome claims, and no headline or other claim in the shown lines promises a health outcome for it to contradict.",
+  "confidence": 0.8
+ }
+}

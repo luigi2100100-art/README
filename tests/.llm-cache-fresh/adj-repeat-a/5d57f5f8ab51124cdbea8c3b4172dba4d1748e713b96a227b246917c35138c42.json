@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+  "why": "It uses the verb 'prevent' about a specific disease (Alzheimer's), which is an express drug claim, so FDA-DIS-06 fits better than a general evidence-substantiation rule.",
+  "confidence": 0.85
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+  "why": "The sentence attributes its finding to named studies and makes no headline promise that fine print then contradicts, so the disclosure rule on contradicting qualifiers does not apply.",
+  "confidence": 0.8
+ }
+}

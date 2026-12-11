@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The sentence is a hedged, modest claim with no stated evidence either way, and the better-fitting concern (vague qualifier 'may help') is not shown to lack substantiation under SUB-01 as written; nothing in the copy overstates results like the violating examples.",
+  "confidence": 0.4
+ }
+}

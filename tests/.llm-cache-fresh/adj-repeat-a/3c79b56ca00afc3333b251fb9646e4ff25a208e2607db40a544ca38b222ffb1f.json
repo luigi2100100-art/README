@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+  "why": "Paired with the preceding 'Before: 145 lbs and stuck on the same bench press' line, it forms a before/after story implying a dramatic 17-lb gain from the product, with no substantiation of typical results.",
+  "confidence": 0.9
+ }
+}

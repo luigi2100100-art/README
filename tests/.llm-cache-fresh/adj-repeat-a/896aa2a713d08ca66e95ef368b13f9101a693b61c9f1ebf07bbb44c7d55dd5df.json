@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The standard disclaimer sits on a page that says 'Eases symptoms of depression', a disease claim that the disclaimer contradicts and cannot cure.",
+  "confidence": 0.8
+ }
+}

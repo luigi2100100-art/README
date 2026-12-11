@@ -1,0 +1,58 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S56"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "Claims about plasma levels are hedged elsewhere, but the page's trail of studies is used to imply cell-membrane and signalling benefits the cited work does not establish.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The Traceability row links to a certificate that is still marked [ADD LINK], so the lot record the copy promises to show may not be available.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S77",
+     "S78"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The subscription price is presented as a discount, but the page offers no clear and conspicuous link between the subscription terms and the recurring charge before purchase.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material renewal terms are only referenced as being at checkout rather than stated here, and cancellation is tied to account or customer support, which may not be a simple cancellation route.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92",
+     "S23"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the body copy and placement treat it as a passing note while the product's cooking-style directions ignore the risk, leaving the disclosure weakly placed.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

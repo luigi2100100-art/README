@@ -1,0 +1,80 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+    "why": "A before/after weight and performance story is presented as the product's results, implying a dramatic transformation the company has not substantiated as typical.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+    "why": "Before and after lines set up a transformation story that implies dramatic results from the product.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S12",
+     "S13"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Targeted audience framing for vegetarians tied to supplementation responsiveness with hedged wording repeated across the page reads as a stronger benefit promise, and the page elsewhere leans on positioning.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Safety reassurance about kidney health rests on a fine-print caveat while the body asserts no kidney damage, and no material interaction disclosure appears beside it.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S57",
+     "S59"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Several reassurances about kidney, hair and water retention risks are presented as safety reassurance without clearly disclosing material risks for people with medical conditions.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S66"
+    ],
+    "evidence_quote": "This page is for adults 19 and over; anyone under 19 should speak with a healthcare provider.",
+    "why": "The 19-and-over population restriction is tied to the training-specific muscle power claim, so the scope limit should appear with that claim rather than only in a late section.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S20"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The muscle power claim is linked to a study about heavy training in a specific population, and the copy implies broader applicability than the cited finding.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

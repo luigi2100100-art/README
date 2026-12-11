@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Reversing sarcopenia, a disease-related muscle loss, is a drug-type treatment claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "sarcopenia, the muscle loss that comes with age",
+    "why": "Naming sarcopenia as a disease that the product affects makes it a disease claim.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Stating a health benefit of reversing muscle loss without competent evidence in humans is unsubstantiated.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Citing studies is only acceptable if the company's product evidence matches; this cites ingredient-level research as product proof, which is a level-of-proof concern.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

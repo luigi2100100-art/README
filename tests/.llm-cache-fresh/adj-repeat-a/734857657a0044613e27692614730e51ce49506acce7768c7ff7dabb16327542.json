@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-02",
+  "evidence_quote": "Someone doing heavy, high-intensity training, 19 and over.",
+  "why": "The flagged line is a copy-written audience descriptor, not a customer testimonial, and it describes no disease or dramatic result, so PAT-02 does not apply.",
+  "confidence": 0.96
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "Using 'cures' about a disease (dry eye) is a drug claim, regardless of the product being a supplement.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "in as little as two weeks",
+    "why": "The timing claim of a cure in two weeks is an objective health benefit claim with no shown trial evidence in the document.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "People with dry eye.",
+    "why": "Naming dry eye as the target audience for the product implies it affects a specific disease, which is a disease claim.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

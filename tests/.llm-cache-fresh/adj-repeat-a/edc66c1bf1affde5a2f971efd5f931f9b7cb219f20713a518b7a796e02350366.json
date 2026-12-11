@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+  "why": "The sentence accurately reports the cited studies' finding about vegetarians, who are the stated audience, and does not imply a dose, form or outcome the studies did not cover.",
+  "confidence": 0.7
+ }
+}

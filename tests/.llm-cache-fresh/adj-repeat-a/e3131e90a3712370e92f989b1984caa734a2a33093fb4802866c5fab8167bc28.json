@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "This price ends at midnight tonight.",
+  "why": "The sentence is a deadline claim that the rule treats as a factual statement, and nothing in the copy shows the company has confirmed it is accurate, so it needs verification or removal.",
+  "confidence": 0.7
+ }
+}

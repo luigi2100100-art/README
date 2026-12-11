@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The flagged sentence restricts the finding to a specific population (heavy, high-intensity training, 19 and over) rather than overstating it, so it does not create a study-claim mismatch.",
+  "confidence": 0.85
+ }
+}

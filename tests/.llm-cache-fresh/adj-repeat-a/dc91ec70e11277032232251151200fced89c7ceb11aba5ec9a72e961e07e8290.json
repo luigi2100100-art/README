@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "This is an objective health benefit claim with no cited evidence, and the nearby text only points to a muscle power finding for a narrower group (heavy, high-intensity training, 19 and over), so the broad muscle-building claim is unsupported as written.",
+  "confidence": 0.6
+ }
+}

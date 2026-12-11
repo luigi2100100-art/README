@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The statement that no health-outcome claims are made contradicts the page's own claim 'Works like a statin for your cholesterol, without the prescription,' so the disclaimer tries to take back what the claim promises.",
+  "confidence": 0.8
+ }
+}

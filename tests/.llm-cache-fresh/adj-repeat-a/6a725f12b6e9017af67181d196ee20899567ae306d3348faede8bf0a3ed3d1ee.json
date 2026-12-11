@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+  "why": "The sentence equates the supplement's results with a drug (anabolic steroids), which fits the drug-comparison rule better than a general anti-medicine positioning, and it also adds an unsupported 'without the side effects' claim.",
+  "confidence": 0.8
+ }
+}

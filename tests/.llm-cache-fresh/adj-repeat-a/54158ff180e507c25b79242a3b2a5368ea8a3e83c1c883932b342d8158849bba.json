@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+  "why": "The sentence is a disease risk-reduction claim (heart attack and stroke), which the disease-claim rule treats as a drug claim even when softened, so it is not really a disclaimer placement problem.",
+  "confidence": 0.85
+ }
+}

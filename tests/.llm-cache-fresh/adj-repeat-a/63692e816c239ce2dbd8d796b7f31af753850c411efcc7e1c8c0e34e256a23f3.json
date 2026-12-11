@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence limits the cited research to the plasma-level step and does not extend it to membrane or signalling outcomes, so the claim matches the evidence.",
+  "confidence": 0.85
+ }
+}

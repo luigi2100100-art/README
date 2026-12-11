@@ -1,0 +1,50 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S17"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "The vegetarian subgroup finding is cited from studies on a different population, and the page presents it alongside the product as if it applies to buyers of this product.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Hedged or qualified phrasing is absent here, but repeated 'supports' benefit claims across the page with stated study scope add to a promise-like effect; the qualifier 'may' in S13 is the only hedge.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S50",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Kidney safety reassurance is given while medication and medical-condition risks are only mentioned in a generic consult line, without disclosing interactions or who should avoid the product.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is unfinished, so the product page and order step cannot be checked for terms or subscription disclosure.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

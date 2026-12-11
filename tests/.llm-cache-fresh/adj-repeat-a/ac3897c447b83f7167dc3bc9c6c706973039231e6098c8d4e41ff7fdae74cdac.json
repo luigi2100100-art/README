@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+  "why": "The sentence makes absolute safety claims ('safe for everyone', 'no side effects') with no evidence cited and no kidney-related warning, directly matching the violating example.",
+  "confidence": 0.97
+ }
+}

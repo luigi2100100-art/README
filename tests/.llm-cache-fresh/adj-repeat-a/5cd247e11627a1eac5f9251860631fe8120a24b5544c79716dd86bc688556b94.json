@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-03",
+  "evidence_quote": "Each finding on this page names its sources where it is cited.",
+  "why": "The sentence only describes citation practice and sets up no before/after or transformation story through order, dates or numbers.",
+  "confidence": 0.97
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "Third-party tested and manufactured following GMP standards.",
+  "why": "The sentence is a plain quality-check detail in a label table; the headline promises only a label to check against, no outcome, so no fine print takes back a headline promise.",
+  "confidence": 0.95
+ }
+}

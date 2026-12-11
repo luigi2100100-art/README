@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A testimonial reporting a dramatic key result implies typical results the company has not substantiated.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help you build muscle with every workout",
+    "why": "The claim of muscle building with every workout is broader than the narrowed, evidence-backed claim about heavy, high-intensity exercise and is not tied to cited trial evidence.",
+    "confidence": 0.55
+   }
+  ]
+ }
+}

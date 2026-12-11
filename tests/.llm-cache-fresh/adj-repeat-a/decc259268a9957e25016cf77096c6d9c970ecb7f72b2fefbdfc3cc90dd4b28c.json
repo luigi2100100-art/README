@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe and save 15%.",
+    "why": "The subscription offer appears without the price, frequency, or cancellation method next to it, so material terms are not clearly disclosed before billing.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "until cancelled in writing",
+    "why": "Cancellation by written letter only is a red flag for subscriptions, as the rule expects a simple way to stop recurring charges.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "This is a safety claim about kidney safety that rests on a single citation rather than a clear body of competent evidence, and it omits the relevant caveat for people with kidney conditions.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "does not indicate that creatine causes hair loss",
+    "why": "This is a safety-related negative claim about hair loss presented from a single citation without the qualifying scope the evidence supports.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

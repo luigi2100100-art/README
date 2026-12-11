@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S50",
+     "S51"
+    ],
+    "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+    "why": "The kidney question is answered with an unqualified safety claim and no risks or interactions are disclosed, which FTC-SAFE-01 does not allow.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S47"
+    ],
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form.",
+    "why": "The cited position stand is used to support a 'gold-standard' superiority claim that its stated finding on ATP resynthesis and stores does not make.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

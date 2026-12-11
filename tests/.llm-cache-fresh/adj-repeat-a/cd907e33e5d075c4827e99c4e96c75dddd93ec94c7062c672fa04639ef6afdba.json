@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "Someone doing heavy, high-intensity training, 19 and over.",
+    "why": "Audience framing tied to a specific muscle-power finding is not a disease claim, so this is not a finding; the finding is noted only as no disease content.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

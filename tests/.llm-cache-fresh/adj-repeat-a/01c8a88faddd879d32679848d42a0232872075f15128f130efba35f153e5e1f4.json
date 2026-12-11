@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscribe and save 15%.",
+  "why": "The subscription offer gives a discount but states no price, shipping frequency, renewal terms or cancellation method nearby, matching the rule's violating example of an offer without material terms.",
+  "confidence": 0.72
+ }
+}

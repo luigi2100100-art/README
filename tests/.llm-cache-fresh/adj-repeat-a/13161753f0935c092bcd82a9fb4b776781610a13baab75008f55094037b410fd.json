@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The claim is scoped to heavy, high-intensity anaerobic exercise and attributed to the ISSN position stand covering that same context, so no population, dose or outcome mismatch is shown.",
+  "confidence": 0.72
+ }
+}

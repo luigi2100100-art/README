@@ -1,0 +1,48 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The Traceability row points to a certificate with an unfilled [ADD LINK] placeholder, so the record the copy promises may not be reachable for consumers.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk with blood thinners is disclosed, but the subscription and checkout flow does not carry it next to the purchase path, and the advice is buried in a FAQ.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's copy about freshness, headlines and what the oil does is described in detail elsewhere, while the stated no-claims line is the only thing reassuring consumers, creating tension with the body text.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S82"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription discount and free shipping thresholds are pitched in a way that conflicts with the separate one-time shipping rule, making the pricing terms hard to compare.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

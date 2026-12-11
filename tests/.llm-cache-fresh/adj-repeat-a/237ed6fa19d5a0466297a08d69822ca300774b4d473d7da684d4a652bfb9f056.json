@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Works like a statin",
+    "why": "Saying the supplement works like a statin, a prescription drug, is a disease-treatment comparison.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption research is presented as covering all supplement forms, which stretches the scope of the evidence beyond the forms and products it actually tested.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

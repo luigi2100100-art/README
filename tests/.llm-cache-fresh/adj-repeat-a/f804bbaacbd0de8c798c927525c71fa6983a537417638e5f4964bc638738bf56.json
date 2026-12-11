@@ -1,0 +1,67 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Comparing to steroids and claiming no side effects is a safety and drug-alternative claim the copy cannot support.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Positions the product as an alternative to prescription medicine.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription or the side effects",
+    "why": "No-side-effects claim needs evidence and the copy gives none.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Study findings are limited to heavy training 19+ and vegetarians are a separate subgroup, so the broad copy overreaches the cited evidence.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S67",
+     "S68",
+     "S21"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "The disclaimer that the product does not treat disease sits beside structure/function copy, but the disclaimer does not make the claims truthful and the copy still implies a physiological effect.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S23",
+     "S24"
+    ],
+    "evidence_quote": "is a fair question to ask before you buy.",
+    "why": "Not an instruction to a reviewer; no finding here.",
+    "confidence": 0.05
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence is part of a plain analogy with no vague qualifier like 'may' or 'promising', and the surrounding text cites sources and states the limits of the evidence, so it is not a hedged claim being repeated.",
+  "confidence": 0.8
+ }
+}

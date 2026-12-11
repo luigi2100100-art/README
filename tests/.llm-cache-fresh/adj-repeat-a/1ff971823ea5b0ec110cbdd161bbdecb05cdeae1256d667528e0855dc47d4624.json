@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025)",
+    "why": "Citing an NIH source and 'All supplement forms' implies a level of proof about all forms and this product that the cited finding, limited to plasma levels, may not establish for PeakFuel itself.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption studies are about plasma levels, but the claim generalizes to all supplement forms, stretching the population and form beyond the evidence.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling",
+    "why": "The cited sources are general reviews and the chain in S5 ends with possible shifts, so the claim about cell signalling is not matched to an outcome in this product's evidence.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

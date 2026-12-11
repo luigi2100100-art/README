@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+  "why": "The sentence names depression, a specific disease, and claims an effect in people with it, which matches the rule's violating example 'Eases symptoms of depression.'",
+  "confidence": 0.96
+ }
+}

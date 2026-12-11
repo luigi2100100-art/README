@@ -1,0 +1,98 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S52"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "Naming heart attack and stroke as outcomes the product lowers is an express disease claim, which FDA treats as a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S70",
+     "S52"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The footer-style disclaimer that no health-outcome claims are made contradicts the heart attack and stroke risk claim in the 'Who it helps' section.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S93",
+     "S52"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page while the copy says the product lowers the risk of heart attack and stroke, which is the disease prevention it disclaims.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S58",
+     "S54"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited absorption research supports only plasma increases, yet the page's chain implies changes in cell membranes and signalling that the studies do not establish.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S50",
+     "S56"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "Hedged phrasing about membrane and signalling changes is repeated across the page and reads as a promise of an effect.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S23"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed in one place, but the general 'check with a healthcare provider' note is not tied to the bleeding-risk warning in a clear, prominent way for anticoagulant users.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S87"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription terms are split across pages and the 30-day refund offer does not clearly connect to the auto-renewal cancellation terms shown only at checkout.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S52",
+     "S93"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "The disease-related claim is separated from the disclaimer by many sentences with no asterisk link, so the disclaimer is not placed next to the claim.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S70",
+     "S71"
+    ],
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "The page claims every finding names its sources, but several cited claims lack sources, so the assurance is not supported.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

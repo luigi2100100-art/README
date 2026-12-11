@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+  "why": "The sentence is a hedged, cited, population-limited statement rather than an absolute 'no side effects' claim, and the next line adds a warning to consult a healthcare professional if on medication or with a medical condition.",
+  "confidence": 0.82
+ }
+}

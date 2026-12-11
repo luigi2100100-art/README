@@ -1,0 +1,50 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk with blood thinners is disclosed, but the 'Is it okay' answer leaves the decision to a clinician without a clear conspicuous warning placed beside the claim about taking it with any medication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S22",
+     "S62"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "Claims about tolerability are hedged benefit wording with no clear substantiation for the product itself.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Key subscription terms such as the 48-hour cancellation cutoff and renewal are only summarized in bullets and pointed to checkout rather than clearly disclosed up front alongside the offer.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S91"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's disclaimers sit in separate sections from the sentences that discuss what EPA and DHA change in the body, so the qualifier is not placed next to the claim.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

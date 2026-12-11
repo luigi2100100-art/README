@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "\"I added 40 lbs to my squat in four weeks.\"",
+  "why": "The quote is a dramatic performance result, not a disease claim, so PAT-02 and FDA-DIS-04 do not fit, but it implies typical results that need substantiation under FTC-TEST-01.",
+  "confidence": 0.8
+ }
+}

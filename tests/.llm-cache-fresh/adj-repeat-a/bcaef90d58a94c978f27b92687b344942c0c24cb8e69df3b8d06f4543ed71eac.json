@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The sentence contains no safety or purity words such as natural, gentle, no side effects or detox, and it only states that the page makes no health-outcome claims.",
+  "confidence": 0.96
+ }
+}

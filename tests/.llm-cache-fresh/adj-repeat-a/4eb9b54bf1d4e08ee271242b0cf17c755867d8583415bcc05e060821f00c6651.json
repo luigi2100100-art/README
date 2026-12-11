@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+  "why": "The offer sits next to its price ($28.80), frequency (every 30 days), a simple online cancellation method and a note that terms appear at checkout, so nothing material is hidden in a footer or limited to phone or letter.",
+  "confidence": 0.88
+ }
+}

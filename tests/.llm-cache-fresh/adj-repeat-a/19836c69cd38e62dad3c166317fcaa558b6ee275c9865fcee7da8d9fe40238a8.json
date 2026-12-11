@@ -1,0 +1,80 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Safety claim with no side effects and contradicts the blood-thinner and medical-condition warnings on the page.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23",
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "so there's nothing to check before you start.",
+    "why": "Claims no safety check is needed while the page itself says omega-3 can interact with warfarin and blood thinners and tells people to consult a professional.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S90"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "Disclaimer contradicts the page's own health-function copy, and the FDA statement is distant and not a clear qualifier of the claims.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S82"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are split across pages with a 48-hour cutoff and a pricing mix that includes the first shipment, so the material terms are not clearly disclosed before billing.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability record link is still a placeholder ([ADD LINK]), so the promised lot record is not actually available to consumers.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S48",
+     "S50"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "Cited plasma-level studies are used to support membrane and cell-signalling effects that those studies do not measure.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S22",
+     "S43"
+    ],
+    "evidence_quote": "Added antioxidants help preserve stability but do not replace proper packaging, storage and quality control (Hands et al., 2024).",
+    "why": "Hedged 'help' wording around freshness and oxidation is used repeatedly to reassure buyers about rancidity without showing weak evidence is weak.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

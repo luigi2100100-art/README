@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-04",
+  "evidence_quote": "People with dry eye.",
+  "why": "The flagged line is only an audience descriptor, not a testimonial, review, or citation; the disease claim in the next line (\"cures dry eye\") is a direct product claim that a different rule would cover.",
+  "confidence": 0.8
+ }
+}

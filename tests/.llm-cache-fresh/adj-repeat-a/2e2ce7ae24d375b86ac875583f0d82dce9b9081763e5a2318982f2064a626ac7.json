@@ -1,0 +1,79 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "Depression is named as a condition the product eases, and the study claim about people with depression is cited as support, which is an express disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Saying the product affects a specific disease (depression) makes it an unapproved drug claim, and the disclaimer in S69 does not cure it.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S22",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the same page as 'Eases symptoms of depression', which contradicts it.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power claim applies only to heavy, high-intensity training in adults 19 and over, but the general product framing does not limit it that way.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S13",
+     "S12"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Hedged vegetarian responsiveness is framed as a targeted benefit for a specific group, which reads as a promise when combined with the vegetarian audience line.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S42"
+    ],
+    "evidence_quote": "Third-party tested and manufactured following GMP standards.",
+    "why": "The headline promise of a checkable single-ingredient label is weakened by the claim of testing without a supporting result or named tester.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase call to action has an unfinished link placeholder, so the order path and terms are not disclosed.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

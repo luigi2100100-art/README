@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+  "why": "The Before/After pairing of a stalled 145 lbs bench press with a 162 lbs personal best after 8 weeks implies dramatic results needing substantiation, but it describes no disease or customer-review testimonial, so PAT-02 does not fit.",
+  "confidence": 0.8
+ }
+}

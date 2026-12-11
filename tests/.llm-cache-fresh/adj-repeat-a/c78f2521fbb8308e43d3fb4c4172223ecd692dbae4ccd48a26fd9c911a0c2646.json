@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The cited studies are framed around vegetarians and creatine stores, but the sentence stretches the evidence into a claim about responsiveness that the cited population and outcome may not directly support.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

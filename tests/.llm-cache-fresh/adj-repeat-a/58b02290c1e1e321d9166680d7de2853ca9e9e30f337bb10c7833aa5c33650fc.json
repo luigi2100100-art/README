@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Double your strength in 30 days.",
+  "why": "The fine print is only a generic disease disclaimer that does not take back the headline, so this is not a headline-versus-fine-print mismatch; it is an unsupported objective performance claim with no evidence shown.",
+  "confidence": 0.7
+ }
+}

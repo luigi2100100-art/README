@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+  "why": "Equating the supplement's results to anabolic steroids, without the prescription, positions it as a drug substitute, which the rule treats as a disease claim.",
+  "confidence": 0.8
+ }
+}

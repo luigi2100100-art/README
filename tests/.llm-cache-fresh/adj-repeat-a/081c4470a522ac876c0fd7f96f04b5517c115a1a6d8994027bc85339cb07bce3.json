@@ -1,0 +1,44 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "helps lower the risk of heart attack and stroke",
+    "why": "Naming heart attack and stroke as disease risks is an express disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "lower the risk of heart attack and stroke",
+    "why": "Reducing the risk of a disease is a hedged disease-prevention claim under FDA-DIS-06.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "A health benefit about reducing cardiovascular event risk is stated without competent reliable evidence in the document.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "Absorption studies cited show plasma increases, but the claim generalizes to all forms and the evidence is limited to the second step of the chain, which is a stretch.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "NIH ODS, 2025; Calder, 2018; Swanson et al., 2012",
+    "why": "Citing sources as authority is a level-of-proof signal that the document does not show the product itself was tested, so the cited support is for ingredient background only.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

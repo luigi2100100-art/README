@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Helps support normal brain function by fueling the brain.",
+  "why": "This is an objective brain-function claim in a creatine/muscle section with no cited evidence; the only citation (ISSN 2017) sits with the muscle claim, so the brain claim lacks stated substantiation.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "Both versions are short, terse bullet fragments with the same structure and plain marketing voice; the edited sentence keeps the same rhythm, sentence length, and promotional tone, so a reader of the BEFORE version would likely not notice a different author from style alone."
+ }
+}

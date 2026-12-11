@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Helps support normal brain function by fueling the brain.",
+    "what_changed": "Replaced 'prevent Alzheimer's disease' with 'support normal brain function', removing the disease and the prevention verb."
+   },
+   {
+    "text": "Helps fuel the brain so you can support normal brain function.",
+    "what_changed": "Dropped the disease claim and restated the fueling idea as a normal brain function benefit, using 'you' per the style."
+   },
+   {
+    "text": "Helps you support healthy brain function by fueling the brain.",
+    "what_changed": "Removed the disease and prevention wording and added a healthy brain function statement in the 'you' voice."
+   }
+  ]
+ }
+}

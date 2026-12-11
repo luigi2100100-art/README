@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S4",
+     "S5",
+     "S6",
+     "S7"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The copy pairs an over-60 audience with 'supports normal muscle function as you age', but the referenced finding is limited to heavy, high-intensity trainers aged 19 and over, so the study population does not match the implied audience.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

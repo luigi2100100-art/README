@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The BEFORE text is a single terse bullet, and the AFTER sentence uses the same plain, short, declarative marketing style with a similar structure (\"Helps ... by fueling the brain\"). Only the health claim wording changed, so the voice and rhythm do not clearly signal a different author. The main difference is the bullet point formatting being removed, which is minor and not a stylistic signature of another writer."
+ }
+}

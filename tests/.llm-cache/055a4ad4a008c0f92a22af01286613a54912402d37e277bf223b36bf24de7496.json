@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Helps support normal brain function by fueling the brain.",
+    "why": "The brain-function claim has no competent and reliable evidence shown in the document, and the only cited source (the ISSN position stand) concerns muscle and exercise, not brain function.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

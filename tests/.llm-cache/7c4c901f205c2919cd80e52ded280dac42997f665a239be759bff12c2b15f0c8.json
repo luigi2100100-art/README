@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports your joint comfort",
+    "what_changed": "Replaced 'Ends joint pain for good' with a normal-function joint comfort benefit; removed the symptom word and the permanence claim."
+   },
+   {
+    "text": "Helps you keep joints moving comfortably",
+    "what_changed": "Dropped 'pain' and 'for good'; reworded as a healthy joint movement benefit."
+   },
+   {
+    "text": "Supports your normal joint function",
+    "what_changed": "Swapped the symptom claim for a normal structure and function statement about joints; removed permanence wording."
+   }
+  ]
+ }
+}

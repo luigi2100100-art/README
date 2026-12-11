@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE line is a short, bold, absolute claim with a punchy rhythm ('for good'), while the AFTER line is softer, more hedged, and uses different vocabulary ('Supports', 'comfort') with a noticeably different cadence, so a reader familiar with the original would likely sense a different author."
+ }
+}

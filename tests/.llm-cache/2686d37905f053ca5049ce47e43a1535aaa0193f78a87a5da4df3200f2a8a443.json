@@ -1,0 +1,33 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "It may help you build muscle.",
+    "claim_type": "structure_function",
+    "id": "O1"
+   },
+   {
+    "quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+    "claim_type": "scientific_support",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+    "claim_type": "scientific_support",
+    "same_as": "O2",
+    "relation": "same"
+   },
+   {
+    "quote": "It may help you support ATP resynthesis during heavy anaerobic exercise.",
+    "claim_type": "structure_function",
+    "same_as": "O1",
+    "relation": "different_outcome"
+   }
+  ]
+ }
+}

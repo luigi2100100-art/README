@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body (Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Brought the claim down to what the source text says: omega-3s are incorporated into cell membranes, and dropped the unsupported joint comfort benefit. Citation copied exactly."
+   },
+   {
+    "text": "You get EPA and DHA, which are omega-3 fatty acids (NIH ODS, 2025; Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Replaced the joint comfort claim with the source's plain statement about EPA and DHA being omega-3 fatty acids, with the citation copied exactly, and switched to 'you' voice."
+   },
+   {
+    "text": "EPA and DHA can influence cell signalling (Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Narrowed the claim to the outcome the source supports, influencing cell signalling, and removed the joint comfort benefit the evidence does not cover. Citation copied exactly."
+   }
+  ]
+ }
+}

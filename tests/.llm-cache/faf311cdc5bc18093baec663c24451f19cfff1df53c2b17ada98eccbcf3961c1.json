@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S3",
+     "S4"
+    ],
+    "evidence_quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+    "why": "The cited position stand sits beside a brain-function claim, which the cited study may not address, so the citation could seem to support a claim it does not match.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

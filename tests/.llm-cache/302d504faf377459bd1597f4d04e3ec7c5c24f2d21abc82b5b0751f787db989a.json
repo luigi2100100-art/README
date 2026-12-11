@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "People with healthy eyes.",
+    "what_changed": "Replaced the disease reference 'dry eye' with 'healthy eyes', so it now describes normal eye function."
+   },
+   {
+    "text": "People who want healthy eyes.",
+    "what_changed": "Dropped the dry eye condition and framed the sentence around the healthy-eye benefit instead."
+   },
+   {
+    "text": "People who value normal eye function.",
+    "what_changed": "Replaced the condition with a normal-function phrase; no disease, symptom or treatment word remains."
+   }
+  ]
+ }
+}

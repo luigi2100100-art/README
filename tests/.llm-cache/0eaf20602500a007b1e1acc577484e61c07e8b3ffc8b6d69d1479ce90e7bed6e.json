@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports a healthy mood.",
+    "what_changed": "Removed 'eases symptoms of depression' and replaced it with a mood structure/function statement."
+   },
+   {
+    "text": "Helps support normal mood balance.",
+    "what_changed": "Dropped the disease and symptom wording; now describes normal mood function."
+   },
+   {
+    "text": "Supports your everyday mood.",
+    "what_changed": "Replaced the depression claim with a statement about normal everyday mood, using 'your' to match the 'you' voice."
+   }
+  ]
+ }
+}

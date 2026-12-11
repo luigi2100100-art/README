@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Support your strength with training.",
+    "what_changed": "Removed the doubling claim and the 30-day time limit; kept 'your strength' and the 'you' address in a soft, general statement with no new facts."
+   },
+   {
+    "text": "You can work on your strength.",
+    "what_changed": "Replaced the 'double in 30 days' claim with a modest statement and dropped the number and time limit; no new benefit, group or study added."
+   },
+   {
+    "text": "Build your strength.",
+    "what_changed": "Cut the multiplier and the 30-day timeframe, leaving a short call to build strength with no outcome promise."
+   }
+  ]
+ }
+}

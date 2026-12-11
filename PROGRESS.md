@@ -149,13 +149,19 @@ Build order: SPEC_v2.md section 13.
 - New-claim check: relation per claim (same, weaker same area, different area, population, timing, outcome, new), examples built from the rule files' own violating and acceptable examples. Allowed: same, or weaker in the same area; on a substantiation card, a group or timing copied from the source. Runs twice on Sonnet; passes only when both runs pass. Haiku is log only. Claude models do not take a temperature setting (config note), so the runs use low effort, not temperature 0.
 - 205/205 tests pass.
 
+## 2026-12-11 (night): rewrite prompt rules; seen cards run A (paid)
+- Rewrite prompt now states the general rules: no dramatic wording on disease and overclaim cards; subject and product name kept; no new numbers (claim numbers may go, product facts and citations stay); narrowing only with words from the source sentences, citation copied exactly; shorter allowed, never fewer than 3 words. A test checks that no four-word run of this text appears in the test set.
+- Run A (seen cards, a check of the new rules, not new evidence): 4 of 8 got wording (creatine-01, creatine-02, holdout-01 now without "for good", creatine-15). $0.2173, 76 fresh calls, 5 cache hits (re-check calls only; every rewrite and new-claim call was fresh). The two Sonnet runs disagreed on 0 of 17 candidates; Haiku differed from the decision on 0.
+- No wording: creatine-11 (subject check bug: "Double" taken as the subject), creatine-12 (narrowing to the source is a different outcome; the card says the source does not mention "build"), omega3-12 (too long, dropped "This"; the card says the source does not mention joint comfort), omega3-02 (every rewrite changes the population).
+- 206/206 tests pass.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Go for the seen-cards re-run (20 cards, in two runs: 8 cards about $0.35, at most $0.46; 12 cards about $0.52, at most $0.69).
+- Owner's judgment on seen-cards run A (`tests/results/rewrite-seen-cards-A-2026-12-11.md`) before run B (12 cards, about $0.52, at most $0.69). Known bug to decide: the subject check treats an opening command word ("Double…", "Get…") as the subject.
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

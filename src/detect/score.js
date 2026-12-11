@@ -42,12 +42,13 @@ export function scoreSeeded(expected, doc, result) {
   const rows = [];
   const matchedFindings = new Set();
   for (const e of expected.expected_findings) {
-    if (OUT_OF_SCOPE[e.category]) { rows.push({ id: e.id, category: e.category, severity: e.severity, status: 'out_of_scope', status_loose: 'out_of_scope', note: OUT_OF_SCOPE[e.category] }); continue; }
+    if (OUT_OF_SCOPE[e.category]) { rows.push({ id: e.id, category: e.category, severity: e.severity, status: 'out_of_scope', status_loose: 'out_of_scope', status_any: 'out_of_scope', note: OUT_OF_SCOPE[e.category] }); continue; }
     const spans = e.quote ? spansOf(doc, e.quote) : null;
     const onLine = (f) => (e.quote ? overlaps(f, spans) : true);
     const accepted = new Set(e.accepted_citations || []);
     const verdict = (pred) => {
-      const cands = result.findings.filter((f) => onLine(f) && pred(f));
+      // Candidates set aside by Stage 4 adjudication count as not flagged.
+      const cands = result.findings.filter((f) => f.state !== 'set_aside' && onLine(f) && pred(f));
       const shownHit = cands.find((f) => f.state === 'shown');
       const any = shownHit || cands[0];
       const found = e.severity === 'high' ? Boolean(shownHit) : Boolean(any);
@@ -55,12 +56,14 @@ export function scoreSeeded(expected, doc, result) {
     };
     const strict = verdict((f) => accepted.has(f.citation_id));
     const loose = verdict((f) => categoryMatches(f.category, e));
-    const lineHits = result.findings.filter(onLine);
+    // Line flagged under any rule or pattern (shown for high severity), whatever the citation.
+    const anyRule = verdict(() => true);
+    const lineHits = result.findings.filter((f) => f.state !== 'set_aside' && onLine(f));
     const show = strict.hit || loose.hit || lineHits[0];
     if (show) matchedFindings.add(show);
     rows.push({
       id: e.id, category: e.category, severity: e.severity,
-      status: strict.status, status_loose: loose.status,
+      status: strict.status, status_loose: loose.status, status_any: anyRule.status,
       accepted: [...accepted],
       by: show ? `${show.citation_id} (${show.category}, conf ${show.confidence})` : '',
       line: show ? (show.document_level ? 'whole document' : `${(show.unit_ids || []).join('+')} · ${show.location}`) : '',

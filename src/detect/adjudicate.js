@@ -1,0 +1,149 @@
+// Stage 4 adjudication (owner design, 2026-12-11). The check model (Stage 3)
+// proposes candidate findings. For each candidate, shown or "worth a look", one
+// call to the adjudication model sees the sentence, the lines around it and the
+// candidate rule text, and confirms it, rejects it, or moves it to another rule
+// from a short offered list. It must quote evidence; code checks that the quote is
+// in the document lines it was shown and that the verdict and rule id agree.
+// Failing output is retried up to 2 times with the error; then the candidate is
+// left exactly as the check model proposed it and logged as Needs decision.
+// Model confidence is a signal only: it decides shown vs "worth a look", never Fixed.
+import { retrieveRules } from '../rulebook.js';
+import { norm, elementOf } from './detect.js';
+import { ADJ_SYSTEM, adjUser, adjSchema } from './prompts.js';
+
+export const CONTEXT_BEFORE = 3;
+export const CONTEXT_AFTER = 3;
+const SHOW = 0.6;
+const ALTERNATIVES = 5;
+const RETRIES = 2;
+
+/** Candidates: findings with a line, grouped by rule and sentence (one call per group). */
+export function candidateGroups(result) {
+  const groups = new Map();
+  for (const f of result.findings) {
+    if (f.document_level || f.model === 'code' || !f.unit_ids?.length) continue;
+    const key = `${f.citation_id}|${f.unit_ids.join('+')}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(f);
+  }
+  // The representative is the most confident finding (longest quote on ties).
+  return [...groups.values()].map((fs) => ({ findings: fs, lead: [...fs].sort((a, b) => b.confidence - a.confidence || b.evidence_quote.length - a.evidence_quote.length)[0] }));
+}
+
+const ruleText = (rb, id) => {
+  const r = rb.ruleById[id];
+  if (r) return [`${r.id}: ${r.title}`, `  Rule: ${r.rule_summary}`, `  Violating: ${r.violating_examples.join(' | ')}`, `  Compliant: ${r.compliant_examples.join(' | ')}`, `  Fix patterns: ${r.fix_patterns.join(' | ')}`].join('\n');
+  const p = rb.patterns.find((x) => x.id === id);
+  return [`${p.id}: ${p.name}`, `  Pattern: ${p.description}`, `  Examples: ${p.examples.map((x) => x.text).join(' | ')}`, `  Usual fix: ${p.usual_fix}`].join('\n');
+};
+const shortText = (rb, id) => { const r = rb.ruleById[id]; return r ? `${r.id}: ${r.title}. ${r.rule_summary}` : (() => { const p = rb.patterns.find((x) => x.id === id); return `${p.id}: ${p.name}. ${p.description}`; })(); };
+
+/** Other rules the adjudicator may move the finding to: same channel, retrieved by the sentence text and the candidate's category. */
+export function alternativesFor(rb, lead, sentenceText, channel) {
+  const rec = rb.ruleById[lead.citation_id] || rb.patterns.find((p) => p.id === lead.citation_id);
+  const related = (rec.related_rules || []).filter((id) => rb.ruleById[id]?.applies_to.includes(channel));
+  const pool = retrieveRules(rb, { channel, categories: [lead.category], text: sentenceText, limit: ALTERNATIVES + 3 })
+    .filter((r) => !r.required_text && r.id !== lead.citation_id).map((r) => r.id);
+  return [...new Set([...related, ...pool])].filter((id) => id !== lead.citation_id).slice(0, ALTERNATIVES);
+}
+
+/** The lines shown to the adjudicator: the flagged sentence(s) marked, plus neighbours and any related line. */
+export function contextLines(doc, lead) {
+  const units = doc.units.filter((u) => u.isCopy !== false && u.text.trim());
+  const idx = units.map((u, i) => (lead.unit_ids.includes(u.id) ? i : -1)).filter((i) => i >= 0);
+  if (!idx.length) return null;
+  const from = Math.max(0, Math.min(...idx) - CONTEXT_BEFORE);
+  const to = Math.min(units.length - 1, Math.max(...idx) + CONTEXT_AFTER);
+  const picked = new Set();
+  for (let i = from; i <= to; i++) picked.add(units[i].id);
+  for (const id of lead.related_unit_ids || []) picked.add(id);
+  return units.filter((u) => picked.has(u.id)).map((u) => ({
+    unit: u, flagged: lead.unit_ids.includes(u.id), element: elementOf(doc, u),
+    section: (u.section || '').slice(0, 80), text: u.text.replace(/\s+/g, ' ').trim(),
+  }));
+}
+
+/** Build the request for one candidate group (also used by the cost estimate). */
+export function adjudicationRequest(doc, rb, group, channel) {
+  const lines = contextLines(doc, group.lead);
+  if (!lines) return null;
+  const sentence = lines.filter((l) => l.flagged).map((l) => l.text).join(' ');
+  const alts = alternativesFor(rb, group.lead, sentence, channel);
+  return {
+    lines, alts,
+    req: {
+      system: ADJ_SYSTEM,
+      user: adjUser({ candidate: ruleText(rb, group.lead.citation_id), candidateId: group.lead.citation_id, proposedQuote: group.lead.evidence_quote,
+        alternatives: alts.map((id) => shortText(rb, id)), lines }),
+      schema: adjSchema(group.lead.citation_id, alts),
+    },
+  };
+}
+
+/** Code check of one adjudication answer. Returns an error message, or null when it passes. */
+export function verifyAnswer(a, { candidateId, alts, lines }) {
+  if (a.verdict === 'confirm' && a.rule_id !== candidateId) return `verdict "confirm" needs rule_id ${candidateId}`;
+  if (a.verdict === 'reject' && a.rule_id !== candidateId) return `verdict "reject" needs rule_id ${candidateId}`;
+  if (a.verdict === 'change' && (a.rule_id === candidateId || !alts.includes(a.rule_id))) return `verdict "change" needs one of: ${alts.join(', ') || '(none offered)'}`;
+  const q = norm(a.evidence_quote);
+  if (q.length < 2) return 'evidence_quote is empty';
+  // Confirm and change must quote the flagged sentence (or a related line); reject may quote any line shown.
+  const pool = a.verdict === 'reject' ? lines : lines.filter((l) => l.flagged || l.related);
+  if (!pool.some((l) => norm(l.text).includes(q))) {
+    return a.verdict === 'reject' ? 'evidence_quote is not word for word from the lines shown' : 'evidence_quote is not word for word from the flagged sentence';
+  }
+  return null;
+}
+
+/** Adjudicate every candidate of one document, in place. Returns a summary. */
+export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
+  const summary = { candidates: 0, confirmed: 0, rejected: 0, changed: 0, unverified: 0, calls_failed: 0 };
+  for (const group of candidateGroups(result)) {
+    const built = adjudicationRequest(doc, rb, group, channel);
+    if (!built) continue;
+    summary.candidates++;
+    const relatedIds = new Set(group.lead.related_unit_ids || []);
+    built.lines.forEach((l) => { l.related = relatedIds.has(l.unit.id); });
+    const ctx = { candidateId: group.lead.citation_id, alts: built.alts, lines: built.lines };
+    let answer = null, lastError = '', model = null;
+    for (let attempt = 0; attempt <= RETRIES && !answer; attempt++) {
+      const user = attempt === 0 ? built.req.user : `${built.req.user}\n\nYour previous answer failed our check: ${lastError}. Answer again.`;
+      const r = await llm.call('adjudicate', { ...built.req, user, cacheTag: attempt ? `adj-retry-${attempt}` : '' });
+      if (!r.ok) { lastError = r.reason; summary.calls_failed++; break; }
+      model = r.model;
+      const err = verifyAnswer(r.data, ctx);
+      if (err) lastError = err; else answer = r.data;
+    }
+    if (!answer) {
+      summary.unverified++;
+      for (const f of group.findings) f.adjudication = { verdict: 'unverified', reason: lastError };
+      result.needsDecision.push({ pass: 4, reason: `adjudication not verified: ${lastError}`, unit_ids: group.lead.unit_ids, citation_id: group.lead.citation_id });
+      continue;
+    }
+    const from = group.lead.citation_id;
+    for (const f of group.findings) {
+      f.adjudication = { verdict: answer.verdict, from_state: f.state, from_rule: from, rule_id: answer.rule_id, evidence_quote: answer.evidence_quote, why: answer.why, confidence: answer.confidence, model };
+      if (answer.verdict === 'reject') {
+        // A confident rejection sets the candidate aside (kept in the record, not shown); an unsure one stays as "worth a look".
+        f.state = answer.confidence >= SHOW ? 'set_aside' : 'worth_a_look';
+      } else {
+        if (answer.verdict === 'change') {
+          const rec = rb.ruleById[answer.rule_id];
+          Object.assign(f, { citation_id: rec.id, kind: 'rule', category: rec.category, severity: rec.severity });
+        }
+        f.state = answer.confidence >= SHOW ? 'shown' : 'worth_a_look';
+      }
+    }
+    summary[{ confirm: 'confirmed', reject: 'rejected', change: 'changed' }[answer.verdict]]++;
+  }
+  // A change can put two findings with the same rule on the same sentence: keep one.
+  const seen = new Set();
+  result.findings = result.findings.filter((f) => {
+    if (f.state !== 'shown' || !f.adjudication) return true;
+    const k = `${f.citation_id}|${f.offset}`;
+    if (seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+  result.adjudication = summary;
+  return summary;
+}

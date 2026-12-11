@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FEW = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/detection_examples.json'), 'utf8'));
+const FEW_ADJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/adjudication_examples.json'), 'utf8'));
 
 export const CLAIM_TYPES = ['structure_function', 'disease', 'safety', 'comparative', 'dose', 'population', 'testimonial', 'endorsement', 'origin', 'scientific_support', 'offer_terms', 'other'];
 
@@ -125,3 +126,37 @@ export function pass5Schema(citationIds) {
         evidence_quote: { type: 'string', maxLength: 400 }, why: { type: 'string', minLength: 5, maxLength: 400 },
         confidence: { type: 'number', minimum: 0, maximum: 1 } } } } } };
 }
+
+// ---- Stage 4 adjudication (one candidate finding per call)
+export const ADJ_SYSTEM = [
+  'You are the second check on one candidate finding in supplement marketing copy. A first checker proposed it; it may be wrong.',
+  'Job: read the flagged sentence (marked >>) in its context and the candidate rule, then answer with one verdict:',
+  '- confirm: the flagged sentence breaks the candidate rule as written.',
+  '- reject: it does not, for example it matches a compliant example, the context qualifies it, or the rule does not apply.',
+  '- change: the sentence has a real problem, but one of the other rules listed fits it better than the candidate.',
+  'evidence_quote: copy words exactly from the lines given. For confirm or change, quote the flagged sentence (the shortest phrase that shows the problem). For reject, quote the words that show why it is not a problem.',
+  'rule_id: the candidate rule id for confirm or reject; one of the other rules listed for change. why: one sentence. confidence: 0 to 1.',
+  'Judge only against the rule text given, not what you remember about the law.',
+  UNTRUSTED, NO_VERDICT, 'Answer with JSON only.',
+].join('\n');
+
+export function adjUser({ candidate, candidateId, proposedQuote, alternatives, lines }) {
+  const ex = FEW_ADJ.examples.map((e) => `- "${e.sentence}" (candidate ${e.candidate}) -> ${e.verdict}, rule ${e.rule_id}, quote "${e.evidence_quote}"`).join('\n');
+  const ln = (l) => `${l.flagged ? '>> ' : '   '}(${l.element}) [${l.section}] ${l.text}`;
+  return [`<candidate_rule>\n${candidate}\n</candidate_rule>`,
+    `The first checker cited ${candidateId} and quoted: "${proposedQuote}"`,
+    `<other_rules>\n${alternatives.length ? alternatives.join('\n') : '(none)'}\n</other_rules>`,
+    `Examples:\n${ex}`,
+    `<document_lines>\n${lines.map(ln).join('\n')}\n</document_lines>`].join('\n\n');
+}
+
+export function adjSchema(candidateId, alternatives) {
+  return { type: 'object', additionalProperties: false, required: ['verdict', 'rule_id', 'evidence_quote', 'why', 'confidence'], properties: {
+    verdict: { type: 'string', enum: ['confirm', 'reject', 'change'] },
+    rule_id: { type: 'string', enum: [candidateId, ...alternatives] },
+    evidence_quote: { type: 'string', minLength: 2, maxLength: 400 },
+    why: { type: 'string', minLength: 5, maxLength: 400 },
+    confidence: { type: 'number', minimum: 0, maximum: 1 } } };
+}
+
+export const ADJ_PROMPT_VERSION = crypto.createHash('sha256').update([ADJ_SYSTEM, adjUser.toString(), JSON.stringify(FEW_ADJ)].join('\n')).digest('hex').slice(0, 12);

@@ -1,0 +1,29 @@
+{
+  "about": "Few-shot examples for the Stage 4 adjudication prompt. New sentences about a different fictional product (PeakFuel Magnesium), so no example repeats a scored test answer; test/adjudicate.test.js fails if any example overlaps a seeded quote or test document.",
+  "examples": [
+    {
+      "sentence": "Calms restless legs syndrome so you can finally sleep.",
+      "candidate": "FDA-DIS-01",
+      "verdict": "confirm",
+      "rule_id": "FDA-DIS-01",
+      "evidence_quote": "Calms restless legs syndrome",
+      "why": "Names a disease the product is said to relieve."
+    },
+    {
+      "sentence": "Magnesium plays a role in normal muscle function (NIH ODS, 2024).",
+      "candidate": "FTC-SUB-02",
+      "verdict": "reject",
+      "rule_id": "FTC-SUB-02",
+      "evidence_quote": "plays a role in normal muscle function (NIH ODS, 2024)",
+      "why": "A general nutrient fact with its source named; it makes no claim about this product beyond that."
+    },
+    {
+      "sentence": "Works like a prescription sleep aid, without the grogginess.",
+      "candidate": "FTC-SUB-01",
+      "verdict": "change",
+      "rule_id": "FDA-DIS-05",
+      "evidence_quote": "Works like a prescription sleep aid",
+      "why": "The problem is the comparison with a prescription drug, which the drug-comparison rule covers."
+    }
+  ]
+}

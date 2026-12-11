@@ -195,7 +195,7 @@ export function createLLM(options = {}) {
    * the item "Needs decision"). Never returns unvalidated output.
    */
   async function call(task, { system, user, schema, cacheTag = '' }) {
-    if (!['check', 'rewrite'].includes(task)) throw new Error(`unknown task ${task}`);
+    if (!['check', 'rewrite', 'adjudicate'].includes(task)) throw new Error(`unknown task ${task}`);
     const model = models[task];
     const key = stable({ schema });
     if (!compiled.has(key)) compiled.set(key, ajv.compile(schema));

@@ -86,12 +86,18 @@ Build order: SPEC_v2.md section 13.
 - New run options (no model names in code): `--check-model rewrite`, `--fresh-cache <name>`, set `cases` with repeated `--case`.
 - Paid runs done the same day (owner approved): see Last test results. Total about $0.93.
 
+## 2026-12-11 (evening): Stage 4 adjudication built (not yet run on the test set)
+- FTC-REV-01 now covers buying fake followers/views/likes (16 CFR 465.8(b), 465.1(j), quoted word for word from the stored rule text). hv4t-06 re-run alone on Haiku: **found** (FTC-REV-01, conf 0.9), $0.0018. hv4t-06 is no longer an untuned result.
+- Stage 4 adjudication (owner design): Haiku proposes; one Sonnet call per candidate (shown or worth a look, grouped by rule and sentence) confirms, rejects or moves it to an offered rule, with an evidence quote checked by code. `src/detect/adjudicate.js`, `--adjudicate` flag, SPEC Stage 4 updated. Scoring adds "line flagged under any rule"; set-aside candidates count as not flagged.
+- Cost estimate from the saved runs (`tests/tools/adjudication_plan.mjs`): about $0.05 per document for adjudication. Waiting for the owner's go.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
+- Go-ahead and budget for the adjudication runs (estimate 2026-12-11 evening).
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

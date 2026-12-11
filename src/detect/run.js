@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { intake, parseDocument } from '../index.js';
 import { loadRulebook } from '../rulebook.js';
 import { createLLM, LimitReached } from '../llm/provider.js';
+import { adjudicateDocument } from './adjudicate.js';
+import { ADJ_PROMPT_VERSION } from './prompts.js';
 import { detectDocument } from './detect.js';
 import { scoreSeeded, scoreClean } from './score.js';
 import { PROMPT_VERSION, pass1Schema } from './prompts.js';
@@ -80,7 +82,7 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   return ids ? items.filter(match) : items;
 }
 
-export async function runTestSet({ set = 'all', caseId, llm, log = console.log, outDir } = {}) {
+export async function runTestSet({ set = 'all', caseId, llm, log = console.log, outDir, adjudicate = false } = {}) {
   llm ||= createLLM();
   const rb = loadRulebook();
   const started = new Date();
@@ -94,9 +96,10 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
     const doc = loadDoc(item.file);
     try {
       const r = await detectDocument(doc, { llm, rb, channel: item.channel, product: productFacts(item.product) });
+      if (adjudicate) await adjudicateDocument(doc, r, { llm, rb, channel: item.channel });
       const score = item.kind === 'seeded' ? scoreSeeded(item.expected, doc, r) : scoreClean(r);
       results.push({ ...item, expected: undefined, result: r, score });
-      log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
+      log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded${r.adjudication ? `, adjudicated ${r.adjudication.candidates} (confirm ${r.adjudication.confirmed}, reject ${r.adjudication.rejected}, change ${r.adjudication.changed}, unverified ${r.adjudication.unverified})` : ''} (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
     } catch (e) {
       if (e instanceof LimitReached) { stopped = e.message; log(`  ${e.message}`); break; }
       throw e;
@@ -104,7 +107,7 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
   }
   const run = {
     run_id: runId, started: started.toISOString(), finished: new Date().toISOString(), notice: llm.notice,
-    llm: llm.metadata(), prompt_version: PROMPT_VERSION, rulebook_version: rb.version, set, case: caseId ?? null,
+    llm: llm.metadata(), prompt_version: PROMPT_VERSION, adjudication: adjudicate ? { prompt_version: ADJ_PROMPT_VERSION } : null, rulebook_version: rb.version, set, case: caseId ?? null,
     documents_planned: items.length, documents_done: results.length, stopped, stats: { ...llm.stats },
     metrics: metrics(results), results,
   };
@@ -127,6 +130,7 @@ function setMetrics(results) {
   const rows = seeded.flatMap((r) => r.score.rows).filter((x) => x.status !== 'out_of_scope');
   const high = rows.filter((x) => x.severity === 'high');
   const loose = { found: rows.filter((x) => x.status_loose === 'found').length, found_high: high.filter((x) => x.status_loose === 'found').length };
+  const anyRule = { found: rows.filter((x) => x.status_any === 'found').length, found_high: high.filter((x) => x.status_any === 'found').length };
   const clean = results.filter((r) => r.kind === 'clean');
   const allFindings = results.flatMap((r) => r.result.findings);
   const discarded = results.flatMap((r) => r.result.discarded);
@@ -152,6 +156,8 @@ function setMetrics(results) {
     why_texts_replaced: allFindings.filter((f) => f.why_replaced).length,
     needs_decision_items: results.reduce((n, r) => n + r.result.needsDecision.length, 0),
     loose_found: loose.found, loose_found_high: loose.found_high,
+    any_rule_found: anyRule.found, any_rule_found_high: anyRule.found_high,
+    adjudication: results.some((r) => r.result.adjudication) ? ['candidates', 'confirmed', 'rejected', 'changed', 'unverified'].reduce((o, k) => ({ ...o, [k]: results.reduce((n, r) => n + (r.result.adjudication?.[k] || 0), 0) }), {}) : null,
     strict_fail_loose_pass: seeded.flatMap((r) => r.score.rows.filter((x) => x.status !== 'found' && x.status_loose === 'found').map((x) => `${r.id} ${x.id}`)),
   };
 }
@@ -179,6 +185,11 @@ export function report(run) {
     L.push(`## ${title}`, '', '| Metric | Target | Strict (official) | Loose |', '|---|---|---|---|');
     L.push(`| High-severity seeded violations found | 95% or more | ${m.found_high}/${m.expected_high} (${pct(m.found_high, m.expected_high)}) | ${m.loose_found_high}/${m.expected_high} (${pct(m.loose_found_high, m.expected_high)}) |`);
     L.push(`| All seeded violations found (in scope) | 85% or more | ${m.found}/${m.expected_in_scope} (${pct(m.found, m.expected_in_scope)}) | ${m.loose_found}/${m.expected_in_scope} (${pct(m.loose_found, m.expected_in_scope)}) |`);
+    if (m.any_rule_found_high !== undefined) {
+      L.push(`| High-severity planted lines flagged under any rule | (comparison) | ${m.any_rule_found_high}/${m.expected_high} (${pct(m.any_rule_found_high, m.expected_high)}) | |`);
+      L.push(`| All planted lines flagged under any rule | (comparison) | ${m.any_rule_found}/${m.expected_in_scope} (${pct(m.any_rule_found, m.expected_in_scope)}) | |`);
+    }
+    if (m.adjudication) L.push(`| Stage 4 adjudication | (counted) | ${m.adjudication.candidates} candidates: ${m.adjudication.confirmed} confirmed, ${m.adjudication.rejected} rejected, ${m.adjudication.changed} moved to another rule, ${m.adjudication.unverified} not verified | |`);
     L.push(`| False flags on clean documents | 2 or fewer per document | max ${m.clean_false_flags_max_per_doc}, total ${m.clean_false_flags_total} over ${m.clean_documents} docs | |`);
     L.push(`| High-severity flags on clean documents | 0 | ${m.clean_high_severity} | |`);
     L.push(`| Fabricated citations shown | **0** | ${m.invalid_citations_shown} | |`);

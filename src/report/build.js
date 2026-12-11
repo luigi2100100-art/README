@@ -216,7 +216,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
           : 'Your required FDA statement is never changed and is not counted as an issue.' });
   }
   const untouched = issues.filter((i) => i.state === 'left_untouched' && !i.on_required_statement).map((i) => ({ issue_id: i.id, label: plainLabel(i, rb), rule_ids: i.citation_ids, ...lineOf(i), reason: cap(clean(plainReason(i.reasons[0] || ''))) }));
-  const worthALook = detection.findings.filter((f) => f.state !== 'shown').map((f) => {
+  const worthALook = detection.findings.filter((f) => f.state === 'worth_a_look').map((f) => {
     const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
     return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, confidence: f.confidence };
   });

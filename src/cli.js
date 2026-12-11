@@ -152,7 +152,7 @@ if (cmd === 'rescore') {
   process.exit(0);
 }
 if (cmd === 'detect') {
-  // node src/cli.js detect [all|seeded|clean|...] [--case <id>]... [--plan] [--check-model rewrite] [--fresh-cache <name>]
+  // node src/cli.js detect [all|seeded|clean|...] [--case <id>]... [--plan] [--check-model rewrite] [--fresh-cache <name>] [--adjudicate]
   const args = process.argv.slice(3);
   const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2', 'holdout-v3', 'holdout-v4', 'cases'].includes(args[0]) ? args[0] : 'all';
   // --case <id> may be repeated. --check-model rewrite: run the checks on the model configured
@@ -176,7 +176,7 @@ if (cmd === 'detect') {
       const p = await run.planTestSet({ set, caseId, llm });
       console.log(`Plan (${llm.label}): at most ${p.needed} new model calls, ${p.cached} already cached; per-run cap ${p.cap}.`);
     } else {
-      const { run: r, dir } = await run.runTestSet({ set, caseId, llm: createLLM(llmOpts) });
+      const { run: r, dir } = await run.runTestSet({ set, caseId, llm: createLLM(llmOpts), adjudicate: args.includes('--adjudicate') });
       console.log(`Report: ${path.relative(process.cwd(), path.join(dir, 'report.md'))}`);
       if (r.stopped) process.exitCode = 3;
     }

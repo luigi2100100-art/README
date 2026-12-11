@@ -51,7 +51,7 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
   const spanCanon = (s) => [blockStart[s.blockId] + s.start, blockStart[s.blockId] + s.end];
 
   const shown = detection.findings.filter((f) => f.state === 'shown');
-  const worthALook = detection.findings.filter((f) => f.state !== 'shown');
+  const worthALook = detection.findings.filter((f) => f.state === 'worth_a_look');
   // One issue per sentence: findings on the same unit are merged; document-level findings stay separate.
   const groups = new Map();
   for (const f of shown) {

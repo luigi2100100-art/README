@@ -116,8 +116,13 @@ ${(r.statement_notes || []).length ? `<h2>About your FDA statement</h2>
 <ul>${r.statement_notes.map((s) => `<li>${sentenceHtml(s)} <small>(${esc(s.where)})</small><br>${esc(s.note)} ${codes(s.rule_ids)}</li>`).join('')}</ul>` : ''}
 
 <details><summary><h2 style="display:inline">Worth a look (${r.worth_a_look.length})</h2></summary>
-${r.worth_a_look.length ? `<ul>${r.worth_a_look.map((w) => `<li><b>${esc(w.label)}</b>: ${sentenceHtml(w)} <small>(${esc(w.where)}; less certain)</small> ${codes([w.rule_id])}</li>`).join('')}</ul>` : '<p>No less-certain items.</p>'}
+${r.worth_a_look.length ? `<ul>${r.worth_a_look.map((w) => `<li><b>${esc(w.label)}</b>: ${sentenceHtml(w)} <small>(${esc(w.where)}; less certain)</small> ${codes([w.rule_id])}${w.second_check?.verdict === 'reject' ? `<br><small>Second check did not confirm this: ${esc(w.second_check.why)}</small>` : ''}</li>`).join('')}</ul>` : '<p>No less-certain items.</p>'}
 </details>
+${(r.set_aside || []).length ? `
+<details><summary><h2 style="display:inline">Set aside by the second check (${r.set_aside.length})</h2></summary>
+<p>Medium- and low-severity items the first check raised and the second check did not confirm. Kept in the record; shown here so nothing is hidden.</p>
+<ul>${r.set_aside.map((w) => `<li><b>${esc(w.label)}</b>: ${sentenceHtml(w)} <small>(${esc(w.where)})</small> ${codes([w.rule_id])}<br><small>Second check: ${esc(w.second_check.why)}</small></li>`).join('')}</ul>
+</details>` : ''}
 
 ${r.voice ? voiceHtml(r.voice) : ''}
 

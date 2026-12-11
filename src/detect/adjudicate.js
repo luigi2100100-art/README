@@ -6,14 +6,14 @@
 // in the document lines it was shown and that the verdict and rule id agree.
 // Failing output is retried up to 2 times with the error; then the candidate is
 // left exactly as the check model proposed it and logged as Needs decision.
-// Model confidence is a signal only: it decides shown vs "worth a look", never Fixed.
+// Model confidence only orders what is shown first: it never hides a high-severity
+// finding and never approves a fix. The verdict decides the state.
 import { retrieveRules } from '../rulebook.js';
 import { norm, elementOf } from './detect.js';
 import { ADJ_SYSTEM, adjUser, adjSchema } from './prompts.js';
 
 export const CONTEXT_BEFORE = 3;
 export const CONTEXT_AFTER = 3;
-const SHOW = 0.6;
 const ALTERNATIVES = 5;
 const RETRIES = 2;
 
@@ -124,14 +124,16 @@ export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
     for (const f of group.findings) {
       f.adjudication = { verdict: answer.verdict, from_state: f.state, from_rule: from, rule_id: answer.rule_id, evidence_quote: answer.evidence_quote, why: answer.why, confidence: answer.confidence, model };
       if (answer.verdict === 'reject') {
-        // A confident rejection sets the candidate aside (kept in the record, not shown); an unsure one stays as "worth a look".
-        f.state = answer.confidence >= SHOW ? 'set_aside' : 'worth_a_look';
+        // A rejected high-severity finding is never hidden: it goes to "worth a look" with the reason.
+        // "Set aside" (kept in the record, not shown) applies only to medium and low severity.
+        f.state = f.severity === 'high' ? 'worth_a_look' : 'set_aside';
       } else {
         if (answer.verdict === 'change') {
           const rec = rb.ruleById[answer.rule_id];
           Object.assign(f, { citation_id: rec.id, kind: 'rule', category: rec.category, severity: rec.severity });
         }
-        f.state = answer.confidence >= SHOW ? 'shown' : 'worth_a_look';
+        // Confirmed or moved: shown. Confidence only orders what is shown first.
+        f.state = 'shown';
       }
     }
     summary[{ confirm: 'confirmed', reject: 'rejected', change: 'changed' }[answer.verdict]]++;
@@ -144,6 +146,11 @@ export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
     if (seen.has(k)) return false;
     seen.add(k); return true;
   });
+  // Display order: shown first, then worth a look, then set aside; within each, high severity first, then confidence.
+  const stateRank = { shown: 0, worth_a_look: 1, set_aside: 2 };
+  const sevRank = { high: 0, medium: 1, low: 2 };
+  const conf = (f) => f.adjudication?.confidence ?? f.confidence ?? 0;
+  result.findings.sort((a, b) => (stateRank[a.state] ?? 3) - (stateRank[b.state] ?? 3) || (sevRank[a.severity] ?? 3) - (sevRank[b.severity] ?? 3) || conf(b) - conf(a));
   result.adjudication = summary;
   return summary;
 }

@@ -218,8 +218,16 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   const untouched = issues.filter((i) => i.state === 'left_untouched' && !i.on_required_statement).map((i) => ({ issue_id: i.id, label: plainLabel(i, rb), rule_ids: i.citation_ids, ...lineOf(i), reason: cap(clean(plainReason(i.reasons[0] || ''))) }));
   const worthALook = detection.findings.filter((f) => f.state === 'worth_a_look').map((f) => {
     const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
-    return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, confidence: f.confidence };
+    return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, confidence: f.confidence,
+      ...(f.adjudication && f.adjudication.verdict !== 'unverified' ? { second_check: { verdict: f.adjudication.verdict, why: f.adjudication.why } } : {}) };
   });
+  // Stage 4: medium/low candidates the second check rejected. Not shown as issues; listed collapsed and kept in the record.
+  const setAside = detection.findings.filter((f) => f.state === 'set_aside').map((f) => {
+    const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
+    return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, severity: f.severity, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, second_check: { verdict: 'reject', why: f.adjudication.why, evidence_quote: f.adjudication.evidence_quote } };
+  });
+  // Every candidate the second check saw, whatever the outcome (audit record).
+  const secondCheckLog = detection.findings.filter((f) => f.adjudication).map((f) => ({ finding_id: f.id, quote: f.evidence_quote, location: f.location, severity: f.severity, ...f.adjudication, state_after: f.state }));
   // Context mismatches (step 8, consistency pass): code compared the page with the product facts. Never auto-fixed.
   // Same report gate: the quote must be in the document and the rule (FTC-FACT-01) in the rulebook.
   const contextMismatches = (mismatches || []).filter((m) => {
@@ -248,8 +256,8 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
     },
     summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${cm ? `, ${cm} fact${cm === 1 ? '' : 's'} that do${cm === 1 ? 'es' : ''} not match your product` : ''}${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
-    counts: { ...counts, earlier_choice_cards: cards.filter((c) => c.earlier_choice).length, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
-    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook,
+    counts: { ...counts, earlier_choice_cards: cards.filter((c) => c.earlier_choice).length, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, set_aside: setAside.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
+    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook, set_aside: setAside, second_check_log: secondCheckLog,
     not_checked: notChecked({ fixedCount: fixed.length, factsGiven: mismatches !== null && Boolean(product) }),
     voice: voice ? { fingerprint: voice.fingerprint, protected: voice.protected } : null,
     files: fix.out ? ['edited document (tracked changes in Word)', 'audit log (JSON and CSV)', 'report (web page)'] : ['audit log (JSON and CSV)', 'report (web page)'],

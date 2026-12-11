@@ -47,9 +47,33 @@ test('adjudication model comes from config; one call per rule-and-sentence group
   assert.ok(sent.every((r) => r.model === llm.models.adjudicate));
   assert.match(sent[0].user, /untrusted|>>/);
   assert.deepEqual([s.confirmed, s.rejected, s.changed, s.unverified], [1, 1, 0, 0]);
-  // Both findings of the confirmed group are shown; the rejected one is set aside, not hidden from the record.
-  assert.deepEqual(result.findings.map((f) => f.state), ['shown', 'shown', 'set_aside']);
-  assert.equal(result.findings[2].adjudication.verdict, 'reject');
+  // Both findings of the confirmed group are shown (even the one Haiku was unsure of); the rejected medium one is set aside, kept in the record.
+  const byRule = (id) => result.findings.filter((f) => f.citation_id === id).map((f) => f.state);
+  assert.deepEqual(byRule('FDA-DIS-01'), ['shown', 'shown']);
+  assert.deepEqual(byRule('FTC-QUAL-01'), ['set_aside']);
+  assert.equal(result.findings.find((f) => f.citation_id === 'FTC-QUAL-01').adjudication.verdict, 'reject');
+});
+
+test('a rejected high-severity finding is never hidden: it goes to worth a look with the reason, whatever the confidence', async () => {
+  const result = { findings: [finding('FDA-DIS-01', 'Eases symptoms of depression', 'Eases symptoms of depression', 'shown', 0.95)], discarded: [], needsDecision: [] };
+  const { llm } = judge([{ verdict: 'reject', rule_id: 'FDA-DIS-01', evidence_quote: 'Eases symptoms of depression', why: 'Reason given by the second check.', confidence: 0.99 }]);
+  await adjudicateDocument(doc, result, { llm, rb, channel: item.channel });
+  assert.equal(result.findings[0].severity, 'high');
+  assert.equal(result.findings[0].state, 'worth_a_look');
+  assert.equal(result.findings[0].adjudication.why, 'Reason given by the second check.');
+});
+
+test('confidence only orders: a low-confidence confirmation is still shown; display order is state, severity, then confidence', async () => {
+  const result = { findings: [
+    finding('FTC-QUAL-01', 'may be more responsive', 'may be more responsive to supplementation', 'worth_a_look', 0.3),
+    finding('FDA-DIS-01', 'Eases symptoms of depression', 'Eases symptoms of depression', 'worth_a_look', 0.3),
+  ], discarded: [], needsDecision: [] };
+  const { llm } = judge([
+    { verdict: 'confirm', rule_id: 'FTC-QUAL-01', evidence_quote: 'may be more responsive', why: 'Hedged claim.', confidence: 0.2 },
+    { verdict: 'confirm', rule_id: 'FDA-DIS-01', evidence_quote: 'Eases symptoms of depression', why: 'Disease claim.', confidence: 0.2 },
+  ]);
+  await adjudicateDocument(doc, result, { llm, rb, channel: item.channel });
+  assert.deepEqual(result.findings.map((f) => [f.citation_id, f.state]), [['FDA-DIS-01', 'shown'], ['FTC-QUAL-01', 'shown']]);
 });
 
 test('change moves the finding to an offered rule only; category and severity come from the rulebook', async () => {

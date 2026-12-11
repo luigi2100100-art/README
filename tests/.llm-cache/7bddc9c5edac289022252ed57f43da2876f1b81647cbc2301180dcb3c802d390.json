@@ -1,0 +1,51 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S322",
+     "S323"
+    ],
+    "evidence_quote": "contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The refund promise is stated in video copy with a price card, but the terms of the guarantee are split across cards and the shipping exclusion appears only later, so the offer reads as unconditional.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S205",
+     "S224"
+    ],
+    "evidence_quote": "Our answer’s under this note.",
+    "why": "The Video 5 format presents a brand-run answer as a viewer question, and the posting is not labelled as brand content in the scripted caption.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S58",
+     "S199",
+     "S200"
+    ],
+    "evidence_quote": "Taking other supplements or any medication, including blood thinners?",
+    "why": "Omega-3 interaction with blood thinners is a material risk, and the pinned comment only mentions it in a question with no direct disclosure in the on-screen or spoken script.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S101",
+     "S102",
+     "S108"
+    ],
+    "evidence_quote": "Fish oil smell, from our label warning: if the softgels have a strong, sharp or unusual smell or taste, stop use and contact us.",
+    "why": "The FDA and disease disclaimer sits in the caption while the video and pinned comment give product-quality guidance, which the disclaimer does not address.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

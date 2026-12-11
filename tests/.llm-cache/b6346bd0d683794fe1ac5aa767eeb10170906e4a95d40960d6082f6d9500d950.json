@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The hedge 'may' is used for a supplementation response claim without stating how weak or limited the cited evidence is, so consumers may read it as a promise.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

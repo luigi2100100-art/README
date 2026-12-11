@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "subscriptions: link in bio",
+    "why": "The ad refers to subscriptions but does not state the price, frequency, or cancellation method, pushing those material terms to a separate page that may be hidden.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

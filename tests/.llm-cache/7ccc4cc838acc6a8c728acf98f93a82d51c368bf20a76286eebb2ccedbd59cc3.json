@@ -1,0 +1,60 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S36",
+     "S37"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time.",
+    "why": "Read with the 5 g daily directions, the cited finding is framed as a general effectiveness claim without stating the study's limits, and the hedged wording is not a clear disclosure.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S12",
+     "S13",
+     "S37"
+    ],
+    "evidence_quote": "Daily use supports intramuscular creatine stores, and the finding names no group.",
+    "why": "The position stand findings are about specific populations and effort types, and the copy generalizes them to daily use for all readers.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S46",
+     "S81"
+    ],
+    "evidence_quote": "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition.",
+    "why": "The email and label flag medication and medical conditions but the copy never states the interaction risks, so the material risk disclosure is thin while the safety message in S39 and S45 is reassuring.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S39",
+     "S45"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, per Kreider et al. (2017).",
+    "why": "Taken together with the water retention reassurance, the copy builds a safety picture for a supplement that is not supported across all readers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S87",
+     "S88"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The email is a brand-authored promotion with an unfilled link placeholder, so the message is not yet ready for consumers and the product call to action is incomplete.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

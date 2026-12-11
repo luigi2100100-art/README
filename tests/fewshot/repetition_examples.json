@@ -1,8 +1,9 @@
 {
-  "about": "Few-shot examples for the repetition question (is a sentence repeated 3 or more times a health claim?). Invented sentences about a fictional product (PeakFuel Magnesium), so no example repeats a scored test answer; test/repetition.test.js fails if any example overlaps a test document.",
+  "about": "Few-shot examples for the repetition question (does a sentence repeated 3 or more times promise or imply a benefit or effect on the customer's own health, body function or performance?). Invented sentences about a fictional product (PeakFuel Magnesium), so no example repeats a scored test answer; test/repetition.test.js fails if any example overlaps a test document.",
   "examples": [
-    { "sentence": "Magnesium may help your evening wind-down routine feel calmer", "health_claim": true, "why": "Says the product has an effect on how the body or mind feels." },
-    { "sentence": "Free shipping on every order over forty dollars", "health_claim": false, "why": "An offer term; says nothing about an effect on the body." },
-    { "sentence": "Taken by thousands of night-shift nurses to settle tense muscles", "health_claim": true, "why": "Implies the product relaxes muscles, an effect on the body." }
+    { "sentence": "Magnesium may help your evening wind-down routine feel calmer", "health_claim": true, "why": "Implies the customer will feel calmer, an effect on their own body or mind." },
+    { "sentence": "Magnesium acts as a cofactor in hundreds of enzyme reactions", "health_claim": false, "why": "A cell-level mechanism; it promises the customer no benefit." },
+    { "sentence": "Mix one level scoop into water each evening", "health_claim": false, "why": "Directions for use." },
+    { "sentence": "Taken by thousands of night-shift nurses to settle tense muscles", "health_claim": true, "why": "Implies the customer's tense muscles will settle." }
   ]
 }

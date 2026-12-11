@@ -252,8 +252,16 @@ Build order: SPEC_v2.md section 13.
 - Fresh: creatine-05 and omega-05 each one repetition card with 4 lines, "keep once" recommended.
 - Bug found, not fixed (owner asked for no code changes): the report builder crashes when a repetition line is set aside (it expects a Sonnet re-check on every set-aside finding).
 
+## Repetition fixes after the first run (2026-12-11, code only, no paid calls)
+1. Repetition counts only running copy (headings, body paragraphs, list items). Never counted: table cells, alt text, image captions, lines labelled "Text:", "Alt text:", on-screen or overlay text.
+2. The repetition question is now the owner's wording ("Does this sentence promise or imply a benefit or effect on the customer's own health, body function or performance? …"), asked twice; a health claim only if both runs say yes. Both answers and any disagreement are kept in the log. A failed run leaves the lines shown.
+3. Report crash fixed: a set-aside repetition line shows the repetition answer as its reason. Test rebuilds the saved Instagram, TikTok and email reports (`test/fixtures/repetition-first-run.json`).
+4. Set-aside repetitions are listed and counted once per sentence, with every line under it.
+- Replay on the saved runs (no calls): Instagram 14 → 0 repeated sentences, TikTok 5 → 0 (every repeat there was in a table cell, caption, alt text or "Text:" line). Email 1 (unchanged), fresh-creatine-05 1, fresh-omega-05 1.
+- Tests: **231/231 pass**.
+
 ## Waiting on the owner
-- Decision on the clean-file repetition cards and the report bug above.
+- Approval to re-run the repetition step (detection + adjudication from saved answers) on the 8 clean and 20 fresh files: 6 new Sonnet calls (3 sentences × 2 runs), about $0.01.
 - Approval for the "seen" rewrite re-run on the fresh files: 8 cards, about $0.362 (120 calls), at most $0.475 (184 calls).
 - Owner's go on the step 8 plan (order and the product-facts fields). Pratham's fresh step 6 cards and answer key.
 

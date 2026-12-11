@@ -9,7 +9,10 @@ import { ROOT } from './helpers.js';
 import { intake, parseDocument } from '../src/index.js';
 import { loadRulebook, requiredStatements } from '../src/rulebook.js';
 import { detectDocument, gate } from '../src/detect/detect.js';
-import { repeatedSentences, raiseRepetition, joinSameClaim, undoJoins, pieceOf } from '../src/detect/repetition.js';
+import { repeatedSentences, raiseRepetition, joinSameClaim, undoJoins, pieceOf, isRunningCopy } from '../src/detect/repetition.js';
+import { reportRuns } from '../src/report/run.js';
+import { reportHtml } from '../src/report/html.js';
+import os from 'node:os';
 import { restate } from '../src/detect/adjudicate.js';
 import { REPEAT_SYSTEM, repeatSchema } from '../src/detect/prompts.js';
 import { fixDocument } from '../src/fix/index.js';
@@ -108,8 +111,9 @@ test('the repetition finding is raised by code on every line; one model question
   record({ pass: 5, citation_id: 'PAT-08', unit_ids: [unitsWith('It may help you unwind at night.')[0].id], evidence_quote: 'It may help you unwind at night.', why: 'repeated', confidence: 0.4, model: 'stand-in' });
   const llm = repeatLLM((req) => ({ ok: true, model: 'stand-in', data: { health_claim: /unwind/.test(req.user), why: 'Test answer.' } }));
   const notes = await raiseRepetition(doc, out, { llm, record, requiredTexts, claimIds: allIds });
-  assert.equal(llm.calls.length, 2, 'one call per repeated sentence (unwind, shipping)');
+  assert.equal(llm.calls.length, 4, 'two calls per repeated sentence (unwind, shipping)');
   assert.ok(llm.calls.every((c) => c.task === 'adjudicate' && c.req.system === REPEAT_SYSTEM));
+  assert.deepEqual(llm.calls.map((c) => c.req.cacheTag), ['repeat-run-1', 'repeat-run-2', 'repeat-run-1', 'repeat-run-2'], 'two separate runs, not one cached answer');
   assert.deepEqual(llm.calls[0].req.schema, repeatSchema());
   assert.ok(llm.calls.every((c) => !/S\d+ \(/.test(c.req.user)), 'the sentence is asked about once, not line by line');
   const unwind = out.findings.filter((x) => x.citation_id === 'PAT-08' && /unwind/i.test(x.evidence_quote));
@@ -141,7 +145,7 @@ test('detection raises the repetition finding by code (wired into Stage 3)', asy
   const rep = r.findings.filter((x) => x.pass === 'code-repeat' && x.state === 'shown');
   assert.equal(rep.length, 3 + 3, 'unwind (3 lines) and shipping (3 lines; the stand-in says health claim)');
   assert.ok(rep.every((x) => /^F\d{3}$/.test(x.id)));
-  assert.equal(calls.filter((c) => c.system === REPEAT_SYSTEM).length, 2);
+  assert.equal(calls.filter((c) => c.system === REPEAT_SYSTEM).length, 4, 'two runs for each of the two sentences');
   assert.equal(r.repetition.length, 2);
 });
 
@@ -223,4 +227,96 @@ test('repetition few-shot examples never repeat a test document', () => {
   const ex = new Set(few.examples.flatMap((e) => [...shingles(e.sentence)]));
   const all = [...testSetItems({ set: 'all' }), ...testSetItems({ set: 'holdout-v4' }), ...testSetItems({ set: 'fresh' })];
   for (const i of all) for (const s of shingles(loadDoc(i.file).canonicalText)) assert.ok(!ex.has(s), `example overlaps ${i.id}: "${s}"`);
+});
+
+// ---- Owner fixes 2026-12-11 (after the first repetition run): running copy only; the new question asked twice;
+// set-aside repetitions in the report (no crash, once per sentence).
+
+test('repetition counts only running copy: table cells, alt text, captions and "Text:" / "Alt text:" lines never count', () => {
+  const md = `# Page
+
+It may help you unwind at night.
+
+Our powder mixes fast. It may help you unwind at night.
+
+| Claim | Note |
+|---|---|
+| It may help you unwind at night. | cell |
+
+Text: It may help you unwind at night.
+
+Alt text: It may help you unwind at night.
+
+![It may help you unwind at night.](a.png)
+`;
+  const d = parseDocument(intake({ name: 'layers.md', bytes: Buffer.from(md) }));
+  const u = (t, el) => d.units.find((x) => x.text.startsWith(t) && (!el || x.blockId && d.blockById[x.blockId].kind === el));
+  assert.equal(isRunningCopy(d, d.units.find((x) => x.text === 'It may help you unwind at night.' && d.blockById[x.blockId].kind === 'p')), true);
+  assert.equal(isRunningCopy(d, u('It may help you unwind at night.', 'cell')), false, 'table cell');
+  assert.equal(isRunningCopy(d, u('Text: ')), false, 'on-image text line');
+  assert.equal(isRunningCopy(d, u('Alt text: ')), false, 'alt text line');
+  assert.equal(isRunningCopy(d, u('It may help you unwind at night.', 'attr')), false, 'image alt text');
+  assert.deepEqual(repeatedSentences(d, requiredTexts), [], 'only 2 running-copy lines: no repetition');
+  // A heading counts as running copy.
+  const d2 = parseDocument(intake({ name: 'h.md', bytes: Buffer.from(`# Page\n\n## It may help you unwind at night\n\nIt may help you unwind at night.\n\n| A | B |\n|---|---|\n| x | y |\n\nIt may help you unwind at night.\n`) }));
+  assert.equal(repeatedSentences(d2, requiredTexts)[0]?.units.length, 3);
+  // The clean Instagram series: the membrane sentences sit in table cells, "Text:" lines and captions; only running copy is counted.
+  const ig = loadDoc('tests/clean/Copy of PeakFuel_Omega3_Instagram_Series_Lite5_v4.docx');
+  const keys = repeatedSentences(ig, requiredTexts).map((g) => g.key);
+  assert.ok(!keys.some((k) => /cell membranes|membrane composition/.test(k)), keys.join(' | '));
+});
+
+test('the repetition question is the owner\'s wording, asked twice: a health claim only if both runs say yes; disagreement is logged', async () => {
+  assert.match(REPEAT_SYSTEM, /Does this sentence promise or imply a benefit or effect on the customer's own health, body function or performance\? Ingredient descriptions, cell-level mechanisms, label facts, directions and usage are not benefit claims\./);
+  const few = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/repetition_examples.json'), 'utf8'));
+  assert.ok(few.examples.some((e) => /cofactor/.test(e.sentence) && e.health_claim === false), 'a cell-level mechanism example says no');
+  const ask = async (answers) => {
+    const out = { findings: [], discarded: [], needsDecision: [] };
+    const llm = repeatLLM((req) => answers[req.cacheTag]);
+    const claims = new Set(unitsWith('unwind').map((x) => x.id));
+    const notes = await raiseRepetition(doc, out, { llm, record: (x) => gate(doc, rb, x, out), requiredTexts, claimIds: claims });
+    return { out, note: notes[0], calls: llm.calls.length };
+  };
+  const yes = { ok: true, model: 'stand-in', data: { health_claim: true, why: 'Implies the customer will sleep better.' } };
+  const no = { ok: true, model: 'stand-in', data: { health_claim: false, why: 'Describes usage.' } };
+  const both = await ask({ 'repeat-run-1': yes, 'repeat-run-2': yes });
+  assert.equal(both.calls, 2);
+  assert.equal(both.note.health_claim, true); assert.equal(both.note.agree, true); assert.ok(!both.note.disagreement);
+  assert.ok(both.out.findings.every((x) => x.state === 'shown'));
+  const split = await ask({ 'repeat-run-1': yes, 'repeat-run-2': no });
+  assert.equal(split.note.health_claim, false, 'one yes and one no is not a health claim');
+  assert.equal(split.note.agree, false);
+  assert.match(split.note.disagreement, /run 1 said yes, run 2 said no/);
+  assert.deepEqual(split.note.runs.map((x) => x.health_claim), [true, false], 'both answers kept in the log');
+  assert.ok(split.out.findings.every((x) => x.state === 'set_aside'));
+  const failed = await ask({ 'repeat-run-1': yes, 'repeat-run-2': { ok: false, reason: 'failed validation after 2 retries' } });
+  assert.equal(failed.note.health_claim, null);
+  assert.ok(failed.out.findings.every((x) => x.state === 'shown'), 'unsure: stays shown');
+  assert.ok(failed.out.needsDecision.some((n) => n.pass === 'repeat'));
+});
+
+test('reports rebuild from the saved first repetition run (Instagram, TikTok, email); set-aside repetitions are listed and counted once per sentence', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rep-run-'));
+  fs.copyFileSync(path.join(ROOT, 'test/fixtures/repetition-first-run.json'), path.join(dir, 'run.json'));
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, 'run.json'), 'utf8'));
+  const rows = reportRuns([dir], { at: AT });
+  assert.equal(rows.length, 3);
+  for (const row of rows) {
+    const res = saved.results.find((r) => r.id === row.id).result;
+    const asideRepeat = res.findings.filter((f) => f.state === 'set_aside' && f.pass === 'code-repeat');
+    const groups = new Set(asideRepeat.map((f) => f.claim_group));
+    const other = res.findings.filter((f) => f.state === 'set_aside' && f.pass !== 'code-repeat').length;
+    assert.ok(groups.size >= 1, `${row.id}: has set-aside repetitions`);
+    assert.equal(row.report.set_aside.length, groups.size + other, `${row.id}: one entry per repeated sentence`);
+    assert.equal(row.report.counts.set_aside, groups.size + other, `${row.id}: counted once per sentence`);
+    for (const e of row.report.set_aside.filter((x) => x.repeat_count)) {
+      const note = res.repetition.find((n) => n.sentence === e.quote || e.lines.length === n.count);
+      assert.equal(e.lines.length, e.repeat_count);
+      assert.ok(e.second_check.why.length > 5);
+      assert.ok(note);
+    }
+    assert.match(reportHtml(row.report), /the same sentence on \d+ lines/);
+  }
+  const tiktok = rows.find((r) => /TikTok/.test(r.id));
+  assert.equal(tiktok.report.set_aside.filter((x) => x.repeat_count).length, 5, 'five repeated sentences, not 14 lines');
 });

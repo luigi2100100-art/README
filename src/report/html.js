@@ -125,7 +125,7 @@ ${r.worth_a_look.length ? `<ul>${r.worth_a_look.map((w) => `<li><b>${esc(w.label
 ${(r.set_aside || []).length ? `
 <details><summary><h2 style="display:inline">Set aside by the second check (${r.set_aside.length})</h2></summary>
 <p>Medium- and low-severity items the first check raised and the second check did not confirm. Kept in the record; shown here so nothing is hidden.</p>
-<ul>${r.set_aside.map((w) => `<li><b>${esc(w.label)}</b>: ${sentenceHtml(w)} <small>(${esc(w.where)})</small> ${codes([w.rule_id])}<br><small>Second check: ${esc(w.second_check.why)}</small></li>`).join('')}</ul>
+<ul>${r.set_aside.map((w) => `<li><b>${esc(w.label)}</b>: ${sentenceHtml(w)} <small>(${esc(w.where)}${w.repeat_count > 1 ? `; the same sentence on ${w.repeat_count} lines` : ''})</small> ${codes([w.rule_id])}<br><small>${w.repeat_count ? 'Repetition check' : 'Second check'}: ${esc(w.second_check.why)}</small></li>`).join('')}</ul>
 </details>` : ''}
 
 ${r.voice ? voiceHtml(r.voice) : ''}

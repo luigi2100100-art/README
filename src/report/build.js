@@ -372,10 +372,27 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       ...(f.adjudication && f.adjudication.verdict !== 'unverified' ? { second_check: { verdict: f.adjudication.verdict, why: f.adjudication.why } } : {}) };
   });
   // Stage 4: medium/low candidates the second check rejected. Not shown as issues; listed collapsed and kept in the record.
-  const setAside = detection.findings.filter((f) => f.state === 'set_aside').map((f) => {
+  // A repetition the code check set aside (not a benefit claim) has no second check: its reason is the repetition
+  // question's answer. It is listed once per sentence, with every line (owner decision 2026-12-11).
+  const setAside = [];
+  const repeatEntry = new Map();
+  for (const f of detection.findings.filter((x) => x.state === 'set_aside')) {
     const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
-    return { finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, severity: f.severity, quote: f.evidence_quote, ...contextOf(doc, u, f.evidence_quote || '', f.offset), internal_location: f.location, second_check: { verdict: 'reject', why: f.adjudication.why, evidence_quote: f.adjudication.evidence_quote } };
-  });
+    const ctx = contextOf(doc, u, f.evidence_quote || '', f.offset);
+    if (f.pass === 'code-repeat' && f.claim_group) {
+      const line = { finding_id: f.id, where: ctx.where, sentence: ctx.sentence, internal_location: f.location };
+      if (repeatEntry.has(f.claim_group)) { const e = repeatEntry.get(f.claim_group); e.finding_ids.push(f.id); e.lines.push(line); e.repeat_count = e.lines.length; continue; }
+      const note = (detection.repetition || []).find((n) => n.group === f.claim_group);
+      const e = { finding_id: f.id, finding_ids: [f.id], label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, severity: f.severity, quote: f.evidence_quote, ...ctx, internal_location: f.location,
+        repeat_count: 1, lines: [line],
+        second_check: { verdict: 'not a benefit claim', why: note?.why || 'The repeated sentence does not promise a benefit to the customer.', ...(note?.disagreement ? { disagreement: note.disagreement } : {}) } };
+      repeatEntry.set(f.claim_group, e);
+      setAside.push(e);
+      continue;
+    }
+    setAside.push({ finding_id: f.id, label: plainLabel({ citation_ids: [f.citation_id], category: f.category }, rb), rule_id: f.citation_id, severity: f.severity, quote: f.evidence_quote, ...ctx, internal_location: f.location,
+      second_check: f.adjudication ? { verdict: 'reject', why: f.adjudication.why, evidence_quote: f.adjudication.evidence_quote } : { verdict: 'none', why: f.why || '' } });
+  }
   // Every candidate the second check saw, whatever the outcome (audit record).
   const secondCheckLog = detection.findings.filter((f) => f.adjudication).map((f) => ({ finding_id: f.id, quote: f.evidence_quote, location: f.location, severity: f.severity, ...f.adjudication, state_after: f.state }));
   // Context mismatches (step 8, consistency pass): code compared the page with the product facts. Never auto-fixed.

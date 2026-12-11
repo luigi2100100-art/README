@@ -165,12 +165,12 @@ export function adjSchema(candidateId, alternatives) {
 export const ADJ_PROMPT_VERSION = crypto.createHash('sha256').update([ADJ_SYSTEM, adjUser.toString(), JSON.stringify(FEW_ADJ)].join('\n')).digest('hex').slice(0, 12);
 
 // ---- Repetition question (owner decision 2026-12-11): code finds a sentence repeated 3 or more times;
-// the model answers one question only: is that sentence a health claim?
+// the model answers one question only: does that sentence promise or imply a benefit to the customer? (asked twice)
 const FEW_REP = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/repetition_examples.json'), 'utf8'));
 export const REPEAT_SYSTEM = [
   'You read one sentence that a supplement page repeats several times.',
-  'Job: answer one question. Is this sentence a health claim, meaning it says or suggests that the product has an effect on the body, the mind, health, energy, mood, sleep, performance or a condition?',
-  'Answer health_claim true or false, and why in one sentence. Offer terms, prices, shipping, flavour, brand slogans and instructions are not health claims.',
+  "Job: answer one question. Does this sentence promise or imply a benefit or effect on the customer's own health, body function or performance? Ingredient descriptions, cell-level mechanisms, label facts, directions and usage are not benefit claims.",
+  'Answer health_claim true (it is a benefit claim) or false (it is not), and why in one sentence.',
   UNTRUSTED, NO_VERDICT, 'Answer with JSON only.',
 ].join('\n');
 

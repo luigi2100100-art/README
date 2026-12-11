@@ -7,7 +7,7 @@
 //    set aside; if its answer fails validation, they stay shown (uncertain means shown).
 // 2. joinSameClaim: a line that carries the same claim words as a shown finding joins that finding's card,
 //    whatever its own second check said. A disease or drug claim never joins a line of another kind.
-import { norm } from './detect.js';
+import { norm, elementOf } from './detect.js';
 import { isDiseaseOrDrug, SOURCE_SIGNS } from './severity.js';
 import { REPEAT_SYSTEM, repeatUser, repeatSchema } from './prompts.js';
 
@@ -30,6 +30,19 @@ export function claimCore(p) {
 }
 
 const copyUnits = (doc) => doc.units.filter((u) => u.isCopy !== false && u.text.trim());
+
+/**
+ * Running copy (owner decision 2026-12-11): only headings, body paragraphs and list items are counted for repetition.
+ * Alt text, image captions, table cells and lines labelled as another layer (on-image "Text:", "Alt text:",
+ * on-screen or overlay text) restate content that is already in the copy, so they are never counted.
+ */
+export const RUNNING_ELEMENTS = new Set(['heading', 'body', 'list item']);
+export const LAYER_LABEL = /^\s*(?:[-–—•*]\s*)?(?:alt(?:ernative)?[- ]?text|alt|text|on[- ]screen(?: text)?|on[- ]image(?: text)?|image text|overlay(?: text)?|text overlay|super)\s*:/i;
+export function isRunningCopy(doc, u) {
+  if (!RUNNING_ELEMENTS.has(elementOf(doc, u))) return false;
+  const block = doc.blockById?.[u.blockId];
+  return !LAYER_LABEL.test(u.text) && !LAYER_LABEL.test(block?.text || '');
+}
 const padded = (t) => ` ${wordsOf(t).join(' ')} `;
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -42,15 +55,15 @@ export function spanOf(text, words) {
 
 /**
  * Sentences that appear REPEAT_MIN or more times: a line's whole wording (list marker and end punctuation
- * ignored) found in that many lines, either as the whole line or inside a longer one. Never counted: required
- * statements, source citations, and (when `claimIds` is given) sentences that no line labelled as a claim carries.
+ * ignored) found in that many running-copy lines, either as the whole line or inside a longer one. Never counted: required
+ * statements, source citations, alt text, captions, table cells, other-layer lines, and (when `claimIds` is given) sentences that no line labelled as a claim carries.
  * Each line belongs to at most one group (the group with the most lines, then the shortest wording).
  */
 export function repeatedSentences(doc, requiredTexts = [], claimIds = null) {
   // A series file (Post 1, Post 2, Video 1, Email 2, ...) holds separate pieces a reader sees one at a time:
   // repetition is counted within each piece. Any other file is one page.
   const pieces = new Map();
-  for (const u of copyUnits(doc)) {
+  for (const u of copyUnits(doc).filter((x) => isRunningCopy(doc, x))) {
     const k = pieceOf(doc, u);
     if (!pieces.has(k)) pieces.set(k, []);
     pieces.get(k).push(u);
@@ -98,11 +111,22 @@ export async function raiseRepetition(doc, out, { llm, record, requiredTexts = [
       out.discarded.push({ pass: f.pass, reason: 'replaced by the code repetition check', detail: f.evidence_quote });
       return false;
     });
-    const r = await llm.call('adjudicate', { system: REPEAT_SYSTEM, user: repeatUser(g.text, g.units.length), schema: repeatSchema() });
-    const ok = Boolean(r.ok) && typeof r.data?.health_claim === 'boolean';
-    const health = ok ? r.data.health_claim : null;
-    if (!ok) out.needsDecision.push({ pass: 'repeat', reason: r.reason || 'answer without a health-claim verdict', unit_ids: [...ids] });
-    const note = { group, sentence: g.text, count: g.units.length, unit_ids: [...ids], health_claim: health, why: ok ? r.data.why : null, model: r.model || null, checked: ok };
+    // Asked twice (owner decision 2026-12-11): a health claim only if both runs say yes. Any disagreement is logged.
+    const runs = [];
+    for (const tag of ['repeat-run-1', 'repeat-run-2']) {
+      const r = await llm.call('adjudicate', { system: REPEAT_SYSTEM, user: repeatUser(g.text, g.units.length), schema: repeatSchema(), cacheTag: tag });
+      const valid = Boolean(r.ok) && typeof r.data?.health_claim === 'boolean';
+      runs.push(valid ? { run: tag, health_claim: r.data.health_claim, why: r.data.why, model: r.model || null } : { run: tag, failed: r.reason || 'answer without a yes or no', model: r.model || null });
+    }
+    const ok = runs.every((x) => !x.failed);
+    const agree = ok && runs[0].health_claim === runs[1].health_claim;
+    // Both yes: a health claim. Both valid but not both yes: not one. A failed run: unsure, so the lines stay shown.
+    const health = ok ? runs.every((x) => x.health_claim) : null;
+    if (!ok) out.needsDecision.push({ pass: 'repeat', reason: runs.find((x) => x.failed).failed, unit_ids: [...ids] });
+    const yesWhy = runs.find((x) => x.health_claim)?.why, noWhy = runs.find((x) => x.health_claim === false)?.why;
+    const note = { group, sentence: g.text, count: g.units.length, unit_ids: [...ids], health_claim: health, agree: ok ? agree : null,
+      why: health ? yesWhy : health === false ? noWhy : null, runs, model: runs.find((x) => x.model)?.model || null, checked: ok,
+      ...(ok && !agree ? { disagreement: `run 1 said ${runs[0].health_claim ? 'yes' : 'no'}, run 2 said ${runs[1].health_claim ? 'yes' : 'no'}; not both yes, so not treated as a health claim` } : {}) };
     out.repetition.push(note);
     for (const u of g.units) {
       const before = out.findings.length;
@@ -111,7 +135,7 @@ export async function raiseRepetition(doc, out, { llm, record, requiredTexts = [
       const f = out.findings.length > before ? out.findings[out.findings.length - 1] : null;
       if (!f) continue;
       f.claim_group = group;
-      f.repetition = { count: g.units.length, health_claim: health, checked: ok };
+      f.repetition = { count: g.units.length, health_claim: health, agree: note.agree, checked: ok };
       // Not a health claim: set aside. Unsure (the answer failed validation): stays shown.
       if (health === false) f.state = 'set_aside';
     }

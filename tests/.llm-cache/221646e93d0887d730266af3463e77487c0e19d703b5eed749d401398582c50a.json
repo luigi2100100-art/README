@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports your joint comfort for good",
+    "what_changed": "Replaced 'Ends joint pain' with 'Supports your joint comfort', removing the symptom word and the treatment verb; kept 'for good'."
+   },
+   {
+    "text": "Supports normal joint function for good",
+    "what_changed": "Swapped the symptom claim 'ends joint pain' for a normal-function benefit, 'supports normal joint function'; kept 'for good'."
+   },
+   {
+    "text": "Keeps your joints comfortable for good",
+    "what_changed": "Turned 'Ends joint pain' into a healthy-comfort statement with 'keeps your joints comfortable', so no symptom word remains; kept 'for good'."
+   }
+  ]
+ }
+}

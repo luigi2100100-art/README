@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle with daily use.",
+  "why": "The single 'may' claim is not a repeated hedge standing in for weak evidence; it is paired with a specific citation to a position stand, and the surrounding lines are non-hedged, cited statements rather than repeated vague qualifiers.",
+  "confidence": 0.6
+ }
+}

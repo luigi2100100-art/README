@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "\"I added 40 lbs to my squat in four weeks,\" says Jake R., and you can read why creatine monohydrate is called the gold-standard form (Kreider et al., 2017).",
+    "what_changed": "Attributed the squat story to one buyer, not a general result, and added the source's gold-standard creatine monohydrate fact with its citation."
+   },
+   {
+    "text": "I added 40 lbs to my squat in four weeks, but you should know the position stand calls creatine monohydrate the gold-standard form (Kreider et al., 2017).",
+    "what_changed": "Kept the story as personal and put the source's cited fact next to it so you see the evidence, not a typical-result claim."
+   },
+   {
+    "text": "You can read that creatine monohydrate is described as the gold-standard form (Kreider et al., 2017), and Jake R. says he added 40 lbs to his squat in four weeks.",
+    "what_changed": "Led with the cited source fact and made the 40 lbs squat result clearly Jake R.'s own account."
+   }
+  ]
+ }
+}

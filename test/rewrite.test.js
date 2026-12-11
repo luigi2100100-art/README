@@ -7,7 +7,7 @@ import path from 'node:path';
 import { ROOT } from './helpers.js';
 import { intake, parseDocument } from '../src/index.js';
 import { loadRulebook, requiredStatements } from '../src/rulebook.js';
-import { createLLM, loadConfig } from '../src/llm/provider.js';
+import { createLLM, loadConfig, providerSchema } from '../src/llm/provider.js';
 import { fixDocument } from '../src/fix/index.js';
 import { buildReport, CUSTOMER_WORDING_LABEL } from '../src/report/build.js';
 import { reportHtml } from '../src/report/html.js';
@@ -303,4 +303,14 @@ test('disease testimonial card: removing is recommended; the alternative is a te
   assert.equal(card.options[0].recommended, true);
   assert.equal(card.options[1].label, 'Replace it with a testimonial about taste, label or routine');
   assert.ok(!card.keep_once);
+});
+
+test('the schema sent to Anthropic has minItems at most 1, while our own validation still requires 3 candidates', async () => {
+  const { rewriteSchema } = await import('../src/rewrite/prompts.js');
+  const sent = providerSchema(rewriteSchema(), [], { maxMinItems: 1 });
+  assert.equal(sent.properties.candidates.minItems, 1);
+  assert.equal(rewriteSchema().properties.candidates.minItems, 3);
+  const { llm } = standIn({ rewrites: [cands('One.', 'Two.'), cands('One.', 'Two.'), cands('One.', 'Two.')] });
+  const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: 'x', schema: rewriteSchema() });
+  assert.equal(r.ok, false, 'two candidates never pass our validation');
 });

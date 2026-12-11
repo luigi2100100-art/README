@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "PeakFuel Creatine supports the muscle strength you rely on as you age.",
+    "what_changed": "Removed 'reverses sarcopenia' and the muscle-loss condition; replaced with a muscle strength structure/function statement. Kept the product name and the age context."
+   },
+   {
+    "text": "PeakFuel Creatine supports your muscle function as you age.",
+    "what_changed": "Deleted the disease verb and the named condition; the product now supports normal muscle function, which keeps the healthy benefit and the age context."
+   },
+   {
+    "text": "PeakFuel Creatine supports the muscle you've got as you age.",
+    "what_changed": "Dropped 'reverses sarcopenia' and the muscle-loss clause; replaced with a plain structure/function statement about muscle, using a contraction and the word 'muscle' from the original."
+   }
+  ]
+ }
+}

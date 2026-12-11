@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle with daily use.",
+    "why": "The cited position stand supports power and training volume in heavy exercise, not general muscle building in everyone, so the claim stretches the evidence's outcome and population.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "This is an objective performance-related claim about a physiological effect with no cited competent evidence attached to this specific statement.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

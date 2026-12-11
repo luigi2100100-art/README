@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "If you're vegetarian, you tend to have lower baseline muscle creatine stores and may be more responsive to supplementation (Kreider et al., 2017).",
+    "what_changed": "Replaced the before-and-after story with the source's narrowed claim for vegetarians and copied the Kreider citation."
+   },
+   {
+    "text": "If you're vegetarian and stuck at 145 lbs on the same bench press for a year, you may be more responsive to supplementation (Forbes et al., 2022).",
+    "what_changed": "Dropped the 'Before:' label so there is no before/after order, kept 145 lbs and the year, and limited the claim to vegetarians as the source does."
+   },
+   {
+    "text": "You may be vegetarian with lower baseline muscle creatine stores, so you may be more responsive to supplementation (Kreider et al., 2017; Forbes et al., 2022).",
+    "what_changed": "Removed the before/after framing and narrowed the claim to vegetarians using the source's wording and both citations."
+   }
+  ]
+ }
+}

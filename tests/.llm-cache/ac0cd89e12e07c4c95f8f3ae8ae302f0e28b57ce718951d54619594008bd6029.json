@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Supports a healthy mood.",
+  "why": "This is a general well-being structure/function statement, not a specific objective health-benefit claim like the violating examples; the depression claim in the next line is the real problem, but it is a separate sentence and fits disease rules better.",
+  "confidence": 0.55
+ }
+}

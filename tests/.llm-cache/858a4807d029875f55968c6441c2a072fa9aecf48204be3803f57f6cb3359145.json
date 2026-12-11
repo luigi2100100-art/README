@@ -1,0 +1,31 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "my brain fog was gone",
+    "claim_type": "testimonial",
+    "id": "O1"
+   },
+   {
+    "quote": "Two weeks on PeakFuel",
+    "claim_type": "dose",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Two weeks on PeakFuel",
+    "claim_type": "dose",
+    "same_as": "O2"
+   },
+   {
+    "quote": "I'm still taking it",
+    "claim_type": "testimonial",
+    "same_as": null
+   }
+  ]
+ }
+}

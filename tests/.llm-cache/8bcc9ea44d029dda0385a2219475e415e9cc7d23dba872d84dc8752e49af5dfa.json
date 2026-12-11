@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "You can count on PeakFuel Creatine every day to support your normal focus.",
+    "what_changed": "Replaced the ADHD and Adderall testimonial with a normal-function statement, kept the product name and daily use, and moved to the 'you' voice."
+   },
+   {
+    "text": "You'll find PeakFuel Creatine fits into your day, and it supports your normal mental performance.",
+    "what_changed": "Dropped the disease, drug and side-effect words and wrote a structure/function statement about normal mental performance in the 'you' voice."
+   },
+   {
+    "text": "You don't need to struggle to keep up, because PeakFuel Creatine supports normal brain function every day.",
+    "what_changed": "Removed ADHD, Adderall and side effects, and kept the daily-use benefit as normal brain function using contractions and 'you'."
+   }
+  ]
+ }
+}

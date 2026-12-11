@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "It may help you build muscle with daily use.",
+    "why": "The hedged 'may help' wording is paired with a promise-like muscle-building benefit, which consumers may read as a positive guarantee rather than a weak-evidence qualifier.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

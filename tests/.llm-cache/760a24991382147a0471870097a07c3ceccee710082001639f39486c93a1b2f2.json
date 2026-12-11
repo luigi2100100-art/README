@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "people with depression",
+    "why": "Naming a specific disease (depression) as the target of the claim makes it an express disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression",
+    "why": "The claim implies evidence in a clinical population for mood lifting, which the cited position stand on muscle performance does not match in population or outcome.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "lift mood in people with depression",
+    "why": "Mood improvement in people with depression describes an effect on the symptoms of a disease.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Supports a healthy mood.",
+    "why": "A general mood health benefit is an objective health claim with no cited substantiation on the page for this product.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

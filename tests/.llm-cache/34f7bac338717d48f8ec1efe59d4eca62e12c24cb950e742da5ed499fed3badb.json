@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "You may build your strength in 30 days.",
+    "what_changed": "Replaced 'Double' with 'build' and added 'may' so the claim no longer promises a doubling; the 30 days and 'your strength' are kept."
+   },
+   {
+    "text": "You can support your strength in 30 days.",
+    "what_changed": "Swapped the doubling claim for 'support', a narrower and more modest outcome; kept the 30-day timeframe and the strength benefit."
+   },
+   {
+    "text": "You could see your strength improve in 30 days.",
+    "what_changed": "Removed the 'Double' promise and replaced it with a hedged 'could see ... improve'; kept your strength and the 30 days."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "People who want healthy eyes.",
+    "what_changed": "Replaced the condition 'dry eye' with a general healthy-eyes benefit, so no disease is named."
+   },
+   {
+    "text": "People who want to keep their eyes comfortable.",
+    "what_changed": "Dropped 'dry eye' and used a normal-function benefit about everyday eye comfort."
+   },
+   {
+    "text": "People who want to support normal eye function.",
+    "what_changed": "Swapped the disease reference for a structure/function phrase about normal eye function."
+   }
+  ]
+ }
+}

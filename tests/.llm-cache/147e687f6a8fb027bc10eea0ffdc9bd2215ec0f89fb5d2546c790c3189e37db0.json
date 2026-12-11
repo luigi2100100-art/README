@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body, which may support your joint comfort.",
+    "what_changed": "Tied the vague 'This' to the source's stated fact about omega-3 fatty acids in cell membranes, so the joint comfort statement sits next to what the evidence covers."
+   },
+   {
+    "text": "Because omega-3 fatty acids are incorporated into cell membranes throughout the body, this may support your joint comfort (Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Anchored the joint comfort claim to the source's cell membrane finding and copied the citation exactly, so the claim stays within what the evidence covers."
+   },
+   {
+    "text": "Omega-3 fatty acids in your cell membranes may support joint comfort (Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Narrowed the claim to omega-3 fatty acids in cell membranes, using the source's own words, and added the exact citation from the source."
+   }
+  ]
+ }
+}

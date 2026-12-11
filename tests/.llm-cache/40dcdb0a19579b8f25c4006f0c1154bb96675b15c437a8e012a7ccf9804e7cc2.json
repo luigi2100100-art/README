@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "claim_type": "testimonial",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Two weeks on PeakFuel and I'm glad I tried it.",
+    "claim_type": "testimonial",
+    "same_as": null
+   }
+  ]
+ }
+}

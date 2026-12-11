@@ -119,13 +119,18 @@ Build order: SPEC_v2.md section 13.
 - `test/rewrite.test.js` (12 tests, stand-in model). 191/191 tests pass.
 - Plan for the first paid run (12 cards, 11 primary rules, original set plus holdouts): about $0.30 (144 calls), at most $0.47 (240 calls). No card has a "limits" primary rule in any saved run. Waiting for the owner's go.
 
+## 2026-12-11 (late night): testimonial cards, first paid rewrite run
+- Testimonial and before/after cards (FTC-TEST-01, FTC-BA-01, FDA-DIS-04, PAT-02): removing the line is recommended. The other option is a typical-results disclosure (results rules) or a testimonial about taste, label or routine (disease testimonials). Rewritten wording is never an option: it is shown as "Suggested wording to send the customer for approval".
+- Anthropic accepts minItems of 0 or 1 only: the schema sent to it now carries 1, and our own check still requires 3 candidates.
+- First paid run, 12 cards: $0.1085, 41 calls. 1 card got wording (creatine-01, "Supports a healthy mood."). 11 had none: most candidates failed the 20% length or "fits" checks on short lines, or the benefit check; 3 failed the new-claim check; 1 failed the re-audit. Sonnet and Haiku disagreed on the new-claim check for 2 of 6 candidates. 194/194 tests pass.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Go for the first paid rewrite run (12 cards, about $0.30, at most $0.47).
+- Owner's judgment on the first paid rewrite run (`tests/results/rewrite-first-run-2026-12-11.md`): 1 of 12 cards got wording. Nothing else is run until then.
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

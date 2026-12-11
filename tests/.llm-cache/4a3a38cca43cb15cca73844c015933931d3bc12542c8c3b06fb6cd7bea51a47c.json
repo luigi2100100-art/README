@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "\"Two weeks on PeakFuel and I liked how it fit into my day.",
+    "what_changed": "Replaced the brain fog result with a non-results statement about fitting into a routine, kept PeakFuel and the two weeks."
+   },
+   {
+    "text": "\"Two weeks on PeakFuel and I'm glad I tried it.",
+    "what_changed": "Replaced the personal outcome claim with a statement of the buyer's own opinion, no result implied."
+   },
+   {
+    "text": "\"Two weeks on PeakFuel and I'm still taking it.",
+    "what_changed": "Swapped the brain fog result for a plain statement of continued use, so no typical result is implied."
+   }
+  ]
+ }
+}

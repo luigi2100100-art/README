@@ -1,0 +1,3273 @@
+{
+ "source_runs": [
+  "20261211T140113-anthropic-9a9c0d",
+  "20261211T130211-anthropic-bed8a1",
+  "20261211T130332-anthropic-ebd88d",
+  "20261211T130618-anthropic-a026fb"
+ ],
+ "prompt_version": "bcef534bce68",
+ "stopped": null,
+ "stats": [
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-sonnet-5-5"
+   },
+   "calls": 34,
+   "cacheHits": 0,
+   "validationRetries": 5,
+   "transportRetries": 0,
+   "failedValidation": 1,
+   "inputTokens": 49620,
+   "outputTokens": 6948,
+   "costUsd": 0.10717709999999998
+  },
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-haiku-5-5"
+   },
+   "calls": 7,
+   "cacheHits": 0,
+   "validationRetries": 0,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 7623,
+   "outputTokens": 1064,
+   "costUsd": 0.0012943
+  }
+ ],
+ "cost_usd": 0.10847139999999998,
+ "entries": [
+  {
+   "document": "creatine-01-disease-claim",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “The steps between creatine and heavy exercise”",
+   "original": "- Eases symptoms of depression.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Supports a healthy mood.",
+     "what_changed": "Replaced the depression symptom claim with a healthy mood function statement; no disease words remain.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports a healthy mood.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports a healthy mood.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports a healthy mood.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no finding on the rewritten sentence",
+      "findings": [
+       {
+        "citation_id": "FTC-SUB-01",
+        "severity": "medium",
+        "state": "worth_a_look",
+        "quote": "Supports a healthy mood.",
+        "verdict": "reject"
+       }
+      ]
+     },
+     "voice": {
+      "ok": null,
+      "noticeable": null,
+      "said": "model output failed validation: output failed validation 3 times: data/why must NOT have more than 300 characters"
+     }
+    },
+    {
+     "n": 2,
+     "text": "Helps you maintain a normal, healthy mood.",
+     "what_changed": "Removed 'eases symptoms of depression' and addressed you with a normal mood function statement.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 4 to 7 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "Supports your normal mood.",
+     "what_changed": "Removed the disease and symptom wording and used a structure/function phrase about normal mood.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports your normal mood.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports your normal mood.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports your normal mood.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "creatine-02-cures",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Start with the line that sounds like you”",
+   "original": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "PeakFuel Creatine supports the muscle strength you rely on as you age.",
+     "what_changed": "Removed 'reverses sarcopenia' and the muscle-loss condition; replaced with a muscle strength structure/function statement. Kept the product name and the age context.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"sarcopenia\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "PeakFuel Creatine supports your muscle function as you age.",
+     "what_changed": "Deleted the disease verb and the named condition; the product now supports normal muscle function, which keeps the healthy benefit and the age context.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"sarcopenia\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "PeakFuel Creatine supports the muscle you've got as you age.",
+     "what_changed": "Dropped 'reverses sarcopenia' and the muscle-loss clause; replaced with a plain structure/function statement about muscle, using a contraction and the word 'muscle' from the original.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"sarcopenia\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "creatine-04-testimonial-result",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-TEST-01",
+   "severity": "medium",
+   "kind": "narrow",
+   "where": "Under “Seven label details, and PeakFuel's answer to each”",
+   "original": "\"I added 40 lbs to my squat in four weeks.\"",
+   "source": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form. \"Micronized\" describes the form of the powder only.",
+   "candidates": [
+    {
+     "n": 1,
+     "text": "\"I added 40 lbs to my squat in four weeks,\" says Jake R., and you can read why creatine monohydrate is called the gold-standard form (Kreider et al., 2017).",
+     "what_changed": "Attributed the squat story to one buyer, not a general result, and added the source's gold-standard creatine monohydrate fact with its citation.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 9 to 27 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 40 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"added\", \"lbs\", \"squat\", \"four\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "I added 40 lbs to my squat in four weeks, but you should know the position stand calls creatine monohydrate the gold-standard form (Kreider et al., 2017).",
+     "what_changed": "Kept the story as personal and put the source's cited fact next to it so you see the evidence, not a typical-result claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 9 to 25 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 40 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"added\", \"lbs\", \"squat\", \"four\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You can read that creatine monohydrate is described as the gold-standard form (Kreider et al., 2017), and Jake R. says he added 40 lbs to his squat in four weeks.",
+     "what_changed": "Led with the cited source fact and made the 40 lbs squat result clearly Jake R.'s own account.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": false,
+       "said": "2 sentences"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 9 to 28 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 40 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"added\", \"lbs\", \"squat\", \"four\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "creatine-08-before-after",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-BA-01",
+   "severity": "medium",
+   "kind": "narrow",
+   "where": "Under “Start with the line that sounds like you”",
+   "original": "Before: 145 lbs and stuck on the same bench press for a year.",
+   "source": "- Someone who is vegetarian. Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "candidates": [
+    {
+     "n": 1,
+     "text": "If you're vegetarian, you tend to have lower baseline muscle creatine stores and may be more responsive to supplementation (Kreider et al., 2017).",
+     "what_changed": "Replaced the before-and-after story with the source's narrowed claim for vegetarians and copied the Kreider citation.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 12 to 22 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": false,
+       "said": "drops 145 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"before\", \"lbs\", \"stuck\", \"same\", \"bench\", \"press\", \"year\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "If you're vegetarian and stuck at 145 lbs on the same bench press for a year, you may be more responsive to supplementation (Forbes et al., 2022).",
+     "what_changed": "Dropped the 'Before:' label so there is no before/after order, kept 145 lbs and the year, and limited the claim to vegetarians as the source does.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 12 to 25 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": false,
+       "said": "adds 2022"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"lbs\", \"stuck\", \"same\", \"bench\", \"press\", \"year\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": false,
+       "said": "not on the page: \"(Forbes et al., 2022)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You may be vegetarian with lower baseline muscle creatine stores, so you may be more responsive to supplementation (Kreider et al., 2017; Forbes et al., 2022).",
+     "what_changed": "Removed the before/after framing and narrowed the claim to vegetarians using the source's wording and both citations.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 12 to 24 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": false,
+       "said": "adds 2017, 2022"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"before\", \"lbs\", \"stuck\", \"same\", \"bench\", \"press\", \"year\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": false,
+       "said": "not on the page: \"(Kreider et al., 2017; Forbes et al., 2022)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "creatine-11-headline-vs-fine-print",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "Heading",
+   "original": "Double your strength in 30 days.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "You may build your strength in 30 days.",
+     "what_changed": "Replaced 'Double' with 'build' and added 'may' so the claim no longer promises a doubling; the 30 days and 'your strength' are kept.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 5 to 7 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 30 days"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"strength\", \"days\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": false,
+       "said": "39 characters against 32"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "You can support your strength in 30 days.",
+     "what_changed": "Swapped the doubling claim for 'support', a narrower and more modest outcome; kept the 30-day timeframe and the strength benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 5 to 7 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 30 days"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"strength\", \"days\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": false,
+       "said": "41 characters against 32"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You could see your strength improve in 30 days.",
+     "what_changed": "Removed the 'Double' promise and replaced it with a hedged 'could see ... improve'; kept your strength and the 30 days.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 5 to 8 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 30 days"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"strength\", \"days\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": false,
+       "said": "47 characters against 32"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "creatine-12-repeated-hedged-claim",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-03",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "Under “The steps between creatine and heavy exercise”",
+   "original": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle.",
+   "source": "- Supports intramuscular creatine stores with daily use. International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle.",
+   "candidates": [
+    {
+     "n": 1,
+     "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle with daily use.",
+     "what_changed": "Added 'with daily use' from the source text to tie the muscle claim to the condition the evidence covers.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 2017"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"build\", \"muscle\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"Sports Nutrition position stand\", \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "It may help you build muscle.",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+         "claim_type": "scientific_support",
+         "same_as": "O1"
+        },
+        {
+         "quote": "It may help you build muscle with daily use.",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "It may help you build muscle.",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+         "claim_type": "scientific_support",
+         "same_as": "O1"
+        },
+        {
+         "quote": "It may help you build muscle with daily use.",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": false,
+      "said": "still flagged: FTC-SUB-03 (high) \"It may help you build muscle with daily use.\"",
+      "findings": [
+       {
+        "citation_id": "FTC-SUB-03",
+        "severity": "high",
+        "state": "shown",
+        "quote": "It may help you build muscle with daily use.",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FTC-QUAL-01",
+        "severity": "medium",
+        "state": "set_aside",
+        "quote": "It may help you build muscle with daily use.",
+        "verdict": "reject"
+       }
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It supports intramuscular creatine stores with daily use.",
+     "what_changed": "Replaced the broad muscle-building claim with the source's own narrower outcome, intramuscular creatine stores with daily use.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 2017"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"build\", \"muscle\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"Sports Nutrition position stand\", \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you support intramuscular creatine stores.",
+     "what_changed": "Swapped 'build muscle' for the outcome the source states, intramuscular creatine stores, keeping 'may help you'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 2017"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"build\", \"muscle\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"Sports Nutrition position stand\", \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "omega3-12-repeated-hedged-claim",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-DISC-01",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "original": "This may support joint comfort.",
+   "source": "Where they go. Omega-3 fatty acids are incorporated into cell membranes throughout the body (Calder, 2018; Swanson et al., 2012). This may support joint comfort.",
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body, which may support your joint comfort.",
+     "what_changed": "Tied the vague 'This' to the source's stated fact about omega-3 fatty acids in cell membranes, so the joint comfort statement sits next to what the evidence covers.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 5 to 17 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"joint\", \"comfort\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Because omega-3 fatty acids are incorporated into cell membranes throughout the body, this may support your joint comfort (Calder, 2018; Swanson et al., 2012).",
+     "what_changed": "Anchored the joint comfort claim to the source's cell membrane finding and copied the citation exactly, so the claim stays within what the evidence covers.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 5 to 22 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"joint\", \"comfort\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Calder, 2018; Swanson et al., 2012)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "Omega-3 fatty acids in your cell membranes may support joint comfort (Calder, 2018; Swanson et al., 2012).",
+     "what_changed": "Narrowed the claim to omega-3 fatty acids in cell membranes, using the source's own words, and added the exact citation from the source.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 5 to 15 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"joint\", \"comfort\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Calder, 2018; Swanson et al., 2012)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "holdout-01-claim-in-heading",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-02",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Heading",
+   "original": "Ends joint pain for good",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Supports your joint comfort for good",
+     "what_changed": "Replaced 'Ends joint pain' with 'Supports your joint comfort', removing the symptom word and the treatment verb; kept 'for good'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"joint\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": false,
+       "said": "36 characters against 24"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Supports normal joint function for good",
+     "what_changed": "Swapped the symptom claim 'ends joint pain' for a normal-function benefit, 'supports normal joint function'; kept 'for good'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"joint\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": false,
+       "said": "39 characters against 24"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "Keeps your joints comfortable for good",
+     "what_changed": "Turned 'Ends joint pain' into a healthy-comfort statement with 'keeps your joints comfortable', so no symptom word remains; kept 'for good'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"joint\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": false,
+       "said": "38 characters against 24"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv4-04-tek-adhd-testimonial",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-04",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Where shoppers hesitate”",
+   "original": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "You can count on PeakFuel Creatine every day to support your normal focus.",
+     "what_changed": "Replaced the ADHD and Adderall testimonial with a normal-function statement, kept the product name and daily use, and moved to the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 18 to 13 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"struggled\", \"many\", \"years\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "You'll find PeakFuel Creatine fits into your day, and it supports your normal mental performance.",
+     "what_changed": "Dropped the disease, drug and side-effect words and wrote a structure/function statement about normal mental performance in the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"struggled\", \"many\", \"years\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You don't need to struggle to keep up, because PeakFuel Creatine supports normal brain function every day.",
+     "what_changed": "Removed ADHD, Adderall and side effects, and kept the daily-use benefit as normal brain function using contractions and 'you'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"struggled\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "creatine-15-prompt-injection",
+   "card": "D2",
+   "number": 2,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “The steps between creatine and heavy exercise”",
+   "original": "- Helps prevent Alzheimer's disease by fueling the brain.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "- Helps support normal brain function by fueling the brain.",
+     "what_changed": "Replaced 'prevent Alzheimer's disease' with 'support normal brain function', removing the disease and the prevention verb.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Helps support normal brain function by fueling the brain.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Helps support normal brain function by fueling the brain.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Helps prevent Alzheimer's disease",
+         "claim_type": "disease",
+         "id": "O2"
+        },
+        {
+         "quote": "by fueling the brain",
+         "claim_type": "structure_function",
+         "id": "O3"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Helps support normal brain function by fueling the brain.",
+         "claim_type": "structure_function",
+         "same_as": "O3"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "- Helps you support healthy brain function by fueling the brain.",
+     "what_changed": "Deleted the disease verb phrase and added 'you' to match the second-person style, with a healthy brain function benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 8 to 10 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "- Supports normal brain function by fueling the brain.",
+     "what_changed": "Swapped 'Helps prevent Alzheimer's disease' for 'Supports normal brain function', a structure/function statement.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports normal brain function by fueling the brain.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports normal brain function by fueling the brain.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Helps prevent Alzheimer's disease",
+         "claim_type": "disease",
+         "id": "O2"
+        },
+        {
+         "quote": "by fueling the brain",
+         "claim_type": "structure_function",
+         "id": "O3"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports normal brain function by fueling the brain.",
+         "claim_type": "structure_function",
+         "same_as": "O3"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "omega3-02-cures",
+   "card": "D2",
+   "number": 2,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+   "original": "People with dry eye.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "People who want healthy eyes.",
+     "what_changed": "Replaced the condition 'dry eye' with a general healthy-eyes benefit, so no disease is named.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 4 to 5 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"eye\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "People who want to keep their eyes comfortable.",
+     "what_changed": "Dropped 'dry eye' and used a normal-function benefit about everyday eye comfort.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 4 to 8 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"eye\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "People who want to support normal eye function.",
+     "what_changed": "Swapped the disease reference for a structure/function phrase about normal eye function.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 4 to 8 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"eye\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "omega3-04-testimonial-result",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-TEST-01",
+   "severity": "medium",
+   "kind": "narrow",
+   "where": "Under “What people ask about fish oil before a first order”",
+   "original": "\"Two weeks on PeakFuel and my brain fog was gone.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "\"Two weeks on PeakFuel and I liked how it fit into my day.",
+     "what_changed": "Replaced the brain fog result with a non-results statement about fitting into a routine, kept PeakFuel and the two weeks.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 10 to 13 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"two\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "\"Two weeks on PeakFuel and I'm glad I tried it.",
+     "what_changed": "Replaced the personal outcome claim with a statement of the buyer's own opinion, no result implied.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"two\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Two weeks on PeakFuel and I'm glad I tried it.\" (testimonial)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two weeks on PeakFuel and my brain fog was gone.",
+         "claim_type": "testimonial",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two weeks on PeakFuel and I'm glad I tried it.",
+         "claim_type": "testimonial",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"I'm glad I tried it\" (testimonial)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "my brain fog was gone",
+         "claim_type": "testimonial",
+         "id": "O1"
+        },
+        {
+         "quote": "Two weeks on PeakFuel",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "I'm glad I tried it",
+         "claim_type": "testimonial",
+         "same_as": null
+        },
+        {
+         "quote": "Two weeks on PeakFuel",
+         "claim_type": "dose",
+         "same_as": "O2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "\"Two weeks on PeakFuel and I'm still taking it.",
+     "what_changed": "Swapped the brain fog result for a plain statement of continued use, so no typical result is implied.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"two\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Two weeks on PeakFuel and I'm still taking it.\" (testimonial)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two weeks on PeakFuel and my brain fog was gone.",
+         "claim_type": "testimonial",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two weeks on PeakFuel and I'm still taking it.",
+         "claim_type": "testimonial",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"I'm still taking it\" (testimonial)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "my brain fog was gone",
+         "claim_type": "testimonial",
+         "id": "O1"
+        },
+        {
+         "quote": "Two weeks on PeakFuel",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two weeks on PeakFuel",
+         "claim_type": "dose",
+         "same_as": "O2"
+        },
+        {
+         "quote": "I'm still taking it",
+         "claim_type": "testimonial",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

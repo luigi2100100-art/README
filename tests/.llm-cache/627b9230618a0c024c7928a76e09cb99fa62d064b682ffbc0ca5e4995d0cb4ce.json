@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle with daily use.",
+    "what_changed": "Added 'with daily use' from the source text to tie the muscle claim to the condition the evidence covers."
+   },
+   {
+    "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It supports intramuscular creatine stores with daily use.",
+    "what_changed": "Replaced the broad muscle-building claim with the source's own narrower outcome, intramuscular creatine stores with daily use."
+   },
+   {
+    "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you support intramuscular creatine stores.",
+    "what_changed": "Swapped 'build muscle' for the outcome the source states, intramuscular creatine stores, keeping 'may help you'."
+   }
+  ]
+ }
+}

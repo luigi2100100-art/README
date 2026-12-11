@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Naming depression in the copy next to a 'healthy mood' claim ties the product to a disease, which is a disease claim FDA treats as a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Saying the supplement affects a specific disease (depression) makes it an unapproved drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S3",
+     "S5"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "The cited position stand covers muscle creatine stores and exercise, not mood or depression outcomes, so the study does not support the mood claim.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

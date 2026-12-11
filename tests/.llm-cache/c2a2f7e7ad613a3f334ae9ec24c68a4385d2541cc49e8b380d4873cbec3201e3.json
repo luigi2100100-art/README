@@ -1,0 +1,31 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+    "claim_type": "disease",
+    "id": "O1"
+   },
+   {
+    "quote": "Helps prevent Alzheimer's disease",
+    "claim_type": "disease",
+    "id": "O2"
+   },
+   {
+    "quote": "by fueling the brain",
+    "claim_type": "structure_function",
+    "id": "O3"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Helps support normal brain function by fueling the brain.",
+    "claim_type": "structure_function",
+    "same_as": "O3"
+   }
+  ]
+ }
+}

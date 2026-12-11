@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle with daily use.",
+  "why": "The cited position stand supports training volume and muscle power in heavy resistance training, but the claim extends it to building muscle for anyone with no population or exercise condition stated.",
+  "confidence": 0.6
+ }
+}

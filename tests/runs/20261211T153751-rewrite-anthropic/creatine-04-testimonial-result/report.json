@@ -1,0 +1,934 @@
+{
+ "meta": {
+  "document": "creatine-04-testimonial-result (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T140113-anthropic-9a9c0d",
+  "generated_at": "2026-12-11T15:37:48Z",
+  "generated_readable": "11 December 2026, 15:37 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 1,
+  "worth_a_look": 5,
+  "set_aside": 1,
+  "words": 663,
+  "decisions_per_1000_words": 1.5,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Customer story with a health result",
+   "category": "testimonial_result",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "medium",
+   "primary_rule": "FTC-TEST-01",
+   "also_applies": [],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FTC-TEST-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "I added 40 lbs to my squat in four weeks.",
+     "sentence": "\"I added 40 lbs to my squat in four weeks.\"",
+     "mark": [
+      1,
+      42
+     ],
+     "heading": "Seven label details, and PeakFuel's answer to each",
+     "where": "Under “Seven label details, and PeakFuel's answer to each”",
+     "internal_location": "Body paragraph 45"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "A customer's story about a key result is read as what buyers will generally get.",
+   "precedent": {
+    "id": "P-001",
+    "sentence": "Similar language was cited in an FDA warning letter (Hydroxie, LLC, 25 June 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hydroxie-llc-709661-06252025"
+   },
+   "reasons": [
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Remove the line (remove results-based testimonials)",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "recommended": false,
+     "label": "Keep it with a typical-results disclosure: add the generally expected results with evidence",
+     "typical_results": true,
+     "risk": "You need evidence of what people generally achieve, stated clearly next to the testimonial. Without that evidence, remove the line.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (medium severity).",
+     "remember_default": true
+    }
+   ],
+   "remember_choice": true,
+   "customer_wording": {
+    "label": "Suggested wording to send the customer for approval",
+    "text": null,
+    "status": "no wording passed our checks",
+    "notes": [],
+    "side_by_side": null
+   },
+   "softening_pending": false,
+   "confidence": 0.85,
+   "rewrite": {
+    "kind": "narrow",
+    "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+    "source_on_page": true,
+    "customer_wording": true
+   }
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F005",
+   "label": "Comparison with a medicine",
+   "rule_id": "PAT-07",
+   "quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    59,
+    168
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 12",
+   "confidence": 0.2,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence cites studies about creatine stores in vegetarians and never sets the product against drugs, doctors or prescriptions, so PAT-07 does not apply."
+   }
+  },
+  {
+   "finding_id": "F008",
+   "label": "Headline taken back in the fine print",
+   "rule_id": "FTC-DISC-01",
+   "quote": "These statements have not been evaluated by the Food and Drug Administration.",
+   "sentence": "These statements have not been evaluated by the Food and Drug Administration.",
+   "mark": [
+    0,
+    77
+   ],
+   "heading": "Who should speak with a professional before starting",
+   "where": "Under “Who should speak with a professional before starting”",
+   "internal_location": "Body paragraph 63",
+   "confidence": 0.3,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The standard FDA disclaimer sits beside a plain, modest heading and contradicts no headline claim, so it does not take back any promise."
+   }
+  },
+  {
+   "finding_id": "F004",
+   "label": "Study does not match the claim",
+   "rule_id": "PAT-05",
+   "quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "sentence": "The finding on muscle power below is stated for that kind of training specifically.",
+   "mark": [
+    0,
+    83
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 11",
+   "confidence": 0.3,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged sentence restricts the finding to a specific population (heavy, high-intensity training, 19 and over) rather than overstating it, so it does not create a study-claim mismatch."
+   }
+  },
+  {
+   "finding_id": "F006",
+   "label": "Safety overstated",
+   "rule_id": "FTC-SAFE-01",
+   "quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+   "sentence": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+   "mark": [
+    0,
+    114
+   ],
+   "heading": "Where shoppers hesitate",
+   "where": "Under “Where shoppers hesitate”, in an FAQ answer",
+   "internal_location": "Body paragraph 49",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is not an absolute safety claim: it is limited to recommended doses and healthy individuals, cites a source, and is followed by a consult-a-professional warning for people on medication or with medical conditions."
+   }
+  },
+  {
+   "finding_id": "F001",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "may be more responsive to supplementation",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    126,
+    167
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 12",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence attributes a finding to named studies and limits it to vegetarians, with a hedged outcome, so it matches the evidence's population and does not stretch the size or permanence of the effect."
+   }
+  }
+ ],
+ "set_aside": [
+  {
+   "finding_id": "F007",
+   "label": "Paid endorsement not disclosed",
+   "rule_id": "FTC-END-01",
+   "severity": "medium",
+   "quote": "(Jake R., verified buyer)",
+   "sentence": "(Jake R., verified buyer)",
+   "mark": [
+    0,
+    25
+   ],
+   "heading": "Seven label details, and PeakFuel's answer to each",
+   "where": "Under “Seven label details, and PeakFuel's answer to each”",
+   "internal_location": "Body paragraph 45",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The attribution describes a verified buyer, and nothing in the lines given shows a payment, free product, employment or other unexpected connection that would need disclosing.",
+    "evidence_quote": "(Jake R., verified buyer)"
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F002",
+   "quote": "I added 40 lbs to my squat in four weeks.",
+   "location": "Body paragraph 45",
+   "severity": "medium",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FTC-TEST-01",
+   "rule_id": "FTC-TEST-01",
+   "evidence_quote": "\"I added 40 lbs to my squat in four weeks.\"",
+   "why": "A customer's specific performance result is presented as a testimonial with no evidence of typical results or generally expected results shown, so readers will take it as what buyers generally get.",
+   "confidence": 0.9,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F005",
+   "quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "location": "Body paragraph 12",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-07",
+   "rule_id": "PAT-07",
+   "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "why": "The sentence cites studies about creatine stores in vegetarians and never sets the product against drugs, doctors or prescriptions, so PAT-07 does not apply.",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F008",
+   "quote": "These statements have not been evaluated by the Food and Drug Administration.",
+   "location": "Body paragraph 63",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-DISC-01",
+   "rule_id": "FTC-DISC-01",
+   "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "why": "The standard FDA disclaimer sits beside a plain, modest heading and contradicts no headline claim, so it does not take back any promise.",
+   "confidence": 0.9,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F004",
+   "quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "location": "Body paragraph 11",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-05",
+   "rule_id": "PAT-05",
+   "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "why": "The flagged sentence restricts the finding to a specific population (heavy, high-intensity training, 19 and over) rather than overstating it, so it does not create a study-claim mismatch.",
+   "confidence": 0.85,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F006",
+   "quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+   "location": "Body paragraph 49",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SAFE-01",
+   "rule_id": "FTC-SAFE-01",
+   "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+   "why": "The sentence is not an absolute safety claim: it is limited to recommended doses and healthy individuals, cites a source, and is followed by a consult-a-professional warning for people on medication or with medical conditions.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "may be more responsive to supplementation",
+   "location": "Body paragraph 12",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SUB-03",
+   "rule_id": "FTC-SUB-03",
+   "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+   "why": "The sentence attributes a finding to named studies and limits it to vegetarians, with a hedged outcome, so it matches the evidence's population and does not stretch the size or permanence of the effect.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F007",
+   "quote": "(Jake R., verified buyer)",
+   "location": "Body paragraph 45",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-END-01",
+   "rule_id": "FTC-END-01",
+   "evidence_quote": "(Jake R., verified buyer)",
+   "why": "The attribution describes a verified buyer, and nothing in the lines given shows a payment, free product, employment or other unexpected connection that would need disclosing.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 52,
+    "words": 489,
+    "left_out_with_findings": 6,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 9.4,
+    "median": 8,
+    "max": 26
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 3,
+     "you": 7,
+     "third": 42
+    }
+   },
+   "contractions": {
+    "count": 7,
+    "per_100_sentences": 13.5,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.1,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 4,
+     "per_100_sentences": 7.7
+    },
+    "semicolon": {
+     "count": 2,
+     "per_100_sentences": 3.8
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 9
+    },
+    {
+     "term": "kreider",
+     "count": 6
+    },
+    {
+     "term": "tub",
+     "count": 6
+    },
+    {
+     "term": "serving",
+     "count": 5
+    },
+    {
+     "term": "atp",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "healthcare",
+     "count": 4
+    },
+    {
+     "term": "heavy",
+     "count": 4
+    },
+    {
+     "term": "ingredient",
+     "count": 4
+    },
+    {
+     "term": "international",
+     "count": 4
+    },
+    {
+     "term": "monohydrate",
+     "count": 4
+    },
+    {
+     "term": "nutrition",
+     "count": 4
+    },
+    {
+     "term": "position",
+     "count": 4
+    },
+    {
+     "term": "society",
+     "count": 4
+    },
+    {
+     "term": "someone",
+     "count": 4
+    },
+    {
+     "term": "sports",
+     "count": 4
+    },
+    {
+     "term": "stand",
+     "count": 4
+    },
+    {
+     "term": "anaerobic",
+     "count": 3
+    },
+    {
+     "term": "exercise",
+     "count": 3
+    },
+    {
+     "term": "page",
+     "count": 3
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "creatine monohydrate",
+     "count": 4
+    },
+    {
+     "term": "international society",
+     "count": 4
+    },
+    {
+     "term": "nutrition position",
+     "count": 4
+    },
+    {
+     "term": "position stand",
+     "count": 4
+    },
+    {
+     "term": "sports nutrition",
+     "count": 4
+    },
+    {
+     "term": "stand kreider",
+     "count": 4
+    },
+    {
+     "term": "anaerobic exercise",
+     "count": 3
+    },
+    {
+     "term": "healthcare professional",
+     "count": 3
+    },
+    {
+     "term": "atp resynthesis",
+     "count": 2
+    },
+    {
+     "term": "hair loss",
+     "count": 2
+    },
+    {
+     "term": "heavy anaerobic",
+     "count": 2
+    },
+    {
+     "term": "heavy high-intensity",
+     "count": 2
+    },
+    {
+     "term": "ingredient line",
+     "count": 2
+    },
+    {
+     "term": "medical condition",
+     "count": 2
+    },
+    {
+     "term": "phosphocreatine stores",
+     "count": 2
+    },
+    {
+     "term": "take medication",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 8,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 7
+    }
+   }
+  },
+  "protected": {
+   "total": 36,
+   "by_kind": {
+    "product name": 2,
+    "brand name": 4,
+    "ingredient name": 6,
+    "product fact": 9,
+    "number": 10,
+    "attributed quotation": 2,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 4
+    },
+    {
+     "kind": "ingredient name",
+     "text": "creatine monohydrate",
+     "count": 3
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine monohydrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "19",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "5 g",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "60",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 servings",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"How do I know what's actually in the tub?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Micronized\"",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 8
+    },
+    {
+     "kind": "number",
+     "text": "2022",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "40 lbs",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Under “Seven label details, and PeakFuel's answer to each”",
+   "internal_location": "Body paragraph 45",
+   "edit_type": null,
+   "before": "I added 40 lbs to my squat in four weeks.",
+   "after": "",
+   "rule_or_precedent": "FTC-TEST-01",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T15:37:48Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-TEST-01",
+   "severity": "medium",
+   "kind": "narrow",
+   "where": "Under “Seven label details, and PeakFuel's answer to each”",
+   "original": "\"I added 40 lbs to my squat in four weeks.\"",
+   "source": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form. \"Micronized\" describes the form of the powder only.",
+   "candidates": [
+    {
+     "n": 1,
+     "text": "\"I added 40 lbs to my squat in four weeks,\" says Jake R., and you can read why creatine monohydrate is called the gold-standard form (Kreider et al., 2017).",
+     "what_changed": "Attributed the squat story to one buyer, not a general result, and added the source's gold-standard creatine monohydrate fact with its citation.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 9 to 27 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 40 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"added\", \"lbs\", \"squat\", \"four\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "I added 40 lbs to my squat in four weeks, but you should know the position stand calls creatine monohydrate the gold-standard form (Kreider et al., 2017).",
+     "what_changed": "Kept the story as personal and put the source's cited fact next to it so you see the evidence, not a typical-result claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 9 to 25 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 40 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"added\", \"lbs\", \"squat\", \"four\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You can read that creatine monohydrate is described as the gold-standard form (Kreider et al., 2017), and Jake R. says he added 40 lbs to his squat in four weeks.",
+     "what_changed": "Led with the cited source fact and made the 40 lbs squat result clearly Jake R.'s own account.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": false,
+       "said": "2 sentences"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 9 to 28 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 40 lbs"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"added\", \"lbs\", \"squat\", \"four\", \"weeks\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": true,
+       "said": "copied: \"(Kreider et al., 2017)\""
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "- Helps support normal brain function by fueling the brain.",
+    "what_changed": "Replaced 'prevent Alzheimer's disease' with 'support normal brain function', removing the disease and the prevention verb."
+   },
+   {
+    "text": "- Helps you support healthy brain function by fueling the brain.",
+    "what_changed": "Deleted the disease verb phrase and added 'you' to match the second-person style, with a healthy brain function benefit."
+   },
+   {
+    "text": "- Supports normal brain function by fueling the brain.",
+    "what_changed": "Swapped 'Helps prevent Alzheimer's disease' for 'Supports normal brain function', a structure/function statement."
+   }
+  ]
+ }
+}

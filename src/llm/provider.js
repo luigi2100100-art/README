@@ -34,10 +34,11 @@ const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const stable = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((key) => [key, x[key]])) : x));
 
 /** Strip keywords providers often reject; our own validation still uses the full schema. */
-function providerSchema(schema, extra = []) {
+export function providerSchema(schema, extra = [], { maxMinItems = Infinity } = {}) {
   const drop = new Set(['$id', '$schema', 'pattern', 'format', 'title', ...extra]);
+  // Anthropic accepts minItems of 0 or 1 only: a larger value is sent as 1 (our own validation still requires the full count).
   const walk = (v) => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object'
-    ? Object.fromEntries(Object.entries(v).filter(([k]) => !drop.has(k)).map(([k, x]) => [k, walk(x)])) : v);
+    ? Object.fromEntries(Object.entries(v).filter(([k]) => !drop.has(k)).map(([k, x]) => [k, k === 'minItems' && typeof x === 'number' ? Math.min(x, maxMinItems) : walk(x)])) : v);
   return walk(schema);
 }
 
@@ -95,7 +96,7 @@ const ADAPTERS = {
           model, max_tokens: maxTokens, system,
           messages: [{ role: 'user', content: user }],
           // Claude's structured output rejects numeric and length limits; our Ajv check still enforces them.
-          output_config: { format: { type: 'json_schema', schema: providerSchema(schema, ANTHROPIC_UNSUPPORTED) }, effort: p.effort?.[task] || 'low' },
+          output_config: { format: { type: 'json_schema', schema: providerSchema(schema, ANTHROPIC_UNSUPPORTED, { maxMinItems: 1 }) }, effort: p.effort?.[task] || 'low' },
         });
       } catch (e) {
         if (e instanceof Anthropic.RateLimitError) {

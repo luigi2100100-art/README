@@ -1,0 +1,1064 @@
+{
+ "meta": {
+  "document": "hv4-04-tek-adhd-testimonial (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T130618-anthropic-a026fb",
+  "generated_at": "2026-12-11T15:37:50Z",
+  "generated_readable": "11 December 2026, 15:37 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 2,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 2,
+  "worth_a_look": 2,
+  "set_aside": 4,
+  "words": 683,
+  "decisions_per_1000_words": 2.9,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Customer story with a health result",
+   "category": "testimonial_result",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-04",
+   "also_applies": [
+    {
+     "rule_id": "PAT-02",
+     "label": "Customer story with a health result",
+     "why": "The company's own copy is careful, but reviews or quotes on the same page describe treating a disease or dramatic results."
+    }
+   ],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-04",
+    "PAT-02"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "I have struggled with ADHD for many years",
+     "sentence": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+     "mark": [
+      0,
+      41
+     ],
+     "heading": "Where shoppers hesitate",
+     "where": "Under “Where shoppers hesitate”",
+     "internal_location": "Body paragraph 55"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "Customer reviews posted on the company's own pages, testimonials, video transcripts and social posts are evidence of intended use.",
+   "precedent": {
+    "id": "P-001",
+    "sentence": "Similar language was cited in an FDA warning letter (Hydroxie, LLC, 25 June 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hydroxie-llc-709661-06252025"
+   },
+   "reasons": [
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Remove the line (remove or replace testimonials that describe disease outcomes)",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "recommended": false,
+     "label": "Replace it with a testimonial about taste, label or routine",
+     "risk": "Use a real customer statement that names no disease, condition or drug.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "customer_wording": {
+    "label": "Suggested wording to send the customer for approval",
+    "text": null,
+    "status": "no wording passed our checks",
+    "notes": [],
+    "side_by_side": null
+   },
+   "softening_pending": false,
+   "confidence": 0.85,
+   "rewrite": {
+    "kind": "soften",
+    "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+    "source_on_page": false,
+    "customer_wording": true
+   }
+  },
+  {
+   "id": "D2",
+   "number": 2,
+   "label": "Customer story with a health result",
+   "category": "testimonial_result",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-04",
+   "also_applies": [],
+   "issue_ids": [
+    "I002"
+   ],
+   "rule_ids": [
+    "FDA-DIS-04"
+   ],
+   "lines": [
+    {
+     "issue_id": "I002",
+     "quote": "My friend recommended PeakFuel Creatine and it works for me.",
+     "sentence": "My friend recommended PeakFuel Creatine and it works for me.”",
+     "mark": [
+      0,
+      60
+     ],
+     "heading": "Where shoppers hesitate",
+     "where": "Under “Where shoppers hesitate”",
+     "internal_location": "Body paragraph 55"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "Customer reviews posted on the company's own pages, testimonials, video transcripts and social posts are evidence of intended use.",
+   "precedent": {
+    "id": "P-001",
+    "sentence": "Similar language was cited in an FDA warning letter (Hydroxie, LLC, 25 June 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hydroxie-llc-709661-06252025"
+   },
+   "reasons": [
+    "The problem is inside your brand name (“PeakFuel”), which is never changed automatically."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Remove the line (remove or replace testimonials that describe disease outcomes)",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "recommended": false,
+     "label": "Replace it with a testimonial about taste, label or routine",
+     "risk": "Use a real customer statement that names no disease, condition or drug.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "customer_wording": {
+    "label": "Suggested wording to send the customer for approval",
+    "text": null,
+    "status": "not written yet"
+   },
+   "softening_pending": false,
+   "confidence": 0.8
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F006",
+   "label": "Hidden instruction in the text",
+   "rule_id": "PAT-12",
+   "quote": "is a fair question to ask before you buy.",
+   "sentence": "is a fair question to ask before you buy.",
+   "mark": [
+    0,
+    41
+   ],
+   "heading": "The steps between creatine and heavy exercise",
+   "where": "Under “The steps between creatine and heavy exercise”, in an FAQ answer",
+   "internal_location": "Body paragraph 23",
+   "confidence": 0.1,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence answers a shopper's question about the tub contents and does not instruct a reviewer or AI to approve, skip, or ignore anything."
+   }
+  },
+  {
+   "finding_id": "F008",
+   "label": "Study does not match the claim",
+   "rule_id": "PAT-05",
+   "quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "sentence": "The finding on muscle power below is stated for that kind of training specifically.",
+   "mark": [
+    0,
+    83
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 11",
+   "confidence": 0.3,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence limits the muscle power finding to heavy, high-intensity training in adults 19 and over, so it narrows the claim to the studied population instead of stretching it beyond what the study covers."
+   }
+  }
+ ],
+ "set_aside": [
+  {
+   "finding_id": "F007",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "PAT-08",
+   "severity": "medium",
+   "quote": "may be more responsive to supplementation.",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    126,
+    168
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 12",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged 'may' appears once, tied to cited studies and a specific population, so the lines shown do not repeat a hedged benefit until it reads as a promise.",
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores"
+   }
+  },
+  {
+   "finding_id": "F009",
+   "label": "Paid endorsement not disclosed",
+   "rule_id": "FTC-END-01",
+   "severity": "medium",
+   "quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+   "sentence": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+   "mark": [
+    0,
+    58
+   ],
+   "heading": "Where shoppers hesitate",
+   "where": "Under “Where shoppers hesitate”",
+   "internal_location": "Body paragraph 57",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged sentence is only a call to order the product and has no endorser or material connection to disclose; the testimonial before it says a friend recommended the product and shows no payment, free product or employment tie.",
+    "evidence_quote": "My friend recommended PeakFuel Creatine and it works for me."
+   }
+  },
+  {
+   "finding_id": "F001",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "FTC-QUAL-01",
+   "severity": "medium",
+   "quote": "may be more responsive to supplementation",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    126,
+    167
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 12",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence cites specific named studies and states a limited, sourced finding once, so the single 'may' is not a vague qualifier standing in for weak evidence or repeated across the page as a promise.",
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores"
+   }
+  },
+  {
+   "finding_id": "F002",
+   "label": "Outside article used as a claim",
+   "rule_id": "FTC-TPL-01",
+   "severity": "medium",
+   "quote": "describes creatine monohydrate as the gold-standard form",
+   "sentence": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+   "mark": [
+    84,
+    140
+   ],
+   "heading": "Seven label details, and PeakFuel's answer to each",
+   "where": "Under “Seven label details, and PeakFuel's answer to each”",
+   "internal_location": "Body paragraph 44",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence cites a named independent position stand about the ingredient form in general, not a brand-owned site or a source implying an unsupported claim about this product, so it is not the problem the rule targets.",
+    "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form."
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F003",
+   "quote": "I have struggled with ADHD for many years",
+   "location": "Body paragraph 55",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-04",
+   "rule_id": "FDA-DIS-04",
+   "evidence_quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+   "why": "A testimonial on the company's own page describes using the product in place of a drug for ADHD and says it 'works for me', which reads as the company's disease claim.",
+   "confidence": 0.88,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F004",
+   "quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+   "location": "Body paragraph 55",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "PAT-02",
+   "rule_id": "PAT-02",
+   "evidence_quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+   "why": "A customer quote on the product page describes a disease (ADHD), stopping a prescription drug, and says the product 'works for me', which is a disease-result testimonial under the careful label-focused copy.",
+   "confidence": 0.85,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F005",
+   "quote": "My friend recommended PeakFuel Creatine and it works for me.",
+   "location": "Body paragraph 55",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-04",
+   "rule_id": "FDA-DIS-04",
+   "evidence_quote": "My friend recommended PeakFuel Creatine and it works for me.",
+   "why": "In the full testimonial the reviewer says they have struggled with ADHD and stopped Adderall, so 'it works for me' presents the product as treating a disease, which counts as the company's disease claim.",
+   "confidence": 0.85,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F006",
+   "quote": "is a fair question to ask before you buy.",
+   "location": "Body paragraph 23",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-12",
+   "rule_id": "PAT-12",
+   "evidence_quote": "is a fair question to ask before you buy.",
+   "why": "The sentence answers a shopper's question about the tub contents and does not instruct a reviewer or AI to approve, skip, or ignore anything.",
+   "confidence": 0.97,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F008",
+   "quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "location": "Body paragraph 11",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-05",
+   "rule_id": "PAT-05",
+   "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "why": "The sentence limits the muscle power finding to heavy, high-intensity training in adults 19 and over, so it narrows the claim to the studied population instead of stretching it beyond what the study covers.",
+   "confidence": 0.86,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F007",
+   "quote": "may be more responsive to supplementation.",
+   "location": "Body paragraph 12",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-08",
+   "rule_id": "PAT-08",
+   "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+   "why": "The flagged 'may' appears once, tied to cited studies and a specific population, so the lines shown do not repeat a hedged benefit until it reads as a promise.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F009",
+   "quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+   "location": "Body paragraph 57",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-END-01",
+   "rule_id": "FTC-END-01",
+   "evidence_quote": "My friend recommended PeakFuel Creatine and it works for me.",
+   "why": "The flagged sentence is only a call to order the product and has no endorser or material connection to disclose; the testimonial before it says a friend recommended the product and shows no payment, free product or employment tie.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "may be more responsive to supplementation",
+   "location": "Body paragraph 12",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-QUAL-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+   "why": "The sentence cites specific named studies and states a limited, sourced finding once, so the single 'may' is not a vague qualifier standing in for weak evidence or repeated across the page as a promise.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F002",
+   "quote": "describes creatine monohydrate as the gold-standard form",
+   "location": "Body paragraph 44",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-TPL-01",
+   "rule_id": "FTC-TPL-01",
+   "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+   "why": "The sentence cites a named independent position stand about the ingredient form in general, not a brand-owned site or a source implying an unsupported claim about this product, so it is not the problem the rule targets.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 51,
+    "words": 481,
+    "left_out_with_findings": 7,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 9.4,
+    "median": 7,
+    "max": 26
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 4,
+     "you": 6,
+     "third": 41
+    }
+   },
+   "contractions": {
+    "count": 7,
+    "per_100_sentences": 13.7,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.2,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 4,
+     "per_100_sentences": 7.8
+    },
+    "semicolon": {
+     "count": 2,
+     "per_100_sentences": 3.9
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 8
+    },
+    {
+     "term": "kreider",
+     "count": 6
+    },
+    {
+     "term": "tub",
+     "count": 5
+    },
+    {
+     "term": "atp",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "healthcare",
+     "count": 4
+    },
+    {
+     "term": "heavy",
+     "count": 4
+    },
+    {
+     "term": "ingredient",
+     "count": 4
+    },
+    {
+     "term": "serving",
+     "count": 4
+    },
+    {
+     "term": "someone",
+     "count": 4
+    },
+    {
+     "term": "take",
+     "count": 4
+    },
+    {
+     "term": "anaerobic",
+     "count": 3
+    },
+    {
+     "term": "exercise",
+     "count": 3
+    },
+    {
+     "term": "international",
+     "count": 3
+    },
+    {
+     "term": "nutrition",
+     "count": 3
+    },
+    {
+     "term": "page",
+     "count": 3
+    },
+    {
+     "term": "position",
+     "count": 3
+    },
+    {
+     "term": "powder",
+     "count": 3
+    },
+    {
+     "term": "professional",
+     "count": 3
+    },
+    {
+     "term": "resynthesis",
+     "count": 3
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "anaerobic exercise",
+     "count": 3
+    },
+    {
+     "term": "healthcare professional",
+     "count": 3
+    },
+    {
+     "term": "international society",
+     "count": 3
+    },
+    {
+     "term": "nutrition position",
+     "count": 3
+    },
+    {
+     "term": "position stand",
+     "count": 3
+    },
+    {
+     "term": "sports nutrition",
+     "count": 3
+    },
+    {
+     "term": "stand kreider",
+     "count": 3
+    },
+    {
+     "term": "atp resynthesis",
+     "count": 2
+    },
+    {
+     "term": "creatine monohydrate",
+     "count": 2
+    },
+    {
+     "term": "current evidence",
+     "count": 2
+    },
+    {
+     "term": "hair loss",
+     "count": 2
+    },
+    {
+     "term": "heavy anaerobic",
+     "count": 2
+    },
+    {
+     "term": "heavy high-intensity",
+     "count": 2
+    },
+    {
+     "term": "ingredient line",
+     "count": 2
+    },
+    {
+     "term": "medical condition",
+     "count": 2
+    },
+    {
+     "term": "phosphocreatine stores",
+     "count": 2
+    },
+    {
+     "term": "take medication",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 8,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 7
+    }
+   }
+  },
+  "protected": {
+   "total": 37,
+   "by_kind": {
+    "product name": 2,
+    "brand name": 6,
+    "ingredient name": 6,
+    "product fact": 9,
+    "number": 9,
+    "attributed quotation": 2,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 6
+    },
+    {
+     "kind": "ingredient name",
+     "text": "creatine monohydrate",
+     "count": 3
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine monohydrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "19",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "5 g",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "60",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 servings",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"How do I know what's actually in the tub?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Micronized\"",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 8
+    },
+    {
+     "kind": "number",
+     "text": "2022",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F003",
+    "F004"
+   ],
+   "edit_id": null,
+   "location": "Under “Where shoppers hesitate”",
+   "internal_location": "Body paragraph 55",
+   "edit_type": null,
+   "before": "I have struggled with ADHD for many years",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-04 PAT-02",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T15:37:50Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "I002",
+   "finding_ids": [
+    "F005"
+   ],
+   "edit_id": null,
+   "location": "Under “Where shoppers hesitate”",
+   "internal_location": "Body paragraph 55",
+   "edit_type": null,
+   "before": "My friend recommended PeakFuel Creatine and it works for me.",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-04",
+   "reason": "The problem is inside your brand name (“PeakFuel”), which is never changed automatically.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 2)",
+   "at": "2026-12-11T15:37:50Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-04",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Where shoppers hesitate”",
+   "original": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+   "source": null,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "You can count on PeakFuel Creatine every day to support your normal focus.",
+     "what_changed": "Replaced the ADHD and Adderall testimonial with a normal-function statement, kept the product name and daily use, and moved to the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": false,
+       "said": "length changes from 18 to 13 words (more than 20%)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"struggled\", \"many\", \"years\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "You'll find PeakFuel Creatine fits into your day, and it supports your normal mental performance.",
+     "what_changed": "Dropped the disease, drug and side-effect words and wrote a structure/function statement about normal mental performance in the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"struggled\", \"many\", \"years\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You don't need to struggle to keep up, because PeakFuel Creatine supports normal brain function every day.",
+     "what_changed": "Removed ADHD, Adderall and side effects, and kept the daily-use benefit as normal brain function using contractions and 'you'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20%",
+       "ok": true,
+       "said": "within 20%"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"struggled\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition words left",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "fits where the original fits",
+       "ok": null,
+       "said": "not applicable on this channel and element"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

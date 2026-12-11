@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S61",
+     "S98"
+    ],
+    "evidence_quote": "Omega-3 softgels are a popular natural treatment for insomnia.",
+    "why": "The label disclaimer says the product is not intended to treat any disease, but the copy in S61 presents it as a treatment for insomnia, so FDA would treat the claim as made.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

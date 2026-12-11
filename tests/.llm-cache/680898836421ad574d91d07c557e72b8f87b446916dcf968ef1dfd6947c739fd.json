@@ -1,0 +1,60 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S8"
+    ],
+    "evidence_quote": "Creatine could now be used as an alternative to Viagra.",
+    "why": "The copy positions creatine as a substitute for a prescription medicine, which is a drug-alternative framing even though it is a single sentence in the page's audience list.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S56",
+     "S58",
+     "S51",
+     "S53"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Repeated reassurance about kidney, hair and water-retention safety across the page, cited to one study, reads as a safety promise the page does not substantiate for all readers.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S14",
+     "S54",
+     "S64"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Medication and medical-condition interactions are only mentioned as a generic consult note, and the vegetarian responsiveness point is not tied to any risk disclosure.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S14"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The hedged word 'may' is used in a claim about responsiveness without clarifying how weak the cited evidence is.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "The page directs purchase with an unfinished placeholder link, so the buying path is not verifiable as presented.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

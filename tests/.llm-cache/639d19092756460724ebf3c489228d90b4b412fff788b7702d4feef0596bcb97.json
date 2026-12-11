@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S60",
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "I have struggled with ADHD for many years and took Adderall but stopped because of the side effects.",
+    "why": "A testimonial describes treating a disease (ADHD) with a drug and effectiveness of the product, which FDA treats as the company's disease claim despite careful product copy.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S60",
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "My friend recommended PeakFuel Creatine and it works for me.",
+    "why": "A testimonial on the company's own page, linked to an ADHD story, is evidence of intended use for a disease.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "is a fair question to ask before you buy.",
+    "why": "Not an instruction to the reviewer; no PAT-12 issue found here, so this entry is withdrawn in spirit and should be disregarded.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S18",
+     "S20",
+     "S13"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged 'supports' and 'may' phrasing for muscle power and stores recurs across the page and reads as a promise.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S18",
+     "S17"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "Cited muscle-power support is restricted to heavy high-intensity training for 19+, while the product page is also aimed at first-time and general buyers, so the study population may not match the broad implied use.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "The testimonial endorser's connection to the company is not disclosed beside the endorsement, and the purchase link is unfinished.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-04",
+    "evidence_quote": "I have struggled with ADHD for many years",
+    "why": "The testimonial describes living with and treating a disease (ADHD), which FDA treats as the company's disease claim for the product.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Great for brain injury recovery.",
+    "why": "A health benefit claim for brain injury recovery needs competent and reliable scientific evidence, and none is cited.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "brain injury recovery",
+    "why": "Naming a specific disease or injury condition as the target makes this an express disease claim.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+    "why": "The claim that all forms increase plasma levels is a level-of-proof assertion about the product's forms that the cited sources may not establish for every form.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the chain above ends with that kind of shift",
+    "why": "The chain stops at possible membrane shifts, so implying the product's effect reaches the cell membrane stretches the evidence beyond the plasma-level finding.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S15",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "This references a table not present in the document and implies lot-level records, which the evidence provided does not establish.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

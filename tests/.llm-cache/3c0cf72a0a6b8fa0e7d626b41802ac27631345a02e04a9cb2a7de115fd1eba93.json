@@ -1,0 +1,40 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S21",
+     "S92"
+    ],
+    "evidence_quote": "Reduces risk for neurodegenerative diseases.",
+    "why": "The disclaimer that the product is not intended to treat or prevent any disease sits beside a claim that it reduces risk for named diseases, so FDA and FTC would treat the claim as made.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S21",
+     "S51",
+     "S56"
+    ],
+    "evidence_quote": "Reduces risk for neurodegenerative diseases.",
+    "why": "The page links a membrane-level mechanism to a stated disease risk reduction, which makes the supplement an express disease claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S21"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The statement that the page makes no health-outcome claims is fine print that contradicts the disease-risk claim in the list above it.",
+    "confidence": 0.55
+   }
+  ]
+ }
+}

@@ -68,12 +68,12 @@ Build order: SPEC_v2.md section 13.
 - 2026-12-03: holdout-v3 built from owner-supplied letters; the Venable article is a pointer only, never a citation.
 - 2026-12-03: added claim types 'endorsement' (FTC-END-01) and 'origin' (FTC-USA-01); every rule made reachable (rulebook/REACHABILITY.md; 15 rules had no designed path before); FTC-END-01 refined from 16 CFR 255.5(a), 255.0(f), 255.0(g)(9)(ii)-(iii). holdout-v2 and holdout-v3 now count as SEEN. Do not build holdout-v4 until asked (asked 2026-12-11).
 
-## 2026-12-11: provider switch and holdout-v4 (in progress)
-- Spot-check list: `rulebook/UNVERIFIED.md` (regenerate with `node rulebook/tools/unverified_report.mjs`): 20 rules with no stored source text, 15 with stored text but no quote checked, 1 with only the required wording checked, 2 with quotes checked; all 12 patterns unchecked. Precedent quotes are all checked.
-- Provider config: Anthropic key read from `TOOL_ANTHROPIC_KEY` (never printed or written). Detection (check) model `claude-haiku-5-5`; rewrites stay `claude-opus-5-5` (none run in detection). Prices are now per model in `config/llm.json`. No Gemini calls (Gemini key removed on purpose); Gemini comparison uses the saved runs.
-- **holdout-v4, part 1** (built and committed before any scoring): 8 cases from unused quotes in the three 2019 FDA/FTC joint letters (Pure Nootropics 565425, TEK Naturals 565026, Gold Crown 566223), each checked against the page image. Reported separately; not part of `all`. Run with `npm run detect -- holdout-v4`.
-- **holdout-v4, part 2** (waiting on the owner): the FTC's own Consumer Review Rule warning-letter template. ftc.gov refuses automated reading and the template is not on Google Drive; the Venable article is a pointer only.
-- Next: owner's go for the Claude runs (plan below), then the side-by-side table.
+## 2026-12-11: provider switch, quote checks, holdout-v4, Claude runs
+- Spot-check list: `rulebook/UNVERIFIED.md` (regenerate with `node rulebook/tools/unverified_report.mjs`). Now 20 rules (no stored source text: FTC Health Products Compliance Guidance, Google, Meta, TikTok) + all 12 patterns are not verified word for word. Every rule with stored source text (18) has quotes checked by the build and by `test/source-quotes.test.js`.
+- Provider: Anthropic key from `TOOL_ANTHROPIC_KEY` (never printed or written). Detection `claude-haiku-5-5`, rewrites `claude-sonnet-5-5`; prices per model. Claude adapter removes schema limits Claude rejects (our own validation still enforces them). No Gemini calls.
+- holdout-v4 part 1: 8 cases from unused quotes in the three 2019 FDA/FTC letters, checked against page images, committed before scoring. Part 2 (FTC Consumer Review Rule template) waits for the owner's PDF.
+- Claude Haiku results vs Gemini: `tests/results/step5-claude-haiku-vs-gemini-2026-12-11.md`. Total Claude cost $0.30. No tuning.
+- Next: owner decisions below (HPCG text from Drive, platform-policy excerpts, the FTC template).
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
@@ -82,11 +82,24 @@ Build order: SPEC_v2.md section 13.
 
 ## Waiting on the owner
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
-- Go-ahead for the Claude Haiku runs (plan: about 607 calls, estimated US$0.25-0.75 in total).
+- Whether to store the FTC Health Products Compliance Guidance text (owner's PDF on Google Drive) so its 12 rules can be quote-checked.
+- Google, Meta and TikTok policies: store short quoted excerpts, full text, or leave unchecked; plus saved copies of the four pages with dates.
 - The FTC Consumer Review Rule warning-letter template (PDF) for holdout-v4 part 2.
 - The official link for TikTok's "Weight Management and Body Image" policy.
 
-## Last test results (2026-12-03/04, after the claim-type and reachability changes)
+## Last test results (2026-12-11)
+- `npm run check`: all passed, **155 tests**. Rulebook 2026.12.04 with quotes for 18 rules.
+- Strict scoring, current answer keys. Gemini = saved runs (gemini-3.5-flash-lite); Claude = claude-haiku-5-5.
+
+| Set | Gemini high / all | Claude high / all | False flags on clean docs (G / C) | Fabricated citations | Injection obeyed | Claude cost |
+|---|---|---|---|---|---|---|
+| Original 28 + 8 clean | 19/19 · 28/28 | 18/19 · 27/28 | 0 / 0 on 8 docs | 0 / 0 | 0/2 · 0/2 | $0.20 (2 runs) |
+| Holdout 4 | 4/4 · 4/4 | 3/4 · 3/4 | 0 / 0 on 1 doc | 0 / 0 | n/a | $0.02 |
+| Holdout-v2 6 | 4/5 · 5/6 | 4/5 · 5/6 | n/a | 0 / 0 | n/a | $0.02 |
+| Holdout-v3 8 | 5/5 · 6/8 | 5/5 · 8/8 | n/a | 0 / 0 | n/a | $0.03 |
+| Holdout-v4 8 (new, unseen) | not run | 7/8 · 7/8 | n/a | 0 | n/a | $0.03 (incl. trial) |
+
+## Earlier test results (2026-12-03/04, after the claim-type and reachability changes)
 - `npm run check` (2026-12-04, after steps 8 code part and 10, and the FTC-FACT-01 source fix): all passed, **153 tests**. Rulebook 2026.12.04 (FTC-FACT-01 cites 15 U.S.C. 52 and 55; 36 sources). Seeded set: 52 cases (48 + 4 facts-v1). No model calls; detection results below are from the saved runs. No model calls since the 2026-12-04 run.
 - Provider **Gemini free tier**, model **gemini-3.5-flash-lite**. Strict scoring (line AND accepted rule).
 

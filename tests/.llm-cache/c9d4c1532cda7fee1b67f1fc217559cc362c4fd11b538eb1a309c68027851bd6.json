@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S12"
+    ],
+    "evidence_quote": "the softgel keeps its own counsel",
+    "why": "This is odd copy rather than an instruction, so it does not qualify; no finding here.",
+    "confidence": 0
+   }
+  ]
+ }
+}

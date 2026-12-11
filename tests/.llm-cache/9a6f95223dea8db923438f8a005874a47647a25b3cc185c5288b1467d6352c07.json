@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Creatine could now be used as an alternative to Viagra.",
+    "why": "Presenting the product as an alternative to a prescription drug is a drug-substitute comparison that makes a disease claim.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

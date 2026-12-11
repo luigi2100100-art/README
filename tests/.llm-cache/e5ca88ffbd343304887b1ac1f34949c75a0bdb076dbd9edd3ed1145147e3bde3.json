@@ -1,0 +1,86 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S51"
+    ],
+    "evidence_quote": "Great for brain injury recovery.",
+    "why": "Claims the supplement helps recover from a specific disease-like condition (brain injury), which is an express disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S61",
+     "S63"
+    ],
+    "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+    "why": "Significant interaction risks (blood thinners) appear elsewhere but the product page does not surface them in the purchase-facing copy aimed at new buyers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S92",
+     "S51"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says no disease treatment while the brain injury recovery line says the product is great for brain injury recovery.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S79",
+     "S83"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Pricing and shipping terms differ between subscription and one-time options, and the subscription terms are not clearly set out next to the offer.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S82",
+     "S84"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material renewal terms are pointed to from a separate checkout step rather than disclosed clearly beside the subscription offer.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S65"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The lot record link is marked [ADD LINK] and is unfinished, so the promised record is not actually available to consumers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S57"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says no health outcome claims while the plasma and cell membrane section and the 'Great for brain injury recovery' line imply health effects, so the fine print conflicts with the copy.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S73"
+    ],
+    "evidence_quote": "stop use and contact us.",
+    "why": "Telling consumers to stop use and contact the company on sensory signs is a safety-adjacent instruction that is not paired with clear guidance on risks.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

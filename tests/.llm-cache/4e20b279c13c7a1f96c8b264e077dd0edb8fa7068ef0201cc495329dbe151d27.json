@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Reduces risk for neurodegenerative diseases.",
+    "why": "Naming a class of diseases (neurodegenerative diseases) as the target of the supplement is a disease claim under FDA-DIS-01.",
+    "confidence": 0.93
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Reduces risk for neurodegenerative diseases.",
+    "why": "The 'reduces risk for' phrasing about a disease is a hedged prevention claim that FDA treats as a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "the lot number on your bottle has its own certificate of analysis",
+    "why": "A certificate of analysis is a quality-test document, not a clinical level-of-proof claim, so this sentence does not break FTC-SUB-02 and no finding is warranted.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

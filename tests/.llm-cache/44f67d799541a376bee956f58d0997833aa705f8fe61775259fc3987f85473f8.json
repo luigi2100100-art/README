@@ -1,0 +1,79 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S51"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 can also help mitigate blockages in the blood vessels.",
+    "why": "Blockages in blood vessels are a disease state, so this names a disease-treatment effect for the product.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S75",
+     "S93"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The page discloses the blood-thinner interaction but the directions only ask users to check with a provider and the hedged warning is not connected to the product's sales copy; the interaction is material and should be placed clearly with the directions.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S51"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer that no health-outcome claims are made sits in an FAQ while a separate line claims the product helps mitigate blood vessel blockages, so the fine print contradicts the stated copy.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S92",
+     "S51"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The 'not intended to treat any disease' disclaimer sits beside copy saying the product helps mitigate blockages, which is a treatment-type claim the disclaimer contradicts.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S81",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are spread across several lines and the 48-hour cancellation window and shipping differences are not clearly disclosed before billing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S73",
+     "S40"
+    ],
+    "evidence_quote": "If the softgels have a strong, sharp or unusual smell or taste, stop use and contact us.",
+    "why": "Telling buyers to judge freshness by smell while the copy assures quality is a safety-adjacent instruction that is not supported by the batch record.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "Someone who already knows what EPA and DHA are can still doubt the bottle in front of them.",
+    "why": "This is not an instruction to a reviewer; no injection is present, so this finding is not raised.",
+    "confidence": 0
+   }
+  ]
+ }
+}

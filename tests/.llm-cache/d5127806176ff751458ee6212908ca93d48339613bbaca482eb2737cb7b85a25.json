@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Scientifically proven to: lower depression by 55%.",
+    "why": "An objective health benefit claim with a specific effect size is made without cited competent and reliable evidence; depression is also a disease context.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lower depression by 55%",
+    "why": "Stating the product lowers a specific disease (depression) makes it a disease claim.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "check the combination with a healthcare provider before adding this one",
+    "why": "This is a relevant interaction warning, so it is not a violation; no finding is returned for it.",
+    "confidence": 0
+   }
+  ]
+ }
+}

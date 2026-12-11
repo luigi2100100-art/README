@@ -1,0 +1,51 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+    "why": "Claims a universal finding across all supplement forms, which the cited sources do not establish for this product's form and presented as settled proof.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "a reduction in symptoms in patients with the virus",
+    "why": "Describes a symptom-reducing effect on a viral illness, which is an implied disease claim and a treatment claim.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response",
+    "why": "Invokes physician observation as a level of proof that the company has not shown for this product.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "provokes a significant response, i.e., a reduction in symptoms",
+    "why": "Makes an objective health benefit claim without competent and reliable evidence from randomized trials for this product.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "a reduction in symptoms in patients with the virus",
+    "why": "Refers to reducing symptoms of a disease, which is an implied disease claim.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "900 mg total omega-3s",
+    "why": "Total omega-3 figure is presented alongside EPA and DHA claims without matching the stated 480 mg EPA and 320 mg DHA per serving, so the evidence scope is blurred.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

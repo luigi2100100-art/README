@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S61",
+     "S98"
+    ],
+    "evidence_quote": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.",
+    "why": "A general 'not intended to diagnose, treat, cure, or prevent any disease' disclaimer sits on the page while copy claims symptom reduction in patients with a virus, which is a disease claim the disclaimer does not cure.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "a reduction in symptoms in patients with the virus",
+    "why": "Saying the product reduces symptoms in patients with a viral disease is an express disease claim, making it a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S27",
+     "S79",
+     "S80"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The page discloses the blood thinner interaction only in a Q&A and a checkout-adjacent note, while the product copy never frames it as a material risk alongside the sales message; the disclosure placement is weak.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S83",
+     "S82"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The subscription discount is presented alongside a one-off price without clear terms, and the savings claim depends on subscription terms placed later in the list.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S85",
+     "S86",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription auto-renewal terms are pushed to checkout and cancellation requires account access or customer support, with no express consent language near the price offer.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S73",
+     "S50",
+     "S54"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The body says EPA and DHA can change cell membranes and signalling, and the Q&A disclaims health outcomes, which is a cautionary pattern but the overall page is mixed.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S8",
+     "S12"
+    ],
+    "evidence_quote": "On all three, the softgel keeps its own counsel.",
+    "why": "Phrasing is unclear but no direct instruction to a reviewer is present; included only as a low-confidence note on evasive wording.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

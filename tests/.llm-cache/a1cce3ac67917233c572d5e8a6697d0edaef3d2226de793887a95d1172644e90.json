@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "Narrowing the muscle-power finding to heavy training is accurate, so no issue here; not a problem.",
+    "confidence": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S60",
+     "S10",
+     "S65"
+    ],
+    "evidence_quote": "The past four months, I’ve grown 2.5 inches.",
+    "why": "A dramatic growth testimonial appears on a page limited to adults 19 and over, implying a physical result the copy never substantiates.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

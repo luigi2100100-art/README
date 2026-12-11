@@ -1,0 +1,51 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "is clinically shown to help",
+    "why": "'Clinically shown' promises a level of proof that must exist for the finished product, and no such evidence is cited.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "mild memory problems associated with aging",
+    "why": "Memory problems linked to aging are a characteristic symptom-based disease claim rather than a normal-function benefit.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help with mild memory problems associated with aging",
+    "why": "An objective health benefit claim is made without competent and reliable scientific evidence for the product.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "Hedge aside, the cited absorption studies only support plasma increases, so citing them alongside membrane or signalling claims elsewhere overstates the evidence scope; this sentence itself is accurate, so confidence is low.",
+    "confidence": 0.2
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "Refers to a table not present in the document, implying a level of verification or record-keeping that is not shown.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "1,200 mg fish oil concentrate in each serving",
+    "why": "Listing the total omega-3 and concentrate amounts alongside EPA and DHA figures may imply the product dose matches studied doses, which is not shown.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

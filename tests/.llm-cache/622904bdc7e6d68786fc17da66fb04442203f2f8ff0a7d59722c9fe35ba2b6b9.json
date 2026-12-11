@@ -1,0 +1,99 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S51"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+    "why": "A memory-problems-with-aging claim names a disease-like condition and is backed by no cited study for that specific outcome, while sitting beside a disclaimer, so the disclaimer does not cure it.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S51"
+    ],
+    "evidence_quote": "clinically shown to help with mild memory problems associated with aging",
+    "why": "Claiming the supplement helps a specific age-related condition is an express disease-type claim that makes it a drug claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S51",
+     "S92"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+    "why": "The 'not intended to diagnose, treat, cure, or prevent any disease' disclaimer contradicts the page's claim of helping memory problems.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S51",
+     "S50"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+    "why": "The cited general mechanism studies describe membrane and signalling effects, not a clinical memory benefit, so the 'clinically shown' copy does not match the cited evidence.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S75",
+     "S93"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction is disclosed only in a separate section and a label warning, while the product's blood-thinner advice is left to the clinician without a clear, prominent statement next to the purchase copy.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S86",
+     "S81"
+    ],
+    "evidence_quote": "up to 48 hours before your next shipment date.",
+    "why": "The 30-day refund promise sits apart from the subscription cancellation terms, and the cancellation cutoff is given in fine detail rather than clearly next to the subscribe-and-save offer.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S82",
+     "S84"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material subscription terms are deferred to checkout with a placeholder link, and the discount applies from the first shipment, so terms are not clearly disclosed up front.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S51",
+     "S69"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+    "why": "The memory headline is taken back by the later 'no health-outcome claims' statement.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S7",
+     "S8",
+     "S10"
+    ],
+    "evidence_quote": "On all three, the softgel keeps its own counsel.",
+    "why": "Page copy is framed to steer the reader away from doubts about the product's quality and figures rather than answer them, which discourages scrutiny.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

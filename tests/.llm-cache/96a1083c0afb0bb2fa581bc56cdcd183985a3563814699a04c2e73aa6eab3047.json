@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S15",
+     "S16",
+     "S99"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The page's own copy claims a treatment and cure for COVID-19 with a 28-48 hour recovery, which contradicts the 'not intended to treat' disclaimer placed elsewhere on the page.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S15",
+     "S16"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "Naming a specific disease as treated by the supplement, with a recovery timeline, makes an express disease claim that is a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S15",
+     "S99"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "The disclaimer is far from the disease claim and is not linked to it by a matching symbol, so it does not qualify the claim on the same panel.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S15"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "The word 'natural' paired with a treatment claim implies safety and purity that the company cannot support.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S21"
+    ],
+    "evidence_quote": "Scientifically proven to: lower depression by 55%.",
+    "why": "A disease-adjacent outcome claim with a specific percentage is a claim the page does not substantiate elsewhere, and it contradicts the careful hedged wording used throughout.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S21"
+    ],
+    "evidence_quote": "lower depression by 55%",
+    "why": "Claiming to lower depression, a disease state, is an express disease claim that makes the supplement a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S75",
+     "S93"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only deep in the FAQ and label, while the Daily directions say nothing about blood thinners beyond a generic check, so the material risk is not clearly shown next to the dosing instructions.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S79",
+     "S80"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription price terms are stated in a sentence that is not clearly tied to the cancellation terms shown only at checkout, so the material terms are not clearly disclosed before billing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S81",
+     "S82"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material subscription terms are pushed to checkout rather than clearly disclosed on the offer, and cancellation is limited to a 48-hour window.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S65"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The Traceability row links to a certificate marked [ADD LINK], so the record that the copy relies on is not actually available to consumers.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

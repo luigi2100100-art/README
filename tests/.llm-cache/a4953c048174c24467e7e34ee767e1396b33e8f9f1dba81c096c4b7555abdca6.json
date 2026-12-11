@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I’ve grown 2.5 inches.",
+    "why": "A results-based testimonial about a key outcome implies typical buyers will get the same result without evidence.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

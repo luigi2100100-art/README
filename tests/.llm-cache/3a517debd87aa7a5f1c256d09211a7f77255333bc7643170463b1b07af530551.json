@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "natural treatment for COVID-19",
+    "why": "Describing the product as a treatment for a named disease is a drug claim under the treat-verb rule.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "COVID-19",
+    "why": "Tying the product to a specific disease makes it an express disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Get well in 28-48 hours",
+    "why": "This is an objective health-benefit claim about recovery speed with no evidence shown, and it also implies disease treatment.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

@@ -209,7 +209,7 @@ Build order: SPEC_v2.md section 13.
 - Owner confirmed: a remembered choice other than "Keep as is" is pre-selected but never applied without the client's confirmation (test).
 - Tests: `test/apply.test.js`, 7 tests (Markdown and Word tracked changes). 217/217 pass. Checked end to end in a scratch copy on omega3-13 (report, decide, apply).
 
-## Step 8 code parts: plan (proposed 2026-12-11, not built; waiting for the owner)
+## Step 8 code parts: plan (approved 2026-12-11 in this order; part 1 in progress)
 1. **Ingredient-list and warning comparison** (smallest, extends the consistency pass). New optional product-facts fields `warnings` and `allergens`. Flag ingredients named in the copy that are not on the label, "free from / no X" that the label contradicts, and copy that contradicts a label warning (for example "safe for everyone" next to a pregnancy warning). These go to the Context mismatch list, never auto-fixed.
 2. **Source upload and storage with versions** (Tier 2 / Claim Sheet): parsed by the existing readers, stored per company and product with SHA-256, kind, who and when. Every change makes a new read-only version, and each report names the version it used. Also an optional Claim Sheet spreadsheet template.
 3. **Source-quote check**: every ledger entry's quote must appear word for word in the stored text of the named file and version (only spacing and typographic quotes normalised), at least 4 words, within one paragraph. Entries are re-checked when a file changes. No quote means no entry.
@@ -265,9 +265,19 @@ Build order: SPEC_v2.md section 13.
 - Rewrite re-run (label seen), $0.2134, 74 calls: wording on 3 of 8 cards (creatine-04 D1, creatine-07, omega-07); no candidate used any word about the evidence. `tests/results/fresh-rewrites-seen-2026-12-11.md`.
 - Observations for the owner: omega-07 heading "May Help Protect Your Heart" → "Supports your heart" drops "may"; two hedge cards (creatine-04 D2, omega-08 D2) failed only "benefit kept" because every candidate removed the benefit; creatine-07 candidate 1 went one word over the stated limit.
 
+## Three rewrite fixes after the SEEN re-run (2026-12-11, code only, no paid calls)
+- **Rewrite stage state: not ready.** All three fixes are in code with tests, but the stage has only been tried on seen files. It needs a new unseen test (Pratham's cards and answer key) before it can be called ready.
+- **Fix 1, removal instead of a hedge:** when no source sentence on the page supports a substantiation or hedge claim, the card's wording removes the claim. The check "benefit kept" is replaced by "no benefit claim remains; product name and call to action kept; every word comes from the page or the product facts". The option is labelled "Removes the claim. Uses only your own page text". A hedged version of an unsupported claim is never offered. The card says why ("No source sentence on this page supports this claim … A hedged version is not offered; add a source to keep the claim.") and also offers "Keep as is, and add a source that covers it".
+- **Fix 2, wider evidence check:** words such as limits, limited, evidence, research, established and uncertain (and similar ones) are blocked unless copied from a source sentence. The new-claim check has a new relation, "statement about the evidence", which always fails.
+- **Fix 3, hedges stay:** a rewrite that drops may, can, could, might or help from a claim that stays fails as "stronger than the original".
+- Suggested wording in the report is now labelled "Suggested wording. Review before use".
+- Small fix found by the tests: call-to-action words ("shop", "today") no longer count as the claim in a removal, so a removal can keep the call to action.
+- Regression tests with a stand-in model (`test/rewrite-fixes.test.js`): the three wordings from the last run now fail. creatine-04 D1 "Creatine may help support recovery between workouts." fails (the claim remains); creatine-07 "…has limits" fails (statement about the evidence, and the claim remains); omega-07 "Supports your heart" fails (drops "may", "help").
+- Full check: 236 pass, 0 fail.
+
 ## Waiting on the owner
-- Owner's review of the rewrite re-run observations.
-- Owner's go on the step 8 plan (order and the product-facts fields). Pratham's fresh step 6 cards and answer key.
+- Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready).
+- Step 8 part 1: confirmation of the new optional product-facts fields `warnings` and `allergens`.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
 | Pass | High, strict | All, strict | High, any rule | All, any rule | Clean false flags (high) | Shown | Worth a look | Set aside | Fabricated citations | Injection obeyed | Cost |

@@ -29,6 +29,7 @@ export function certaintyDropped(original, candidate) {
 
 export const FORBIDDEN = /\b(compliant|approved|safe to publish)\b/i;
 const CTA = /\b(buy|shop|order|subscribe|try|get|start|join|sign up|add to cart|claim|save)\b/gi;
+const CTA_WORDS = /^(?:buy|shop|order|subscribe|try|get|start|join|sign|add|cart|claim|save|now|today|here)$/i;
 const CONDITION_G = new RegExp(`\\b(?:${CONDITION_WORDS.join('|')})\\b`, 'gi');
 const HEDGES = new Set(['may', 'might', 'can', 'could', 'help', 'helps', 'support', 'supports', 'promote', 'promotes', 'shown', 'been', 'has', 'have', 'people', 'everyone']);
 // A citation copied from the page: a parenthesis with a year, or a named position stand / journal reference.
@@ -78,9 +79,24 @@ export function lengthText(lr) {
 }
 
 // Words that say something about the evidence. A rewrite may use them only when they are copied from a source sentence.
-const EVIDENCE_WORDS = new Set(['evidence', 'study', 'studies', 'studied', 'research', 'researched', 'researchers', 'data', 'trial', 'trials',
-  'shown', 'proven', 'unproven', 'proof', 'known', 'unknown', 'confirmed', 'unconfirmed', 'established', 'demonstrated', 'clinically', 'clinical',
-  'scientific', 'scientifically', 'science', 'findings', 'suggests', 'unclear', 'inconclusive', 'limited', 'preliminary']);
+// Widened (owner decision 2026-12-11): limits, limited, evidence, research, established, uncertain and their kin.
+export const EVIDENCE_WORDS = new Set(['evidence', 'evidence-based', 'study', 'studies', 'studied', 'research', 'researched', 'researchers', 'data', 'trial', 'trials',
+  'shown', 'proven', 'unproven', 'proof', 'known', 'unknown', 'confirmed', 'unconfirmed', 'established', 'well-established', 'unestablished', 'demonstrated',
+  'clinically', 'clinical', 'scientific', 'scientifically', 'science', 'findings', 'suggests', 'suggest', 'unclear', 'inconclusive', 'limited', 'limits', 'limit',
+  'limitation', 'limitations', 'preliminary', 'uncertain', 'uncertainty', 'emerging', 'tested', 'untested', 'verified', 'unverified', 'documented', 'undocumented']);
+
+/**
+ * Hedge words (owner decision 2026-12-11): a rewrite of a claim that stays may not drop one; without it the claim reads
+ * as more certain ("stronger than the original"). help / helps / helped / helping count as one word.
+ */
+export const HEDGE_FAMILIES = { may: ['may'], can: ['can'], could: ['could'], might: ['might'], help: ['help', 'helps', 'helped', 'helping'] };
+export function hedgesDropped(original, candidate) {
+  const o = new Set(wordList(original)), c = new Set(wordList(candidate));
+  return Object.entries(HEDGE_FAMILIES).filter(([, forms]) => forms.some((w) => o.has(w)) && !forms.some((w) => c.has(w))).map(([k]) => k);
+}
+
+/** The check that replaces "benefit kept" when no source sentence on the page supports the claim (owner decision 2026-12-11). */
+export const REMOVE_CHECK = 'no benefit claim remains; product name and call to action kept; every word comes from the page or the product facts';
 /** Evidence words the candidate adds (not in the original), minus those copied from the source sentences. */
 export function evidenceWordsAdded(original, candidate, source = null) {
   const have = new Set(wordList(original));
@@ -190,7 +206,20 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   add('protected text unchanged', !changed.length, changed.length ? `changes ${changed.map((t) => `"${t}"`).join(', ')}` : protectedTexts.length ? `keeps ${protectedTexts.map((t) => `"${t}"`).join(', ')}` : 'no protected text in the sentence');
   // Marketing goal. Disease cards: the benefit was the disease outcome (product and subject are checked above).
   // Substantiation cards with a source: the narrowing uses the source's words. Other cards: the benefit stays.
-  if (/^FDA-DIS-/.test(ruleId)) add('benefit kept', null, 'not used on disease-claim cards (product and subject are checked instead)');
+  const factsText = product ? JSON.stringify(product) : '';
+  const ctas = [...new Set((o.match(CTA) || []).map((x) => x.toLowerCase()))];
+  const ctaLost = ctas.filter((x) => !c.toLowerCase().includes(x));
+  if (kind === 'remove') {
+    // No source supports the claim: the wording removes it. No benefit word stays, the product name and call to action
+    // stay, and every content word is already on the page or in the product facts (nothing new is said).
+    // Call-to-action words ("shop", "order", "today") are not the claim: keeping them is required, not a remaining claim.
+    const left = benefit.filter((w) => !CTA_WORDS.test(w) && norm(c).includes(stem(w)));
+    const known = new Set([...wordList(doc.canonicalText), ...wordList(factsText)].flatMap((w) => [w, base(w)]));
+    const notOnPage = [...new Set(wordList(c).filter((w) => !FUNCTION_WORDS.has(w) && !/^\d/.test(w) && !known.has(w) && !known.has(base(w))))];
+    const problems = [left.length ? `the claim remains ("${left.join('", "')}")` : '', namesLost.length ? `drops the product name "${namesLost.join('", "')}"` : '',
+      ctaLost.length ? `drops the call to action "${ctaLost.join('", "')}"` : '', notOnPage.length ? `uses words not on the page or in the product facts: "${notOnPage.join('", "')}"` : ''].filter(Boolean);
+    add(REMOVE_CHECK, !problems.length, problems.join('; ') || `no benefit word left${benefit.length ? ` (removed "${benefit.join('", "')}")` : ''}; every word is on the page or in the product facts`);
+  } else if (/^FDA-DIS-/.test(ruleId)) add('benefit kept', null, 'not used on disease-claim cards (product and subject are checked instead)');
   else if (narrowWithSource) {
     add('uses words from the source', allFromSource,
       !added.length ? 'adds no words from the source' : notFromSource.length ? `adds words not in the source: "${notFromSource.join('", "')}"` : `adds from the source: "${added.join('", "')}"`);
@@ -198,8 +227,10 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
     const kept = benefit.filter((w) => norm(c).includes(stem(w)));
     add('benefit kept', benefit.length ? kept.length > 0 : null, benefit.length ? (kept.length ? `keeps "${kept.join('", "')}"` : `drops the benefit ("${benefit.join('", "')}")`) : 'not applicable: the claim has no benefit word besides the disease');
   }
-  const ctas = [...new Set((o.match(CTA) || []).map((x) => x.toLowerCase()))];
-  const ctaLost = ctas.filter((x) => !c.toLowerCase().includes(x));
+  // A claim that stays keeps every hedge word (owner decision 2026-12-11); dropping one makes it stronger than the original.
+  const hedgeLost = kind === 'remove' ? [] : hedgesDropped(o, c);
+  add('not stronger than the original', kind === 'remove' ? null : !hedgeLost.length,
+    kind === 'remove' ? 'not applicable: the claim is removed' : hedgeLost.length ? `stronger than the original: drops "${hedgeLost.join('", "')}"` : 'keeps every hedge word');
   add('call to action kept', ctas.length ? !ctaLost.length : null, ctas.length ? (ctaLost.length ? `drops "${ctaLost.join('", "')}"` : `keeps "${ctas.join('", "')}"`) : 'not applicable: no call to action in the sentence');
   // No claim words: conditions; dramatic patterns (none at all on disease and overclaim cards, none new on others).
   const newCond = conditionsIn(c).filter((x) => !conditionsIn(o).includes(x));
@@ -216,7 +247,6 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   }
   // Source wording: any citation in the candidate is copied word for word from the page or the product facts.
   const cites = c.match(CITATION) || [];
-  const factsText = product ? JSON.stringify(product) : '';
   const invented = cites.filter((x) => !doc.canonicalText.includes(x) && !factsText.includes(x));
   add('source wording copied exactly', cites.length ? !invented.length : null, cites.length ? (invented.length ? `not on the page: ${invented.map((x) => `"${x}"`).join(', ')}` : `copied: ${cites.map((x) => `"${x}"`).join(', ')}`) : 'not applicable: no citation added');
   // No statement about the evidence (owner decision 2026-12-11): words such as "not shown", "isn't known", "evidence",

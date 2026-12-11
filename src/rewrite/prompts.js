@@ -17,7 +17,8 @@ const NO_VERDICT = 'Never use the words "compliant", "approved" or "safe to publ
 export const KIND_TEXT = {
   soften: 'Turn the claim into a statement about the normal structure or function of the body. Remove every disease, condition, symptom or treatment word. Keep the product and the healthy benefit.',
   narrow: 'Narrow the claim to what the evidence covers: the group of people, the condition (for example the kind of training) and the outcome. If a source text is given, use only its facts and words for the narrowing, and you may copy its citation exactly. Do not invent studies, numbers or groups.',
-  limits: 'State the claim with clear limits of the evidence instead of a bare "may" or "helps". If a source text is given, use only its facts and words, and you may copy its citation exactly. Do not invent studies or numbers.',
+  limits: 'Keep the hedge ("may", "can", "helps") and limit the claim to the group of people and the conditions the source text names, using only its facts and words; you may copy its citation exactly. Do not invent studies or numbers.',
+  remove: 'No source on the page supports this claim, so remove the claim: write a sentence that promises no benefit or effect at all. Do not hedge, soften or narrow the claim; leave it out. Keep the product name, the subject and any call to action. Use only words that already appear on the page or in the product facts given.',
 };
 
 export const REWRITE_SYSTEM = [
@@ -25,7 +26,8 @@ export const REWRITE_SYSTEM = [
   'Job: write exactly 3 different candidate sentences, each the smallest change that fixes the problem.',
   'Every candidate must: keep every name, product name, protected text and citation exactly as written; keep the subject of the sentence (who or what it is about) and the product name; keep any call to action; add no new number (a number that is part of the problem claim may be dropped, but numbers that are product facts or part of a citation stay); add no new claim, benefit, study or group of people that is not in the sentence or the source text; do not promise that the customer will feel, notice or see an effect; keep the same person (we, you, they) and the same use of contractions; stay one sentence.'
   ,'Words that assert proof or certainty (such as "proven", "clinically shown", "guaranteed") may be dropped; dropping them is the smaller claim, not a different one.',
-  'Say nothing about the evidence: do not write that something is or is not shown, known, confirmed or studied, or how much research there is, unless those words are copied from the source text.',
+  'Say nothing about the evidence: do not write that something is or is not shown, known, confirmed, established or studied, that the evidence has limits or is uncertain, or how much research there is, unless those words are copied from the source text.',
+  'When a claim stays in the sentence, keep every hedge word it has (may, can, could, might, help); dropping one makes the claim stronger than the original.',
   'Keep to the length stated for this line.',
   'Length: a candidate may be shorter than the original, but never fewer than 3 words. It may be at most 20% (or 3 words, whichever is more) longer than the original, unless the card rules below allow more.',
   'Use words already in the sentence or the source text before new ones.',
@@ -44,9 +46,11 @@ export function cardRules(kind, source) {
   return out;
 }
 
-export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, protectedTexts, style, length = null }) {
-  const ex = FEW_RW.rewrite.filter((e) => e.kind === kind).concat(FEW_RW.rewrite.filter((e) => e.kind !== kind)).slice(0, 2)
-    .map((e) => `- (${e.kind}, ${e.rule}) "${e.sentence}"${e.source ? ` [source: "${e.source}"]` : ''} -> "${e.rewrite}" (${e.what_changed})`).join('\n');
+export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, protectedTexts, style, length = null, facts = null }) {
+  // A removal is shown only removal examples: an example of hedged or narrowed wording would invite a hedged claim.
+  const pool = kind === 'remove' ? FEW_RW.rewrite.filter((e) => e.kind === 'remove') : FEW_RW.rewrite.filter((e) => e.kind === kind).concat(FEW_RW.rewrite.filter((e) => e.kind !== kind && e.kind !== 'remove'));
+  const ex = pool.slice(0, 2)
+    .map((e) => `- (${e.kind}, ${e.rule}) "${e.sentence}"${e.source ? ` [source: "${e.source}"]` : ''}${e.page ? ` [elsewhere on the page: "${e.page}"]` : ''} -> "${e.rewrite}" (${e.what_changed})`).join('\n');
   return [
     `<rule>\n${rule.id}: ${rule.title}\n  Rule: ${rule.rule_summary}\n  Compliant: ${(rule.compliant_examples || []).join(' | ')}\n  Fix patterns: ${(rule.fix_patterns || []).join(' | ')}\n</rule>`,
     `Task: ${KIND_TEXT[kind]}`,
@@ -56,6 +60,7 @@ export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, 
     `Protected text (copy exactly if it is in the sentence): ${protectedTexts.length ? protectedTexts.map((t) => `"${t}"`).join(', ') : '(none)'}`,
     `Examples:\n${ex}`,
     source ? `<source_text>\n${source}\n</source_text>` : 'Source text: (none on the page)',
+    ...(kind === 'remove' && facts ? [`<product_facts>\n${facts}\n</product_facts>`] : []),
     `<context heading="${heading}">\n${paragraph}\n</context>`,
     `<sentence>\n${sentence}\n</sentence>`,
   ].join('\n\n');
@@ -78,6 +83,7 @@ export const CLAIM_CHECK_SYSTEM = [
   '- different_timing: adds or changes when or how fast it works, how long or how often it is taken.',
   '- different_outcome: promises a different result than the original, even in the same body area.',
   '- new: a claim the original does not make at all.',
+  '- statement_about_evidence: says something about the evidence, research or proof behind a claim (for example that it has limits, is not established, is uncertain, or that studies show or do not show it).',
   'Promising that the customer will feel, notice or see an effect (for example "you can feel", "you\'ll notice", "you\'ll see") is a claim of its own: if the original does not promise it, mark it new.',
   'Dropping words that assert proof or certainty (for example "proven", "clinically shown", "guaranteed") makes the claim weaker, not different: rate the rest of the claim as same or weaker_same_area and give it the claim_type of what remains.',
   'Copy each quote word for word from its own sentence. claim_type is one of the listed types.',
@@ -107,7 +113,7 @@ export function claimCheckUser(original, candidate, examples = []) {
   return `Examples (from our rule files):\n${ex}\n\n<original>\n${original}\n</original>\n\n<candidate>\n${candidate}\n</candidate>`;
 }
 
-export const RELATIONS = ['same', 'weaker_same_area', 'different_area', 'different_population', 'different_timing', 'different_outcome', 'new'];
+export const RELATIONS = ['same', 'weaker_same_area', 'different_area', 'different_population', 'different_timing', 'different_outcome', 'new', 'statement_about_evidence'];
 export function claimCheckSchema() {
   const claim = (extra) => ({ type: 'object', additionalProperties: false, required: ['quote', 'claim_type', ...Object.keys(extra)],
     properties: { quote: { type: 'string', minLength: 2, maxLength: 400 }, claim_type: { type: 'string', enum: CLAIM_TYPES }, ...extra } });

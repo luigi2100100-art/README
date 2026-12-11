@@ -23,6 +23,12 @@ export const kindOf = (ruleId) => NO_REWRITE.has(ruleId) ? null : Object.keys(KI
 export const NARROW_NOTE = 'Check that your source covers this wording';
 export const SOURCE_NARROW_NOTE = 'Narrower than your original claim. Check that your source covers this wording';
 export const ADD_SOURCE_OPTION = 'Keep as is, and add a source that covers it';
+/** The option that carries a removal wording (owner decision 2026-12-11). */
+export const REMOVE_OPTION = 'Removes the claim. Uses only your own page text';
+/** Shown with every suggested wording in the report. */
+export const WORDING_LABEL = 'Suggested wording. Review before use';
+// Claim types that make a benefit claim: none may remain in a removal wording.
+export const BENEFIT_TYPES = new Set(['structure_function', 'disease', 'safety', 'comparative', 'scientific_support', 'testimonial']);
 const RETRIES = 2;
 
 /** The document line a card's wording is written for: the line that stays (keep it once), else the first line. */
@@ -63,18 +69,39 @@ export function sourceNear(doc, unit, claim = unit.text) {
 /** A repetition card: one sentence repeated on 3 or more lines (the code repetition check) or the repetition pattern PAT-08. */
 export const isRepetitionCard = (card) => Boolean(card.repetition) || (card.rule_ids || []).includes('PAT-08');
 
-/** Cards that get wording, with what is needed to write it. */
-export function rewriteTargets(rep, doc) {
+/**
+ * Whether a source sentence on the page supports the claim (owner decision 2026-12-11): there is a cited source sentence
+ * for it, and that sentence names at least one of the claim's benefit words. A claim with no benefit word left to check
+ * counts as supported when a source sentence is found.
+ */
+export function supportOf(doc, unit, quote, product = null) {
+  const src = sourceNear(doc, unit, quote);
+  if (!src.text) return { src, supported: false, why: 'no source sentence on the page' };
+  const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });
+  if (!benefit.length) return { src, supported: true, why: 'a source sentence is on the page' };
+  const missing = fromSource(benefit, src.text);
+  return missing.length < benefit.length
+    ? { src, supported: true, why: `the source sentences name "${benefit.filter((w) => !missing.includes(w)).join('", "')}"` }
+    : { src, supported: false, why: `the source sentences on the page do not name "${benefit.join('", "')}"` };
+}
+
+/**
+ * Cards that get wording, with what is needed to write it. A substantiation or hedge card whose claim no source sentence
+ * on the page supports gets a removal ("remove"), never a hedged or narrowed version of the claim.
+ */
+export function rewriteTargets(rep, doc, product = null) {
   const out = [];
   for (const card of rep.decisions) {
-    const kind = kindOf(card.primary_rule || card.rule_ids[0]);
-    if (!kind || card.grouped) continue;
+    const base = kindOf(card.primary_rule || card.rule_ids[0]);
+    if (!base || card.grouped) continue;
     // A repetition card (the same claim on several lines) gets no rewrite: it offers "keep once" instead (owner decision 2026-12-11).
     if (isRepetitionCard(card)) continue;
     const t = targetOf(card, doc);
     if (!t) continue;
-    const src = kind === 'soften' ? null : sourceNear(doc, t.unit, t.line.quote || t.unit.text);
-    out.push({ card, kind, ...t, source: src?.text || null, sourceNear: Boolean(src?.near) });
+    if (base === 'soften') { out.push({ card, kind: base, base_kind: base, ...t, source: null, sourceNear: false, support: null }); continue; }
+    const sup = supportOf(doc, t.unit, t.line.quote || t.unit.text, product);
+    const kind = sup.supported ? base : 'remove';
+    out.push({ card, kind, base_kind: base, ...t, source: sup.supported ? sup.src.text : null, sourceNear: Boolean(sup.src.near), support: { supported: sup.supported, why: sup.why } });
   }
   return out;
 }
@@ -120,6 +147,14 @@ export async function claimCheck(llm, original, candidate, { kind, doc, rb = nul
     const typeOf = Object.fromEntries(oc.map((x) => [x.id, x.claim_type]));
     const problems = [];
     for (const x of cc) {
+      // A statement about the evidence always fails (owner decision 2026-12-11).
+      if (x.relation === 'statement_about_evidence') { problems.push(`"${x.quote}": statement about the evidence`); continue; }
+      if (kind === 'remove') {
+        // A removal: no benefit claim may remain, rewritten or new. Other statements (directions, label facts) are allowed;
+        // the code check has already confirmed every word is on the page or in the product facts.
+        if (BENEFIT_TYPES.has(x.claim_type)) problems.push(`a benefit claim remains: "${x.quote}" (${x.claim_type})`);
+        continue;
+      }
       if (copiedSource(x)) continue;
       if (!x.same_as || x.relation === 'new') { problems.push(`new claim: "${x.quote}" (${x.claim_type})`); continue; }
       const from = typeOf[x.same_as];
@@ -132,7 +167,8 @@ export async function claimCheck(llm, original, candidate, { kind, doc, rb = nul
       if (!narrowing) problems.push(`"${x.quote}": ${x.relation.replace(/_/g, ' ')}`);
     }
     const rel = cc.map((x) => x.relation).join(', ');
-    return { ok: !problems.length, verified: true, said: problems.length ? problems.join('; ') : `no new claim (${cc.length} claim${cc.length === 1 ? '' : 's'}: ${rel || 'none'})`, model: r.model, data: r.data };
+    const okSaid = kind === 'remove' ? `no benefit claim remains (${cc.length} statement${cc.length === 1 ? '' : 's'}${cc.length ? `: ${cc.map((x) => x.claim_type).join(', ')}` : ''})` : `no new claim (${cc.length} claim${cc.length === 1 ? '' : 's'}: ${rel || 'none'})`;
+    return { ok: !problems.length, verified: true, said: problems.length ? problems.join('; ') : okSaid, model: r.model, data: r.data };
   }
   return { ok: false, verified: false, said: `answer failed our check after ${RETRIES} retries: ${lastError}`, model: null };
 }
@@ -199,7 +235,7 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     banned: fp.banned_punctuation.map((k) => k.replace('_', ' ')),
   };
   const log = [];
-  for (const t of rewriteTargets(rep, doc).filter((x) => !cardIds || cardIds.includes(x.card.id))) {
+  for (const t of rewriteTargets(rep, doc, product).filter((x) => !cardIds || cardIds.includes(x.card.id))) {
     const { card, kind, unit, source } = t;
     const sourceOnPage = t.sourceNear;
     const rule = rb.ruleById[card.primary_rule] || rb.patterns.find((p) => p.id === card.primary_rule);
@@ -209,7 +245,7 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     const { marker, body: original } = splitMarker(sentenceText(unit));
     const quote = t.line.quote || original;
     const spansIn = voice.spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
-    const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, element: elementOf(doc, unit), channel, original, marker, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
+    const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, base_kind: t.base_kind, support: t.support, where: t.line.where, element: elementOf(doc, unit), channel, original, marker, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
     log.push(entry);
     const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });
     // Substantiation card with source sentences: does the source mention the original benefit? If not, the card says so.
@@ -217,7 +253,7 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     entry.source_covers_benefit = coverage ? coverage.covered : null;
     // The exact limit the checks will apply, stated in the prompt.
     entry.length_rule = lengthText(lengthRule({ channel, element: entry.element, original, kind, source }));
-    const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set([...spansIn.map((s) => s.text), ...citationsIn(original)])], style, length: entry.length_rule }), schema: rewriteSchema() });
+    const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set([...spansIn.map((s) => s.text), ...citationsIn(original)])], style, length: entry.length_rule, facts: kind === 'remove' ? factsFor(product) : null }), schema: rewriteSchema() });
     entry.rewrite_model = r.model || null;
     if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage, coverage, Boolean(source)); continue; }
     for (const [k, c] of r.data.candidates.entries()) {
@@ -246,6 +282,17 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
   return log;
 }
 
+/** Product facts as plain lines for a removal prompt (the only words besides the page a removal may use). */
+export function factsFor(product) {
+  if (!product) return null;
+  const lines = [];
+  for (const [k, v] of Object.entries(product)) {
+    if (v === null || v === undefined || k.startsWith('_') || k === 'about') continue;
+    lines.push(`${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`);
+  }
+  return lines.join('\n').slice(0, 2000);
+}
+
 /** Put the wording (or its absence) on the card's option, and apply the evidence-first recommendation (Part 6). */
 /** Whether the source sentences mention every benefit word of the original claim (simple word endings allowed). */
 export function sourceCoverage(benefit, source) {
@@ -255,6 +302,7 @@ export function sourceCoverage(benefit, source) {
 
 function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, sourceText = false) {
   const opts = card.options;
+  if (kind === 'remove') return attachRemoval(card, chosen, entry);
   let opt = kind === 'soften' ? opts.find((o) => /structure\/function|^Replace|^Soften/i.test(o.label))
     : kind === 'limits' ? opts.find((o) => o.keep_once) || opts.find((o) => /clear limits|once/i.test(o.label))
       : opts.find((o) => /narrow|population and condition|evidence (shows|covers)|clear limits/i.test(o.label));
@@ -266,6 +314,7 @@ function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, source
   // The line the wording was written for (the whole sentence as it stands); the edited-file step replaces only lines with this text.
   opt.rewrite_for = chosen ? (entry.marker || '') + entry.original : null;
   opt.rewrite_status = chosen ? 'written and checked' : 'no wording passed our checks; choose another option or give your own wording';
+  opt.wording_label = WORDING_LABEL;
   if (chosen && kind !== 'soften') opt.note = kind === 'narrow' && sourceText ? SOURCE_NARROW_NOTE : NARROW_NOTE;
   if (coverage && !coverage.covered) {
     card.source_coverage = { covered: false, missing: coverage.missing,
@@ -287,4 +336,35 @@ function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, source
   card.remember_choice = opts.find((o) => o.recommended)?.remember_default ?? card.remember_choice;
   card.softening_pending = false;
   card.rewrite = { kind, status: entry.status, source_on_page: Boolean(sourceOnPage) };
+}
+
+/**
+ * A removal (owner decision 2026-12-11): no source sentence on the page supports the claim, so the only wording offered
+ * removes it. It goes on its own option, labelled as such; no hedged or narrowed wording is attached to any option.
+ */
+function attachRemoval(card, chosen, entry) {
+  const opts = card.options;
+  for (const o of opts) { if ('rewrite' in o && o.label !== REMOVE_OPTION) { delete o.rewrite; delete o.rewrite_for; delete o.rewrite_status; delete o.note; } }
+  let opt = opts.find((o) => o.label === REMOVE_OPTION);
+  if (!opt) {
+    opt = { label: REMOVE_OPTION, recommended: false, removes_claim: true,
+      risk: 'The claim is gone from this line; the rest of the sentence uses only words already on your page or in your product facts.', remember_default: true };
+    opts.splice(Math.max(0, opts.findIndex((o) => o.label === 'Keep as is')), 0, opt);
+  }
+  opt.rewrite = chosen ? (chosen.shown ?? chosen.text) : null;
+  opt.rewrite_for = chosen ? (entry.marker || '') + entry.original : null;
+  opt.rewrite_status = chosen ? 'written and checked' : 'no wording passed our checks; choose another option or give your own wording';
+  opt.wording_label = WORDING_LABEL;
+  if (chosen?.voice?.noticeable) opt.side_by_side = { before: (entry.marker || '') + entry.original, after: chosen.shown ?? chosen.text, note: 'This line may read as edited. Compare it with the original before you choose it.' };
+  if (!opts.some((o) => o.label === ADD_SOURCE_OPTION)) {
+    opts.splice(opts.findIndex((o) => o.label === 'Keep as is'), 0, { label: ADD_SOURCE_OPTION, recommended: false, add_source: true,
+      risk: 'The claim stays as written until a source that covers it is on the page; without one, the problem stays.', remember_default: true });
+  }
+  // A checked removal is the recommended choice: there is no source to narrow the claim to.
+  if (chosen) { for (const o of opts) o.recommended = false; opt.recommended = true; }
+  card.no_source_support = { note: `No source sentence on this page supports this claim (${entry.support?.why || 'no source sentence on the page'}). A hedged version is not offered; add a source to keep the claim.` };
+  card.preselected = card.earlier_choice ? card.preselected : opts.findIndex((o) => o.recommended);
+  card.remember_choice = opts.find((o) => o.recommended)?.remember_default ?? card.remember_choice;
+  card.softening_pending = false;
+  card.rewrite = { kind: 'remove', status: entry.status, source_on_page: false };
 }

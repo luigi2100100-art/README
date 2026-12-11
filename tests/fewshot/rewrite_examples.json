@@ -1,5 +1,5 @@
 {
-  "about": "Prompt examples for the step 6 rewrite. Fictional PeakFuel Magnesium lines written for prompts only; never scored test answers or test-set documents (a test checks this). The new-claim check takes its examples from the rule files instead.",
+  "about": "Prompt examples for the step 6 rewrite. Fictional PeakFuel Magnesium lines written for prompts only; never scored test answers or test-set documents (a test checks this). A removal example (kind remove) shows a claim left out, never hedged. The new-claim check takes its examples from the rule files instead.",
   "rewrite": [
     {
       "kind": "soften",
@@ -20,8 +20,17 @@
       "kind": "limits",
       "rule": "FTC-QUAL-01",
       "sentence": "Magnesium may help you relax.",
-      "rewrite": "In one small study, magnesium helped some adults relax.",
-      "what_changed": "Stated the limit of the evidence plainly instead of the bare 'may'."
+      "rewrite": "Magnesium may help adults with low dietary magnesium intake relax before bed (Park et al., 2020).",
+      "what_changed": "Kept the hedge ('may help') and limited the claim to the group and timing the cited source names; the citation is copied from the page.",
+      "source": "In adults with low dietary magnesium intake, magnesium glycinate supported normal relaxation before bed (Park et al., 2020)."
+    },
+    {
+      "kind": "remove",
+      "rule": "FTC-SUB-01",
+      "page": "Mix one level scoop of PeakFuel Magnesium into water each evening.",
+      "sentence": "PeakFuel Magnesium may help you fall asleep faster.",
+      "rewrite": "PeakFuel Magnesium mixes into water each evening.",
+      "what_changed": "No source on the page supports the sleep claim, so it is removed, not hedged; the product name stays and every word comes from the page."
     }
   ]
 }

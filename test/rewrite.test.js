@@ -12,7 +12,7 @@ import { fixDocument } from '../src/fix/index.js';
 import { buildReport } from '../src/report/build.js';
 import { reportHtml } from '../src/report/html.js';
 import { voiceProfile } from '../src/voice/index.js';
-import { addRewrites, claimCheck, claimCheckTwice, kindOf, NARROW_NOTE, SOURCE_NARROW_NOTE, ADD_SOURCE_OPTION, rewriteTargets, sourceNear, voiceCheckModel } from '../src/rewrite/index.js';
+import { addRewrites, claimCheck, claimCheckTwice, kindOf, NARROW_NOTE, SOURCE_NARROW_NOTE, ADD_SOURCE_OPTION, REMOVE_OPTION, rewriteTargets, sourceNear, voiceCheckModel } from '../src/rewrite/index.js';
 import { candidateChecks, benefitWords, passes, FORBIDDEN, layoutLimit, subjectOf, LAYOUT, perceivedEffectAdded, certaintyDropped } from '../src/rewrite/checks.js';
 import { REWRITE_SYSTEM, CLAIM_CHECK_SYSTEM, VOICE_SYSTEM, FEW_RW, voiceSchema, claimExamples, CLAIM_EXAMPLE_SPEC } from '../src/rewrite/prompts.js';
 import { PASS2_SYSTEM, ADJ_SYSTEM } from '../src/detect/prompts.js';
@@ -36,7 +36,7 @@ It eases symptoms of depression. Take one scoop with food.
 
 Creatine helps everyone build muscle with every workout.
 
-In trained adults, creatine with resistance training increased lean mass (Kreider et al., 2017).
+In trained adults, creatine with resistance training increased lean muscle mass (Kreider et al., 2017).
 
 These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.
 `;
@@ -104,8 +104,8 @@ test('rewrite kind by primary rule; only cards with a kind get wording', () => {
   assert.equal(kindOf('FTC-QUAL-01'), 'limits');
   assert.equal(kindOf('I1-FDA-STATEMENT'), null);
   const { rep } = setup();
-  const t = rewriteTargets(rep, doc);
-  assert.deepEqual(t.map((x) => x.kind).sort(), ['narrow', 'soften']);
+  const t = rewriteTargets(rep, doc, product);
+  assert.deepEqual(t.map((x) => x.kind).sort(), ['narrow', 'soften'], 'the source names "muscle", so the claim is narrowed, not removed');
   assert.match(t.find((x) => x.kind === 'narrow').source, /Kreider et al\., 2017/, 'the source paragraph next to the claim is found');
   assert.equal(t.find((x) => x.kind === 'soften').source, null);
 });
@@ -434,7 +434,7 @@ test('substantiation card with a source: up to 2x longer when every added word i
   assert.equal(b['not too long'].ok, false, 'not every added word is from the source: the normal upper limit applies');
 });
 
-test('when the source does not cover the original benefit, the card says so and offers keep as is with a source that covers it', async () => {
+test('when the source names none of the claim\'s benefit words, the claim is removed, not hedged; the card says so and offers keep as is with a source that covers it', async () => {
   const md = `# PeakFuel Creatine\n\n## Evidence\n\nCreatine supports phosphocreatine stores during heavy anaerobic exercise (Kreider et al., 2017).\n\nIt may help you build muscle.\n`;
   const d = parseDocument(intake({ name: 'cov.md', bytes: Buffer.from(md) }));
   const quote = 'It may help you build muscle.';
@@ -448,12 +448,16 @@ test('when the source does not cover the original benefit, the card says so and 
   const { llm } = standIn({ rewrites: [cands('No.', 'No.', 'No.')] });
   await addRewrites({ rep, doc: d, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm }, cardIds: [rep.decisions[0].id] });
   const card = rep.decisions[0];
-  assert.equal(card.source_coverage.covered, false);
-  assert.deepEqual(card.source_coverage.missing, ['build', 'muscle']);
+  assert.equal(card.rewrite.kind, 'remove');
+  assert.match(card.no_source_support.note, /do not name "build", "muscle"/);
+  assert.match(card.no_source_support.note, /A hedged version is not offered/);
   const labels = card.options.map((o) => o.label);
+  assert.equal(labels[labels.length - 3], REMOVE_OPTION);
   assert.equal(labels[labels.length - 2], ADD_SOURCE_OPTION);
   assert.equal(labels[labels.length - 1], 'Keep as is');
-  assert.match(reportHtml(rep), /do not mention “build”, “muscle”/);
+  assert.equal(card.options.find((o) => o.label === REMOVE_OPTION).rewrite, null, '"No." fails the checks: no wording');
+  assert.ok(!card.options.some((o) => typeof o.rewrite === 'string'), 'no hedged wording on any option');
+  assert.match(reportHtml(rep), /A hedged version is not offered/);
 });
 
 test('new-claim check: examples come from the rule files; same area weaker passes; different area, population, timing or outcome fails', async () => {

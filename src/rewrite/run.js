@@ -28,7 +28,7 @@ export function loadReports(runDir) {
 /** Pick about n cards across rule types: one per primary rule first (different documents where possible), then fill. */
 export function pickTargets(rows, n, { avoidRules = new Set() } = {}) {
   // Rules not yet tried come first, so the pick covers rules the earlier run did not.
-  const all = rows.flatMap((row) => rewriteTargets(row.report, row.doc).map((t) => ({ row, t })))
+  const all = rows.flatMap((row) => rewriteTargets(row.report, row.doc, row.product).map((t) => ({ row, t })))
     .sort((a, b) => avoidRules.has(a.t.card.primary_rule) - avoidRules.has(b.t.card.primary_rule));
   const picked = [];
   const usedRules = new Set();
@@ -53,7 +53,7 @@ export function pickTargets(rows, n, { avoidRules = new Set() } = {}) {
  */
 export function sameAs(rows, log) {
   const key = (doc, text) => `${doc}|${norm(String(text).trim())}`;
-  const targets = new Map(rows.flatMap((row) => rewriteTargets(row.report, row.doc).map((t) => [key(row.id, t.unit.text), { row, t }])));
+  const targets = new Map(rows.flatMap((row) => rewriteTargets(row.report, row.doc, row.product).map((t) => [key(row.id, t.unit.text), { row, t }])));
   const picked = [], dropped = [];
   for (const e of log.entries) { const x = targets.get(key(e.document, e.original)); if (x) picked.push(x); else dropped.push(e); }
   return { picked, dropped };

@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "less soreness and a faster recovery between training sessions",
+    "claim_type": "structure_function",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "lower daily intakes can gradually increase your intramuscular creatine stores over time",
+    "claim_type": "dose",
+    "same_as": null,
+    "relation": "new"
+   }
+  ]
+ }
+}

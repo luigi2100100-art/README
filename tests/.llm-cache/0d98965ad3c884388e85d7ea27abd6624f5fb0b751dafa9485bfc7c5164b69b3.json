@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE line is a hedged, longer phrasing with a modal and a 'Your Heart' title-case style, while the AFTER line is a short, direct, sentence-case fragment with a different rhythm and wording. The shift in voice and capitalization would likely be noticeable to a reader familiar with the original."
+ }
+}

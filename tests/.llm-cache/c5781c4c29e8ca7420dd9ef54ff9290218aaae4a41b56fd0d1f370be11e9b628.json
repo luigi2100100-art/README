@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+    "claim_type": "structure_function",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Creatine may help you support energy during heavy resistance training.",
+    "claim_type": "structure_function",
+    "same_as": "O1",
+    "relation": "different_timing"
+   }
+  ]
+ }
+}

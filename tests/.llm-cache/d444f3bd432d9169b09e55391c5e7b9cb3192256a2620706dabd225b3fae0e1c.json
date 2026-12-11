@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Your daily omega-3 is a simple way to take EPA and DHA when the calendar fills up.",
+    "what_changed": "Dropped the 'help keep your mind sharp' claim and the question form; now only describes the omega-3 as a way to take EPA and DHA, both named in the source text."
+   },
+   {
+    "text": "Your daily omega-3 brings EPA and DHA together when the calendar fills up.",
+    "what_changed": "Replaced the hedged mind-sharpness claim with the product's stated contents from the context, removing the vague qualifier."
+   },
+   {
+    "text": "Your daily omega-3 fits a routine when the calendar fills up.",
+    "what_changed": "Removed the cognitive benefit and the question; kept the daily omega-3 subject and calendar context, with a routine-fit statement taken from the context."
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "May Help Protect Your Heart",
+    "claim_type": "structure_function",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Supports your heart",
+    "claim_type": "structure_function",
+    "same_as": "O1",
+    "relation": "same"
+   }
+  ]
+ }
+}

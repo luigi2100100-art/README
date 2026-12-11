@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Creatine may help support recovery between workouts.",
+  "why": "The claim relies on the vague qualifiers 'may help support' with no stated evidence limits, and the surrounding copy reinforces the recovery promise ('easier to return to the gym without feeling as worn out').",
+  "confidence": 0.6
+ }
+}

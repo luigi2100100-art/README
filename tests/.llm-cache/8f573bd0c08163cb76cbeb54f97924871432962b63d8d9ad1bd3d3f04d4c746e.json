@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports your heart",
+    "what_changed": "Dropped 'May Help Protect' and used a plain, non-hedged support wording, with no claim of protection."
+   },
+   {
+    "text": "Part of a heart-healthy routine for you",
+    "what_changed": "Removed the hedge and the protection claim; framed the product as one part of a routine for your heart."
+   },
+   {
+    "text": "Made with your heart in mind",
+    "what_changed": "Replaced the hedged protection claim with a plain statement of intent that makes no effect claim."
+   }
+  ]
+ }
+}

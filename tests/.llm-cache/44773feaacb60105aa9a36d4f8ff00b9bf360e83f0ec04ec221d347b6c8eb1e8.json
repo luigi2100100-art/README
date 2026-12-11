@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help support recovery between workouts",
+    "why": "The claim that creatine supports recovery is an objective health or performance benefit with no cited competent and reliable evidence in the copy.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may help support",
+    "why": "The hedge 'may help support' is a vague qualifier that consumers often read as a positive promise rather than a signal of weak evidence.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "could make it easier",
+    "why": "The hedge 'could make it easier' softens an implied benefit and reads as a promise, repeating the unsubstantiated recovery claim from S1.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

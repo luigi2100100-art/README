@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": true,
+  "why": "It implies a benefit to the customer's own body, namely that taking the supplement with a meal may make it easier to tolerate (e.g., less digestive discomfort), rather than just giving directions or ingredient facts."
+ }
+}

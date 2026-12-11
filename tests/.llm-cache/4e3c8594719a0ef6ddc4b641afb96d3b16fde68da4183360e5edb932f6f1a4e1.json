@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The edited sentence is shorter and plainer but keeps the same hedged, conversational marketing tone and rhythm as the surrounding sentences. Nothing in its style clearly signals a different author."
+ }
+}

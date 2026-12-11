@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": true,
+  "why": "It implies the customer may gain muscle power and training volume during high-intensity exercise, which is an effect on their own body and performance."
+ }
+}

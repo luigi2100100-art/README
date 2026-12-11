@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "That may also mean you can gradually increase intramuscular creatine stores between training sessions.",
+    "what_changed": "Replaced the unsupported soreness and recovery claims with the source's outcome, gradually increasing intramuscular creatine stores."
+   },
+   {
+    "text": "That may mean lower daily intakes can gradually increase your intramuscular creatine stores over time.",
+    "what_changed": "Removed soreness and recovery claims and narrowed to the source's stated outcome about intramuscular creatine stores."
+   },
+   {
+    "text": "That may also mean gradually increased intramuscular creatine stores between training sessions.",
+    "what_changed": "Dropped soreness and faster recovery and kept only the creatine stores outcome from the source text."
+   }
+  ]
+ }
+}

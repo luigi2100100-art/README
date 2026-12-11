@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It is a label-style statement about the intended age group and promises or implies no benefit to the customer's health, body function or performance."
+ }
+}

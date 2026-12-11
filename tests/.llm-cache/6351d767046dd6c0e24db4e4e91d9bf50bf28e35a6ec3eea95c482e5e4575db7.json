@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-08",
+  "evidence_quote": "Creatine may help support recovery between workouts.",
+  "why": "The hedged recovery claim is echoed in the following lines (easier to return to the gym without feeling as worn out, recovery repeatedly emphasized), so the page builds the same benefit repeatedly until it reads as a promise.",
+  "confidence": 0.5
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Creatine may help support recovery between workouts.",
+  "why": "The claim is a hedged health benefit with no cited evidence, and the 'may help' wording repeated alongside 'could make it easier to return to the gym without feeling as worn out' reads as a promise, which fits the vague-qualifier rule better than a flat unsubstantiated claim.",
+  "confidence": 0.55
+ }
+}

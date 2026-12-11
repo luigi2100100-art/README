@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "May Help Protect Your Heart",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Made with your heart in mind",
+    "claim_type": "other",
+    "same_as": null,
+    "relation": "new"
+   }
+  ]
+ }
+}

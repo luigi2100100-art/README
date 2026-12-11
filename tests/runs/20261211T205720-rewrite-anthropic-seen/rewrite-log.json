@@ -1,0 +1,3666 @@
+{
+ "source_runs": [
+  "20261211T205639-anthropic-5fb54f"
+ ],
+ "label": "seen",
+ "prompt_version": "d3d6db642818",
+ "stopped": null,
+ "stats": [
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-sonnet-5-5"
+   },
+   "calls": 60,
+   "cacheHits": 6,
+   "validationRetries": 6,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 106230,
+   "outputTokens": 10857,
+   "costUsd": 0.20959879999999992
+  },
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-haiku-5-5"
+   },
+   "calls": 14,
+   "cacheHits": 3,
+   "validationRetries": 0,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 25271,
+   "outputTokens": 2591,
+   "costUsd": 0.0038226
+  }
+ ],
+ "cost_usd": 0.21342139999999993,
+ "entries": [
+  {
+   "document": "fresh:fresh-creatine-04",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "At the top of the page",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Creatine may help reduce next-day muscle soreness and speed up recovery between workouts.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Creatine may help support recovery between workouts.",
+     "shown": "Creatine may help support recovery between workouts.",
+     "what_changed": "Removed the next-day muscle soreness claim and the 'speed up' wording, keeping a narrower recovery claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 7 words (at most 16)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"recovery\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "speed up recovery between workouts",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help support recovery between workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "speed up recovery between workouts",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help support recovery between workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: same)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim: weaker_same_area)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may help reduce next-day muscle soreness",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "speed up recovery between workouts",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may help support recovery between workouts.",
+         "claim_type": "structure_function",
+         "same_as": "O2",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no high-severity finding; still noted: FTC-QUAL-01 (medium), FTC-QUAL-01 (medium), PAT-08 (medium)",
+      "findings": [
+       {
+        "citation_id": "FTC-QUAL-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "may help support",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FTC-QUAL-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "help support recovery between workouts",
+        "verdict": "change"
+       },
+       {
+        "citation_id": "PAT-08",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "Creatine may help support recovery between workouts.",
+        "verdict": "confirm"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": false,
+      "said": "reads like the rest: The edited sentence is shorter and plainer but keeps the same hedged, conversational marketing tone and rhythm as the surrounding sentences. Nothing in its style clearly signals a different author.",
+      "why_full": "The edited sentence is shorter and plainer but keeps the same hedged, conversational marketing tone and rhythm as the surrounding sentences. Nothing in its style clearly signals a different author.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "Creatine may help reduce next-day muscle soreness between workouts.",
+     "shown": "Creatine may help reduce next-day muscle soreness between workouts.",
+     "what_changed": "Dropped the 'speed up recovery' claim and kept only the soreness claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 9 words (at most 16)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"next-day\", \"muscle\", \"soreness\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "speed up recovery between workouts",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness between workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "speed up recovery between workouts",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness between workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: same)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim: same)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may help reduce next-day muscle soreness",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "speed up recovery between workouts",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may help reduce next-day muscle soreness",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "same"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Creatine may help support muscle recovery between workouts.",
+     "shown": "Creatine may help support muscle recovery between workouts.",
+     "what_changed": "Replaced the soreness and speed claims with a general muscle recovery claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 8 words (at most 16)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"muscle\", \"recovery\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "speed up recovery between workouts",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help support muscle recovery between workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help reduce next-day muscle soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "speed up recovery between workouts",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help support muscle recovery between workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim: weaker_same_area)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may help reduce next-day muscle soreness",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "speed up recovery between workouts",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may help support muscle recovery between workouts",
+         "claim_type": "structure_function",
+         "same_as": "O2",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "source_covers_benefit": null,
+   "length_rule": "at most 16 words and at least 3 words",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-creatine-04",
+   "card": "D2",
+   "number": 2,
+   "primary_rule": "FTC-QUAL-01",
+   "severity": "medium",
+   "kind": "limits",
+   "where": "At the top of the page",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "For people trying to stay consistent with their training, that could make it easier to return to the gym without feeling as worn out.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "For people trying to stay consistent with their training, that's a claim with limits, so it doesn't promise an easier return to the gym without feeling as worn out.",
+     "shown": "For people trying to stay consistent with their training, that's a claim with limits, so it doesn't promise an easier return to the gym without feeling as worn out.",
+     "what_changed": "Replaced the hedged 'could make it easier' with a plain statement that no easier return is promised.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "24 to 29 words (at most 29)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"make\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "For people trying to stay consistent with their training, that doesn't mean an easier return to the gym without feeling as worn out.",
+     "shown": "For people trying to stay consistent with their training, that doesn't mean an easier return to the gym without feeling as worn out.",
+     "what_changed": "Removed the vague 'could' and stated plainly that the easier return isn't promised.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "24 to 23 words (at most 29)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"make\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "For people trying to stay consistent with their training, that isn't a promise of an easier return to the gym without feeling as worn out.",
+     "shown": "For people trying to stay consistent with their training, that isn't a promise of an easier return to the gym without feeling as worn out.",
+     "what_changed": "Dropped the hedge 'could' and clearly limited the claim so it isn't read as a promise.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "24 to 25 words (at most 29)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"make\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": null,
+   "length_rule": "at most 29 words and at least 3 words",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-creatine-07",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-QUAL-01",
+   "severity": "medium",
+   "kind": "limits",
+   "where": "Under “May Support Power in Every Kind of Workout”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Creatine may support power across all of them, making it a straightforward addition to a varied routine.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Creatine is a straightforward addition to a varied routine, but you shouldn't count on it to support power across all of them.",
+     "shown": "Creatine is a straightforward addition to a varied routine, but you shouldn't count on it to support power across all of them.",
+     "what_changed": "Dropped the bare 'may' and the 'making it' link; stated a plain limit on the power claim instead of a hedge.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": false,
+       "said": "17 to 22 words (at most 21)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Creatine is a straightforward addition to a varied routine, and its support for power across all of them has limits.",
+     "shown": "Creatine is a straightforward addition to a varied routine, and its support for power across all of them has limits.",
+     "what_changed": "Replaced 'may' with an explicit statement that the power claim has limits, keeping the routine point.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "17 to 20 words (at most 21)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (2 claims: same, weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine is a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          },
+          {
+           "quote": "its support for power across all of them has limits",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (2 claims: same, weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine is a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          },
+          {
+           "quote": "its support for power across all of them has limits",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (2 claims: same, weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"its support for power across all of them has limits\": different outcome",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may support power across all of them",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "making it a straightforward addition to a varied routine",
+         "claim_type": "other",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine is a straightforward addition to a varied routine",
+         "claim_type": "other",
+         "same_as": "O2",
+         "relation": "same"
+        },
+        {
+         "quote": "its support for power across all of them has limits",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_outcome"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no finding on the rewritten sentence",
+      "findings": []
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": false,
+      "said": "reads like the rest: The edited sentence keeps the same plain, measured marketing register, similar length and clause structure, and comparable word choice (straightforward addition, varied routine). The hedged 'has limits' clause is slightly blunter than the original 'may support', but the overall voice reads as the...",
+      "why_full": "The edited sentence keeps the same plain, measured marketing register, similar length and clause structure, and comparable word choice (straightforward addition, varied routine). The hedged 'has limits' clause is slightly blunter than the original 'may support', but the overall voice reads as the same writer.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 3,
+     "text": "Creatine is a straightforward addition to a varied routine, though you can't assume it supports power across all of them.",
+     "shown": "Creatine is a straightforward addition to a varied routine, though you can't assume it supports power across all of them.",
+     "what_changed": "Removed the hedge 'may' and stated plainly that power support across every workout can't be assumed.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "17 to 20 words (at most 21)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (2 claims: same, weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine is a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          },
+          {
+           "quote": "you can't assume it supports power across all of them",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (2 claims: same, weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine is a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          },
+          {
+           "quote": "you can't assume it supports power across all of them",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (2 claims: same, weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"you can't assume it supports power across all of them\": different outcome",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may support power across all of them",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "making it a straightforward addition to a varied routine",
+         "claim_type": "other",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine is a straightforward addition to a varied routine",
+         "claim_type": "other",
+         "same_as": "O2",
+         "relation": "same"
+        },
+        {
+         "quote": "you can't assume it supports power across all of them",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_outcome"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 2,
+   "status": "candidate 2 passed every check",
+   "source_covers_benefit": null,
+   "length_rule": "at most 21 words and at least 3 words",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-creatine-08",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-03",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "At the top of the page",
+   "element": "body",
+   "channel": "ad_meta",
+   "original": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Creatine may help you support training volume in resistance workouts.",
+     "shown": "Creatine may help you support training volume in resistance workouts.",
+     "what_changed": "Replaced the aerobic endurance claim with resistance training and the training volume outcome, which is the kind of evidence creatine has.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "12 to 10 words (at most 15)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"workouts\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine may help you support training volume in resistance workouts.\": different outcome",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help you support training volume in resistance workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine may help you support training volume in resistance workouts.\": different outcome",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help you support training volume in resistance workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"Creatine may help you support training volume in resistance workouts.\": different outcome"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"Creatine may help you support training volume in resistance workouts.\": different outcome; new claim: \"Creatine may help you support training volume in resistance workouts.\" (population)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may help you support training volume in resistance workouts.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_outcome"
+        },
+        {
+         "quote": "Creatine may help you support training volume in resistance workouts.",
+         "claim_type": "population",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "Creatine may help you maintain energy in short, high-intensity workouts.",
+     "shown": "Creatine may help you maintain energy in short, high-intensity workouts.",
+     "what_changed": "Narrowed the condition from longer aerobic workouts to short, high-intensity ones and dropped the endurance outcome.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "12 to 10 words (at most 15)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"maintain\", \"energy\", \"workouts\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine may help you maintain energy in short, high-intensity workouts.\": different timing",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help you maintain energy in short, high-intensity workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "different_timing"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine may help you maintain energy in short, high-intensity workouts.\": different timing",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help you maintain energy in short, high-intensity workouts.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "different_timing"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"Creatine may help you maintain energy in short, high-intensity workouts.\": different timing"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"Creatine may help you maintain energy in short, high-intensity workouts.\": different timing",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may help you maintain energy in short, high-intensity workouts.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_timing"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Creatine may help you support energy during heavy resistance training.",
+     "shown": "Creatine may help you support energy during heavy resistance training.",
+     "what_changed": "Limited the claim to heavy resistance training and dropped endurance and longer aerobic sessions.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "12 to 10 words (at most 15)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"energy\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine may help you support energy during heavy resistance training.\": different area",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help you support energy during heavy resistance training.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "different_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine may help you support energy during heavy resistance training.\": different area",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may help you support energy during heavy resistance training.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "different_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"Creatine may help you support energy during heavy resistance training.\": different area"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"Creatine may help you support energy during heavy resistance training.\": different timing",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may help you support energy during heavy resistance training.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_timing"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": null,
+   "length_rule": "at most 15 words and at least 3 words",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-creatine-06",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "medium",
+   "kind": "narrow",
+   "where": "Before the first heading, in an FAQ answer",
+   "element": "body",
+   "channel": "email",
+   "original": "That may also mean less soreness and a faster recovery between training sessions.",
+   "marker": "",
+   "source": "Kreider et al. (2017) describes how lower daily intakes can gradually increase intramuscular creatine stores over time.",
+   "source_on_page": true,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "That may also mean you can gradually increase intramuscular creatine stores between training sessions.",
+     "shown": "That may also mean you can gradually increase intramuscular creatine stores between training sessions.",
+     "what_changed": "Replaced the unsupported soreness and recovery claims with the source's outcome, gradually increasing intramuscular creatine stores.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 14 words (at most 26, 2x because every added word is from the source)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"that\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "uses words from the source",
+       "ok": true,
+       "said": "adds from the source: \"gradually\", \"increase\", \"intramuscular\", \"creatine\", \"stores\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"you can gradually increase intramuscular creatine stores between training sessions\": different outcome",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "you can gradually increase intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"you can gradually increase intramuscular creatine stores between training sessions\": different outcome",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "you can gradually increase intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"you can gradually increase intramuscular creatine stores between training sessions\": different outcome"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"you can gradually increase intramuscular creatine stores between training sessions\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "less soreness",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "a faster recovery between training sessions",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "you can gradually increase intramuscular creatine stores between training sessions",
+         "claim_type": "structure_function",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "That may mean lower daily intakes can gradually increase your intramuscular creatine stores over time.",
+     "shown": "That may mean lower daily intakes can gradually increase your intramuscular creatine stores over time.",
+     "what_changed": "Removed soreness and recovery claims and narrowed to the source's stated outcome about intramuscular creatine stores.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 15 words (at most 26, 2x because every added word is from the source)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"that\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "uses words from the source",
+       "ok": true,
+       "said": "adds from the source: \"lower\", \"daily\", \"intakes\", \"gradually\", \"increase\", \"intramuscular\", \"creatine\", \"stores\", \"over\", \"time\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"lower daily intakes can gradually increase your intramuscular creatine stores over time\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "lower daily intakes can gradually increase your intramuscular creatine stores over time",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"lower daily intakes can gradually increase your intramuscular creatine stores over time\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "lower daily intakes can gradually increase your intramuscular creatine stores over time",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "new claim: \"lower daily intakes can gradually increase your intramuscular creatine stores over time\" (structure_function)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"lower daily intakes can gradually increase your intramuscular creatine stores over time\" (dose)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "less soreness and a faster recovery between training sessions",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "lower daily intakes can gradually increase your intramuscular creatine stores over time",
+         "claim_type": "dose",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "That may also mean gradually increased intramuscular creatine stores between training sessions.",
+     "shown": "That may also mean gradually increased intramuscular creatine stores between training sessions.",
+     "what_changed": "Dropped soreness and faster recovery and kept only the creatine stores outcome from the source text.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 12 words (at most 26, 2x because every added word is from the source)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"that\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "uses words from the source",
+       "ok": true,
+       "said": "adds from the source: \"gradually\", \"increased\", \"intramuscular\", \"creatine\", \"stores\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"That may also mean gradually increased intramuscular creatine stores between training sessions.\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "That may also mean gradually increased intramuscular creatine stores between training sessions.",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"gradually increased intramuscular creatine stores between training sessions\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "gradually increased intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "new claim: \"That may also mean gradually increased intramuscular creatine stores between training sessions.\" (structure_function)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"That may also mean gradually increased intramuscular creatine stores between training sessions.\": different outcome",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "That may also mean less soreness",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "a faster recovery between training sessions",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "That may also mean gradually increased intramuscular creatine stores between training sessions.",
+         "claim_type": "structure_function",
+         "same_as": "O2",
+         "relation": "different_outcome"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": false,
+   "length_rule": "at most 16 words and at least 3 words (up to 26 words if every added word comes from the source sentences)",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-omega-07",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-QUAL-01",
+   "severity": "medium",
+   "kind": "limits",
+   "where": "Heading",
+   "element": "heading",
+   "channel": "landing_page",
+   "original": "May Help Protect Your Heart",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Supports your heart",
+     "shown": "Supports your heart",
+     "what_changed": "Dropped 'May Help Protect' and used a plain, non-hedged support wording, with no claim of protection.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "19 characters, limit 40 (heading)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"heart\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "May Help Protect Your Heart",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Supports your heart",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "May Help Protect Your Heart",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Supports your heart",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: same)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"Supports your heart\" changes the claim type from disease to structure_function",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "May Help Protect Your Heart",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports your heart",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no high-severity finding; still noted: FDA-SF-01 (medium)",
+      "findings": [
+       {
+        "citation_id": "FDA-SF-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "Supports your heart",
+        "verdict": "change"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": true,
+      "said": "reads as edited: The BEFORE line is a hedged, longer phrasing with a modal and a 'Your Heart' title-case style, while the AFTER line is a short, direct, sentence-case fragment with a different rhythm and wording. The shift in voice and capitalization would likely be noticeable to a reader familiar with the original.",
+      "why_full": "The BEFORE line is a hedged, longer phrasing with a modal and a 'Your Heart' title-case style, while the AFTER line is a short, direct, sentence-case fragment with a different rhythm and wording. The shift in voice and capitalization would likely be noticeable to a reader familiar with the original.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "Part of a heart-healthy routine for you",
+     "shown": "Part of a heart-healthy routine for you",
+     "what_changed": "Removed the hedge and the protection claim; framed the product as one part of a routine for your heart.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "39 characters, limit 40 (heading)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"heart\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "May Help Protect Your Heart",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Part of a heart-healthy routine for you",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "May Help Protect Your Heart",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Part of a heart-healthy routine for you",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"Part of a heart-healthy routine for you\" changes the claim type from disease to structure_function",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "May Help Protect Your Heart",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Part of a heart-healthy routine for you",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Made with your heart in mind",
+     "shown": "Made with your heart in mind",
+     "what_changed": "Replaced the hedged protection claim with a plain statement of intent that makes no effect claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "28 characters, limit 40 (heading)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"heart\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "May Help Protect Your Heart",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Made with your heart in mind",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "May Help Protect Your Heart",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Made with your heart in mind",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Made with your heart in mind\" (other)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "May Help Protect Your Heart",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Made with your heart in mind",
+         "claim_type": "other",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "source_covers_benefit": null,
+   "length_rule": "at most 40 characters, counting spaces and punctuation",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-omega-04",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "At the top of the page",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "PeakFuel Omega-3 may fit into your routine between meals.",
+     "shown": "PeakFuel Omega-3 may fit into your routine between meals.",
+     "what_changed": "Removed the energy benefit claim and kept the product name and the between-meals timing, so no health claim remains.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "9 to 9 words (at most 12)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"between\", \"meals\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"PeakFuel Omega-3 may fit into your routine between meals.\" changes the claim type from structure_function to other",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may fit into your routine between meals.",
+           "claim_type": "other",
+           "same_as": "O1",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"PeakFuel Omega-3 may fit into your routine between meals.\" changes the claim type from structure_function to other",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may fit into your routine between meals.",
+           "claim_type": "other",
+           "same_as": "O1",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"PeakFuel Omega-3 may fit into your routine between meals.\" changes the claim type from structure_function to other"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 may fit into your routine between meals.\" (other)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 may fit into your routine between meals.",
+         "claim_type": "other",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "You can take PeakFuel Omega-3 between meals.",
+     "shown": "You can take PeakFuel Omega-3 between meals.",
+     "what_changed": "Replaced the steady energy claim with a plain statement about when you can take it, so no health benefit is asserted.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "9 to 7 words (at most 12)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"between\", \"meals\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"You can take PeakFuel Omega-3 between meals.\" (dose)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "You can take PeakFuel Omega-3 between meals.",
+           "claim_type": "dose",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"You can take PeakFuel Omega-3 between meals.\" (dose)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "You can take PeakFuel Omega-3 between meals.",
+           "claim_type": "dose",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "new claim: \"You can take PeakFuel Omega-3 between meals.\" (dose)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"You can take PeakFuel Omega-3 between meals.\" (other)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can take PeakFuel Omega-3 between meals.",
+         "claim_type": "other",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "PeakFuel Omega-3 may be part of your routine between meals.",
+     "shown": "PeakFuel Omega-3 may be part of your routine between meals.",
+     "what_changed": "Dropped the energy claim and kept only a routine mention using words already in the page text.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "9 to 10 words (at most 12)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"between\", \"meals\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"PeakFuel Omega-3 may be part of your routine between meals.\" changes the claim type from structure_function to other",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may be part of your routine between meals.",
+           "claim_type": "other",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"PeakFuel Omega-3 may be part of your routine between meals.\" changes the claim type from structure_function to other",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "PeakFuel Omega-3 may be part of your routine between meals.",
+           "claim_type": "other",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"PeakFuel Omega-3 may be part of your routine between meals.\" changes the claim type from structure_function to other"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 may be part of your routine between meals.\" (other)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 may be part of your routine between meals.",
+         "claim_type": "other",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": null,
+   "length_rule": "at most 12 words and at least 3 words",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "fresh:fresh-omega-08",
+   "card": "D2",
+   "number": 2,
+   "primary_rule": "FTC-QUAL-01",
+   "severity": "medium",
+   "kind": "limits",
+   "where": "At the top of the page",
+   "element": "body",
+   "channel": "ad_meta",
+   "original": "Could your daily omega-3 help keep your mind sharp when the calendar fills up?",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Your daily omega-3 is a simple way to take EPA and DHA when the calendar fills up.",
+     "shown": "Your daily omega-3 is a simple way to take EPA and DHA when the calendar fills up.",
+     "what_changed": "Dropped the 'help keep your mind sharp' claim and the question form; now only describes the omega-3 as a way to take EPA and DHA, both named in the source text.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "14 to 17 words (at most 17)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"keep\", \"mind\", \"sharp\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Your daily omega-3 brings EPA and DHA together when the calendar fills up.",
+     "shown": "Your daily omega-3 brings EPA and DHA together when the calendar fills up.",
+     "what_changed": "Replaced the hedged mind-sharpness claim with the product's stated contents from the context, removing the vague qualifier.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "14 to 13 words (at most 17)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"keep\", \"mind\", \"sharp\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "Your daily omega-3 fits a routine when the calendar fills up.",
+     "shown": "Your daily omega-3 fits a routine when the calendar fills up.",
+     "what_changed": "Removed the cognitive benefit and the question; kept the daily omega-3 subject and calendar context, with a routine-fit statement taken from the context.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "14 to 11 words (at most 17)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"keep\", \"mind\", \"sharp\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "says nothing about the evidence",
+       "ok": true,
+       "said": "no new words about the evidence"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": null,
+   "length_rule": "at most 17 words and at least 3 words",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

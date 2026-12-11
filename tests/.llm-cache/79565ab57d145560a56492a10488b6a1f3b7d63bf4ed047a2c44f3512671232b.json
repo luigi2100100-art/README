@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Supports your heart",
+  "why": "\"Supports your heart\" is a general structure/function statement rather than a specific objective health-benefit claim, so FDA-SF-01 conditions (substantiation, disclaimer, notification) fit better, and no disclaimer appears in the given lines.",
+  "confidence": 0.55
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Creatine may help support recovery between workouts.",
+    "what_changed": "Removed the next-day muscle soreness claim and the 'speed up' wording, keeping a narrower recovery claim."
+   },
+   {
+    "text": "Creatine may help reduce next-day muscle soreness between workouts.",
+    "what_changed": "Dropped the 'speed up recovery' claim and kept only the soreness claim."
+   },
+   {
+    "text": "Creatine may help support muscle recovery between workouts.",
+    "what_changed": "Replaced the soreness and speed claims with a general muscle recovery claim."
+   }
+  ]
+ }
+}

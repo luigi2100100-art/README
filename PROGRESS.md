@@ -260,9 +260,13 @@ Build order: SPEC_v2.md section 13.
 - Replay on the saved runs (no calls): Instagram 14 → 0 repeated sentences, TikTok 5 → 0 (every repeat there was in a table cell, caption, alt text or "Text:" line). Email 1 (unchanged), fresh-creatine-05 1, fresh-omega-05 1.
 - Tests: **231/231 pass**.
 
+## Repetition re-run and rewrite re-run on the fresh files (SEEN, 2026-12-11)
+- Repetition re-run, $0.0120: 0 repetition cards on clean files; creatine-05 and omega-05 cards unchanged (4 lines each); zero-tolerance metrics 0; clean false flags 1 (V8.7 FDA-DISC-02). `tests/results/repetition-rerun-2026-12-11.md`.
+- Rewrite re-run (label seen), $0.2134, 74 calls: wording on 3 of 8 cards (creatine-04 D1, creatine-07, omega-07); no candidate used any word about the evidence. `tests/results/fresh-rewrites-seen-2026-12-11.md`.
+- Observations for the owner: omega-07 heading "May Help Protect Your Heart" → "Supports your heart" drops "may"; two hedge cards (creatine-04 D2, omega-08 D2) failed only "benefit kept" because every candidate removed the benefit; creatine-07 candidate 1 went one word over the stated limit.
+
 ## Waiting on the owner
-- Approval to re-run the repetition step (detection + adjudication from saved answers) on the 8 clean and 20 fresh files: 6 new Sonnet calls (3 sentences × 2 runs), about $0.01.
-- Approval for the "seen" rewrite re-run on the fresh files: 8 cards, about $0.362 (120 calls), at most $0.475 (184 calls).
+- Owner's review of the rewrite re-run observations.
 - Owner's go on the step 8 plan (order and the product-facts fields). Pratham's fresh step 6 cards and answer key.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

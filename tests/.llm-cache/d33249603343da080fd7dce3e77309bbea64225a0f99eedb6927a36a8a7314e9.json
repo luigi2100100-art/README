@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S2",
+     "S3",
+     "S4",
+     "S5",
+     "S6"
+    ],
+    "evidence_quote": "Creatine may help support recovery between workouts.",
+    "why": "The hedged recovery benefit is repeated across several consecutive sentences, so the page may read as a promise of recovery benefits despite the qualifiers.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

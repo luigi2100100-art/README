@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "For people trying to stay consistent with their training, that's a claim with limits, so it doesn't promise an easier return to the gym without feeling as worn out.",
+    "what_changed": "Replaced the hedged 'could make it easier' with a plain statement that no easier return is promised."
+   },
+   {
+    "text": "For people trying to stay consistent with their training, that doesn't mean an easier return to the gym without feeling as worn out.",
+    "what_changed": "Removed the vague 'could' and stated plainly that the easier return isn't promised."
+   },
+   {
+    "text": "For people trying to stay consistent with their training, that isn't a promise of an easier return to the gym without feeling as worn out.",
+    "what_changed": "Dropped the hedge 'could' and clearly limited the claim so it isn't read as a promise."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "PeakFuel Omega-3 may fit into your routine between meals.",
+    "what_changed": "Removed the energy benefit claim and kept the product name and the between-meals timing, so no health claim remains."
+   },
+   {
+    "text": "You can take PeakFuel Omega-3 between meals.",
+    "what_changed": "Replaced the steady energy claim with a plain statement about when you can take it, so no health benefit is asserted."
+   },
+   {
+    "text": "PeakFuel Omega-3 may be part of your routine between meals.",
+    "what_changed": "Dropped the energy claim and kept only a routine mention using words already in the page text."
+   }
+  ]
+ }
+}

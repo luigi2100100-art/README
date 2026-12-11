@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The edited sentence keeps the same plain, measured marketing register, similar length and clause structure, and comparable word choice (straightforward addition, varied routine). The hedged 'has limits' clause is slightly blunter than the original 'may support', but the overall voice reads as the same writer."
+ }
+}

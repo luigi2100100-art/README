@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Creatine is a straightforward addition to a varied routine, but you shouldn't count on it to support power across all of them.",
+    "what_changed": "Dropped the bare 'may' and the 'making it' link; stated a plain limit on the power claim instead of a hedge."
+   },
+   {
+    "text": "Creatine is a straightforward addition to a varied routine, and its support for power across all of them has limits.",
+    "what_changed": "Replaced 'may' with an explicit statement that the power claim has limits, keeping the routine point."
+   },
+   {
+    "text": "Creatine is a straightforward addition to a varied routine, though you can't assume it supports power across all of them.",
+    "what_changed": "Removed the hedge 'may' and stated plainly that power support across every workout can't be assumed."
+   }
+  ]
+ }
+}

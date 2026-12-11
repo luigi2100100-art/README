@@ -331,12 +331,19 @@ test('length: body lines may change by 20% or 3 words, whichever is larger; shor
   assert.equal(len(long, long.replace('.', ' a b c d e f.')).ok, true);
   assert.equal(len(long, long.replace('.', ' a b c d e f g.')).ok, false);
   // Heading: the layout limit, even when the original is much shorter.
-  const h = len('Ends joint pain for good', 'Supports normal joint function for good', { element: 'heading' });
-  assert.equal(h.check, 'fits the layout or channel limit'); assert.equal(h.ok, true); assert.match(h.said, /limit 60/);
-  assert.equal(len('Short', 'x'.repeat(61), { element: 'heading' }).ok, false);
+  // Heading: the smaller of 60 characters or 1.5 times the original heading.
+  const h = len('Ends joint pain for good', 'Supports joint comfort for good', { element: 'heading' });
+  assert.equal(h.check, 'fits the layout or channel limit'); assert.equal(h.ok, true); assert.match(h.said, /limit 36/);
+  assert.equal(len('Ends joint pain for good', 'Supports normal joint function for good', { element: 'heading' }).ok, false, '39 characters, limit 36');
+  const longHead = 'A heading that is already fifty characters long ok';
+  assert.match(len(longHead, longHead, { element: 'heading' }).said, /limit 60/, '1.5 x 50 = 75, so 60 applies');
+  assert.equal(layoutLimit('landing_page', 'button', 'Buy'), 25, 'other elements keep their own limit');
   // Ad channels: the channel field limit.
   assert.equal(layoutLimit('ad_meta', 'body'), LAYOUT.channels.ad_meta.body);
   assert.equal(layoutLimit('ad_google', 'heading'), 30);
+  assert.equal(layoutLimit('ad_tiktok', 'body'), 100, 'TikTok: one ad text field');
+  assert.match(LAYOUT.channels.ad_meta.status, /recommended lengths before truncation, not hard caps, unverified/);
+  assert.match(LAYOUT.channels.ad_tiktok.status, /unverified/);
   assert.equal(layoutLimit('landing_page', 'body'), null);
   assert.equal(len('Short line.', 'y'.repeat(LAYOUT.channels.ad_meta.body + 1), { channel: 'ad_meta' }).ok, false);
 });
@@ -405,4 +412,28 @@ It may help you build muscle.
   assert.match(s.text, /vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation\./, 'far away, but shares "muscle": included whole');
   assert.match(s.text, /during heavy anaerobic exercise\./, 'near: included whole');
   assert.doesNotMatch(s.text, /^International Society of Sports Nutrition position stand \(Kreider et al\., 2017\)$/m, 'a bare citation is left out');
+});
+
+test('citations are protected text: a rewrite can never change or drop the citation in its line', () => {
+  const { voice } = setup();
+  const md = `# PeakFuel Creatine
+
+## Evidence
+
+International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle.
+`;
+  const d = parseDocument(intake({ name: 'cite.md', bytes: Buffer.from(md) }));
+  const u = d.units.find((x) => x.text.includes('build muscle'));
+  const o = u.text.trim();
+  const check = (c) => candidateChecks({ kind: 'narrow', ruleId: 'FTC-SUB-03', original: o, candidate: c, doc: d, unit: u, spans: [], fp: voice.fingerprint, product })
+    .find((x) => x.check === 'protected text unchanged');
+  assert.equal(check('International Society of Sports Nutrition position stand (Kreider et al., 2017) It may support muscle strength in trained adults.').ok, true);
+  for (const bad of [
+    'International Society of Sports Nutrition position stand (Kreider, 2017) It may help you build muscle in trained adults.',
+    'International Society of Sports Nutrition position stand (Kreider et al., 2018) It may help you build muscle in trained adults.',
+    'Sports Nutrition position stand (Kreider et al., 2017) It may help you build muscle in trained adults.',
+    'International Society of Sports Nutrition guidance (Kreider et al., 2017) It may help you build muscle in trained adults.',
+    'It may help you build muscle in trained adults.',
+  ]) assert.equal(check(bad).ok, false, bad);
+  assert.match(check('It may help you build muscle.').said, /"\(Kreider et al\., 2017\)"/);
 });

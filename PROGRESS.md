@@ -131,6 +131,8 @@ Build order: SPEC_v2.md section 13.
 - New-claim check unchanged (Sonnet decides, Haiku compared). Voice check: our validation accepts a long explanation (the copy sent to Claude never had a limit); the report shows its first 300 characters.
 - Source text: up to 3 whole cited sentences (sentences sharing a word with the claim first, then the nearest within three paragraphs), never cut, so the group and conditions reach the model; bare citations are left out. The evidence-first recommendation still uses a citation within two paragraphs.
 - `rewrite --same-as <log>` (regression) and `--new-after <log>` (new documents). 198/198 tests pass.
+- Owner edits before the paid runs: a heading's limit is the smaller of 60 characters or 1.5 times its own length; Meta 125/40 are recommended lengths before truncation, not hard caps, unverified; TikTok is one ad text field of 100, unverified. Citations in a rewritten line (author, year, named position stand) are protected text and must stay word for word. (The document-level protected spans of Stage 7 do not include citations; unchanged.)
+- **Step 12: verify the Meta and TikTok figures in `config/layout_limits.json` against the platforms' own pages.**
 
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.

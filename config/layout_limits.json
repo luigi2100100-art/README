@@ -1,5 +1,5 @@
 {
-  "about": "Character limits for rewritten lines in short places (step 6). Headings and other short page elements use the element limit; ad channels use the channel's field limit. Rewritten body lines elsewhere use the word rule (20% or 3 words, whichever is larger). Values marked verified were read from the platform's own help page on the date given; the others are defaults for the owner to confirm or change.",
+  "about": "Character limits for rewritten lines in short places (step 6). A heading's limit is the smaller of the heading limit below or 1.5 times the original heading's length. Other short page elements use the element limit; ad channels use the channel's field limit. Rewritten body lines elsewhere use the word rule (20% or 3 words, whichever is larger). Values marked verified were read from the platform's own help page on the date given; the others are defaults for the owner to confirm or change. To verify in step 12: Meta and TikTok figures against the platforms' own pages.",
   "elements": {
     "heading": 60,
     "page title": 60,
@@ -12,8 +12,23 @@
   },
   "elements_status": "defaults, not from a platform: owner to confirm",
   "channels": {
-    "ad_google": { "headline": 30, "body": 90, "status": "verified 2026-12-11", "source": "https://support.google.com/google-ads/answer/7684791 (responsive search ads: headlines up to 30 characters, descriptions up to 90)" },
-    "ad_meta": { "headline": 40, "body": 125, "status": "not verified from here: Meta's commonly cited recommended lengths; owner to confirm", "source": null },
-    "ad_tiktok": { "headline": 100, "body": 100, "status": "not verified from here: owner to confirm", "source": null }
-  }
+    "ad_google": {
+      "headline": 30,
+      "body": 90,
+      "status": "verified 2026-12-11",
+      "source": "https://support.google.com/google-ads/answer/7684791 (responsive search ads: headlines up to 30 characters, descriptions up to 90)"
+    },
+    "ad_meta": {
+      "headline": 40,
+      "body": 125,
+      "status": "recommended lengths before truncation, not hard caps, unverified",
+      "source": null
+    },
+    "ad_tiktok": {
+      "ad_text": 100,
+      "status": "single ad text field, unverified",
+      "source": null
+    }
+  },
+  "heading_factor": 1.5
 }

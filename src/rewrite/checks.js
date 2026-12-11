@@ -18,6 +18,11 @@ const CONDITION_G = new RegExp(`\\b(?:${CONDITION_WORDS.join('|')})\\b`, 'gi');
 const HEDGES = new Set(['may', 'might', 'can', 'could', 'help', 'helps', 'support', 'supports', 'promote', 'promotes', 'shown', 'been', 'has', 'have', 'people', 'everyone']);
 // A citation copied from the page: a parenthesis with a year, or a named position stand / journal reference.
 const CITATION = /\([^()]*\b(?:19|20)\d\d[a-z]?\s*\)|\b(?:[A-Z][\w-]+ )+position stand\b|\bet al\.?/g;
+// Citation text that a rewrite must copy unchanged: "(Author et al., 2017)", "Author et al. (2017)", "(Calder, 2018; Swanson et al., 2012)",
+// and a named source such as "International Society of Sports Nutrition position stand".
+const CITATION_PROTECT = /\([^()]*\b(?:19|20)\d\d[a-z]?\s*\)|\b[A-Z][\w-]+(?: and [A-Z][\w-]+)? et al\.?(?: \((?:19|20)\d\d[a-z]?\))?|\b(?:[A-Z][\w-]+ (?:(?:of|for|and|on|the) )?)*[A-Z][\w-]+ position stand\b/g;
+/** The citation texts in a line (protected in a rewrite like product names and required statements). */
+export const citationsIn = (t) => [...new Set(String(t).match(CITATION_PROTECT) || [])];
 const SHORT_CHANNELS = /^(ad_|social|meta|tiktok|google)/;
 const SHORT_ELEMENTS = new Set(Object.keys(LAYOUT.elements));
 // Medical word endings (inflammation, deficiency of cells, disorders): a disease named outside the word list still counts.
@@ -42,11 +47,18 @@ export function benefitWords(quote, { exclude = [] } = {}) {
  * @returns [{ check, ok, said }] — ok: true, false, or null (not applicable).
  */
 /** The character limit for a short place (heading-like element or ad channel), or null for a body line on a page. */
-export function layoutLimit(channel, element) {
+export function layoutLimit(channel, element, original = null) {
   const ch = LAYOUT.channels[channel] || null;
-  const isShortElement = SHORT_ELEMENTS.has(element);
-  if (isShortElement) return ch?.headline && ['heading', 'page title'].includes(element) ? Math.min(ch.headline, LAYOUT.elements[element]) : LAYOUT.elements[element];
-  if (SHORT_CHANNELS.test(channel)) return ch?.body ?? null;
+  const head = ch?.headline ?? ch?.ad_text ?? null;
+  const body = ch?.body ?? ch?.ad_text ?? null;
+  if (SHORT_ELEMENTS.has(element)) {
+    let limit = LAYOUT.elements[element];
+    if (['heading', 'page title'].includes(element) && head) limit = Math.min(limit, head);
+    // A heading may grow to 1.5 times its own length, never past the heading limit.
+    if (element === 'heading' && original) limit = Math.min(limit, Math.floor(String(original).trim().length * (LAYOUT.heading_factor || 1.5)));
+    return limit;
+  }
+  if (SHORT_CHANNELS.test(channel)) return body;
   return null;
 }
 const words = (t) => (String(t).match(/[A-Za-z0-9][\w'’.-]*/g) || []).length;
@@ -62,7 +74,7 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   const style = voiceCheck(o, c, fp);
   // Length: short places (headings, buttons, ad fields) have a fixed character limit from the layout or channel;
   // body lines may change by 20% of their words or 3 words, whichever is larger.
-  const limit = layoutLimit(channel, element);
+  const limit = layoutLimit(channel, element, o);
   const short = limit !== null || SHORT_ELEMENTS.has(element) || SHORT_CHANNELS.test(channel);
   if (short) {
     add('fits the layout or channel limit', limit === null ? null : c.length <= limit, limit === null ? `no limit set for ${element} on ${channel}` : `${c.length} characters, limit ${limit} (${element}${LAYOUT.channels[channel] ? `, ${channel}` : ''})`);
@@ -85,8 +97,10 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   add('no new numbers, every number kept', !added.length && !lost.length, added.length ? `adds ${added.join(', ')}` : lost.length ? `drops ${lost.join(', ')}` : on.length ? `keeps ${on.join(', ')}` : 'no numbers');
   // Protected text inside the sentence stays word for word.
   const inUnit = spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
-  const changed = [...new Set(inUnit.map((s) => s.text))].filter((t) => !c.includes(t));
-  add('protected text unchanged', !changed.length, changed.length ? `changes ${changed.map((t) => `"${t}"`).join(', ')}` : inUnit.length ? `keeps ${[...new Set(inUnit.map((s) => `"${s.text}"`))].join(', ')}` : 'no protected text in the sentence');
+  // Citations in the sentence are protected too: copied word for word, never changed or dropped.
+  const protectedTexts = [...new Set([...inUnit.map((s) => s.text), ...citationsIn(o)])];
+  const changed = protectedTexts.filter((t) => !c.includes(t));
+  add('protected text unchanged', !changed.length, changed.length ? `changes ${changed.map((t) => `"${t}"`).join(', ')}` : protectedTexts.length ? `keeps ${protectedTexts.map((t) => `"${t}"`).join(', ')}` : 'no protected text in the sentence');
   // Marketing goal: the benefit and any call to action stay.
   const diseaseCard = /^FDA-DIS-/.test(ruleId);
   if (diseaseCard) {

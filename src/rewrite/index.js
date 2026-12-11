@@ -8,7 +8,7 @@ import { norm, elementOf, detectDocument } from '../detect/detect.js';
 import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
 import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
-import { candidateChecks, passes, benefitWords } from './checks.js';
+import { candidateChecks, passes, benefitWords, citationsIn } from './checks.js';
 import { claimCore } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
@@ -174,7 +174,7 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     const spansIn = voice.spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
     const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, element: elementOf(doc, unit), channel, original, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
     log.push(entry);
-    const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set(spansIn.map((s) => s.text))], style }), schema: rewriteSchema() });
+    const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set([...spansIn.map((s) => s.text), ...citationsIn(original)])], style }), schema: rewriteSchema() });
     entry.rewrite_model = r.model || null;
     if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage); continue; }
     const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });

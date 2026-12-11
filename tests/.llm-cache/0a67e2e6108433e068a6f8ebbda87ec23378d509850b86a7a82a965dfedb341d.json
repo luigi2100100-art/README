@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S81"
+    ],
+    "evidence_quote": "#sponsored",
+    "why": "The Post 1 caption uses only a bare hashtag, and it sits at the end of the caption rather than where it is visible without clicking more.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S74",
+     "S83"
+    ],
+    "evidence_quote": "As a registered dietitian, this is the fish oil I take every day.",
+    "why": "A personal endorsement by a dietitian is paired with a generic disclaimer that is placed far from the claim, so the disclosure does not sit next to the endorsement.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S407",
+     "S404"
+    ],
+    "evidence_quote": "900 mg total omega-3 fatty acids, which include EPA, DHA, other omega-3 fatty acids, and 1,200 mg fish oil concentrate per serving.",
+    "why": "Fish oil and omega-3 products can carry bleeding and drug-interaction risks, and no material risk or interaction disclosure appears across the posts.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

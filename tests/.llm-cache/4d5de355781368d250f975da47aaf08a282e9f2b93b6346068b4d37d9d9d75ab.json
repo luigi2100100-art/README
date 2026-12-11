@@ -1,0 +1,88 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S15"
+    ],
+    "evidence_quote": "Supplementation shown to reduce risk of Alzheimer's Disease.",
+    "why": "Naming a specific disease with a risk-reduction claim is an express disease claim that makes the supplement an unapproved drug.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S15",
+     "S98"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says the product does not prevent disease while the page states it is shown to reduce risk of Alzheimer's Disease.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S73",
+     "S74"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer that no health-outcome claims are made contradicts the earlier Alzheimer's risk-reduction statement on the same page.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S61",
+     "S55"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The body limits the evidence to plasma levels while the page elsewhere describes changes to cell membranes and cell signalling as the outcome.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S79",
+     "S80"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "A significant interaction is disclosed in the FAQ, but the product's own safety details and the anticoagulant warning are split across sections, so the risk is not clearly placed next to the product claims.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are deferred to checkout and cancellation has a 48-hour cutoff, which may not be clearly disclosed before billing details are taken.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S67",
+     "S69"
+    ],
+    "evidence_quote": "If not knowing what was in the softgels was part of the reason, the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The page's own traceability link is marked [ADD LINK] and the lot record is not yet available for consumers to verify.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S83",
+     "S87"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Savings and free shipping thresholds are stated in conflicting ways across the pricing sentences, which may mislead buyers about the actual price.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

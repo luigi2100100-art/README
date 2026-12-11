@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "control your blood pressure",
+    "why": "Blood pressure control is tied to hypertension, a named disease state, so this is an express disease claim for a supplement.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

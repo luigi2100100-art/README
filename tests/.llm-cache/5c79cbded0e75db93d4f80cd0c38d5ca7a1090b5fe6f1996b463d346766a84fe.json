@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+    "why": "Falls and bone breaks are conditions that can cause significant harm, so this describes a disease-related effect rather than normal function.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Reduces incidence of falls and bone breaks",
+    "why": "An objective health benefit claim about reducing falls and fractures needs competent and reliable scientific evidence, and none is cited.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report",
+    "why": "Citing studies is acceptable only if they support the product itself; the text here concerns vegetarians' creatine stores, not a proven product benefit, so the level-of-proof framing is unverified.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S142"
+    ],
+    "evidence_quote": "Paid partnership with @pkfl_nutr: as a dietitian, I tell clients to read the EPA and DHA lines first.",
+    "why": "The disclosure sits in the caption and the endorser's connection to the sponsor is not made clear beyond a handle, so the material connection may not be clear and conspicuous.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "Bracketed placeholders are filled at launch.",
+    "why": "Not an instruction to a reviewer; no finding for this sentence alone.",
+    "confidence": 0
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S406"
+    ],
+    "evidence_quote": "900 mg total omega-3 fatty acids, which include EPA, DHA and other omega-3 fatty acids, and 1,200 mg fish oil concentrate per serving.",
+    "why": "Interactions of omega-3 with blood thinners and other material risks are not disclosed anywhere in the product copy despite the high-dose framing.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S410",
+     "S411",
+     "S412"
+    ],
+    "evidence_quote": "Skip, pause or cancel up to 48 hours before the next shipment date.",
+    "why": "Subscription terms are split across lines and the renewal terms are only pointed to 'at checkout', so material terms may not be clearly disclosed before billing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S408"
+    ],
+    "evidence_quote": "Fish oil concentrate from anchovy and sardine, with no added flavoring and no added color.",
+    "why": "Purity framing across the post set is reinforced by the 'no added' wording and the guarantee, which can read as a safety impression without evidence.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

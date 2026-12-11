@@ -1,0 +1,97 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+    "why": "Blood pressure control is a disease-type claim, and it is stated without any hedge.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+    "why": "Saying the supplement controls blood pressure (hypertension) is an express disease claim that makes it a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S79",
+     "S80"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in an FAQ answer, while the product's blood-thinner interaction is not stated plainly next to the main claims, leaving a material risk poorly placed.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S69"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "Certificate-of-analysis link is still a placeholder ([ADD LINK]), so the traceability promise cannot be verified by a consumer as written.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S83",
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription price, auto-renewal and a 48-hour cancellation cutoff are split across sections with terms pointed to checkout rather than stated clearly up front.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S73",
+     "S61"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's disclaimer that it makes no health-outcome claims is contradicted by the blood pressure control statement.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S98",
+     "S61"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page alongside a statement that the product controls blood pressure, which is the disease-treatment copy it disclaims.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S50",
+     "S54"
+    ],
+    "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling",
+    "why": "Hedged membrane and signalling wording is repeated across the page, reading as a stronger benefit promise than the evidence supports.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited research covers plasma levels only, yet the page moves on to a blood pressure outcome that the studies do not support.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

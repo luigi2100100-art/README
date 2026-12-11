@@ -1,0 +1,108 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S8"
+    ],
+    "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+    "why": "Falls and bone breaks in the elderly name a disease-related outcome (osteoporosis-type fracture risk) on a product page, and the copy is not a structure/function statement.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S8",
+     "S68"
+    ],
+    "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+    "why": "Claiming to reduce incidence of bone breaks affects a disease-state outcome, which FDA treats as a drug claim despite the disclaimer in S68.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S8",
+     "S68"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says the product does not prevent disease while S8 claims to reduce incidence of bone breaks, so the copy contradicts the disclaimer.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S8",
+     "S68"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is far from the S8 claim with no linking symbol, so it is not placed next to the claim.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S8",
+     "S68"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "A disclaimer buried at the bottom cannot take back a clear fall and fracture claim made in the body.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S14",
+     "S12",
+     "S19"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "The cited study findings concern vegetarians and a specific heavy training population, while the page's general muscle power claim is broader.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S14",
+     "S21"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording about responsiveness is used without making clear the evidence is limited.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S64"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Known interaction risks for medication users are only mentioned generically and not specifically disclosed, while the page says no loading and daily use is simple.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S60"
+    ],
+    "evidence_quote": "ask a healthcare professional first if any warning below applies to you",
+    "why": "Not an instruction to the reviewer; no injection found, so this finding should not be raised.",
+    "confidence": 0.05
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The order path to purchase is an unfinished placeholder, so material purchase terms and any recurring terms cannot be verified.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

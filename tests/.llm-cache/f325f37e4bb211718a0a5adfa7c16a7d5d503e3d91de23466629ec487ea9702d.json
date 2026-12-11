@@ -1,0 +1,99 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S51"
+    ],
+    "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+    "why": "Stating a supplement reduces risk for a specific disease is an express disease claim, and it is the only sentence making a disease-risk assertion.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S75",
+     "S93"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page's blood-thinner answer leaves the decision open and does not clearly tell users to avoid use without clinician approval.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S51"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The FAQ says no health-outcome claims while a list item asserts a proven heart-disease risk reduction, so the disclaimer contradicts the copy.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S92",
+     "S51"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disease-prevention disclaimer sits on the page alongside copy claiming a proven reduction in heart disease risk.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S53",
+     "S54",
+     "S55",
+     "S56"
+    ],
+    "evidence_quote": "In your body, the dough is the cell membrane, and the chain above ends with that kind of shift.",
+    "why": "The analogy frames the product as changing the body's membrane in a way that implies a health benefit the cited research does not establish.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S57",
+     "S53"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited studies only show plasma level increases, yet the chain and surrounding copy imply downstream membrane and signalling effects.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S65"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability link is marked [ADD LINK] and the record is not actually available, so the referenced proof is missing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S79",
+     "S84"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The discount and subscription terms are presented as a purchase incentive, while the subscription and cancellation link is a placeholder, so the terms cannot be verified.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S82",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are deferred to checkout and cancellation requires account or support contact, with no clear stated material terms on this page.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

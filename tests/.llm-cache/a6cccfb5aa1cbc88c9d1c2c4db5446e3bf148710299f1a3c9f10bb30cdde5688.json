@@ -1,0 +1,61 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S65"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "This is a pointer to the record, but the Traceability row (S37) links to a certificate with an unfilled [ADD LINK] placeholder, so the consumer cannot actually find the lot record.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S81"
+    ],
+    "evidence_quote": "up to 48 hours before your next shipment date",
+    "why": "Cancellation cutoff terms sit in a list item while the free shipping and 10% savings in S79 are emphasized, which may be a material term not clearly presented at purchase.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S82",
+     "S84"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The subscription price and auto-renewal are presented in body copy, while the cancellation terms are only deferred to checkout with a placeholder link, so material terms may not be clearly disclosed before billing.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S57",
+     "S20"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption research is stated to cover only plasma levels, yet the page leads readers toward membrane and cell-signalling effects that the cited studies do not establish, and S20 states no loading phase is established.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S49",
+     "S51",
+     "S53",
+     "S55",
+     "S56"
+    ],
+    "evidence_quote": "possible shifts in membrane makeup and cell signalling",
+    "why": "Repeated hedged mechanism language about membrane and signalling changes, combined with the dough analogy, reads as an implied benefit promise across several sentences.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

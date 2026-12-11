@@ -11,7 +11,8 @@
       "models": {
         "check": "gemini-3.5-flash-lite",
         "rewrite": "gemini-3.5-flash-lite",
-        "adjudicate": "gemini-3.5-flash-lite"
+        "adjudicate": "gemini-3.5-flash-lite",
+        "verify": "gemini-3.5-flash-lite"
       },
       "models_note": "gemini-3.5-flash-lite chosen by the owner on 2026-12-01 because the free tier allows only 20 requests/day on gemini-4-hydrogen (the current Flash-class model). Switch back by changing these two names.",
       "supports_temperature": false,
@@ -19,7 +20,8 @@
       "thinking_level": {
         "check": "low",
         "rewrite": "low",
-        "adjudicate": "low"
+        "adjudicate": "low",
+        "verify": "low"
       },
       "pricing_per_million_usd": {
         "input": 0,
@@ -36,14 +38,16 @@
       "models": {
         "check": "claude-haiku-5-5",
         "rewrite": "claude-sonnet-5-5",
-        "adjudicate": "claude-sonnet-5-5"
+        "adjudicate": "claude-sonnet-5-5",
+        "verify": "claude-sonnet-5-5"
       },
       "supports_temperature": false,
       "temperature_note": "Current Claude models reject temperature; effort is used instead.",
       "effort": {
         "check": "low",
         "rewrite": "medium",
-        "adjudicate": "low"
+        "adjudicate": "low",
+        "verify": "low"
       },
       "pricing_per_million_usd": {
         "claude-haiku-5-5": {
@@ -59,18 +63,20 @@
       "rate_limit": {
         "requests_per_minute": 40
       },
-      "models_note": "Haiku for the detection passes, Sonnet for rewrites (owner, 2026-12-11) and for Stage 4 adjudication (owner, 2026-12-11)."
+      "models_note": "Haiku for the detection passes, Sonnet for rewrites (owner, 2026-12-11) and for Stage 4 adjudication (owner, 2026-12-11). Sonnet also for the step 6 new-claim check (verify) in the first rewrite test (owner, 2026-12-11); Haiku is compared on the same candidates."
     }
   },
   "temperature": {
     "check": 0,
     "rewrite": 0.3,
-    "adjudicate": 0
+    "adjudicate": 0,
+    "verify": 0
   },
   "max_output_tokens": {
     "check": 8000,
     "rewrite": 1200,
-    "adjudicate": 1000
+    "adjudicate": 1000,
+    "verify": 1200
   },
   "rewrite_candidates": 3,
   "validation_retries": 2,

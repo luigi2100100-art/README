@@ -183,6 +183,44 @@ if (cmd === 'detect') {
   } catch (e) { console.error(e.message); process.exit(2); }
   process.exit(process.exitCode || 0);
 }
+if (cmd === 'rewrite') {
+  // node src/cli.js rewrite <run folder> [--pick 12] [--card <doc id>:<card id> ...] [--plan] [--no-compare]
+  //   step 6 wording for decision cards of a saved run: Sonnet rewrite, code checks, new-claim check
+  //   (deciding model = config "verify"; Haiku compared on the same candidates), re-audit, voice check.
+  const args = rest;
+  const opt = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
+  const { createLLM, LimitReached } = await import('./llm/provider.js');
+  const rw = await import('./rewrite/run.js');
+  try {
+    // Several saved runs may be given, separated by commas (for example the original set and the holdout sets).
+    const rows = file.split(',').flatMap((d) => rw.loadReports(path.resolve(d)));
+    const wanted = args.flatMap((a, i) => (a === '--card' ? [args[i + 1]] : []));
+    let picked = rw.pickTargets(rows, Number(opt('--pick') || 12));
+    if (wanted.length) picked = rows.flatMap((row) => (rw.pickTargets([row], 99))).filter((x) => wanted.includes(`${x.row.id}:${x.t.card.id}`));
+    const compare = !args.includes('--no-compare');
+    const llm0 = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
+    console.log(llm0.notice);
+    console.log(`${picked.length} cards:`);
+    for (const { row, t } of picked) console.log(`  ${row.id} ${t.card.id} ${t.card.primary_rule} (${t.card.severity}, ${t.kind}${t.source ? ', source on the page' : ''}): "${t.unit.text.trim().slice(0, 90)}"`);
+    const p = rw.planRewrites(picked, { compare });
+    console.log(`Plan (${llm0.label}): about $${p.typical_usd.toFixed(3)} if the first passing candidate also passes the re-check (${p.calls_typical} calls); at most $${p.worst_usd.toFixed(3)} (${p.calls_worst} calls) if every candidate is re-checked. Per-run caps: ${p.cap_calls} calls, $${p.cap_usd}.`);
+    if (args.includes('--plan')) process.exit(0);
+    const llm = createLLM();
+    const verifyLLMs = { decide: llm, compare: compare ? createLLM({ useModelOf: { verify: 'check' } }) : null };
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, '');
+    const outDir = path.join('tests', 'runs', `${stamp}-rewrite-${llm.provider}`);
+    let result, stopped = null;
+    try { result = await rw.runRewrites(picked, { llm, verifyLLMs, outDir }); } catch (e) { if (e instanceof LimitReached) stopped = e.message; else throw e; }
+    const stats = [llm, verifyLLMs.compare].filter(Boolean).map((l) => ({ models: l.models, ...l.stats }));
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'rewrite-log.json'), JSON.stringify({ source_runs: file.split(',').map((d) => path.basename(d)), prompt_version: result?.prompt_version, stopped, stats, cost_usd: stats.reduce((n, x) => n + x.costUsd, 0), entries: result?.logs || [] }, null, 1) + '\n');
+    console.log(`Cost $${stats.reduce((n, x) => n + x.costUsd, 0).toFixed(4)}, calls ${stats.reduce((n, x) => n + x.calls, 0)}, cache hits ${stats.reduce((n, x) => n + x.cacheHits, 0)}.${stopped ? ` Stopped: ${stopped}` : ''}`);
+    console.log(`Log: ${path.join(outDir, 'rewrite-log.json')}`);
+    console.log(llm.notice);
+    if (stopped) process.exitCode = 3;
+  } catch (e) { console.error(e.message); process.exit(2); }
+  process.exit(process.exitCode || 0);
+}
 if (cmd === 'detect-file') {
   // node src/cli.js detect-file <path inside tests/> [channel]
   const { createLLM } = await import('./llm/provider.js');

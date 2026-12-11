@@ -112,13 +112,20 @@ Build order: SPEC_v2.md section 13.
 - Re-scored from saved runs (option A passes and option C, all sets): `tests/results/part0-before-after-2026-12-11.md`. No planted serious problem dropped below high, no clean document gained a card, creatine-11 stays high, no planted result changed. Original set: cards 46 → 35 (pass A), 47 → 37 (pass B), 38 → 33 (option C); highest per 1,000 words 8.8 → 3.0; disclaimer lines as own card 4 → 0.
 - creatine-12 before and after: `examples/creatine-12-before/report.html`, `examples/creatine-12-after/report.html` (6 → 2 cards). 179/179 tests pass.
 
+## 2026-12-11 (late night): step 6 model part built (not yet run)
+- `node src/cli.js rewrite <run>[,<run>...] [--pick 12] [--card doc:Dn] [--plan] [--no-compare]`. Per card: one Sonnet call writes 3 candidates; code checks each one (one changed sentence, length within 20%, same person, contractions and punctuation, numbers, protected text, benefit kept, call to action kept, no condition words left (soften) or added, no new dramatic words, citation copied from the page, no forbidden words, fits short places). Then the new-claim check (Sonnet decides; Haiku runs on the same candidates for comparison), then the re-audit (rule passes plus the second check on the rewritten paragraph), then the voice check (Haiku; "reads as edited" shows the wording side by side, never drops it). The first candidate that passes everything is used; if none passes, there is no wording and the card keeps its options.
+- Narrowed wording carries "Check that your source covers this wording". A claim with a source on the page has narrowing recommended, never deleting. Nothing is applied to the document.
+- Fixed before any paid call: "benefit kept" no longer counts small words, product names or treatment verbs ("eases", "prevents") as the benefit.
+- `test/rewrite.test.js` (12 tests, stand-in model). 191/191 tests pass.
+- Plan for the first paid run (12 cards, 11 primary rules, original set plus holdouts): about $0.30 (144 calls), at most $0.47 (240 calls). No card has a "limits" primary rule in any saved run. Waiting for the owner's go.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Approval of the step 6 model plan, and of the card fixes proposed before it (one card per claim with one primary rule and severity; disclaimer lines attached to the claim they contradict; structure/function severity).
+- Go for the first paid rewrite run (12 cards, about $0.30, at most $0.47).
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

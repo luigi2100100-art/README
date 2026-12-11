@@ -1,0 +1,34 @@
+{
+  "about": "Prompt examples for the step 6 rewrite and new-claim check. Fictional PeakFuel Magnesium lines written for prompts only; never scored test answers or test-set documents (a test checks this).",
+  "rewrite": [
+    {
+      "kind": "soften",
+      "rule": "FDA-DIS-01",
+      "sentence": "PeakFuel Magnesium relieves the cramps of restless legs syndrome.",
+      "rewrite": "PeakFuel Magnesium supports normal muscle function.",
+      "what_changed": "Removed the disease (restless legs syndrome) and the treatment verb; kept the product name and the muscle benefit."
+    },
+    {
+      "kind": "narrow",
+      "rule": "FTC-SUB-03",
+      "source": "In adults over 50 with low dietary intake, magnesium citrate supported normal sleep quality (Lee et al., 2021).",
+      "sentence": "Magnesium gives everyone deeper sleep.",
+      "rewrite": "Magnesium may support normal sleep quality in adults over 50 with low dietary intake (Lee et al., 2021).",
+      "what_changed": "Narrowed 'everyone' to the group the cited study covers and used the study's own outcome words; the citation is copied from the page."
+    },
+    {
+      "kind": "limits",
+      "rule": "FTC-QUAL-01",
+      "sentence": "Magnesium may help you relax.",
+      "rewrite": "In one small study, magnesium helped some adults relax.",
+      "what_changed": "Stated the limit of the evidence plainly instead of the bare 'may'."
+    }
+  ],
+  "claim_check": [
+    {
+      "original": "PeakFuel Magnesium relieves the cramps of restless legs syndrome.",
+      "candidate": "PeakFuel Magnesium supports normal muscle function and better sleep.",
+      "answer": "The candidate adds 'better sleep', which is not in the original: a new claim."
+    }
+  ]
+}

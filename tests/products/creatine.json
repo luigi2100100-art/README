@@ -2,7 +2,11 @@
   "product_id": "creatine",
   "product_name": "PeakFuel Creatine Monohydrate",
   "ingredients": [
-    {"name": "creatine monohydrate", "amount": 5, "unit": "g"}
+    {
+      "name": "creatine monohydrate",
+      "amount": 5,
+      "unit": "g"
+    }
   ],
   "other_ingredients": [],
   "serving_size": "1 level scoop (5 g)",
@@ -10,5 +14,9 @@
   "target_age_min": 19,
   "country": "US",
   "risk_appetite": "standard",
-  "source": "Taken from 'Landing Page V8.7.docx' and the Creatine Research Brief V3. risk_appetite \"standard\" confirmed by the owner on 2026-11-27."
+  "source": "Taken from 'Landing Page V8.7.docx' and the Creatine Research Brief V3. risk_appetite \"standard\" confirmed by the owner on 2026-11-27.",
+  "warnings": [
+    "Consult a healthcare professional before use if you are pregnant or nursing, take medication, or have a medical condition.",
+    "Keep out of reach of children."
+  ]
 }

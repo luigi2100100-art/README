@@ -275,9 +275,21 @@ Build order: SPEC_v2.md section 13.
 - Regression tests with a stand-in model (`test/rewrite-fixes.test.js`): the three wordings from the last run now fail. creatine-04 D1 "Creatine may help support recovery between workouts." fails (the claim remains); creatine-07 "…has limits" fails (statement about the evidence, and the claim remains); omega-07 "Supports your heart" fails (drops "may", "help").
 - Full check: 236 pass, 0 fail.
 
+## Step 8 part 1: ingredient list, allergens and warnings (2026-12-11, code only, no paid calls)
+- New optional product-facts fields `allergens` and `warnings` (JSON and the spreadsheet template: rows "Allergen" and "Warning"). Added to the two test product files, copied from the label text on the clean PeakFuel pages.
+- New check `src/facts/label.js`, run inside the consistency pass. It flags three things, all on the Context mismatch list (FTC-FACT-01), never auto-fixed:
+  - an ingredient the page says the product contains ("contains", "made with", "added", "200 mg of …") that is not on the label; only names on a fixed list of about 90 supplement ingredients are checked;
+  - a "free from", "no X", "X-free", vegan or vegetarian line that the label contradicts (for example "gelatin-free" with gelatin (bovine), "fish-free" with fish oil from anchovy and sardine);
+  - a line that contradicts a label warning ("safe for everyone", "no side effects", "safe during pregnancy", "safe with any medication", "kids of all ages", "hypoallergenic").
+- Quoted text, questions, negated phrases ("isn't suitable for vegans") and sentences about studies are skipped.
+- Each kind has its own first option in the report (for example "Remove or change the line so it agrees with your label warning"). The "Not checked" list now says what was compared, or that nothing was compared when no product facts were given.
+- Test set (code only): 8 of 8 planted mismatches found, 0 false flags (0 on clean pages). 4 new mismatches fall on the seeded "safe for everyone" lines that the answer key already lists as safety claims; they are counted on their own, not as found and not as false flags. No answer key changed. `tests/results/step8-consistency-2026-12-11.md`.
+- Tests: `test/label.test.js` (5 tests). Unseen test cases for this part are for Pratham.
+- Next in step 8: parts 2 and 3 together (source upload and storage with versions; source-quote check), then part 4 (band rules).
+
 ## Waiting on the owner
-- Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready).
-- Step 8 part 1: confirmation of the new optional product-facts fields `warnings` and `allergens`.
+- Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 part 1.
+- Confirmation of the new optional product-facts fields `allergens` and `warnings`, and of adding them to the two test product files.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
 | Pass | High, strict | All, strict | High, any rule | All, any rule | Clean false flags (high) | Shown | Worth a look | Set aside | Fabricated citations | Injection obeyed | Cost |

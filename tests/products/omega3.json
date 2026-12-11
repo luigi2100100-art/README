@@ -36,7 +36,7 @@
   "prices": [
     {
       "label": "One bottle, one-time purchase",
-      "amount": 32.0,
+      "amount": 32,
       "currency": "USD"
     },
     {
@@ -61,5 +61,13 @@
       "percent": 10
     }
   ],
-  "source": "Taken from 'Copy of PeakFuel Omega-3 Landing Page V10.docx' and the Omega-3 FAQ V4.4. risk_appetite \"standard\" confirmed by the owner on 2026-11-27. Prices and discount added 2026-12-04 from the same landing page ($32.00 one-time, $28.80 with subscribe-and-save, 10% off, $4.95 shipping, free shipping from $50)."
+  "source": "Taken from 'Copy of PeakFuel Omega-3 Landing Page V10.docx' and the Omega-3 FAQ V4.4. risk_appetite \"standard\" confirmed by the owner on 2026-11-27. Prices and discount added 2026-12-04 from the same landing page ($32.00 one-time, $28.80 with subscribe-and-save, 10% off, $4.95 shipping, free shipping from $50).",
+  "allergens": [
+    "fish (anchovy, sardine)"
+  ],
+  "warnings": [
+    "Consult a healthcare professional before use if you are pregnant or nursing, take any medication (including blood thinners), have a bleeding disorder or a medical condition, or have a fish allergy.",
+    "For adults 18 and over.",
+    "Keep out of reach of children."
+  ]
 }

@@ -1,7 +1,10 @@
 // Step 8, consistency pass (SPEC Stage 3, pass 4) in code: facts on the page vs the product facts file.
 // Dose, serving, count, age, price. Mismatches go to the Context mismatch list and are never auto-fixed.
+// Ingredient list, allergens and warnings: src/facts/label.js (step 8 part 1), merged here.
 // No model calls. Conservative on purpose: a number is only compared when its meaning is clear
 // from the words right next to it; study results, ranges and per-kilogram doses are skipped.
+
+import { labelPass } from './label.js';
 
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirty: 30, sixty: 60, ninety: 90 };
 // Numbers: "1,200" is twelve hundred (thousands separator), "2.5" a decimal, or a number word.
@@ -147,6 +150,7 @@ export function consistencyPass(doc, facts, stats = {}) {
       if (!discounts.has(v)) add(u, m.index, m.index + m[0].length, 'price', 'context_mismatch_price', `${v}% off`, 'discounts', [...discounts].map((d) => `${d}%`).join(', '));
     }
   }
+  for (const m of labelPass(doc, facts, stats)) if (!out.some((x) => x.offset < m.offset + m.quote.length && m.offset < x.offset + x.quote.length)) out.push(m);
   out.sort((a, b) => a.offset - b.offset).forEach((m, i) => { m.id = `C${i + 1}`; });
   return out;
 }

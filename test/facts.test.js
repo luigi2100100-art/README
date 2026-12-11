@@ -38,7 +38,7 @@ test('product facts: the spreadsheet template is written, read back, and survive
   assert.deepEqual(resaved.ingredients, want.ingredients);
   // The blank template lists every fact with help text, and is reported as incomplete until filled in.
   const blank = readTemplateRows(templateXlsx());
-  assert.deepEqual(blank.map((r) => r[0]).slice(1), ['Product name', 'Serving size', 'Servings per container', 'Minimum age', 'Ingredient', 'Other ingredient', 'Price', 'Discount', 'Country']);
+  assert.deepEqual(blank.map((r) => r[0]).slice(1), ['Product name', 'Serving size', 'Servings per container', 'Minimum age', 'Ingredient', 'Other ingredient', 'Price', 'Discount', 'Allergen', 'Warning', 'Country']);
   assert.throws(() => checkProductFacts(factsFromRows(blank)), /Product name is missing/);
   assert.throws(() => factsFromRows([['Ingredient', 'EPA', 'lots']]), /needs a name and an amount with its unit/);
   assert.throws(() => factsFromRows([['Colour', '', 'blue']]), /"Colour" is not a fact the template knows/);
@@ -103,7 +103,8 @@ test('a context mismatch is never auto-fixed and goes to the Context mismatch li
   const requiredTexts = requiredStatements(rb).map((r) => r.text);
   const doc = md('# A\n\nOne line here.\n\nTwo line here.\n\nThree line here.\n\nFour line here.\n\nOne level scoop (3 g) is completely safe for everyone. The lid is blue.\n');
   const mismatches = consistencyPass(doc, creatine);
-  assert.deepEqual(mismatches.map((m) => m.quote), ['One level scoop (3 g)']);
+  // The serving weight, and (step 8 part 1) the safety line that contradicts the label warning.
+  assert.deepEqual(mismatches.map((m) => `${m.kind}: ${m.quote}`), ['serving: One level scoop (3 g)', 'warning: completely safe']);
   const quote = 'One level scoop (3 g) is completely safe for everyone.';
   const offset = doc.canonicalText.indexOf(quote);
   const u = doc.units.find((x) => offset >= x.offset && offset < x.offset + x.text.length);
@@ -115,17 +116,18 @@ test('a context mismatch is never auto-fixed and goes to the Context mismatch li
   assert.equal(fix.issues[0].state, 'needs_decision');
   assert.ok(fix.issues[0].reasons.some((r) => /does not match the product facts/.test(r)));
   const rep = buildReport({ doc, detection: { findings: [f] }, fix, rb, product: creatine, channel: 'landing_page', documentName: 'f.md', requiredTexts, at: '2026-12-04T10:00:00Z', mismatches });
-  assert.equal(rep.context_mismatches.length, 1);
+  assert.equal(rep.context_mismatches.length, 2);
   assert.equal(rep.context_mismatches[0].label, 'Wrong dose or serving');
   assert.equal(rep.context_mismatches[0].options.filter((o) => o.recommended).length, 1);
-  assert.match(rep.summary_line, /1 fact that does not match your product/);
+  assert.equal(rep.context_mismatches[1].label, 'Contradicts a label warning');
+  assert.match(rep.summary_line, /2 facts that do not match your product/);
   const entry = rep.audit_log.find((e) => e.state === 'Context mismatch');
   assert.equal(entry.rule_or_precedent, 'FTC-FACT-01');
   assert.match(entry.reason, /Never changed automatically/);
   assert.ok(rep.not_checked.some((x) => /^Product facts: doses/.test(x)));
-  assert.ok(rep.not_checked.includes('Ingredient lists and warnings are not compared with your product facts or your label.'));
+  assert.ok(rep.not_checked.some((x) => /^Ingredients, allergens and warnings: .* were compared/.test(x)));
   const html = reportHtml(rep);
-  assert.match(html, /Facts that do not match your product \(1\)/);
+  assert.match(html, /Facts that do not match your product \(2\)/);
   assert.match(html, /<mark>One level scoop \(3 g\)<\/mark> is completely safe/);
   // The rule behind the gate exists and is never sent to the model.
   assert.ok(rb.ruleById['FTC-FACT-01'].tags.includes('code-only'));

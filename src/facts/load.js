@@ -49,6 +49,8 @@ export const TEMPLATE_HELP = [
   ['Other ingredient', '', '', 'One row each (capsule shell, flavouring...). Name only.'],
   ['Price', '', '', 'One row per price on the page: what it is in Name, e.g. "One bottle, one-time purchase", and the amount in Value, e.g. 32.00. Include shipping costs and free-shipping thresholds.'],
   ['Discount', '', '', 'One row per discount: what it is in Name, the percentage in Value, e.g. 10%.'],
+  ['Allergen', '', '', 'Optional. One row per allergen in the label\'s allergen statement, e.g. fish (anchovy, sardine). Name only.'],
+  ['Warning', '', '', 'Optional. One row per warning, copied exactly from the label, in Name.'],
   ['Country', '', '', 'Where it is sold, e.g. US.'],
 ];
 
@@ -88,7 +90,7 @@ const UNITS = { mg: 'mg', g: 'g', mcg: 'mcg', 'µg': 'mcg', ug: 'mcg', iu: 'IU',
 
 /** Turn the template's rows into product facts. Unknown fact names are reported, not guessed. */
 export function factsFromRows(rows) {
-  const f = { ingredients: [], other_ingredients: [], prices: [], discounts: [] };
+  const f = { ingredients: [], other_ingredients: [], allergens: [], warnings: [], prices: [], discounts: [] };
   const problems = [];
   for (const [k, row] of rows.entries()) {
     const [fact = '', name = '', value = ''] = row.map((x) => String(x ?? '').trim());
@@ -106,6 +108,8 @@ export function factsFromRows(rows) {
       else f.ingredients.push({ name, amount: Number(m[1].replace(',', '.')), unit: UNITS[m[2].toLowerCase()] });
     }
     else if (key === 'other ingredient') f.other_ingredients.push(name || value);
+    else if (key === 'allergen') f.allergens.push(name || value);
+    else if (key === 'warning') f.warnings.push(name || value);
     else if (key === 'price') { const n = Number(String(value).replace(/^\$\s*/, '').replace(/,/g, '')); Number.isFinite(n) && name ? f.prices.push({ label: name, amount: n, currency: 'USD' }) : problems.push(`${at}: a price needs what it is (Name) and an amount (Value)`); }
     else if (key === 'discount') { const n = Number(String(value).replace(/%$/, '')) * (/%$/.test(value) || Number(value) > 1 ? 1 : 100); Number.isFinite(n) && name ? f.discounts.push({ label: name, percent: n }) : problems.push(`${at}: a discount needs what it is (Name) and a percentage (Value)`); }
     else if (key === 'country') f.country = value || name;
@@ -113,7 +117,7 @@ export function factsFromRows(rows) {
     else if (key !== 'how to fill it in') problems.push(`${at}: "${fact}" is not a fact the template knows`);
   }
   if (problems.length) throw new FactsError(`The product facts spreadsheet has problems: ${problems.join('; ')}.`);
-  for (const k of ['other_ingredients', 'prices', 'discounts']) if (!f[k].length) delete f[k];
+  for (const k of ['other_ingredients', 'allergens', 'warnings', 'prices', 'discounts']) if (!f[k].length) delete f[k];
   return f;
 }
 
@@ -144,6 +148,8 @@ export function rowsFromFacts(f) {
   if (f.target_age_min != null) rows.push(['Minimum age', '', f.target_age_min]);
   for (const i of f.ingredients || []) rows.push(['Ingredient', i.name, `${i.amount} ${i.unit}`]);
   for (const o of f.other_ingredients || []) rows.push(['Other ingredient', o, '']);
+  for (const a of f.allergens || []) rows.push(['Allergen', a, '']);
+  for (const w of f.warnings || []) rows.push(['Warning', w, '']);
   for (const p of f.prices || []) rows.push(['Price', p.label, p.amount.toFixed(2)]);
   for (const d of f.discounts || []) rows.push(['Discount', d.label, `${d.percent}%`]);
   if (f.country) rows.push(['Country', '', f.country]);

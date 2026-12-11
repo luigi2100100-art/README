@@ -22,6 +22,8 @@
     },
     "other_ingredients": { "type": "array", "items": { "type": "string" } },
     "serving_size": { "type": "string", "pattern": "\\d", "description": "As printed on the label, e.g. '2 softgels' or '1 level scoop (5 g)'." },
+    "allergens": { "type": "array", "items": { "type": "string", "minLength": 2 }, "description": "Optional. As in the label's allergen statement, e.g. 'fish (anchovy, sardine)'." },
+    "warnings": { "type": "array", "items": { "type": "string", "minLength": 3 }, "description": "Optional. Each warning as printed on the label." },
     "servings_per_container": { "type": "integer", "minimum": 1 },
     "target_age_min": { "type": "integer", "minimum": 0, "maximum": 120 },
     "prices": {

@@ -44,6 +44,9 @@ export const PLAIN_LABELS = {
   context_mismatch_age: 'Wrong age',
   context_mismatch_count: 'Wrong count',
   context_mismatch_price: 'Wrong price',
+  context_mismatch_ingredient: 'Ingredient not on your label',
+  context_mismatch_free_from: '"Free from" line your label contradicts',
+  context_mismatch_warning: 'Contradicts a label warning',
   prompt_injection: 'Hidden instruction in the text',
 };
 

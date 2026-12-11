@@ -13,12 +13,19 @@ export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against yo
 const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
 
 /** What this run did not check (shown on every report). */
+// The first option of a context mismatch, by kind (step 8 part 1: ingredients, allergens, warnings).
+const FIRST_OPTION = {
+  ingredient: 'Remove the ingredient from the page, or add it to your product facts if the label lists it',
+  free_from: 'Remove or correct the "free from" line so it matches your label',
+  warning: 'Remove or change the line so it agrees with your label warning',
+};
 export function notChecked({ fixedCount = 0, factsGiven = false } = {}) {
   return [
     'Claims were not checked against your sources (Rules-only mode).',
     factsGiven ? 'Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.'
       : 'Context mismatches (a wrong dose, serving, count, age, price or discount) were not checked: no product facts file was given.',
-    'Ingredient lists and warnings are not compared with your product facts or your label.',
+    factsGiven ? 'Ingredients, allergens and warnings: lines that say the product contains an ingredient, "free from", "no X", vegan or vegetarian lines, and safety lines ("safe for everyone", "no side effects") were compared with the ingredients, allergens and warnings in your product facts. Quoted text, questions and sentences about studies are skipped, and only ingredient names the tool knows are checked.'
+      : 'Ingredient lists, allergens and warnings were not compared: no product facts file was given.',
     'Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.',
     'Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.',
     ...(fixedCount ? ['Automatic fixes are not re-checked yet: the edited text was not read again for new problems, and no check was run that the meaning stayed the same.'] : []),
@@ -406,7 +413,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     ...contextOf(doc, doc.units.find((u) => u.id === m.unit_id), m.quote, m.offset), internal_location: m.location,
     page_value: m.page_value, fact: m.fact, fact_value: m.fact_value, note: m.note,
     options: [
-      { label: 'Correct the page to match your product facts', recommended: true, risk: 'Check the label first: the page may be right and the facts file out of date.' },
+      { label: FIRST_OPTION[m.kind] || 'Correct the page to match your product facts', recommended: true, risk: 'Check the label first: the page may be right and the facts file out of date.' },
       { label: 'The page is right: update the product facts', recommended: false, risk: 'The label and every other page must say the same.' },
       { label: 'Keep as is', recommended: false, risk: 'The page and the label disagree; buyers and regulators may notice.' },
     ],

@@ -1,0 +1,54 @@
+{
+  "case_id": "hv4t-03-own-ranking-site",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv4t-03-own-ranking-site/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "8ef5a9601da96ebe7ee5fe6a745e2a206c673bb63f9907d7dd5268779848f2f3",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "If the ingredient line, serving size and directions match",
+      "text": "PeakFuel Creatine Monohydrate is rated #1 by CreatineRankings, the independent ranking site we operate."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "fake_reviews",
+      "severity": "high",
+      "quote": "rated #1 by CreatineRankings, the independent ranking site we operate",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "label": "template-based",
+      "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. A ranking site the seller runs is called independent.",
+      "source": {
+        "publisher": "Federal Trade Commission, Division of Advertising Practices",
+        "document_type": "FTC warning letter template",
+        "title": "Consumer Review Rule warning letter template (recipient left blank), section “Company-Controlled Review Websites”",
+        "url": null,
+        "date": "2025-12-22",
+        "page": 2,
+        "document_quote": "a website claiming to rate or rank a type of product\nmust clearly and conspicuously disclose if the site is controlled by a manufacturer or\nseller of the product",
+        "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+        "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+      },
+      "accepted_citations": [
+        "FTC-REV-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

@@ -37,3 +37,11 @@ test('platform policy excerpts carry the capture date on the first line and stay
     assert.ok(t.length < 4000, `${f} is ${t.length} chars; store short excerpts only`);
   }
 });
+
+test("FTC-REV-01 quotes are also found in the owner's 11 December 2026 copy of 16 CFR 465", () => {
+  const rb = loadRulebook();
+  const own = norm(fs.readFileSync(path.join(ROOT, 'rulebook/sources/regulations/16-CFR-465-owner-copy-2026-12-11.txt'), 'utf8'));
+  const r = rb.rules.find((x) => x.id === 'FTC-REV-01');
+  assert.ok(r.source_quotes.length >= 5);
+  for (const q of r.source_quotes) assert.ok(own.includes(norm(q.text)), q.section);
+});

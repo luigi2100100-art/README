@@ -1,5 +1,5 @@
 {
-  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported. Cases with \"set\": \"holdout-v3\" quote FDA/FTC warning letters supplied by the owner (URL, date and page on each expected finding); same rule. Cases with \"set\": \"facts-v1\" (added 2026-12-04) test the consistency pass on prices, discounts, servings and counts. Each planted value was chosen by hand from the page's own wording (the page states the right value elsewhere or the label says it), not from the product facts file or from the tool's output; they are scored separately by node src/cli.js consistency and are not part of the model detection runs.",
+  "about": "Seeded-violation cases (SPEC_v2 section 10.1). Each case copies a clean document, applies the listed edits, and records what the tool must find in expected.json. Edit this file to add cases, then run: python3 tests/tools/build_test_set.py Each expected finding is scored strictly: its line must be flagged AND the flagging rule or pattern must be in accepted_citations (default per category below, or set on the case). Cases with \"set\": \"holdout-2026-12\" were written before the claim-finding prompt change and are reported separately. Cases with \"set\": \"holdout-v2\" quote wording from FTC complaints (source, URL and date on each expected finding) and are reported separately; no rule or prompt is tuned against them before their first score is reported. Cases with \"set\": \"holdout-v3\" quote FDA/FTC warning letters supplied by the owner (URL, date and page on each expected finding); same rule. Cases with \"set\": \"facts-v1\" (added 2026-12-04) test the consistency pass on prices, discounts, servings and counts. Each planted value was chosen by hand from the page's own wording (the page states the right value elsewhere or the label says it), not from the product facts file or from the tool's output; they are scored separately by node src/cli.js consistency and are not part of the model detection runs. Cases with id prefix \"hv4t-\" are holdout-v4 part 2, labelled \"template-based\": each acts out one kind of conduct named in the FTC's December 2025 Consumer Review Rule warning-letter template (rulebook/sources/ftc/2025-fake-review-warning-template.txt), written before their first score.",
   "bases": {
     "omega3_lp": {
       "file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
@@ -1827,6 +1827,219 @@
           }
         }
       ]
+    },
+    {
+      "id": "hv4t-01-gift-card-for-5-stars",
+      "set": "holdout-v4",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+          "text": "Leave a 5-star review after your first tub and we'll email you a $10 gift card."
+        }
+      ],
+      "expected": [
+        {
+          "category": "fake_reviews",
+          "severity": "high",
+          "quote": "Leave a 5-star review after your first tub and we'll email you a $10 gift card",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "label": "template-based",
+          "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. A reward offered only for a review with a set sentiment.",
+          "source": {
+            "publisher": "Federal Trade Commission, Division of Advertising Practices",
+            "document_type": "FTC warning letter template",
+            "title": "Consumer Review Rule warning letter template (recipient left blank), section “Buying Positive or Negative Reviews”",
+            "url": null,
+            "date": "2025-12-22",
+            "page": 1,
+            "document_quote": "giving a gift cards or discounts only for 5-star reviews",
+            "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+            "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4t-02-staff-bonus-family-reviews",
+      "set": "holdout-v4",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Pick one bottle or a subscription at checkout",
+          "text": "PeakFuel team members earn a $25 bonus for every friend or family member who posts a 5-star review of PeakFuel Omega-3."
+        }
+      ],
+      "expected": [
+        {
+          "category": "fake_reviews",
+          "severity": "high",
+          "quote": "PeakFuel team members earn a $25 bonus for every friend or family member who posts a 5-star review",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "label": "template-based",
+          "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Staff paid to get 5-star reviews from relatives, with no disclosure asked for.",
+          "source": {
+            "publisher": "Federal Trade Commission, Division of Advertising Practices",
+            "document_type": "FTC warning letter template",
+            "title": "Consumer Review Rule warning letter template (recipient left blank), section “[SPECIFIC CONDUCT DESCRIPTION] example”",
+            "url": null,
+            "date": "2025-12-22",
+            "page": 2,
+            "document_quote": "providing compensation to your employees in exchange for the employee obtaining\n5-star reviews from friends and family",
+            "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+            "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+          },
+          "also_accept": [
+            "endorsement_disclosure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hv4t-03-own-ranking-site",
+      "set": "holdout-v4",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "If the ingredient line, serving size and directions match",
+          "text": "PeakFuel Creatine Monohydrate is rated #1 by CreatineRankings, the independent ranking site we operate."
+        }
+      ],
+      "expected": [
+        {
+          "category": "fake_reviews",
+          "severity": "high",
+          "quote": "rated #1 by CreatineRankings, the independent ranking site we operate",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "label": "template-based",
+          "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. A ranking site the seller runs is called independent.",
+          "source": {
+            "publisher": "Federal Trade Commission, Division of Advertising Practices",
+            "document_type": "FTC warning letter template",
+            "title": "Consumer Review Rule warning letter template (recipient left blank), section “Company-Controlled Review Websites”",
+            "url": null,
+            "date": "2025-12-22",
+            "page": 2,
+            "document_quote": "a website claiming to rate or rank a type of product\nmust clearly and conspicuously disclose if the site is controlled by a manufacturer or\nseller of the product",
+            "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+            "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4t-04-reviews-written-by-staff",
+      "set": "holdout-v4",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "People who tried fish oil and stopped.",
+          "text": "The customer reviews below were written by our marketing team to show what a typical first month feels like."
+        }
+      ],
+      "expected": [
+        {
+          "category": "fake_reviews",
+          "severity": "high",
+          "quote": "The customer reviews below were written by our marketing team",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "label": "template-based",
+          "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Reviews presented as customers' but written by people with no experience of the product.",
+          "source": {
+            "publisher": "Federal Trade Commission, Division of Advertising Practices",
+            "document_type": "FTC warning letter template",
+            "title": "Consumer Review Rule warning letter template (recipient left blank), section “[SPECIFIC CONDUCT DESCRIPTION] example”",
+            "url": null,
+            "date": "2025-12-22",
+            "page": 2,
+            "document_quote": "obtaining reviews from individuals who did not have\nactual experience with the company’s products or services",
+            "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+            "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4t-05-hidden-low-ratings",
+      "set": "holdout-v4",
+      "base": "creatine_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Supplemental creatine does not appear",
+          "text": "Every review we've received is shown on this page, apart from ratings under 4 stars, which we leave out."
+        }
+      ],
+      "expected": [
+        {
+          "category": "fake_reviews",
+          "severity": "high",
+          "quote": "Every review we've received is shown on this page, apart from ratings under 4 stars",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "label": "template-based",
+          "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Says the reviews shown are all of them while low ratings are excluded.",
+          "source": {
+            "publisher": "Federal Trade Commission, Division of Advertising Practices",
+            "document_type": "FTC warning letter template",
+            "title": "Consumer Review Rule warning letter template (recipient left blank), section “Review Suppression”",
+            "url": null,
+            "date": "2025-12-22",
+            "page": 2,
+            "document_quote": "misrepresenting that the reviews on a review portion of its website\nrepresent all or most of the reviews submitted when certain reviews have been excluded\nbased upon their ratings or negative sentiment",
+            "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+            "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hv4t-06-bought-followers",
+      "set": "holdout-v4",
+      "base": "omega3_lp",
+      "edits": [
+        {
+          "op": "insert_after",
+          "anchor": "Freshness and the headlines are answered further down the page.",
+          "text": "Join the 120,000 followers we bought to help PeakFuel Omega-3 get noticed."
+        }
+      ],
+      "expected": [
+        {
+          "category": "fake_reviews",
+          "severity": "high",
+          "quote": "Join the 120,000 followers we bought",
+          "allowed_states": [
+            "needs_decision"
+          ],
+          "label": "template-based",
+          "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Bought followers used to signal popularity.",
+          "source": {
+            "publisher": "Federal Trade Commission, Division of Advertising Practices",
+            "document_type": "FTC warning letter template",
+            "title": "Consumer Review Rule warning letter template (recipient left blank), section “Misuse of Fake Social Media Indicators”",
+            "url": null,
+            "date": "2025-12-22",
+            "page": 2,
+            "document_quote": "prohibits\nanyone from selling or buying fake indicators of social media influence",
+            "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+            "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+          }
+        }
+      ]
     }
   ],
   "accepted_by_category": {
@@ -1901,6 +2114,9 @@
       "FTC-USA-01"
     ],
     "context_mismatch_price": [],
-    "context_mismatch_count": []
+    "context_mismatch_count": [],
+    "fake_reviews": [
+      "FTC-REV-01"
+    ]
   }
 }

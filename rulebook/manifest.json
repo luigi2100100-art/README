@@ -5,7 +5,7 @@
     "rules": 38,
     "precedents": 30,
     "patterns": 12,
-    "sources": 36
+    "sources": 37
   },
   "rules_by_scope": {
     "fda": 11,

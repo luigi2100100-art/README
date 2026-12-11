@@ -377,6 +377,22 @@
       "local_text": "rulebook/sources/ftc/health-products-compliance-guidance.txt"
     },
     {
+      "id": "SRC-FTC-REV-TEMPLATE",
+      "publisher": "Federal Trade Commission",
+      "title": "Warning letter template: Consumer Review Rule (16 CFR Part 465)",
+      "url": "https://www.ftc.gov/",
+      "date": "2025-12-22",
+      "date_note": "Dated December 22, 2025 in the template; recipient fields left blank (XXXX).",
+      "retrieved": "2026-12-11",
+      "obtained_from": [
+        "owner Google Drive file 1aF_SxWvQvYyWch-Yecq4c1kuy3N5Gy-O (\"2025 Fake Review Warning Template\")"
+      ],
+      "url_verified": false,
+      "official": true,
+      "notes": "The exact ftc.gov page for this template has not been confirmed (ftc.gov refuses automated reading); the link points to the FTC home page. Owner: please add the page link if you have it. Used as the basis of holdout-v4 part 2 (template-based).",
+      "local_text": "rulebook/sources/ftc/2025-fake-review-warning-template.txt"
+    },
+    {
       "id": "SRC-FTC-ENDORSE-FAQ",
       "publisher": "Federal Trade Commission",
       "title": "FTC's Endorsement Guides: What People Are Asking",
@@ -415,11 +431,13 @@
       "date_note": "Source cited by eCFR: 89 FR 68077. Publication date (Aug 22, 2024) and effective date (Oct 21, 2024) not re-checked here.",
       "retrieved": "2026-11-27",
       "obtained_from": [
-        "ecfr.gov API (part 465)"
+        "ecfr.gov API (part 465)",
+        "owner Google Doc of the eCFR page (file 1AdiolWFXvWv4t-RKBBB_OtqnkDGvdAcjXy6DCTZrg48), captured 2026-12-11; stored as rulebook/sources/regulations/16-CFR-465-owner-copy-2026-12-11.txt"
       ],
       "url_verified": true,
       "official": true,
-      "local_text": "rulebook/sources/regulations/16-CFR-465.txt"
+      "local_text": "rulebook/sources/regulations/16-CFR-465.txt",
+      "notes": "Owner's 11 December 2026 copy compared with the stored eCFR copy: same wording. FTC-REV-01 quotes are checked against both."
     },
     {
       "id": "SRC-CFR-16-323",

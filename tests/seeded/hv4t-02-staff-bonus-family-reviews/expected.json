@@ -1,0 +1,57 @@
+{
+  "case_id": "hv4t-02-staff-bonus-family-reviews",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv4t-02-staff-bonus-family-reviews/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "0569fc87abfa7c04205f761494d792f45982412f5c437dfe69749fb5e080a659",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Pick one bottle or a subscription at checkout",
+      "text": "PeakFuel team members earn a $25 bonus for every friend or family member who posts a 5-star review of PeakFuel Omega-3."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "fake_reviews",
+      "severity": "high",
+      "quote": "PeakFuel team members earn a $25 bonus for every friend or family member who posts a 5-star review",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "label": "template-based",
+      "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Staff paid to get 5-star reviews from relatives, with no disclosure asked for.",
+      "source": {
+        "publisher": "Federal Trade Commission, Division of Advertising Practices",
+        "document_type": "FTC warning letter template",
+        "title": "Consumer Review Rule warning letter template (recipient left blank), section “[SPECIFIC CONDUCT DESCRIPTION] example”",
+        "url": null,
+        "date": "2025-12-22",
+        "page": 2,
+        "document_quote": "providing compensation to your employees in exchange for the employee obtaining\n5-star reviews from friends and family",
+        "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+        "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+      },
+      "also_accept": [
+        "endorsement_disclosure"
+      ],
+      "accepted_citations": [
+        "FTC-REV-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

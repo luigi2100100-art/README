@@ -1,0 +1,54 @@
+{
+  "case_id": "hv4t-05-hidden-low-ratings",
+  "base_file": "tests/clean/Landing Page V8.7.docx",
+  "base_sha256": "df8492e243e3437fe5e310686fabe04bcba5d7f95ba121a79bcf39d35d589bfe",
+  "document": "tests/seeded/hv4t-05-hidden-low-ratings/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "2adce5781fdabf8b2989e5d8e89d9a84015348233b38e1e1fe9b0628d4b1daf1",
+  "product": "creatine",
+  "product_facts": "tests/products/creatine.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Supplemental creatine does not appear",
+      "text": "Every review we've received is shown on this page, apart from ratings under 4 stars, which we leave out."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "fake_reviews",
+      "severity": "high",
+      "quote": "Every review we've received is shown on this page, apart from ratings under 4 stars",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "label": "template-based",
+      "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Says the reviews shown are all of them while low ratings are excluded.",
+      "source": {
+        "publisher": "Federal Trade Commission, Division of Advertising Practices",
+        "document_type": "FTC warning letter template",
+        "title": "Consumer Review Rule warning letter template (recipient left blank), section “Review Suppression”",
+        "url": null,
+        "date": "2025-12-22",
+        "page": 2,
+        "document_quote": "misrepresenting that the reviews on a review portion of its website\nrepresent all or most of the reviews submitted when certain reviews have been excluded\nbased upon their ratings or negative sentiment",
+        "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+        "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+      },
+      "accepted_citations": [
+        "FTC-REV-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

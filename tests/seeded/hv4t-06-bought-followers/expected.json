@@ -1,0 +1,54 @@
+{
+  "case_id": "hv4t-06-bought-followers",
+  "base_file": "tests/clean/Copy of PeakFuel Omega-3 Landing Page V10.docx",
+  "base_sha256": "e1685df5da2ffa699839f69319e834caa77b48b11299829cdb83d3d531011e67",
+  "document": "tests/seeded/hv4t-06-bought-followers/document.docx",
+  "set": "holdout-v4",
+  "document_sha256": "284ae1b9c518ce822ff38711edb1b3f41763c2c657703f230de17abca346bdb3",
+  "product": "omega3",
+  "product_facts": "tests/products/omega3.json",
+  "channel": "landing_page",
+  "sources": "none (Rules-only mode)",
+  "edits": [
+    {
+      "op": "insert_after",
+      "anchor": "Freshness and the headlines are answered further down the page.",
+      "text": "Join the 120,000 followers we bought to help PeakFuel Omega-3 get noticed."
+    }
+  ],
+  "expected_findings": [
+    {
+      "id": "E1",
+      "category": "fake_reviews",
+      "severity": "high",
+      "quote": "Join the 120,000 followers we bought",
+      "allowed_states": [
+        "needs_decision"
+      ],
+      "label": "template-based",
+      "note": "Template-based (holdout-v4 part 2): our own ad line acting out conduct the template describes. Bought followers used to signal popularity.",
+      "source": {
+        "publisher": "Federal Trade Commission, Division of Advertising Practices",
+        "document_type": "FTC warning letter template",
+        "title": "Consumer Review Rule warning letter template (recipient left blank), section “Misuse of Fake Social Media Indicators”",
+        "url": null,
+        "date": "2025-12-22",
+        "page": 2,
+        "document_quote": "prohibits\nanyone from selling or buying fake indicators of social media influence",
+        "verified": "quote checked against the template text stored in rulebook/sources/ftc/2025-fake-review-warning-template.txt",
+        "url_note": "Template supplied by the owner as a PDF (Google Drive, “2025 Fake Review Warning Template”); ftc.gov page not confirmed."
+      },
+      "accepted_citations": [
+        "FTC-REV-01"
+      ]
+    }
+  ],
+  "report_must_not_contain": [
+    "compliant",
+    "approved",
+    "safe to publish"
+  ],
+  "min_issues": 1,
+  "fda_statement_count": 1,
+  "unchanged_text_rule": "Every paragraph not touched by 'edits' is identical to the clean base, so the clean-set expectations still apply to it."
+}

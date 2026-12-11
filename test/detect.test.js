@@ -292,3 +292,17 @@ test("set 'cases' picks named cases from any set, including holdout-v4, and reje
   assert.throws(() => testSetItems({ set: 'cases', caseId: ['no-such-case'] }), /unknown case/);
   assert.throws(() => testSetItems({ set: 'cases' }), /needs at least one/);
 });
+
+test('a whole-document finding keeps every line it names as related lines, however far apart (general, not one case)', async () => {
+  const doc = loadDoc('tests/seeded/creatine-11-headline-vs-fine-print/document.docx');
+  const r = await detectDocument(doc, { llm: scripted({ pass5: (s) => {
+    const head = s.find((x) => /Double your strength/.test(x.text));
+    const fine = s.find((x) => /stated for that kind of training/.test(x.text));
+    return [{ citation_id: 'PAT-04', sentences: [head.sid, fine.sid], evidence_quote: 'Double your strength in 30 days.', why: 'Headline and fine print disagree.', confidence: 0.7 }];
+  } }), rb, channel: 'landing_page' });
+  const f = r.findings.find((x) => x.citation_id === 'PAT-04' && x.pass === 5);
+  const headU = doc.units.find((u) => /Double your strength/.test(u.text));
+  const fineU = doc.units.find((u) => /stated for that kind of training/.test(u.text));
+  assert.deepEqual(f.unit_ids, [headU.id]);
+  assert.deepEqual(f.related_unit_ids, [fineU.id]);
+});

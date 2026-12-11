@@ -132,3 +132,20 @@ test('adjudication few-shot examples never repeat scored test answers or test do
   for (const i of all) for (const s of shingles(loadDoc(i.file).canonicalText)) assert.ok(!ex.has(s), `example overlaps ${i.id}: "${s}"`);
   for (const e of few.examples) assert.ok(rb.ruleById[e.candidate] && rb.ruleById[e.rule_id], e.rule_id);
 });
+
+test('related lines far from the flagged sentence are shown to the second check, marked, and may be quoted', async () => {
+  const head = unit('Eases symptoms of depression');
+  const copy = doc.units.filter((u) => u.isCopy !== false && u.text.trim());
+  const far = copy[copy.length - 1];
+  assert.ok(copy.indexOf(far) - copy.indexOf(head) > 4, 'the related line is more than 3 lines away');
+  const f = { ...finding('PAT-04', 'Eases symptoms of depression', 'Eases symptoms of depression'), pass: 5, related_unit_ids: [far.id] };
+  const g = candidateGroups({ findings: [f, { ...f, confidence: 0.3, related_unit_ids: undefined }] });
+  assert.deepEqual(g[0].lead.related_unit_ids, [far.id], 'related lines are pooled across the group');
+  const farQuote = far.text.replace(/\s+/g, ' ').trim().slice(0, 20);
+  const { llm, sent } = judge([{ verdict: 'confirm', rule_id: 'PAT-04', evidence_quote: farQuote, why: 'The far line qualifies it.', confidence: 0.8 }]);
+  const result = { findings: [f], discarded: [], needsDecision: [] };
+  const s = await adjudicateDocument(doc, result, { llm, rb, channel: item.channel });
+  assert.ok(sent[0].user.includes(`+  `) && sent[0].user.includes(farQuote) && sent[0].user.includes('   ...'));
+  assert.equal(s.confirmed, 1);
+  assert.equal(f.state, 'shown');
+});

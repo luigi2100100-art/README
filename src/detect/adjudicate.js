@@ -27,7 +27,14 @@ export function candidateGroups(result) {
     groups.get(key).push(f);
   }
   // The representative is the most confident finding (longest quote on ties).
-  return [...groups.values()].map((fs) => ({ findings: fs, lead: [...fs].sort((a, b) => b.confidence - a.confidence || b.evidence_quote.length - a.evidence_quote.length)[0] }));
+  // Related lines (the other lines a finding depends on) are pooled across the group.
+  return [...groups.values()].map((fs) => {
+    const best = [...fs].sort((a, b) => b.confidence - a.confidence || b.evidence_quote.length - a.evidence_quote.length)[0];
+    const related = [...new Set(fs.flatMap((f) => f.related_unit_ids || []))].filter((id) => !best.unit_ids.includes(id));
+    const lead = { ...best };
+    if (related.length) lead.related_unit_ids = related; else delete lead.related_unit_ids;
+    return { findings: fs, lead };
+  });
 }
 
 const ruleText = (rb, id) => {
@@ -57,8 +64,9 @@ export function contextLines(doc, lead) {
   const picked = new Set();
   for (let i = from; i <= to; i++) picked.add(units[i].id);
   for (const id of lead.related_unit_ids || []) picked.add(id);
-  return units.filter((u) => picked.has(u.id)).map((u) => ({
-    unit: u, flagged: lead.unit_ids.includes(u.id), element: elementOf(doc, u),
+  const related = new Set(lead.related_unit_ids || []);
+  return units.map((u, pos) => ({ u, pos })).filter(({ u }) => picked.has(u.id)).map(({ u, pos }) => ({
+    unit: u, pos, flagged: lead.unit_ids.includes(u.id), related: related.has(u.id) && !lead.unit_ids.includes(u.id), element: elementOf(doc, u),
     section: (u.section || '').slice(0, 80), text: u.text.replace(/\s+/g, ' ').trim(),
   }));
 }
@@ -102,8 +110,6 @@ export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
     const built = adjudicationRequest(doc, rb, group, channel);
     if (!built) continue;
     summary.candidates++;
-    const relatedIds = new Set(group.lead.related_unit_ids || []);
-    built.lines.forEach((l) => { l.related = relatedIds.has(l.unit.id); });
     const ctx = { candidateId: group.lead.citation_id, alts: built.alts, lines: built.lines };
     let answer = null, lastError = '', model = null;
     for (let attempt = 0; attempt <= RETRIES && !answer; attempt++) {

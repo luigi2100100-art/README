@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Double your strength in 30 days.",
+  "why": "The headline is an objective efficacy claim with a specific magnitude and timeframe, and the cited position stand only supports modest power and training volume effects, with no study of the headline claim. PAT-05 requires a real study whose population, dose, form or outcome differs from the claim, but the headline cites no study, so lack of substantiation fits better.",
+  "confidence": 0.7
+ }
+}

@@ -131,6 +131,7 @@ export function pass5Schema(citationIds) {
 export const ADJ_SYSTEM = [
   'You are the second check on one candidate finding in supplement marketing copy. A first checker proposed it; it may be wrong.',
   'Job: read the flagged sentence (marked >>) in its context and the candidate rule, then answer with one verdict:',
+  'Lines marked + are lines the first checker said the finding depends on (for example the fine print behind a headline); ... marks lines left out.',
   '- confirm: the flagged sentence breaks the candidate rule as written.',
   '- reject: it does not, for example it matches a compliant example, the context qualifies it, or the rule does not apply.',
   '- change: the sentence has a real problem, but one of the other rules listed fits it better than the candidate.',
@@ -142,12 +143,14 @@ export const ADJ_SYSTEM = [
 
 export function adjUser({ candidate, candidateId, proposedQuote, alternatives, lines }) {
   const ex = FEW_ADJ.examples.map((e) => `- "${e.sentence}" (candidate ${e.candidate}) -> ${e.verdict}, rule ${e.rule_id}, quote "${e.evidence_quote}"`).join('\n');
-  const ln = (l) => `${l.flagged ? '>> ' : '   '}(${l.element}) [${l.section}] ${l.text}`;
+  const ln = (l) => `${l.flagged ? '>> ' : l.related ? '+  ' : '   '}(${l.element}) [${l.section}] ${l.text}`;
+  // A gap between shown lines is marked, so a related line far away is not read as the next line.
+  const body = lines.map((l, i) => (i && l.pos !== undefined && l.pos > lines[i - 1].pos + 1 ? '   ...\n' : '') + ln(l)).join('\n');
   return [`<candidate_rule>\n${candidate}\n</candidate_rule>`,
     `The first checker cited ${candidateId} and quoted: "${proposedQuote}"`,
     `<other_rules>\n${alternatives.length ? alternatives.join('\n') : '(none)'}\n</other_rules>`,
     `Examples:\n${ex}`,
-    `<document_lines>\n${lines.map(ln).join('\n')}\n</document_lines>`].join('\n\n');
+    `<document_lines>\n${body}\n</document_lines>`].join('\n\n');
 }
 
 export function adjSchema(candidateId, alternatives) {

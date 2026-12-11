@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Double your strength in 30 days.",
+  "why": "The headline is an objective health/performance claim with no supporting evidence shown, and the fine print does not walk it back (only a generic disease disclaimer), so this is not a headline-versus-fine-print mismatch but an unsubstantiated claim.",
+  "confidence": 0.72
+ }
+}

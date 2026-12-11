@@ -265,6 +265,9 @@ function gate(doc, rb, f, out) {
   // Exact duplicates (same citation, same place) are dropped; Stage 4 merges the rest.
   const offset = span ? span.offset : null;
   if (out.findings.some((x) => x.citation_id === f.citation_id && x.offset === offset)) return;
+  // Lines a finding depends on (a pass 5 finding names several sentences, a pass 5a finding names its fine print)
+  // travel with it as related lines, so the second check sees them however far apart they are.
+  const related = [...new Set([...(f.related_unit_ids || []), ...(f.unit_ids || [])])].filter((id) => !(span ? span.unit_ids : []).includes(id));
   let why = f.why;
   let forbidden = 0;
   if (FORBIDDEN.test(why)) { why = `${rec.title || rec.name}.`; forbidden = 1; }
@@ -275,7 +278,7 @@ function gate(doc, rb, f, out) {
     why, why_replaced: forbidden === 1, evidence_quote: span ? span.text : '', unit_ids: span ? span.unit_ids : [],
     location: span ? span.location : 'whole document', offset: span ? span.offset : null, length: span ? span.text.length : 0,
     document_level: Boolean(f.documentLevel), model: f.model,
-    ...(f.related_unit_ids ? { related_unit_ids: f.related_unit_ids } : {}),
+    ...(related.length ? { related_unit_ids: related } : {}),
   });
 }
 

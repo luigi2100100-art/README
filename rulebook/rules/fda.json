@@ -42,6 +42,28 @@
       "maintains",
       "helps",
       "healthy"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 U.S.C. 343(r)(6)(A)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapIV-sec343.htm",
+        "text": "describes the role of a nutrient or dietary ingredient intended to affect the structure or function in humans"
+      },
+      {
+        "section": "21 U.S.C. 343(r)(6)(B)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapIV-sec343.htm",
+        "text": "the manufacturer of the dietary supplement has substantiation that such statement is truthful and not misleading"
+      },
+      {
+        "section": "21 U.S.C. 343(r)(6)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapIV-sec343.htm",
+        "text": "A statement under this subparagraph may not claim to diagnose, mitigate, treat, cure, or prevent a specific disease or class of diseases."
+      },
+      {
+        "section": "21 U.S.C. 343(r)(6)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapIV-sec343.htm",
+        "text": "the manufacturer shall notify the Secretary no later than 30 days after the first marketing of the dietary supplement with such statement that such a statement is being made."
+      }
     ]
   },
   {
@@ -93,6 +115,18 @@
       "heart disease",
       "alzheimer",
       "infection"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(g)(1)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "a “disease” is damage to an organ, part, structure, or system of the body such that it does not function properly (e.g., cardiovascular disease), or a state of health leading to such dysfunctioning (e.g., hypertension); except that diseases resulting from essential nutrient deficiencies (e.g., scurvy, pellagra) are not included in this definition."
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(i)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Has an effect on a specific disease or class of diseases;"
+      }
     ]
   },
   {
@@ -140,6 +174,18 @@
       "itching",
       "symptoms",
       "inflammation"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(g)(2)(ii)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Has an effect on the characteristic signs or symptoms of a specific disease or class of diseases, using scientific or lay terminology;"
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(iii)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Has an effect on an abnormal condition associated with a natural state or process, if the abnormal condition is uncommon or can cause significant or permanent harm;"
+      }
     ]
   },
   {
@@ -187,6 +233,18 @@
       "cure",
       "relief",
       "#"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(g)(2)(iv)(A)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "(A) The name of the product;"
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(iv)(E)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "(E) Use of pictures, vignettes, symbols, or other means;"
+      }
     ]
   },
   {
@@ -232,6 +290,18 @@
       "my doctor",
       "review",
       "testimonial"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(g)(2)(iv)(C)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Citation of a publication or reference, if the citation refers to a disease use, and if, in the context of the labeling as a whole, the citation implies treatment or prevention of a disease"
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(iv)(D)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Use of the term “disease” or “diseased,” except in general statements about disease prevention that do not refer explicitly or implicitly to a specific disease or class of diseases or to a specific product or ingredient"
+      }
     ]
   },
   {
@@ -279,6 +349,23 @@
       "statin",
       "steroid",
       "without the side effects"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(g)(2)(v)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Belongs to a class of products that is intended to diagnose, mitigate, treat, cure, or prevent a disease;"
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(vi)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Is a substitute for a product that is a therapy for a disease;"
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(vii)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Augments a particular therapy or drug action that is intended to diagnose, mitigate, treat, cure, or prevent a disease or class of diseases;"
+      }
     ]
   },
   {
@@ -332,6 +419,18 @@
       "dissolve",
       "risk of",
       "commonly used for"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(g)(2)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "A statement claims to diagnose, mitigate, treat, cure, or prevent disease if it claims, explicitly or implicitly, that the product:"
+      },
+      {
+        "section": "21 CFR 101.93(g)(2)(x)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Otherwise suggests an effect on a disease or diseases."
+      }
     ]
   },
   {
@@ -377,6 +476,18 @@
     ],
     "keywords": [
       "evaluated by the food and drug administration"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(c)(1)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "Where there is one statement, the disclaimer shall be placed in accordance with paragraph (d) of this section and shall state:"
+      },
+      {
+        "section": "21 CFR 101.93(c)(2)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "a plural disclaimer may be placed in accordance with paragraph (d) of this section and shall state:"
+      }
     ]
   },
   {
@@ -417,6 +528,18 @@
     ],
     "keywords": [
       "*"
+    ],
+    "source_quotes": [
+      {
+        "section": "21 CFR 101.93(d)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "The disclaimer shall be placed adjacent to the statement with no intervening material or linked to the statement with a symbol (e.g., an asterisk) at the end of each such statement that refers to the same symbol placed adjacent to the disclaimer"
+      },
+      {
+        "section": "21 CFR 101.93(d)",
+        "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+        "text": "the disclaimer shall appear on each panel or page where there such is a statement."
+      }
     ]
   },
   {
@@ -460,6 +583,13 @@
       "suffering from",
       "get rid of",
       "#"
+    ],
+    "source_quotes": [
+      {
+        "section": "Warning letter 716286",
+        "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/mahita-llc-dba-pushmycart-716286-11172025",
+        "text": "Examples from your product labeling, including on your website and Facebook account, that provide evidence of the intended use (as defined in 21 CFR 201.128) of these products as drugs include"
+      }
     ]
   },
   {
@@ -504,6 +634,18 @@
       "7-hydroxymitragynine",
       "tianeptine",
       "kratom"
+    ],
+    "source_quotes": [
+      {
+        "section": "Warning letter 687832",
+        "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/gluten-free-remedies-llc-687832-04152025",
+        "text": "a dietary ingredient is a vitamin; a mineral; an herb or other botanical; an amino acid; a dietary substance for use by man to supplement the diet by increasing the total dietary intake; or a concentrate, metabolite, constituent, extract, or combination of any dietary ingredient from the preceding categories."
+      },
+      {
+        "section": "Warning letter 687832",
+        "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/gluten-free-remedies-llc-687832-04152025",
+        "text": "Declaring sulbutiamine on your product label as a dietary ingredient causes your product to be misbranded under section 403(a)(1) of the Act [21 U.S.C. § 343(a)(1)] in that the labeling is false or misleading in any particular."
+      }
     ]
   }
 ]

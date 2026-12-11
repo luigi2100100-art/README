@@ -363,6 +363,28 @@
       "weeks",
       "results not typical",
       "results may vary"
+    ],
+    "source_quotes": [
+      {
+        "section": "16 CFR 255.2(b)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+        "text": "An advertisement containing an endorsement relating the experience of one or more consumers on a central or key attribute of the product will likely be interpreted as representing that the endorser's experience is representative of what consumers will generally achieve"
+      },
+      {
+        "section": "16 CFR 255.2(b)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+        "text": "the advertisement should clearly and conspicuously disclose the generally expected performance in the depicted circumstances"
+      },
+      {
+        "section": "16 CFR 255.2(a)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+        "text": "the advertiser must possess and rely upon adequate substantiation, including, when appropriate, competent and reliable scientific evidence, to support express and implied claims made through endorsements in the same manner the advertiser would be required to do if it had made the representation directly"
+      },
+      {
+        "section": "16 CFR 255.2(e)(2)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+        "text": "A disclosure such as, “Results not typical” or “These testimonials are based on the experiences of a few people and you are not likely to have similar results” is insufficient to prevent this ad from being deceptive"
+      }
     ]
   },
   {
@@ -527,6 +549,18 @@
       "expert",
       "nutritionist",
       "recommended by"
+    ],
+    "source_quotes": [
+      {
+        "section": "16 CFR 255.3(a)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+        "text": "the endorser's qualifications must in fact give the endorser the expertise that the endorser is represented as possessing with respect to the endorsement."
+      },
+      {
+        "section": "16 CFR 255.3(b)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255",
+        "text": "This evaluation must have included an examination or testing of the product at least as extensive as someone with the same degree of represented expertise would normally need to conduct in order to support the conclusions presented in the endorsement."
+      }
     ]
   },
   {
@@ -574,6 +608,33 @@
       "rated",
       "independent",
       "verified buyer"
+    ],
+    "source_quotes": [
+      {
+        "section": "16 CFR 465.2(a)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+        "text": "for a business to write, create, or sell a consumer review, consumer testimonial, or celebrity testimonial that materially misrepresents, expressly or by implication:"
+      },
+      {
+        "section": "16 CFR 465.4",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+        "text": "for a business to provide compensation or other incentives in exchange for, or conditioned expressly or by implication on, the writing or creation of consumer reviews expressing a particular sentiment, whether positive or negative"
+      },
+      {
+        "section": "16 CFR 465.5(a)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+        "text": "for an officer or manager of a business to write or create a consumer review or consumer testimonial about the business or one of the products or services it sells that fails to have a clear and conspicuous disclosure of the officer's or manager's material relationship to the business"
+      },
+      {
+        "section": "16 CFR 465.6",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+        "text": "that a website, organization, or entity that it controls, owns, or operates provides independent reviews or opinions"
+      },
+      {
+        "section": "16 CFR 465.8(a)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465",
+        "text": "Sell or distribute fake indicators of social media influence that they knew or should have known to be fake"
+      }
     ]
   },
   {
@@ -713,6 +774,23 @@
       "recurring",
       "cancel",
       "billed"
+    ],
+    "source_quotes": [
+      {
+        "section": "15 U.S.C. 8403(1)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap110-sec8403.htm",
+        "text": "provides text that clearly and conspicuously discloses all material terms of the transaction before obtaining the consumer's billing information;"
+      },
+      {
+        "section": "15 U.S.C. 8403(2)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap110-sec8403.htm",
+        "text": "obtains a consumer's express informed consent before charging the consumer's credit card, debit card, bank account, or other financial account"
+      },
+      {
+        "section": "15 U.S.C. 8403(3)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap110-sec8403.htm",
+        "text": "provides simple mechanisms for a consumer to stop recurring charges"
+      }
     ]
   },
   {
@@ -856,6 +934,13 @@
       "made in the usa",
       "american made",
       "made in america"
+    ],
+    "source_quotes": [
+      {
+        "section": "16 CFR 323.2",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-323",
+        "text": "to label any product as Made in the United States unless the final assembly or processing of the product occurs in the United States, all significant processing that goes into the product occurs in the United States, and all or virtually all ingredients or components of the product are made and sourced in the United States."
+      }
     ]
   },
   {

@@ -292,3 +292,87 @@ dict(id="GOOG-RDT-01", src="SRC-GOOG-HC", citation="Google Ads policy: Healthcar
  fix_patterns=["Remove the drug name."],
  tags=["Google", "drug terms"], keywords=["ozempic", "wegovy", "adderall", "xanax", "viagra", "statin", "metformin"]),
 ]
+
+# Word-for-word quotes from the stored source text (rulebook/sources/), added
+# 2026-12-11. The build fails if any quote is not found in the rule's source.
+# Parts of a summary that are our own reading (for example "FDA cited these in
+# 2025 letters") are not covered by these quotes; see each rule's notes.
+_Q = {
+ "FDA-SF-01": [
+  ("21 U.S.C. 343(r)(6)(A)", "describes the role of a nutrient or dietary ingredient intended to affect the structure or function in humans"),
+  ("21 U.S.C. 343(r)(6)(B)", "the manufacturer of the dietary supplement has substantiation that such statement is truthful and not misleading"),
+  ("21 U.S.C. 343(r)(6)", "A statement under this subparagraph may not claim to diagnose, mitigate, treat, cure, or prevent a specific disease or class of diseases."),
+  ("21 U.S.C. 343(r)(6)", "the manufacturer shall notify the Secretary no later than 30 days after the first marketing of the dietary supplement with such statement that such a statement is being made."),
+ ],
+ "FDA-DIS-01": [
+  ("21 CFR 101.93(g)(1)", "a “disease” is damage to an organ, part, structure, or system of the body such that it does not function properly (e.g., cardiovascular disease), or a state of health leading to such dysfunctioning (e.g., hypertension); except that diseases resulting from essential nutrient deficiencies (e.g., scurvy, pellagra) are not included in this definition."),
+  ("21 CFR 101.93(g)(2)(i)", "Has an effect on a specific disease or class of diseases;"),
+ ],
+ "FDA-DIS-02": [
+  ("21 CFR 101.93(g)(2)(ii)", "Has an effect on the characteristic signs or symptoms of a specific disease or class of diseases, using scientific or lay terminology;"),
+  ("21 CFR 101.93(g)(2)(iii)", "Has an effect on an abnormal condition associated with a natural state or process, if the abnormal condition is uncommon or can cause significant or permanent harm;"),
+ ],
+ "FDA-DIS-03": [
+  ("21 CFR 101.93(g)(2)(iv)(A)", "(A) The name of the product;"),
+  ("21 CFR 101.93(g)(2)(iv)(E)", "(E) Use of pictures, vignettes, symbols, or other means;"),
+ ],
+ "FDA-DIS-04": [
+  ("21 CFR 101.93(g)(2)(iv)(C)", "Citation of a publication or reference, if the citation refers to a disease use, and if, in the context of the labeling as a whole, the citation implies treatment or prevention of a disease"),
+  ("21 CFR 101.93(g)(2)(iv)(D)", "Use of the term “disease” or “diseased,” except in general statements about disease prevention that do not refer explicitly or implicitly to a specific disease or class of diseases or to a specific product or ingredient"),
+ ],
+ "FDA-DIS-05": [
+  ("21 CFR 101.93(g)(2)(v)", "Belongs to a class of products that is intended to diagnose, mitigate, treat, cure, or prevent a disease;"),
+  ("21 CFR 101.93(g)(2)(vi)", "Is a substitute for a product that is a therapy for a disease;"),
+  ("21 CFR 101.93(g)(2)(vii)", "Augments a particular therapy or drug action that is intended to diagnose, mitigate, treat, cure, or prevent a disease or class of diseases;"),
+ ],
+ "FDA-DIS-06": [
+  ("21 CFR 101.93(g)(2)", "A statement claims to diagnose, mitigate, treat, cure, or prevent disease if it claims, explicitly or implicitly, that the product:"),
+  ("21 CFR 101.93(g)(2)(x)", "Otherwise suggests an effect on a disease or diseases."),
+ ],
+ "FDA-DISC-01": [
+  ("21 CFR 101.93(c)(1)", "Where there is one statement, the disclaimer shall be placed in accordance with paragraph (d) of this section and shall state:"),
+  ("21 CFR 101.93(c)(2)", "a plural disclaimer may be placed in accordance with paragraph (d) of this section and shall state:"),
+ ],
+ "FDA-DISC-02": [
+  ("21 CFR 101.93(d)", "The disclaimer shall be placed adjacent to the statement with no intervening material or linked to the statement with a symbol (e.g., an asterisk) at the end of each such statement that refers to the same symbol placed adjacent to the disclaimer"),
+  ("21 CFR 101.93(d)", "the disclaimer shall appear on each panel or page where there such is a statement."),
+ ],
+ "FDA-INT-01": [
+  ("Warning letter 716286", "Examples from your product labeling, including on your website and Facebook account, that provide evidence of the intended use (as defined in 21 CFR 201.128) of these products as drugs include"),
+ ],
+ "FDA-ING-01": [
+  ("Warning letter 687832", "a dietary ingredient is a vitamin; a mineral; an herb or other botanical; an amino acid; a dietary substance for use by man to supplement the diet by increasing the total dietary intake; or a concentrate, metabolite, constituent, extract, or combination of any dietary ingredient from the preceding categories."),
+  ("Warning letter 687832", "Declaring sulbutiamine on your product label as a dietary ingredient causes your product to be misbranded under section 403(a)(1) of the Act [21 U.S.C. § 343(a)(1)] in that the labeling is false or misleading in any particular."),
+ ],
+ "FTC-TEST-01": [
+  ("16 CFR 255.2(b)", "An advertisement containing an endorsement relating the experience of one or more consumers on a central or key attribute of the product will likely be interpreted as representing that the endorser's experience is representative of what consumers will generally achieve"),
+  ("16 CFR 255.2(b)", "the advertisement should clearly and conspicuously disclose the generally expected performance in the depicted circumstances"),
+  ("16 CFR 255.2(a)", "the advertiser must possess and rely upon adequate substantiation, including, when appropriate, competent and reliable scientific evidence, to support express and implied claims made through endorsements in the same manner the advertiser would be required to do if it had made the representation directly"),
+  ("16 CFR 255.2(e)(2)", "A disclosure such as, “Results not typical” or “These testimonials are based on the experiences of a few people and you are not likely to have similar results” is insufficient to prevent this ad from being deceptive"),
+ ],
+ "FTC-END-02": [
+  ("16 CFR 255.3(a)", "the endorser's qualifications must in fact give the endorser the expertise that the endorser is represented as possessing with respect to the endorsement."),
+  ("16 CFR 255.3(b)", "This evaluation must have included an examination or testing of the product at least as extensive as someone with the same degree of represented expertise would normally need to conduct in order to support the conclusions presented in the endorsement."),
+ ],
+ "FTC-REV-01": [
+  ("16 CFR 465.2(a)", "for a business to write, create, or sell a consumer review, consumer testimonial, or celebrity testimonial that materially misrepresents, expressly or by implication:"),
+  ("16 CFR 465.4", "for a business to provide compensation or other incentives in exchange for, or conditioned expressly or by implication on, the writing or creation of consumer reviews expressing a particular sentiment, whether positive or negative"),
+  ("16 CFR 465.5(a)", "for an officer or manager of a business to write or create a consumer review or consumer testimonial about the business or one of the products or services it sells that fails to have a clear and conspicuous disclosure of the officer's or manager's material relationship to the business"),
+  ("16 CFR 465.6", "that a website, organization, or entity that it controls, owns, or operates provides independent reviews or opinions"),
+  ("16 CFR 465.8(a)", "Sell or distribute fake indicators of social media influence that they knew or should have known to be fake"),
+ ],
+ "FTC-NEG-01": [
+  ("15 U.S.C. 8403(1)", "provides text that clearly and conspicuously discloses all material terms of the transaction before obtaining the consumer's billing information;"),
+  ("15 U.S.C. 8403(2)", "obtains a consumer's express informed consent before charging the consumer's credit card, debit card, bank account, or other financial account"),
+  ("15 U.S.C. 8403(3)", "provides simple mechanisms for a consumer to stop recurring charges"),
+ ],
+ "FTC-USA-01": [
+  ("16 CFR 323.2", "to label any product as Made in the United States unless the final assembly or processing of the product occurs in the United States, all significant processing that goes into the product occurs in the United States, and all or virtually all ingredients or components of the product are made and sourced in the United States."),
+ ],
+}
+import json as _json, os as _os
+_SRC_URL = {s["id"]: s["url"] for s in _json.load(open(_os.path.join(_os.path.dirname(__file__), "..", "sources.json")))["sources"]}
+for _r in RULES:
+    if _r["id"] in _Q:
+        assert "source_quotes" not in _r, _r["id"]
+        _r["source_quotes"] = [dict(section=s, url=_SRC_URL[_r["src"]], text=t) for s, t in _Q[_r["id"]]]

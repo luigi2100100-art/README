@@ -246,7 +246,14 @@ Build order: SPEC_v2.md section 13.
 - Watch: the clean Instagram series repeats some sentences 3-5 times within one post (caption, on-image text, alt text, table). If Sonnet calls them health claims, they will show as medium repetition cards on a clean file. Only a new detection run can measure this.
 - Tests: **228/228 pass** (10 new).
 
+## First run of the repetition check (2026-12-11)
+- Detection + adjudication on the 8 clean and 20 fresh files, $0.2184. Details: `tests/results/repetition-first-run-2026-12-11.md`.
+- Clean: 2 repetition cards on the Instagram series (10 lines; Sonnet said "incorporated into cell membranes …" and "can alter membrane composition …" are health claims), plus 1 FDA-DISC-02 verdict that flipped on re-asking (V8.7). Clean false flags 0 → 11; 0 high. Zero-tolerance metrics still 0.
+- Fresh: creatine-05 and omega-05 each one repetition card with 4 lines, "keep once" recommended.
+- Bug found, not fixed (owner asked for no code changes): the report builder crashes when a repetition line is set aside (it expects a Sonnet re-check on every set-aside finding).
+
 ## Waiting on the owner
+- Decision on the clean-file repetition cards and the report bug above.
 - Approval for the "seen" rewrite re-run on the fresh files: 8 cards, about $0.362 (120 calls), at most $0.475 (184 calls).
 - Owner's go on the step 8 plan (order and the product-facts fields). Pratham's fresh step 6 cards and answer key.
 

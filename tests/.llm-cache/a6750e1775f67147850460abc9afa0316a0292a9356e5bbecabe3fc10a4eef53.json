@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": true,
+  "why": "It suggests that taking the product with a meal may improve how well the body tolerates it, which implies an effect on the body (digestive tolerability) rather than being a pure offer term or usage instruction."
+ }
+}

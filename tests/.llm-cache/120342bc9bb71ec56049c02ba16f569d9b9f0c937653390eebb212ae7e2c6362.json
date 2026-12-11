@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It is a usage instruction to stop use if the product smells or tastes unusual, and it says nothing about an effect on the body, mind or health."
+ }
+}

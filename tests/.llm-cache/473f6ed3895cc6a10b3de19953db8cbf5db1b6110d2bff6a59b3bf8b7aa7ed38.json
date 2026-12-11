@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": true,
+  "why": "It describes the product's ingredient being incorporated into cell membranes throughout the body, which suggests a physiological effect on the body."
+ }
+}

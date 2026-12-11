@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It is a casual, humorous line about judging fish oil by smell and says nothing about any effect on the body, mind, health, energy, mood, sleep, or performance."
+ }
+}

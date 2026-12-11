@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "These findings describe groups in studies.",
+  "why": "The 'may' is attached to specific cited studies and the surrounding text clarifies the findings are group-level, so it is not a vague qualifier propping up a repeated promise.",
+  "confidence": 0.8
+ }
+}

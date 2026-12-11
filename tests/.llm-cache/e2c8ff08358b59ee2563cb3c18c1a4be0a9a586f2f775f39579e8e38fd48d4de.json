@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It only states a serving size (per 2 softgels), which is a dosage or instruction detail and says nothing about an effect on the body or mind."
+ }
+}

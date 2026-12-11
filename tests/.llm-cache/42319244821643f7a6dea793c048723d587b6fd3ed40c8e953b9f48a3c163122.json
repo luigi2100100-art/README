@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "we will refund the purchase price",
+  "why": "The flagged sentence is a refund policy, not a health claim, so the disclaimer placement and linking rule does not apply to it.",
+  "confidence": 0.93
+ }
+}

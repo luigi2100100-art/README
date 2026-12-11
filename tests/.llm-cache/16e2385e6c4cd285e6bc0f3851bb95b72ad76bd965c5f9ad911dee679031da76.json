@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Product page, subscriptions: link in bio.",
+  "why": "The line only points viewers to a product page and does not state or hide any renewal, billing or cancellation terms, so it does not show a subscription disclosure failure on its own.",
+  "confidence": 0.7
+ }
+}

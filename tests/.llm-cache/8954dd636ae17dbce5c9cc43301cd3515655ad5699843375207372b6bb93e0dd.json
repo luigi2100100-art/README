@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "This finding covers vegetarians only.",
+  "why": "The sentence names the population (vegetarians) and the outcome (lean tissue mass and strength), and the copy states the finding is limited to that group, so it does not stretch the evidence beyond its population.",
+  "confidence": 0.8
+ }
+}

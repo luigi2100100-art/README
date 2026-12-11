@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": true,
+  "why": "It says creatine may support muscle power and training volume during high-intensity exercise, which is an effect on the body and on performance."
+ }
+}

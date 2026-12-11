@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It only states what EPA and DHA are, a factual description of ingredients, without saying or suggesting the product has any effect on the body, mind or a condition."
+ }
+}

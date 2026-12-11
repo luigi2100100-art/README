@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Check with your healthcare provider before you start.",
+  "why": "The flagged sentence is a warning about blood thinners and medication, matching the compliant example, not an absolute safety claim or an omitted risk.",
+  "confidence": 0.95
+ }
+}

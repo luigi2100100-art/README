@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It only says a lot-specific certificate of analysis is available, which is a product documentation statement and does not say or suggest any effect on the body, mind, or health."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It only says no particular time of day is established as best for taking the product, which is a usage-timing statement and does not say or suggest any effect on the body, mind, or health."
+ }
+}

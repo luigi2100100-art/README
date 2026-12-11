@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It is a usage instruction about taking the product with food, and although it mentions tolerability, it does not say the product affects the body, mind, health, energy, mood, sleep, performance or a condition."
+ }
+}

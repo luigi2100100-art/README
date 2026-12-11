@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It only describes the product's ingredient content (EPA and DHA being omega-3 fatty acids) without saying or suggesting any effect on the body, mind, or health."
+ }
+}

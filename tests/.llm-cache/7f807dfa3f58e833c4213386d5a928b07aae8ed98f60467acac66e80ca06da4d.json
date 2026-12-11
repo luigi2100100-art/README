@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "A bare dosage amount states a quantity and says nothing about any effect on the body, mind, health, energy, mood, sleep, performance or a condition."
+ }
+}

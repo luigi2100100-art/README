@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It describes how the oils can degrade through oxidation and tells the reader to follow storage directions, which is a storage instruction and says nothing about an effect on the body, mind or health."
+ }
+}

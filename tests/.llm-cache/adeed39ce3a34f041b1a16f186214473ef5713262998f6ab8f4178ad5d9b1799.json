@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It is a general statement about judging product quality by smell or taste and does not say or suggest the product has any effect on the body, mind, or health."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "PeakFuel Omega-3 provides EPA and DHA, which are omega-3 fatty acids (NIH ODS, 2025; Calder, 2018; Swanson et al., 2012)",
+  "why": "The sentence names its actual sources and states a modest compositional fact, so it does not promise an unsupported level of proof such as 'clinically proven' or 'doctor recommended'.",
+  "confidence": 0.88
+ }
+}

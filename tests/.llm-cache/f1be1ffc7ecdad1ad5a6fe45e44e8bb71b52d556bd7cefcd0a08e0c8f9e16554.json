@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "contact us within 30 days of delivery and we will refund the purchase price",
+  "why": "This is a standard money-back guarantee with stated terms, not a scarcity claim or a deadline on the offer, so the urgency rule does not apply.",
+  "confidence": 0.93
+ }
+}

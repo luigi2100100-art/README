@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Well supported.",
+  "why": "The bare table cell \"Well supported.\" is a fragment that names no proof level such as clinically proven or studies show, and nothing in the lines given ties it to the product, so the rule's level-of-proof phrases are not triggered.",
+  "confidence": 0.6
+ }
+}

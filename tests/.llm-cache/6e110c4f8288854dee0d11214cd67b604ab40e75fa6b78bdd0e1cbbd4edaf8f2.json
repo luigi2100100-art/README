@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "Daily use supports intramuscular creatine stores, and the finding names no group.",
+  "why": "The sentence is an accurate, narrow statement that matches the cited position stand (3–5 g/day raising intramuscular creatine stores) and openly notes that no population is specified, so it does not imply a study population, dose or outcome that differs from the evidence.",
+  "confidence": 0.8
+ }
+}

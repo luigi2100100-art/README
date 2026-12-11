@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": true,
+  "why": "It says the product can alter membrane composition and influence cell signalling, which asserts a physiological effect on the body's cells."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It is a teaser about an upcoming content topic (the bottle, label and guarantee) and says nothing about any effect on the body, mind or health."
+ }
+}

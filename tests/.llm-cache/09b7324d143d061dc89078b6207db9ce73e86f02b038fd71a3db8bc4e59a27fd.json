@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-02",
+  "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+  "why": "The flagged sentence is the company's own performance claim, not a customer testimonial or review, and it does not describe treating a disease, so PAT-02 does not apply.",
+  "confidence": 0.95
+ }
+}

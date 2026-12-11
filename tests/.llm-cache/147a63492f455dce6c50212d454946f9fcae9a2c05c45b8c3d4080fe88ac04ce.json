@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "PeakFuel Nutrition Team",
+  "why": "The flagged text is only a link placeholder, and the copy is signed by the maker (PeakFuel Nutrition Team), so there is no undisclosed endorser connection to disclose.",
+  "confidence": 0.93
+ }
+}

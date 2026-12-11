@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "The sentence only says no loading phase or saturation rule is established, which describes usage instructions rather than stating or implying any effect on the body, mind, or health."
+ }
+}

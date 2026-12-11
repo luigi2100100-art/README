@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Our answer’s under this note.",
+  "why": "The line is a transitional script cue in a whiteboard Q&A video and makes no endorsement claim, so no endorser connection needs disclosing under this rule.",
+  "confidence": 0.93
+ }
+}

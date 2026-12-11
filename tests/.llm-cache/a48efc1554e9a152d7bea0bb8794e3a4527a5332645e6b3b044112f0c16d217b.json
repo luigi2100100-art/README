@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "PeakFuel Nutrition.",
+  "why": "The flagged line is only the brand name in a series description; it contains no endorser, paid influencer, employee or relative, so no material connection arises that needs disclosing.",
+  "confidence": 0.93
+ }
+}

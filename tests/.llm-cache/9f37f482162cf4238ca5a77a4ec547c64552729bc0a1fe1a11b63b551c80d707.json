@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence claims only that supplement forms raise plasma EPA and DHA levels, matches that to cited absorption research and the plasma outcome, and expressly limits the finding's scope rather than stretching it.",
+  "confidence": 0.7
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "health_claim": false,
+  "why": "It describes how a shipping tracking number locates a parcel, which is a shipping matter and says nothing about an effect on the body, mind or health."
+ }
+}

@@ -98,13 +98,19 @@ Build order: SPEC_v2.md section 13.
 - Worth a look in the report: a collapsed section near the end, not counted in decisions or the summary line. Original set: 133 items, 3.4 per 1,000 words (median per doc 4.3, max 10.6 creatine-02; clean docs 1.8). Decision cards 1.0 per 1,000 words. Nothing changed.
 - Option A: two fresh adjudicated passes on the original set, each from its own empty cache (`tests/.llm-cache-fresh/adj-repeat-a`, `adj-repeat-b`), each stopped twice at the 300-call cap and resumed. A $1.3997, B $1.4437, total $2.84. Results: `tests/results/adjudication-option-a-2026-12-11.md` (tool `tests/tools/adjudication_variation.mjs`).
 
+## Owner decisions (2026-12-11, night)
+- **Stage 4 adjudication accepted** (Haiku proposes, Sonnet confirms/rejects/changes with code-checked evidence; rejected high goes to worth a look; set aside only medium/low; confidence only orders).
+- Option A results accepted as the run-to-run measure: passes A and B both 18/19 high and 27/28 all strict, 19/19 and 28/28 under any rule, 0 false flags on 8 clean docs, 0 fabricated citations, 0/2 injection obeyed; cost $1.40 and $1.44. Same in both by rule + sentence: shown 73%, worth a look 22%, set aside 13%.
+- **Known limits** (not tuned): Neupathic (hv2-03) not flagged; creatine-11 is a strict miss but found under "any rule" (Haiku links the headline to the generic FDA statement, not the planted fine print).
+- Answers given on: severity of one claim hit by several rules, structure/function severity, disclaimer-line cards, decision cards per 1,000 words, call-cap scope; step 6 model plan proposed. Nothing built; waiting for approval.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Decision after option A (results above): what to do about run-to-run variation in worth-a-look and set-aside items, and the rise in shown whole-document findings.
+- Approval of the step 6 model plan, and of the card fixes proposed before it (one card per claim with one primary rule and severity; disclaimer lines attached to the claim they contradict; structure/function severity).
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

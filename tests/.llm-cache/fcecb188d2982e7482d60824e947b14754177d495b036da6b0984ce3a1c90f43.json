@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A testimonial about a key strength result implies typical results that the company has not shown with evidence.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+    "why": "The phrase 'gold-standard' implies a level of proof or endorsement that the cited position stand does not explicitly establish for this product.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

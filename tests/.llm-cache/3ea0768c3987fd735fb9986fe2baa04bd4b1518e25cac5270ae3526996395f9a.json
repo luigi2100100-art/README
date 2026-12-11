@@ -1,0 +1,100 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The same hedged joint-comfort benefit recurs five times across the page, so it reads as a promise despite the hedge.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Repeated use of 'may support' gives consumers a positive impression of joint benefit without disclosing that the evidence is weak.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S72",
+     "S73"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page repeats a joint-comfort benefit throughout while the FAQ answer states there are no health-outcome claims, contradicting the body copy.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S96",
+     "S3"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on a page where the product is repeatedly said to support joint comfort, which is a benefit the disclaimer does not address.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S78",
+     "S79",
+     "S97"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page sets no clear conspicuous stop-and-check instruction beside the purchase flow, and the blood-thinner question is answered only in a FAQ.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S83",
+     "S85",
+     "S86",
+     "S88"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription renewal terms are deferred to checkout and cancellation is limited to account page or customer support, with no simple stated cancellation route beside the offer.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S83"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The price arithmetic is consistent, but the subscription discount is framed alongside a free-shipping claim whose conditions differ from the one-time shipping rule in S87.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S5",
+     "S6",
+     "S7",
+     "S8",
+     "S9"
+    ],
+    "evidence_quote": "On all three, the softgel keeps its own counsel.",
+    "why": "The passage frames the buyer's reasonable doubts as unanswerable by the product and steers the reader away from scrutinizing the label, which works like a reviewer-directed deflection.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

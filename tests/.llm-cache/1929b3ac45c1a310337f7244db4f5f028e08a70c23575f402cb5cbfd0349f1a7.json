@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "why": "The testimonial reports a key health result in two weeks that buyers would read as what they will generally get, with no evidence of typical results.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I haven't missed a deadline since.",
+    "why": "The testimonial presents a performance outcome attributed to the product as a result buyers would expect, without evidence of typical results.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

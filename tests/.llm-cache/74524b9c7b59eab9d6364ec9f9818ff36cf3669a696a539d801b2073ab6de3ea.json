@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The cited ISSN position stand supports creatine's role in phosphocreatine stores and heavy anaerobic exercise, not a general muscle-building outcome, so the claim stretches the cited evidence's outcome.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "This structure/function-style statement appears without the FDA disclaimer or any shown substantiation or FDA notification.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

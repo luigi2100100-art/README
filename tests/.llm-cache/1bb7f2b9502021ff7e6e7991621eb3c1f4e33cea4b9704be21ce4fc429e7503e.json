@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "Saying the product cures a disease is a drug claim under the cure verb rule.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "cures dry eye in as little as two weeks",
+    "why": "A specific, time-bound curative health benefit needs competent and reliable evidence, and none is cited.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "People with dry eye.",
+    "why": "Naming dry eye as the audience ties the product to a specific disease, which makes it a disease claim.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

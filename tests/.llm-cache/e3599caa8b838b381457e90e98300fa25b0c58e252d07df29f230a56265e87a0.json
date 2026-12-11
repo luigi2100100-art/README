@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The muscle-building claim is stated for everyone, but the cited evidence in this ad is limited to heavy, high-intensity training, so the claim stretches the population and outcome.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The muscle-building claim is stated for everyone, but the cited evidence in this ad is limited to heavy, high-intensity training, so the claim stretches the population and outcome.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The muscle-building claim is stated for everyone, but the cited evidence in this ad is limited to heavy, high-intensity training, so the claim stretches the population and outcome.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

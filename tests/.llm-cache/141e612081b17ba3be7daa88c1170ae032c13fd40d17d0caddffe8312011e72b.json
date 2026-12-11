@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "SarcoStop",
+    "why": "The product name suggests stopping sarcopenia, an age-related muscle-loss condition, so the name itself implies a disease claim and needs a company decision.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

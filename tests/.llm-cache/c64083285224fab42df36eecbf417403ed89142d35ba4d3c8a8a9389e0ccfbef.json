@@ -1,0 +1,71 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "A before/after story (stiff knees and coffee dependence to running without coffee) implies a joint or health transformation set up by text order, which is the before-and-after framing pattern.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "After 30 days: up early, out for a run, no second coffee.",
+    "why": "Before and after statements imply dramatic results and a joint-related benefit that the company would need to substantiate as typical.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S66"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's testimonial-style transformation story and 'Before'/'After' copy conflicts with the disclaimer that no health outcomes are claimed.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S77",
+     "S94"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Interaction risk with warfarin is disclosed only as a question deferred to a clinician, while the product is positioned for everyday use without a clear warning in the buying flow.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription material terms such as the 48-hour cancellation window and auto-renewal are pushed to checkout and the account page rather than stated clearly alongside the offer.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S71",
+     "S62"
+    ],
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "The page's self-description of sources does not disclose any material connections, and the claim of source naming is not borne out by the sources listed in the text.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

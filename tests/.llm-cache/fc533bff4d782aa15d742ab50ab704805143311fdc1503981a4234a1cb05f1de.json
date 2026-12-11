@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Creatine may help you build muscle with every workout.",
+    "why": "Health/benefit claim about building muscle with every workout is a general benefit claim without tailored competent scientific evidence cited in the sentence; it overstates the evidence scope.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

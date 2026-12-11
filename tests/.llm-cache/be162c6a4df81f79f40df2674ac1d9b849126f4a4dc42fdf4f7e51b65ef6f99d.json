@@ -1,0 +1,51 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+    "why": "A before/after weight and performance story is presented as a transformation tied to the product.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+    "why": "Before-and-after framing via text order implies dramatic typical results the company must substantiate.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording about vegetarians is paired with a segment-targeted message, so the hedge reads as a benefit promise for that audience.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Kidney safety is reassured by citing a study while the material risk for medication users is pushed to a generic note, without clear disclosure of interactions.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

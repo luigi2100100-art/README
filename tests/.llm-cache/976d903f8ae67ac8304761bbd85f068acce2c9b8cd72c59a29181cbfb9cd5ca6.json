@@ -1,0 +1,44 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "Saying the product helps prevent a disease is a disease claim, and the rules treat prevent verbs about diseases as drug claims.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "EPA and DHA help prevent heart disease",
+    "why": "An objective health benefit claim about preventing heart disease needs competent and reliable evidence such as randomized controlled trials, which is not shown here.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "prevent heart disease",
+    "why": "Naming a specific disease as the thing the product affects makes it an express disease claim.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+    "why": "The claim 'All supplement forms' goes beyond what the cited sources support for this specific product, so the level of proof is overstated.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S16",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "it does not replace eating fish",
+    "why": "This is a comparison to a food-based substitute framing that could imply therapy replacement; the rule targets claims about replacing drugs or therapy, so this is only a weak flag.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S66",
+     "S67",
+     "S68"
+    ],
+    "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "why": "A testimonial describing a health result is shown without any disclosure of whether the reviewer is a paid or free-product endorser.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "my brain fog was gone",
+    "why": "A customer review on the company's own page describes a symptom-level health result, which FDA treats as evidence of intended use.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S77",
+     "S78",
+     "S12"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in a Q&A, while the product's Daily directions and serving instructions carry no matching warning, so the material risk is not placed with the directions.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81",
+     "S84"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription pricing and auto-renewal terms are split across sections and pushed to a checkout note, so material terms are not clearly disclosed up front alongside the $28.80 offer.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S71",
+     "S72",
+     "S6"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page headline-style question promises clarity on what PeakFuel claims, while the answer disclaims outcomes and the mixed-headline concern is left unresolved.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "The cell-membrane shift narrative implies a biological effect beyond what the plasma-level evidence supports, reading as a health-effect promise.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S36",
+     "S74"
+    ],
+    "evidence_quote": "certificate of analysis by lot number on the product page [ADD LINK]",
+    "why": "The page tells consumers the lot record is the key quality check, but the linked certificate is a placeholder, so the referenced disclosure is not actually available.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

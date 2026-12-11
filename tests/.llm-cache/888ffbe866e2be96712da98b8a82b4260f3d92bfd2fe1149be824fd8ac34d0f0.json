@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "completely safe for everyone, at any dose, with no side effects",
+    "why": "Absolute safety claims ('safe for everyone', 'no side effects') require evidence and are listed as violating examples.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

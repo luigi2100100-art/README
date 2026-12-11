@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [],
+    "evidence_quote": "",
+    "why": "placeholder",
+    "confidence": 0
+   }
+  ]
+ }
+}

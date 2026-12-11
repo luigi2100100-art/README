@@ -1,0 +1,63 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18",
+     "S47"
+    ],
+    "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+    "why": "The cited position stand is about creatine monohydrate for heavy exercise, and the copy extends this to a general 'gold-standard' framing that the study does not directly establish for this product's population or outcome.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged wording such as 'may' and 'supports' is repeated across the page's benefit statements and reads to consumers as a firm promise of muscle benefit.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S13",
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+    "why": "Targeting vegetarians and 19-and-over heavy trainers alongside cited studies on subpopulations sets up population-specific framing that may read as a disease-adjacent or drug-like claim when combined with the health-warning sections.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S3",
+     "S4",
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the performance claims and does not qualify the 'supports muscle power' claim placed in the page body.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is an unfinished placeholder, so the page cannot be checked as a complete offer with disclosed terms.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

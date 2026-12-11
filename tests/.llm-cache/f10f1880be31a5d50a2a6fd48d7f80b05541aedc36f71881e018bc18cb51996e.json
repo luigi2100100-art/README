@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "CardioGuard Omega-3",
+    "why": "The product name 'CardioGuard' implies a heart disease claim on its own, similar to the violating example, so the company must decide whether to rename it.",
+    "confidence": 0.75
+   }
+  ]
+ }
+}

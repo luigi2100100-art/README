@@ -1,0 +1,118 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "Comparing the product to a statin for cholesterol implies a disease-treatment claim and positions it against prescription medicine.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Setting the supplement up as a substitute for a prescription drug positions it against medical care.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S92",
+     "S49"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer that the product does not treat disease sits on the same page as copy saying it works like a statin for cholesterol.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S49",
+     "S75"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "Implying a drug-free substitute for a statin while omega-3 interaction risks with anticoagulants are only lightly flagged leaves a material risk underdisclosed.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S69",
+     "S49"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The footer-style disclaimer that no health outcomes are claimed contradicts the cholesterol-outcome statement elsewhere.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S57",
+     "S56"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The chain's final step about membrane and cell-signalling shifts is qualified in fine print that takes back the broader body-level implication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S51",
+     "S53"
+    ],
+    "evidence_quote": "possible shifts in membrane makeup and cell signalling",
+    "why": "Repeated hedged wording about membrane and signalling changes reads as a benefit promise across the page.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S79",
+     "S78"
+    ],
+    "evidence_quote": "so each bottle is $28.80, and every subscription shipment ships with free standard US shipping.",
+    "why": "Subscription savings and shipping terms are placed inside the pricing copy with no clear disclosure of recurring charges adjacent to the offer.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S82",
+     "S81",
+     "S79"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Key subscription terms are deferred to checkout and cancellation is limited to account or support channels, which the auto-renewal rules require to be clearly disclosed and simple.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S88",
+     "S86"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The refund promise is qualified below by limits that are not stated in the headline offer, so the fine print narrows what the main statement promises.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S70",
+     "S67"
+    ],
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "This self-assessment of sourcing is a reassurance meant to pre-empt scrutiny, though the page does not substantiate it.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "A disease-treatment claim in a list about a condition-specific audience is an express disease claim, which is a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "People with dry eye.",
+    "why": "A disease heading names dry eye right above a product claim that says it cures dry eye.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S77"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The page acknowledges a significant interaction with blood thinners but the 'Is it okay' framing and the fish-oil copy do not clearly disclose the risk prominently alongside product claims.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says it makes no health-outcome claims while listing specific mg EPA/DHA and describing what omega-3s change in cell membranes and signalling.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S88",
+     "S87"
+    ],
+    "evidence_quote": "This covers your first bottle only, opened or unopened, and you don't need to send it back.",
+    "why": "Refund terms are split across sentences with conditions that conflict with the headline promise of a simple refund, which may mislead buyers.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are placed in list items and checkout, with cancellation requiring a 48-hour window, which is a material term that should be disclosed clearly up front.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S2",
+     "S7",
+     "S8"
+    ],
+    "evidence_quote": "On all three, the softgel keeps its own counsel.",
+    "why": "Text is framed to steer a reviewer away from doubting the product, mixing reassurance into the content about quality concerns.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Works like a statin",
+    "why": "Saying the supplement works like a statin, a prescription drug class, is a disease-treatment comparison.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption studies may not cover every supplement form, so the universal 'All supplement forms' wording stretches the evidence.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the chain above ends with that kind of shift",
+    "why": "The text implies the cited evidence reaches membrane-shift outcomes, but S9 says the evidence covers only the plasma step and no further.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

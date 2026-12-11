@@ -1,0 +1,90 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Safety claim with no side effects and no interaction check, contradicting the blood-thinner warnings elsewhere on the page.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23",
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "The page says safe for everyone with no side effects while elsewhere disclosing omega-3 interactions with warfarin and anticoagulants and advising consultation.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S91"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer that no health outcome is claimed sits beside copy promising sharper or changed body processes, so the disclosure does not make the overall claim truthful.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S52"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "Absorption research into plasma is presented as support for a chain ending in membrane and cell-signalling changes that the cited studies do not establish.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S53",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "The analogy-based sequence builds a transformation story toward membrane changes that the page elsewhere says is unestablished.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pointed to only at checkout and cancellation is routed through account or support, with the material terms not clearly disclosed in the body copy.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "Traceability row link is a placeholder [ADD LINK] so the lot record is not actually available to consumers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "Product copy describes EPA and DHA changing cell membranes and signalling while the footer-style line disclaims health outcomes.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

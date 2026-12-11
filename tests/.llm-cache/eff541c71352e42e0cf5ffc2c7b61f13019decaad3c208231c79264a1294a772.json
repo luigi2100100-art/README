@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S51",
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+    "why": "The unqualified safety claim for everyone at any dose conflicts with the page's own advice that pregnant or nursing people, people on medication, and anyone under 19 should consult a professional first.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

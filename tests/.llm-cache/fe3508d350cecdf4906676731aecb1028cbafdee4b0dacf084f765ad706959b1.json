@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S47"
+    ],
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+    "why": "The cited position stand is presented as calling creatine monohydrate the 'gold-standard form', wording the source may not use, which lends it more authority than the citation supports.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

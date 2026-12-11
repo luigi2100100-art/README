@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "gold-standard form",
+    "why": "Calling creatine monohydrate the 'gold-standard form' implies a level of scientific consensus that the cited position stand is not shown to state, so the company would need to show that exact finding.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

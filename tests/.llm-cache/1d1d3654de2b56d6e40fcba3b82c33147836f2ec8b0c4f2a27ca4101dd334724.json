@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription",
+    "why": "Comparing the supplement to a drug class (anabolic steroids) and implying it replaces a prescription drug is a disease-style comparison.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Results comparable to anabolic steroids",
+    "why": "Claiming results comparable to steroids is an objective performance claim with no cited competent evidence in the document.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited ISSN stand concerns heavy exercise in trained settings; the claim should be tied to the population and outcome the evidence covers, which the sentence does not state.",
+    "confidence": 0.2
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "The document cites no study specifically showing daily use increases intramuscular creatine stores, so the objective claim lacks cited substantiation.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

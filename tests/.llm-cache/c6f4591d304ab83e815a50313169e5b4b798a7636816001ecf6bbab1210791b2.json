@@ -1,0 +1,122 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S11",
+     "S10"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Sarcopenia is a disease-like condition named in a body claim directly next to an 'over 60' audience, so the page reads as treating a disease, not structure/function support.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Claiming the product reverses a named age-related muscle disease is an express disease claim that makes the product a drug in FDA's view.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The footer disclaimer is contradicted by the body claim that the product reverses sarcopenia, which is a treatment-type claim.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "A distant footer disclosure cannot take back the prominent reversal claim, and the claim must change if a disclosure cannot make it truthful.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S54",
+     "S57",
+     "S59"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Repeated reassurance that the product causes no kidney, hair or water-retention harm reads as a safety claim the cited findings do not fully support, especially for people with conditions.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Safety reassurance about kidneys is given without clearly stating the material risk for people with medical conditions or on medication, beyond a brief consult line.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S20",
+     "S15"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle-power study applies only to heavy high-intensity training for 19+, while the vegetarian and over-60 audiences are presented as supported by the same evidence.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S15",
+     "S19",
+     "S20",
+     "S22"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged benefit language about vegetarians and muscle support recurs across the page, building a promise-like impression.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "These statements have not been evaluated by the Food and Drug Administration.",
+    "why": "The 'one ingredient, check it against the label' framing promises transparency while the footer hedges the statements as unevaluated.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "If the ingredient line, serving size and directions match what you were looking for, the next step is the product page.",
+    "why": "Copy steers the reader toward purchase conditioned on matching expectations rather than informing, and placeholder-like content ([ADD LINK]) shows the page is unfinished, which should be reviewed.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S49",
+     "S19"
+    ],
+    "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+    "why": "Repeated citation of one position stand as the basis for every benefit overstates its scope and presents it as endorsing the product specifically.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

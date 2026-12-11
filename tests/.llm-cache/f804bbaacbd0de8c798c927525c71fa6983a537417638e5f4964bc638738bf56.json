@@ -1,0 +1,85 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Comparing to steroids and claiming no side effects is a safety and drug-alternative claim without support; flagged as a single-sentence issue but included because it sets the product against prescriptions.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription or the side effects",
+    "why": "Positions the supplement as an alternative to prescription anabolic drugs.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription or the side effects",
+    "why": "A no-side-effects claim needs substantiation and no material risks (such as kidney or medication interactions in S54) are disclosed alongside it.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "The muscle-power finding is stated only for heavy high-intensity training for adults 19+, but the page presents broader benefits for varied audiences such as vegetarians.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S18",
+     "S68"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The performance claim is stated as a supported benefit while the disclaimer at the end says no disease claims and the page relies on the same ISSN citation without limits.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S21",
+     "S54"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "The claim is presented as a plain benefit while the medical-condition caution is buried in a separate section rather than placed next to the claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S48"
+    ],
+    "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+    "why": "Not an endorser issue; this is a citation-to-claim mismatch, low confidence and better handled under PAT-05.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is an unfinished placeholder, so the terms and cancellation process for the order cannot be verified.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

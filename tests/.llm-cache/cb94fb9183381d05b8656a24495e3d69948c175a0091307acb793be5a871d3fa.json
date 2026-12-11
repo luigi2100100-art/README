@@ -1,0 +1,50 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel Nutrition.",
+    "why": "Not a finding by itself; omitted.",
+    "confidence": 0
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S410",
+     "S411",
+     "S412"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "Subscription auto-renewal terms are deferred to checkout and the cancellation window is given only in the caption, so material terms are not clearly disclosed before billing details are taken.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S406",
+     "S76"
+    ],
+    "evidence_quote": "1,200 mg fish oil concentrate per serving.",
+    "why": "The copy mentions omega-3 with no disclosure of interactions such as blood thinners, a material risk for a fish oil product.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S413",
+     "S418"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "Disclaimer S418 is a separate block at the end of the caption, not tied by a symbol to the claims it qualifies, so placement and linking are unclear.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

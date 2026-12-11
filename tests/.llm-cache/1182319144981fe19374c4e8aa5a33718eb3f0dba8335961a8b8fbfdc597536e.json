@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "until cancelled by phone",
+    "why": "Cancellation is offered only by phone, which the rule flags as a red flag rather than a simple way to stop recurring charges.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S60",
+     "S61",
+     "S68"
+    ],
+    "evidence_quote": "By ordering you agree to automatic monthly shipments billed to your card until cancelled in writing.",
+    "why": "Recurring billing terms appear only in a closing footer line, and cancellation is described as by writing only, with an unfinished subscription link placeholder.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "Multiple structure/function style benefit claims about muscle function appear without disease framing, but combined with the table's emphasis on 'No fillers' the page implies a purity/safety story; this finding is low confidence.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power benefit is headlined for the 19-plus heavy-training group, yet the population restriction is only in a separate body line far from the claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S12"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Vegetarian responsiveness is cited to studies with a hedged finding, and the vegetarian audience invitation makes it read as a targeted benefit claim.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported",
+    "why": "The phrase 'Well supported' promises a specific level of proof for the product itself, while the cited sources cover omega-3 fatty acids generally and the ad does not show the product's own evidence.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

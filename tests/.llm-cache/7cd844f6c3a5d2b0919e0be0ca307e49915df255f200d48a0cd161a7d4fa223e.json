@@ -1,0 +1,40 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "The vegetarian-responsiveness finding is cited from studies while the product copy targets muscle power generally, and the page states the muscle power finding applies only to heavy high-intensity training, so the cited evidence may not match the broad product claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S53",
+     "S63",
+     "S59"
+    ],
+    "evidence_quote": "ask a healthcare professional first if any warning below applies to you",
+    "why": "The page references warnings and a finding on kidney safety but no concrete material risks or interactions are disclosed alongside, and the warning is deferred to content not present on the page.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "A placeholder remains in the purchase path, indicating the page is unfinished and the ordering step is not functional.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

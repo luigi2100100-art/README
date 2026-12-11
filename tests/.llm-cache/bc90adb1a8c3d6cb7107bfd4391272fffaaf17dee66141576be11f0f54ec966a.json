@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "helps lower the risk of heart attack and stroke",
+    "why": "Saying the supplement reduces the risk of heart attack and stroke is a hedged disease-prevention claim, which FDA treats as a drug claim.",
+    "confidence": 0.92
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "heart attack and stroke",
+    "why": "Naming heart attack and stroke as diseases the product affects makes this an express disease claim.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

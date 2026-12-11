@@ -1,0 +1,61 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S1",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer that no health-outcome claims are made sits in body copy far from the heading and is undercut by the page's health-focused framing, so it cannot take back the promise.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S94"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed in the FAQ, but the product is still promoted without a clear prominent warning next to its benefit copy, and the blood-thinner guidance is split across sections.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S84",
+     "S85"
+    ],
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "Scarcity and midnight deadline statements are paired on the same offer with no evidence they are true, and the offer repeats on a rolling basis.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription pricing and cancellation terms are spread across sections and cancellation requires account or support contact, while the discount applies to the first shipment, so material terms are not clearly placed together before billing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S5",
+     "S6",
+     "S8"
+    ],
+    "evidence_quote": "Each is reasonable to bring to any fish oil.",
+    "why": "Not a before/after. Discarded.",
+    "confidence": 0
+   }
+  ]
+ }
+}

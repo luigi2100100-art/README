@@ -1,0 +1,71 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's own FAQ denial sits in the body while the product copy describes EPA and DHA changing membranes and cell signalling, so the fine print cannot take back the substantive claim.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S74",
+     "S90"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "Material interaction risk with blood thinners is disclosed, but the product is not positioned against any disease; no express disease claim found, so this is low confidence.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23",
+     "S74",
+     "S90"
+    ],
+    "evidence_quote": "If you take other supplements or any medication, check the combination with a healthcare provider before adding this one.",
+    "why": "Interaction warnings are scattered and vague, while the page elsewhere implies the product is simply taken with a meal without clear material-risk disclosure.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription pricing and skip/cancel rules are split across sections, and the cancellation path runs through account or customer support, with terms referenced rather than fully stated near the offer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S69",
+     "S68"
+    ],
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "The page promises sourced findings while the cited statements are generic and the claim-denial line sits in the FAQ, which together undercut the sourcing promise.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S62",
+     "S61"
+    ],
+    "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+    "why": "The disclaimer about not replacing fish is placed in a list well away from the EPA and DHA content it qualifies rather than next to the claim.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

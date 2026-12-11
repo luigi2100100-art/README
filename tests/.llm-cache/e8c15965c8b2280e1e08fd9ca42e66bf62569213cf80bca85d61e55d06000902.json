@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S67"
+    ],
+    "evidence_quote": "Double your strength in 30 days.",
+    "why": "The headline promises a doubled strength outcome in 30 days, while the footer disclaimer says the product is not intended to diagnose, treat, cure, or prevent any disease and does not address the promised result.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S2",
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "Double your strength in 30 days.",
+    "why": "The cited ISSN position stand supports muscle power and training volume during heavy anaerobic exercise, not a doubling of strength within 30 days, so the cited study does not match the headline claim.",
+    "confidence": 0.55
+   }
+  ]
+ }
+}

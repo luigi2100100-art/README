@@ -1,0 +1,62 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Scarcity and deadline claims are factual and the page gives no evidence they are true; the midnight deadline is an unsupported urgency claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S18",
+     "S20",
+     "S17"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "The same benefit framing ('supports' muscle power, stores, ATP) is repeated across the page so it reads as a promise despite being attributed to a position stand.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S53",
+     "S65",
+     "S59"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Known interactions and risks are only hinted at as a generic caution rather than clearly disclosed in the same place as the product order button.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is an unfinished placeholder, so the terms and ordering details consumers need before purchase are not disclosed.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S52",
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The kidney safety statement is attributed to a study rather than tied by symbol to a disclaimer, and the disease-disclaimer sits far from the claims it covers.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

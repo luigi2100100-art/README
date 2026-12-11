@@ -1,0 +1,79 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S13",
+     "S14",
+     "S21"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Nothing in the page names a disease, so this finding is weak; the claim stays in structure/function wording and is only noted as a low-confidence pattern.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The hedged claim 'may help you build muscle' is repeated five times across the page, so it reads as a promise despite the qualifier.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The same hedged benefit appears repeatedly across the landing page until it reads as a promise.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S16",
+     "S13",
+     "S14"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "The cited studies concern vegetarians and heavy high-intensity trainers, while the page's broad 'build muscle' copy implies benefit for all buyers.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S56",
+     "S67",
+     "S71"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Significant interaction risks with medications are only mentioned as a generic consult note, and the 'natural-style' simplicity of the page does not disclose specific risks clearly.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S70",
+     "S71",
+     "S55"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the kidney and muscle claims it qualifies, with no linking symbol to the claims.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

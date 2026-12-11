@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "A scarcity claim is a factual statement that must be accurate, and nothing in the document confirms it.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "The offer ends at midnight tonight.",
+    "why": "A deadline is a factual claim that must be true, and the document gives no basis for it being accurate.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "so each bottle is $28.80",
+    "why": "The price claim is not a level-of-proof issue, so this is not a finding; the sentence instead breaks FTC-NEG-01 by hiding recurring terms in a promotional line.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

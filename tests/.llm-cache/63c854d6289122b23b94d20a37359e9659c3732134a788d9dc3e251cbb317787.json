@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S14",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before PeakFuel: stiff knees every morning",
+    "why": "The before state of stiff knees paired with the after state implies dramatic, typical results and a joint-relief effect that the company has not substantiated.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S15",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 30 days: up early, out for a run",
+    "why": "The after-30-days state contrasts with the stiff-knee before state, framing dramatic results that the company must substantiate as typical.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

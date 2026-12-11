@@ -1,0 +1,70 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The headline-level promise of sharper memory and focus from the first softgel is effectively taken back by the 'no health-outcome claims' line in the FAQ, which is not placed next to the claim.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S20",
+     "S21",
+     "S22"
+    ],
+    "evidence_quote": "so day one is the same 2 softgels as every other day.",
+    "why": "The page's day-one versus later-day framing sets up a time-based progression story without substantiated typical results.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited studies support only plasma increases, yet the copy generalizes across all forms, and the page itself says it makes no form-versus-form comparisons.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S75",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed in the FAQ but the product's front copy and headline present no such risk, and the disclosure is buried in FAQ text.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The Traceability row links to a placeholder ADD LINK, so the record referenced by the copy may not be accessible to consumers.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pointed to at checkout while the cancellation path is split across account page or customer support, which may not be a simple cancellation method.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

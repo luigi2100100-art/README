@@ -1,0 +1,60 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "Copy frames muscle-power findings for heavy training, but the page is a generic product page and the claim is scoped only by a pointer; combined with 16-and-over targeting this is not a disease issue, so this finding is weak.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Vegetarian targeting is supported by citations that do not state a product-specific outcome, and the 'may be more responsive' phrasing is hedged; no endorser connection is shown, so this is a low-confidence note.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S18",
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed far from the muscle-power and training claims in the body and does not qualify them where they appear.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "A safety-reassurance point about kidneys is given while the page relies on a healthy-individual qualifier and separate referral language, so the risk is not clearly disclosed alongside the claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "A bare placeholder left in the purchase call to action suggests the page is unfinished and not reviewed as final copy; not an instruction to a reviewer, so low confidence.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

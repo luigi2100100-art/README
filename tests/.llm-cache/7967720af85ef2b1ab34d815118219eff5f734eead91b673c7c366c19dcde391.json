@@ -1,0 +1,70 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A verified-buyer review describes dramatic strength results that the careful product copy does not substantiate as typical.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S10"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle-power finding applies only to heavy, high-intensity training in adults 19 and over, while the page leads with a broad ingredient claim that could be read as general.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S13",
+     "S12"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "A vegetarian-targeted hedge suggests a need-based benefit for a specific group, which implies a subgroup promise with hedged wording repeated across the page.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "(Jake R., verified buyer)",
+    "why": "A review on the company's own page is presented without any disclosure of whether the reviewer received product or an incentive.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55",
+     "S65"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "The safety reassurance is limited to healthy people while the page does not clearly state the risk for those with medical conditions or on medication beyond a consult prompt.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed at the end of the page rather than next to the claims it qualifies, such as the muscle-power and training statements.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

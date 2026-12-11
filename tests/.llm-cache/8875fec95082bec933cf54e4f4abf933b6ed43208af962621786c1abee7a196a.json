@@ -1,0 +1,69 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The traceability row only says a lot record exists and its link is a placeholder ([ADD LINK]), so the page points readers to a record it does not actually provide.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in a Q&A and a footer warning, not alongside the front-panel EPA/DHA claims, and the page never states the risk plainly to the buyer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "Savings are stated as a price offer without any time limit, so the pricing is presented without a clear basis, though this is weak on its own.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S80",
+     "S81",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pushed to checkout and cancellation depends on account or customer support, with the checkout link still a placeholder, so the path to clear consent and simple cancellation is not verifiable.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S56"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page leans on strong framing of EPA and DHA changes in membrane and signalling while the footer-style statement disclaims health outcomes, a mismatch between headline-level framing and fine print.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S43",
+     "S55"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "Hedged phrasing about possible shifts in cell membranes and signalling is repeated across the page, reading more like a promised effect than a substantiated one.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

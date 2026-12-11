@@ -1,0 +1,71 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S95"
+    ],
+    "evidence_quote": "Subscriptions renew automatically and are billed every 30 days until cancelled by phone.",
+    "why": "Subscription terms are disclosed only in the footer, and cancellation is offered only by phone, which is not a simple way to stop recurring charges.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's disclaimer is an answer to a question rather than a placed qualifier, and it sits beside text that discusses membrane and cell-signalling effects, so it is not clear and conspicuous.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S90"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the product is positioned as usable with any medication while the blood-thinner answer defers to a clinician without a clear stop-or-check instruction on the main page.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S83"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "Refund terms are split across several sentences that conflict with each other on the shipping and return conditions, making the offer harder to understand as a whole.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited absorption research supports only plasma increases, yet the page builds the chain to cell membrane and signalling shifts, which the cited evidence does not establish for this product.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S44",
+     "S46",
+     "S50",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page presents cell-signalling effects as established in its list while the footer-style line takes back any health-outcome implication.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

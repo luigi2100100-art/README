@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S70",
+     "S52"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "The FAQ fine print says the product makes no health-outcome claims, but the 'Who it helps' section promises a heart attack and stroke risk reduction, so the disclosure cannot take back the claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S93",
+     "S52"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the same page as copy saying the product lowers the risk of heart attack and stroke, which is a disease-prevention claim the disclaimer contradicts.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S52"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "Naming specific diseases (heart attack and stroke) as something the supplement lowers the risk of makes this an express disease claim, which FDA treats as a drug claim.",
+    "confidence": 0.75
+   }
+  ]
+ }
+}

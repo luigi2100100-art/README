@@ -1,6 +1,7 @@
 // Stage 3 detection, passes 1 (claims), 2 (rules) and 5 (whole document),
 // plus the Stage 3 gate: a finding is kept only if its quote exists in the
 // document and its rule or pattern id exists in the rulebook.
+import { applySeverity } from './severity.js';
 import { retrieveRules, citationExists, requiredStatements } from '../rulebook.js';
 import { PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, HEADLINE_SYSTEM, pass1User, pass2User, pass5User, headlineUser, pass1Schema, pass2Schema, pass5Schema, headlineSchema } from './prompts.js';
 
@@ -241,6 +242,7 @@ export async function detectDocument(doc, { llm, rb, channel, product = null }) 
     }
   }
   out.findings.forEach((f, i) => { f.id = `F${String(i + 1).padStart(3, '0')}`; });
+  applySeverity(doc, out, rb, { product });
   return out;
 }
 

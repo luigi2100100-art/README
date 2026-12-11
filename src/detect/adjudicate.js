@@ -11,6 +11,7 @@
 import { retrieveRules } from '../rulebook.js';
 import { norm, elementOf } from './detect.js';
 import { ADJ_SYSTEM, adjUser, adjSchema } from './prompts.js';
+import { applySeverity } from './severity.js';
 
 export const CONTEXT_BEFORE = 3;
 export const CONTEXT_AFTER = 3;
@@ -104,7 +105,7 @@ export function verifyAnswer(a, { candidateId, alts, lines }) {
 }
 
 /** Adjudicate every candidate of one document, in place. Returns a summary. */
-export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
+export async function adjudicateDocument(doc, result, { llm, rb, channel, product = null }) {
   const summary = { candidates: 0, confirmed: 0, rejected: 0, changed: 0, unverified: 0, calls_failed: 0 };
   for (const group of candidateGroups(result)) {
     const built = adjudicationRequest(doc, rb, group, channel);
@@ -129,20 +130,37 @@ export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
     const from = group.lead.citation_id;
     for (const f of group.findings) {
       f.adjudication = { verdict: answer.verdict, from_state: f.state, from_rule: from, rule_id: answer.rule_id, evidence_quote: answer.evidence_quote, why: answer.why, confidence: answer.confidence, model };
-      if (answer.verdict === 'reject') {
-        // A rejected high-severity finding is never hidden: it goes to "worth a look" with the reason.
-        // "Set aside" (kept in the record, not shown) applies only to medium and low severity.
-        f.state = f.severity === 'high' ? 'worth_a_look' : 'set_aside';
-      } else {
-        if (answer.verdict === 'change') {
-          const rec = rb.ruleById[answer.rule_id];
-          Object.assign(f, { citation_id: rec.id, kind: 'rule', category: rec.category, severity: rec.severity });
-        }
-        // Confirmed or moved: shown. Confidence only orders what is shown first.
-        f.state = 'shown';
+      if (answer.verdict === 'change') {
+        const rec = rb.ruleById[answer.rule_id];
+        Object.assign(f, { citation_id: rec.id, kind: 'rule', category: rec.category, severity: rec.severity });
       }
     }
     summary[{ confirm: 'confirmed', reject: 'rejected', change: 'changed' }[answer.verdict]]++;
+  }
+  restate(doc, result, rb, { product });
+  result.adjudication = summary;
+  return summary;
+}
+
+/** Health-claim rules: a medium finding the second check rejects stays visible as "worth a look" (owner decision 2026-12-11). */
+export const isHealthClaimRule = (id) => /^FTC-SUB-|^FDA-SF-/.test(id) || id === 'PAT-05';
+
+/** State after a reject: high severity, or medium on a health-claim rule, goes to "worth a look"; other medium and low are set aside. */
+export function stateAfterReject(f) {
+  return f.severity === 'high' || (f.severity === 'medium' && isHealthClaimRule(f.citation_id)) ? 'worth_a_look' : 'set_aside';
+}
+
+/**
+ * Severity and state from the current rules, applied to fresh or saved results (in place, no model calls):
+ * severity by claim (src/detect/severity.js), then the state follows the second check's verdict.
+ * Findings with no verified verdict keep their state.
+ */
+export function restate(doc, result, rb, { product = null } = {}) {
+  applySeverity(doc, result, rb, { product });
+  for (const f of result.findings) {
+    const v = f.adjudication?.verdict;
+    if (v === 'reject') f.state = stateAfterReject(f);
+    else if (v === 'confirm' || v === 'change') f.state = 'shown'; // Confidence only orders what is shown first.
   }
   // A change can put two findings with the same rule on the same sentence: keep one.
   const seen = new Set();
@@ -157,6 +175,5 @@ export async function adjudicateDocument(doc, result, { llm, rb, channel }) {
   const sevRank = { high: 0, medium: 1, low: 2 };
   const conf = (f) => f.adjudication?.confidence ?? f.confidence ?? 0;
   result.findings.sort((a, b) => (stateRank[a.state] ?? 3) - (stateRank[b.state] ?? 3) || (sevRank[a.severity] ?? 3) - (sevRank[b.severity] ?? 3) || conf(b) - conf(a));
-  result.adjudication = summary;
-  return summary;
+  return result;
 }

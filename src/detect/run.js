@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { intake, parseDocument } from '../index.js';
 import { loadRulebook } from '../rulebook.js';
 import { createLLM, LimitReached } from '../llm/provider.js';
-import { adjudicateDocument } from './adjudicate.js';
+import { adjudicateDocument, restate } from './adjudicate.js';
 import { ADJ_PROMPT_VERSION } from './prompts.js';
 import { detectDocument } from './detect.js';
 import { scoreSeeded, scoreClean } from './score.js';
@@ -96,7 +96,7 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
     const doc = loadDoc(item.file);
     try {
       const r = await detectDocument(doc, { llm, rb, channel: item.channel, product: productFacts(item.product) });
-      if (adjudicate) await adjudicateDocument(doc, r, { llm, rb, channel: item.channel });
+      if (adjudicate) await adjudicateDocument(doc, r, { llm, rb, channel: item.channel, product: productFacts(item.product) });
       const score = item.kind === 'seeded' ? scoreSeeded(item.expected, doc, r) : scoreClean(r);
       results.push({ ...item, expected: undefined, result: r, score });
       log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded${r.adjudication ? `, adjudicated ${r.adjudication.candidates} (confirm ${r.adjudication.confirmed}, reject ${r.adjudication.rejected}, change ${r.adjudication.changed}, unverified ${r.adjudication.unverified})` : ''} (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
@@ -254,12 +254,16 @@ export function rescoreRun(runDir, { note = '' } = {}) {
 /** The saved run scored against the current answer keys, in memory only. No model calls. */
 export function rescored(runDir, { note = '' } = {}) {
   const run = JSON.parse(fs.readFileSync(path.join(runDir, 'run.json'), 'utf8'));
+  const rb = loadRulebook();
   const items = new Map([...testSetItems({ set: 'all' }), ...testSetItems({ set: 'holdout-v4' })].map((i) => [i.id, i]));
   const results = run.results.map((r) => {
     const item = items.get(r.id);
     if (!item) throw new Error(`case ${r.id} is no longer in the test set`);
-    const score = r.kind === 'seeded' ? scoreSeeded(item.expected, loadDoc(r.file), r.result) : scoreClean(r.result);
-    return { ...r, score };
+    // Severity and states follow the current rules on the saved model answers (no model calls).
+    const doc = loadDoc(r.file);
+    const result = restate(doc, structuredClone(r.result), rb, { product: productFacts(item.product) });
+    const score = r.kind === 'seeded' ? scoreSeeded(item.expected, doc, result) : scoreClean(result);
+    return { ...r, result, score };
   });
   return { ...run, results, metrics: metrics(results), rescored: { from: run.run_id, at: new Date().toISOString().slice(0, 10), note } };
 }

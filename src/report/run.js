@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadRulebook, requiredStatements } from '../rulebook.js';
 import { loadDoc, productFacts, testSetItems } from '../detect/run.js';
+import { restate } from '../detect/adjudicate.js';
 import { fixDocument, runTimestamp } from '../fix/index.js';
 import { buildReport, auditCsv } from './build.js';
 import { reportHtml } from './html.js';
@@ -28,6 +29,8 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules 
       const item = items.get(r.id) || r;
       const doc = loadDoc(r.file);
       const product = productFacts(item.product);
+      // Severity and states follow the current rules on the saved model answers (no model calls).
+      r.result = restate(doc, structuredClone(r.result), rb, { product });
       // Client-protected text (remembered per company) applies to fixes and to the voice profile.
       const extraProtected = [...new Set([...(store && company ? loadClientProtected(store, company).map((p) => p.text) : []), ...alwaysKeep(stored)])];
       const mismatches = product ? consistencyPass(doc, product) : null;

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadRulebook } from '../rulebook.js';
 import { loadDoc, productFacts, testSetItems } from '../detect/run.js';
 import { fixDocument, runTimestamp } from './index.js';
+import { restate } from '../detect/adjudicate.js';
 
 export function fixRuns(runDirs, { outDir, date = runTimestamp() } = {}) {
   const rb = loadRulebook();
@@ -17,7 +18,7 @@ export function fixRuns(runDirs, { outDir, date = runTimestamp() } = {}) {
       seen.add(r.id);
       const item = items.get(r.id) || r;
       const doc = loadDoc(r.file);
-      const res = fixDocument(doc, r.result, { rb, product: productFacts(item.product), channel: item.channel, date });
+      const res = fixDocument(doc, restate(doc, structuredClone(r.result), rb, { product: productFacts(item.product) }), { rb, product: productFacts(item.product), channel: item.channel, date });
       if (outDir && res.out) {
         fs.mkdirSync(outDir, { recursive: true });
         const name = `${r.id.replace(/^clean:/, 'clean-').replace(/[^\w.-]+/g, '_').slice(0, 80)}.${doc.format}`;

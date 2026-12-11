@@ -256,6 +256,8 @@ function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, source
     opts.splice(opts.length - 1, 0, opt);
   }
   opt.rewrite = chosen ? (chosen.shown ?? chosen.text) : null;
+  // The line the wording was written for (the whole sentence as it stands); the edited-file step replaces only lines with this text.
+  opt.rewrite_for = chosen ? (entry.marker || '') + entry.original : null;
   opt.rewrite_status = chosen ? 'written and checked' : 'no wording passed our checks; choose another option or give your own wording';
   if (chosen && kind !== 'soften') opt.note = kind === 'narrow' && sourceText ? SOURCE_NARROW_NOTE : NARROW_NOTE;
   if (coverage && !coverage.covered) {

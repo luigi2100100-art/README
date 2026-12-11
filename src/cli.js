@@ -95,6 +95,41 @@ if (cmd === 'decide') {
   } catch (e) { if (e instanceof MemoryError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }
+if (cmd === 'apply') {
+  // node src/cli.js apply <report.json> <document> [--decisions <decisions.json>] [--out <file>] [--company <name>] [--store <file>] [--facts <file>]
+  //   writes the edited file from the client's confirmed choices only (decisions.json next to the report by default).
+  //   Every edit passes the per-edit checks and gets an audit-log entry; a failing edit is dropped and becomes Needs decision.
+  const { applyChoices, ApplyError } = await import('./fix/apply.js');
+  const { loadRulebook } = await import('./rulebook.js');
+  const { loadClientProtected, DEFAULT_STORE } = await import('./voice/protected-store.js');
+  const { loadProductFacts } = await import('./facts/load.js');
+  const { runTimestamp } = await import('./fix/index.js');
+  const one = (n) => { const i = rest.indexOf(n); return i >= 0 ? rest[i + 1] : null; };
+  const docFile = rest.find((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--')));
+  if (!file || !docFile) { console.error('Usage: apply <report.json> <document> [--decisions file] [--out file] [--company name]'); process.exit(1); }
+  const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const decisionsFile = one('--decisions') || path.join(path.dirname(file), 'decisions.json');
+  const log = fs.existsSync(decisionsFile) ? JSON.parse(fs.readFileSync(decisionsFile, 'utf8')) : [];
+  const doc = parseDocument(intake({ name: path.basename(docFile), bytes: fs.readFileSync(docFile) }));
+  const company = one('--company');
+  const extraProtected = company ? loadClientProtected(one('--store') || DEFAULT_STORE, company).map((p) => p.text) : [];
+  const product = one('--facts') ? loadProductFacts(one('--facts')) : null;
+  try {
+    const r = applyChoices(doc, report, log, { rb: loadRulebook(), product, extraProtected, date: runTimestamp() });
+    const dir = path.dirname(file);
+    fs.writeFileSync(path.join(dir, 'apply-log.json'), JSON.stringify({ summary: r.summary, outcomes: r.outcomes, verification: r.verification }, null, 1) + '\n');
+    fs.writeFileSync(path.join(dir, 'audit-log-applied.json'), JSON.stringify(r.auditLog, null, 1) + '\n');
+    for (const o of r.outcomes) for (const l of o.lines) console.log(`Decision ${o.card} (${o.label}), ${l.where}: ${l.state}${l.reason ? ` — ${l.reason}` : ''}`);
+    if (r.summary.file_level_failure) console.log(`No edited file: a file-level problem (${r.verification.fileProblems.join('; ')}). The original stays as it is.`);
+    if (r.out) {
+      const out = one('--out') || path.join(dir, `edited.${doc.format}`);
+      fs.writeFileSync(out, r.out.bytes ?? r.out.text);
+      console.log(`Wrote ${out}: ${r.summary.lines_changed} line(s) changed, each with an audit-log entry. New wording is not re-checked by the model yet.`);
+    } else console.log('No edited file: no confirmed choice changes the text.');
+    console.log(`${r.summary.lines_needing_decision} line(s) still need a decision; ${r.summary.edits_dropped_by_checks} edit(s) dropped by the checks. Log: ${path.join(dir, 'apply-log.json')}`);
+  } catch (e) { if (e instanceof ApplyError) { console.error(e.message); process.exit(1); } throw e; }
+  process.exit(0);
+}
 if (cmd === 'memory') {
   // node src/cli.js memory list <company> [--choices file]
   // node src/cli.js memory undo <company> <choice id> --who <name> [--choices file]

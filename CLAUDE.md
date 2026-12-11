@@ -44,7 +44,7 @@
 - Parse a file: `node src/cli.js parse <file>`.
 - Detection on the test set: `npm run detect -- [all|seeded|clean] [--case <id>]`; estimate calls first with `--plan`. (`npm run detect` sets `NODE_USE_ENV_PROXY=1`, which the cloud environment needs so Node's fetch goes through the proxy that adds the API key; with a network secret, set the key variable to any placeholder.)
 - Product facts: `node src/cli.js facts template [out.xlsx] [--from facts.json]`, `node src/cli.js facts check <file>`. Consistency pass on the test set: `node src/cli.js consistency`.
-- Reports with a company's memory: `node src/cli.js report <runs...> --company <name>`. Record choices: `node src/cli.js decide <report.json> --company <name> --who <name> [--accept-all] [--choose 1=2] [--wording 1="text"] [--remember 1=on]`. `node src/cli.js memory list|undo <company> [<id> --who <name>]`. `node src/cli.js protect add|list|remove <company> "<text>"`. Stores live in `data/` (not committed).
+- Reports with a company's memory: `node src/cli.js report <runs...> --company <name>`. Record choices: `node src/cli.js decide <report.json> --company <name> --who <name> [--accept-all] [--choose 1=2] [--wording 1="text"] [--remember 1=on]`. `node src/cli.js memory list|undo <company> [<id> --who <name>]`. Edited file from confirmed choices: `node src/cli.js apply <report.json> <document> [--company <name>] [--facts <file>]` (writes `edited.<ext>`, `apply-log.json`, `audit-log-applied.json` next to the report). `node src/cli.js protect add|list|remove <company> "<text>"`. Stores live in `data/` (not committed).
 
 # Switching providers
 The tool works with Gemini or Anthropic Claude. To switch (for example "switch to Anthropic"):

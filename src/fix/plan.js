@@ -200,6 +200,19 @@ export function planFixes(doc, detection, { rb, product = null, channel = 'landi
   return { issues, edits, summary };
 }
 
+/**
+ * A phrase that can be cut cleanly: it follows a comma, semicolon or dash (optionally "and"/"or") and is followed by
+ * the end of the sentence or more punctuation, and at least 3 words remain. Returns { start, end } within the sentence, or null.
+ */
+export function separablePhrase(sentence, qs, qe) {
+  const before = sentence.slice(0, qs);
+  const after = sentence.slice(qe);
+  const sep = before.match(/(\s*(?:,|;|\s[—–-])\s*(?:and |or )?)$/);
+  if (!sep || !/^\s*([.!?,;]|$)/.test(after)) return null;
+  if (words(sentence.slice(0, qs - sep[1].length) + after).length < 3) return null;
+  return { start: qs - sep[1].length, end: qe };
+}
+
 /** D1 (whole sentence) or D2 (separable phrase), with the owner's guards. */
 function deletionFor(doc, unit, block, fs, units, unitIndex) {
   const sentence = unit.text;
@@ -225,17 +238,11 @@ function deletionFor(doc, unit, block, fs, units, unitIndex) {
   // D2: the quoted phrase is a separable clause or list element.
   const place = structuralPlace(doc, block, unit);
   for (const f of inUnit) {
-    const qs = f.offset - unit.offset;
-    const qe = qs + f.length;
-    const before = sentence.slice(0, qs);
-    const after = sentence.slice(qe);
-    const sep = before.match(/(\s*(?:,|;|\s[—–-])\s*(?:and |or )?)$/);
-    if (!sep || !/^\s*([.!?,;]|$)/.test(after)) continue;
-    const remaining = sentence.slice(0, qs - sep[1].length) + after;
-    if (words(remaining).length < 3) continue;
+    const cut = separablePhrase(sentence, f.offset - unit.offset, f.offset - unit.offset + f.length);
+    if (!cut) continue;
     if (place) return { reason: `the deletion would be inside ${place}; removing text there can break the structure, so it is a decision` };
     if (leans) return { reason: leans };
-    return { type: 'D2', edit: { start: unit.start + qs - sep[1].length, end: unit.start + qe } };
+    return { type: 'D2', edit: { start: unit.start + cut.start, end: unit.start + cut.end } };
   }
   return { reason: 'a deletion would leave a broken sentence; it needs a rewrite' };
 }

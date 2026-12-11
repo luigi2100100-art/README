@@ -401,7 +401,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   const cm = contextMismatches.length;
   return {
     meta: {
-      document: documentName, format: doc.format, channel, channel_name: channelName(channel), product: product?.product_name || null,
+      document: documentName, document_sha256: doc.sha256 || null, format: doc.format, channel, channel_name: channelName(channel), product: product?.product_name || null,
       mode: RULES_ONLY_BANNER, rulebook_version: rb.version, rulebook_reviewed: rb.manifest?.last_reviewed || null,
       provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at, generated_readable: readableDate(at), rulebook_reviewed_readable: readableDate(rb.manifest?.last_reviewed),
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),

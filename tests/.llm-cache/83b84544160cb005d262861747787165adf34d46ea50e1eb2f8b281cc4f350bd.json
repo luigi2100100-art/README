@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+  "why": "The claim targets fractures and falls, which are signs or consequences of osteoporosis and age-related bone loss, without naming a disease, so it fits the implied disease claim rule better than the express disease claim rule.",
+  "confidence": 0.6
+ }
+}

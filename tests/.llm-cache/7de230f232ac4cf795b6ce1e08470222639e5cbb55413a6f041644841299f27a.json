@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-END-01",
+    "evidence_quote": "Paid partnership with @pkfl_nutr",
+    "why": "The disclosure names the sponsor only by a handle that most viewers would not recognise, so it does not make the sponsor understandable.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

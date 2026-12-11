@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+  "why": "Controlling blood pressure refers to a sign/abnormal condition of hypertension without naming the disease, which fits the implied disease claim rule better than the express disease claim rule.",
+  "confidence": 0.55
+ }
+}

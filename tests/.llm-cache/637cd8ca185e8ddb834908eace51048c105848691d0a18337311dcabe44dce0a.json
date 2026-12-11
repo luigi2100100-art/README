@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+  "why": "The sentence makes a claim about controlling blood pressure (a condition) but does not set the product up as an alternative to medicine, doctors or prescriptions, so PAT-07 as written does not fit.",
+  "confidence": 0.8
+ }
+}

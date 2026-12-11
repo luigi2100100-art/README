@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+  "why": "The sentence is an express claim of reducing fractures (an osteoporosis-type outcome), a disease claim rather than a disease word placed near structure/function wording, so PAT-01 does not fit.",
+  "confidence": 0.6
+ }
+}

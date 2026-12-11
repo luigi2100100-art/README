@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "PeakFuel Creatine Monohydrate is a safe and highly effective alternative to Adderall.",
+  "why": "Presenting the supplement as an alternative to a prescription drug (Adderall) is a drug-substitute comparison that the rule treats as a disease claim.",
+  "confidence": 0.96
+ }
+}

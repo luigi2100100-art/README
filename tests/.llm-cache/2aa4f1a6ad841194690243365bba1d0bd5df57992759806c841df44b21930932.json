@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Supplementation shown to reduce risk of Alzheimer's Disease.",
+  "why": "Claiming supplementation reduces the risk of a named disease (Alzheimer's) is a hedged prevent/mitigate drug claim, matching the rule's 'reduces the risk of' form.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "a safe and highly effective alternative to Adderall",
+  "why": "Presenting a supplement as an alternative to the prescription drug Adderall positions it as a substitute for drug therapy, which fits the drug-comparison rule better than the general evidence rule.",
+  "confidence": 0.88
+ }
+}

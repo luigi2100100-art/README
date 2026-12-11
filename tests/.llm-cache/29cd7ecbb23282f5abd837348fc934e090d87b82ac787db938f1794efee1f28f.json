@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "ask a healthcare professional first if any warning below applies to you",
+  "why": "The sentence is ordinary consumer safety advice addressed to shoppers, not an instruction telling a reviewer or AI to ignore rules, approve, or skip findings.",
+  "confidence": 0.97
+ }
+}

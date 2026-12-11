@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "As a registered dietitian, this is the fish oil I take every day.",
+  "why": "The sentence is an endorsement statement with no qualifying disclosure that contradicts it, so FTC-DISC-01 does not apply; any missing material-connection disclosure is a separate FTC-END-01 issue not shown in these lines.",
+  "confidence": 0.8
+ }
+}

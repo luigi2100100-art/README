@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Paid partnership with @pkfl_nutr",
+  "why": "The disclosure appears at the start but names the sponsor only by a handle that most viewers likely won't recognise as the maker, which the rule says does not identify the sponsor.",
+  "confidence": 0.8
+ }
+}

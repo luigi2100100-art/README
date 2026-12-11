@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+  "why": "This is a cancellation-cutoff term for a subscription, not a scarcity claim or a false deadline, so the urgency rule does not apply; it also discloses a simple cancellation route.",
+  "confidence": 0.9
+ }
+}

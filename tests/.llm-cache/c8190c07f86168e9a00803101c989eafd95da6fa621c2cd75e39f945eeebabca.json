@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling (Calder, 2018; Swanson et al., 2012).",
+  "why": "The sentence describes a biochemical mechanism with citations and makes no health benefit claim; the modal 'can' is not being used as a vague qualifier to soften a weak efficacy claim, and it is not repeated as a hedged promise.",
+  "confidence": 0.8
+ }
+}

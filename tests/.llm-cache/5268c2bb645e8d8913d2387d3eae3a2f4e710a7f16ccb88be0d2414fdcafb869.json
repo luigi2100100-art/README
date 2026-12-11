@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "#sponsored",
+  "why": "The only disclosure is a bare '#sponsored' placed at the end of the post, after the body text and below where a caption would be cut off, and it does not name the sponsor or the connection in a clear, conspicuous way.",
+  "confidence": 0.6
+ }
+}

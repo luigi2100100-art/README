@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-USA-01",
+  "evidence_quote": "Proudly made in the USA.",
+  "why": "The unqualified 'made in the USA' claim has no qualifier, and nothing in the shown context says the ingredients (likely fish oil softgels) are all or virtually all US-sourced, so it falls under the rule as written.",
+  "confidence": 0.7
+ }
+}

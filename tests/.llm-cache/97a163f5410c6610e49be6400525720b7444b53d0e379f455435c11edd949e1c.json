@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Supplementation shown to reduce risk of Alzheimer's Disease.",
+  "why": "It names a specific disease and claims the product reduces risk of it, which is a prevention-type claim that FDA-DIS-06 covers more directly, though it also fits FDA-DIS-01.",
+  "confidence": 0.55
+ }
+}

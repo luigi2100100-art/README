@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "safe and highly effective alternative to Adderall",
+    "why": "Calling the product an alternative to a prescription drug presents it as a substitute for drug therapy, which is a disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "is a safe and highly effective",
+    "why": "An unqualified absolute safety claim is made with no supporting evidence cited.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "highly effective",
+    "why": "The objective efficacy claim has no competent and reliable scientific evidence cited for it.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

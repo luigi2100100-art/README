@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+  "why": "Claiming to reduce the risk of heart disease uses a prevent/mitigate verb about a disease, which the rule treats as a drug claim even when hedged.",
+  "confidence": 0.85
+ }
+}

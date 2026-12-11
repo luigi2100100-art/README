@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "Ends joint pain for good",
+  "why": "The heading claims to permanently end joint pain, a symptom claim that matches the violating example 'Relieves joint pain and stiffness' and 'Stops hot flashes for good'.",
+  "confidence": 0.9
+ }
+}

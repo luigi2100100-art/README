@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Ends joint pain for good",
+    "why": "The heading makes an objective, absolute health benefit claim with no competent and reliable scientific evidence cited, similar to the violating example 'Clears brain fog for good.'",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

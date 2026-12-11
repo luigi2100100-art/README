@@ -6,6 +6,7 @@ import { clean, SOFTEN } from '../fix/plan.js';
 import { findChoice, choiceStatus, decisionOf as decisionOfLabel } from '../memory/store.js';
 import { plainLabel, plainReason, plainFix, readableDate, contextOf, categoryOf, channelName, DISEASE_CATEGORIES, NOT_RECHECKED } from './plain.js';
 import { isDiseaseOrDrug, SOURCE_SIGNS } from '../detect/severity.js';
+import { claimCore, wordsOf } from '../detect/repetition.js';
 
 export const NOT_LEGAL_ADVICE = 'This report is an automated risk screen. It is not legal advice.';
 export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against your sources. Upload your research brief to add this.';
@@ -131,19 +132,8 @@ function isFooterLine(doc, block, requiredTexts) {
   return i >= Math.floor(doc.blocks.length * 0.8) && QUALIFIER.test(block.text);
 }
 
-/** A phrase that can identify a claim: at least 3 words, 2 of them content words. */
-const STOP = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'your', 'you', 'it', 'is', 'are', 'be', 'may', 'can', 'could', 'might', 'this', 'that', 'our', 'we', 'us', 'its', 'by', 'at', 'as', 'from', 'more', 'help', 'helps', 'support', 'supports']);
-const wordsOf = (t) => (norm(String(t || '')).match(/[a-z0-9'’-]+/g) || []);
-/**
- * The core of a claim phrase: its words without leading or trailing small words ("it may help you build muscle." -> "build muscle").
- * Null unless at least 2 content words remain, so a short generic phrase never merges two claims.
- */
-export function claimCore(p) {
-  const w = wordsOf(p);
-  while (w.length && STOP.has(w[0])) w.shift();
-  while (w.length && STOP.has(w[w.length - 1])) w.pop();
-  return w.filter((x) => !STOP.has(x)).length >= 2 ? w.join(' ') : null;
-}
+// Claim phrases (one place for the rule): src/detect/repetition.js.
+export { claimCore };
 
 /** Card order for the primary rule: disease or drug first, then severity, then rule type, then a rule before a pattern. */
 const TIERS = [
@@ -265,7 +255,11 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   const plain = claimCards.filter((i) => !footerKey(i) && !i.document_level && unitOf(i));
   for (let x = 0; x < plain.length; x++) for (let y = x + 1; y < plain.length; y++) {
     const a = plain[x], b = plain[y];
-    if (claimTypeOf(a) !== claimTypeOf(b) || kindOf(a) !== kindOf(b)) continue;
+    if (kindOf(a) !== kindOf(b)) continue;
+    // Lines detection joined as the same claim (or the same repeated sentence) share one card, whatever their claim type.
+    const ga = new Set(findingsOf(a).map((f) => f.claim_group).filter(Boolean));
+    if (findingsOf(b).some((f) => f.claim_group && ga.has(f.claim_group))) { parent.set(find(b.id), find(a.id)); continue; }
+    if (claimTypeOf(a) !== claimTypeOf(b)) continue;
     const pa = phraseOf(a), pb = phraseOf(b);
     if ((pa && sentenceNorm(b).includes(` ${pa} `)) || (pb && sentenceNorm(a).includes(` ${pb} `))) parent.set(find(b.id), find(a.id));
   }
@@ -290,6 +284,8 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     const footer = key.startsWith('footer:') && members.length > 1;
     const { why, precedent } = whyOf(lead, rb);
     const options = cardOptions(lead, rb);
+    // A repetition card: the code repetition check (one sentence on 3 or more lines) raised it.
+    const repetition = all.some((x) => x.f.pass === 'code-repeat' || x.f.citation_id === 'PAT-08');
     // "Keep it once": the same claim on two or more lines (never for a disease or drug claim). The card says which occurrence stays.
     let keepOnce = null;
     if (!footer && members.length >= 2 && primary && !isDiseaseOrDrug(primary) && !TESTIMONIAL_RULES.has(primary.citation_id)) {
@@ -301,11 +297,13 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
         removed: members.filter((m) => m !== stays).map((m) => { const l = lineOf(m); return { issue_id: m.id, where: l.where, sentence: l.sentence }; }),
         why: withSource ? 'it is the one next to your cited source' : 'it is the first time the claim appears',
       };
+      // A repetition card offers "keep once" as the recommended choice (owner decision 2026-12-11); it gets no rewrite.
       const opt = { label: `Keep the claim once, with clear limits: keep the line ${stayLine.where.replace(/^Under/, 'under')} and remove the other ${members.length - 1}`,
-        keep_once: true, recommended: false, risk: clean(`Removes ${members.length - 1} repeat${members.length > 2 ? 's' : ''} of the claim; the kept line still needs wording your evidence supports.`), remember_default: true };
+        keep_once: true, recommended: repetition, risk: clean(`Removes ${members.length - 1} repeat${members.length > 2 ? 's' : ''} of the claim; the kept line still needs wording your evidence supports.`), remember_default: true };
       const keepAsIs = options.findIndex((o) => o.label === 'Keep as is');
       const nonKeep = options.filter((o) => o.label !== 'Keep as is');
       const drop = nonKeep.length >= 2 ? options.findIndex((o, k) => k > 0 && o.label !== 'Keep as is' && !o.recommended) : -1;
+      if (repetition) for (const o of options) o.recommended = false;
       if (drop >= 0) options.splice(drop, 1, opt); else options.splice(keepAsIs, 0, opt);
     }
     const prior = members.map((m) => earlier.get(m.id)).find(Boolean) || null;
@@ -328,6 +326,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       rule_ids: ruleIds,
       lines: members.map(lineOf),
       keep_once: keepOnce,
+      repetition,
       contradicting_lines: members.flatMap((m) => (disclaimerNotes.get(m.id) || []).map(({ issue, line }) => ({ issue_id: issue.id, rule_ids: issue.citation_ids, quote: line.quote, sentence: line.sentence, mark: line.mark, where: line.where,
         note: 'This line takes back what the claim on this card says. The two contradict each other; deciding on the claim settles both.' }))),
       why, precedent,

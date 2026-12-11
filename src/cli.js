@@ -219,7 +219,8 @@ if (cmd === 'detect') {
   process.exit(process.exitCode || 0);
 }
 if (cmd === 'rewrite') {
-  // node src/cli.js rewrite <run folder>[,<run folder>...] [--pick 12] [--card <doc id>:<card id> ...] [--same-as <log>] [--new-after <log>] [--plan] [--no-compare]
+  // node src/cli.js rewrite <run folder>[,<run folder>...] [--pick 12] [--card <doc id>:<card id> ...] [--same-as <log>] [--new-after <log>] [--label seen] [--plan] [--no-compare]
+  // --label: a word recorded in the log and the folder name (for example "seen" for files already scored).
   //   step 6 wording for decision cards of a saved run: Sonnet rewrite, code checks, new-claim check
   //   (deciding model = config "verify"; Haiku compared on the same candidates), re-audit, voice check.
   const args = rest;
@@ -252,7 +253,8 @@ if (cmd === 'rewrite') {
     const compare = !args.includes('--no-compare');
     const llm0 = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
     console.log(llm0.notice);
-    console.log(`${picked.length} cards${opt('--same-as') ? ' (seen cards)' : ''}:`);
+    const label = opt('--label') ? String(opt('--label')).toLowerCase().replace(/[^a-z0-9-]/g, '') : null;
+    console.log(`${picked.length} cards${opt('--same-as') ? ' (seen cards)' : ''}${label ? ` [label: ${label}]` : ''}:`);
     for (const { row, t } of picked) console.log(`  ${row.id} ${t.card.id} ${t.card.primary_rule} (${t.card.severity}, ${t.kind}${t.sourceNear ? ', source on the page' : t.source ? ', cited sentences elsewhere on the page' : ''}): "${t.unit.text.trim().slice(0, 90)}"`);
     const p = rw.planRewrites(picked, { compare });
     console.log(`Plan (${llm0.label}): about $${p.typical_usd.toFixed(3)} if the first passing candidate also passes the re-check (${p.calls_typical} calls); at most $${p.worst_usd.toFixed(3)} (${p.calls_worst} calls) if every candidate is re-checked. Per-run caps: ${p.cap_calls} calls, $${p.cap_usd}.`);
@@ -260,12 +262,12 @@ if (cmd === 'rewrite') {
     const llm = createLLM();
     const verifyLLMs = { decide: llm, compare: compare ? createLLM({ useModelOf: { verify: 'check' } }) : null };
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, '');
-    const outDir = path.join('tests', 'runs', `${stamp}-rewrite-${llm.provider}`);
+    const outDir = path.join('tests', 'runs', `${stamp}-rewrite-${llm.provider}${label ? `-${label}` : ''}`);
     let result, stopped = null;
     try { result = await rw.runRewrites(picked, { llm, verifyLLMs, outDir }); } catch (e) { if (e instanceof LimitReached) stopped = e.message; else throw e; }
     const stats = [llm, verifyLLMs.compare].filter(Boolean).map((l) => ({ models: l.models, ...l.stats }));
     fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, 'rewrite-log.json'), JSON.stringify({ source_runs: file.split(',').map((d) => path.basename(d)), prompt_version: result?.prompt_version, stopped, stats, cost_usd: stats.reduce((n, x) => n + x.costUsd, 0), entries: result?.logs || [] }, null, 1) + '\n');
+    fs.writeFileSync(path.join(outDir, 'rewrite-log.json'), JSON.stringify({ source_runs: file.split(',').map((d) => path.basename(d)), label, prompt_version: result?.prompt_version, stopped, stats, cost_usd: stats.reduce((n, x) => n + x.costUsd, 0), entries: result?.logs || [] }, null, 1) + '\n');
     console.log(`Cost $${stats.reduce((n, x) => n + x.costUsd, 0).toFixed(4)}, calls ${stats.reduce((n, x) => n + x.calls, 0)}, cache hits ${stats.reduce((n, x) => n + x.cacheHits, 0)}.${stopped ? ` Stopped: ${stopped}` : ''}`);
     console.log(`Log: ${path.join(outDir, 'rewrite-log.json')}`);
     console.log(llm.notice);

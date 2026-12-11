@@ -8,7 +8,7 @@ import { norm, elementOf, detectDocument } from '../detect/detect.js';
 import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
 import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, claimExamples, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
-import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource, splitMarker, perceivedEffectAdded, certaintyDropped } from './checks.js';
+import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource, splitMarker, perceivedEffectAdded, certaintyDropped, lengthRule, lengthText } from './checks.js';
 import { claimCore } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
@@ -60,12 +60,17 @@ export function sourceNear(doc, unit, claim = unit.text) {
   return { near, text: found.length ? found.map((x) => x.u.text.trim()).join('\n') : null, sentences: found.map((x) => x.u.id) };
 }
 
+/** A repetition card: one sentence repeated on 3 or more lines (the code repetition check) or the repetition pattern PAT-08. */
+export const isRepetitionCard = (card) => Boolean(card.repetition) || (card.rule_ids || []).includes('PAT-08');
+
 /** Cards that get wording, with what is needed to write it. */
 export function rewriteTargets(rep, doc) {
   const out = [];
   for (const card of rep.decisions) {
     const kind = kindOf(card.primary_rule || card.rule_ids[0]);
     if (!kind || card.grouped) continue;
+    // A repetition card (the same claim on several lines) gets no rewrite: it offers "keep once" instead (owner decision 2026-12-11).
+    if (isRepetitionCard(card)) continue;
     const t = targetOf(card, doc);
     if (!t) continue;
     const src = kind === 'soften' ? null : sourceNear(doc, t.unit, t.line.quote || t.unit.text);
@@ -210,7 +215,9 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     // Substantiation card with source sentences: does the source mention the original benefit? If not, the card says so.
     const coverage = kind === 'narrow' && source && benefit.length ? sourceCoverage(benefit, source) : null;
     entry.source_covers_benefit = coverage ? coverage.covered : null;
-    const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set([...spansIn.map((s) => s.text), ...citationsIn(original)])], style }), schema: rewriteSchema() });
+    // The exact limit the checks will apply, stated in the prompt.
+    entry.length_rule = lengthText(lengthRule({ channel, element: entry.element, original, kind, source }));
+    const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set([...spansIn.map((s) => s.text), ...citationsIn(original)])], style, length: entry.length_rule }), schema: rewriteSchema() });
     entry.rewrite_model = r.model || null;
     if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage, coverage, Boolean(source)); continue; }
     for (const [k, c] of r.data.candidates.entries()) {

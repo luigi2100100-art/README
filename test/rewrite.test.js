@@ -669,3 +669,72 @@ test('dropping proof or certainty words is weaker, not a change of claim type', 
   for (const w of ['Scientifically proven to lower it.', 'Guaranteed to work.', 'Clinically shown to help.']) assert.equal(certaintyDropped(w, 'Supports it.'), true, w);
   assert.match(CLAIM_CHECK_SYSTEM, /makes the claim weaker, not different/);
 });
+
+// ---- Owner fixes 2026-12-11 (fresh-set review): no rewrite on repetition cards; nothing about the evidence
+// unless copied from a source sentence; the exact length limit stated in the prompt. No model calls.
+
+test('fix 2: a repetition card gets no rewrite; "keep once" is recommended and says which line stays', async () => {
+  const { isRepetitionCard } = await import('../src/rewrite/index.js');
+  // The muscle claim repeated by the code repetition check on one line, plus a second shown finding on the same line.
+  const rep0 = (() => {
+    const g = { ...f(MUSCLE, 'PAT-08'), pass: 'code-repeat', model: 'code', claim_group: 'rep:1', confidence: 1 };
+    const detection = { findings: [g, f(MUSCLE, 'FTC-SUB-03')], claims: [] };
+    const fix = fixDocument(doc, detection, { rb, product, date: AT });
+    return buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'rewrite.md', requiredTexts, at: AT, run: { run_id: 'test' } });
+  })();
+  const card = cardFor(rep0, 'build muscle');
+  assert.equal(card.repetition, true);
+  assert.ok(isRepetitionCard(card));
+  assert.ok(!rewriteTargets(rep0, doc).some((t) => t.card === card || t.card?.id === card.id), 'no rewrite target for the repetition card');
+  const voice = voiceProfile(doc, { findings: [], claims: [] }, { product, requiredTexts });
+  const { llm, sent } = standIn({ rewrites: [cands('It may ease low mood.', 'It may ease low mood.', 'It may ease low mood.')] });
+  await addRewrites({ rep: rep0, doc, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm } });
+  assert.ok(!sent.some((r) => r.system === REWRITE_SYSTEM && r.user.includes('build muscle')), 'no rewrite call for the repeated claim');
+  assert.ok(!('customer_wording' in card) || !card.customer_wording);
+  // A plain card (no repetition) still gets a rewrite target.
+  assert.ok(!isRepetitionCard({ rule_ids: ['FTC-SUB-03'], keep_once: { stays: {} } }), 'two lines of one claim alone is not a repetition card');
+});
+
+test('fix 3: a rewrite may not say anything about the evidence unless the words are copied from a source sentence', async () => {
+  const { evidenceWordsAdded } = await import('../src/rewrite/checks.js');
+  const o = 'Taking it with a meal may improve tolerability.';
+  assert.deepEqual(evidenceWordsAdded(o, 'Taking it with a meal is not shown to improve tolerability.'), ['shown']);
+  assert.deepEqual(evidenceWordsAdded(o, 'Some people prefer taking it with a meal.'), []);
+  assert.deepEqual(evidenceWordsAdded(o, 'Larger studies have not confirmed it.'), ['studies', 'confirmed']);
+  assert.deepEqual(evidenceWordsAdded(o, 'Larger studies have not confirmed it.', 'Two larger studies have not confirmed the effect (Lee, 2020).'), [], 'copied from the source sentence');
+  assert.deepEqual(evidenceWordsAdded('Clinically studied creatine.', 'Clinically studied creatine for training.'), [], 'already in the original');
+  const { voice } = setup();
+  const unit = doc.units.find((u) => u.text.includes('build muscle'));
+  const chk = (candidate, source = null) => candidateChecks({ kind: 'limits', ruleId: 'FTC-QUAL-01', original: MUSCLE, candidate, doc, unit, spans: [], fp: voice.fingerprint, product, source }).find((x) => x.check === 'says nothing about the evidence');
+  const bad = chk('Creatine is not proven to help everyone build muscle with every workout.');
+  assert.equal(bad.ok, false); assert.match(bad.said, /"proven"/);
+  assert.equal(chk('Creatine may help some adults build muscle with training.').ok, true);
+  assert.match(REWRITE_SYSTEM, /Say nothing about the evidence/);
+  assert.match(REWRITE_SYSTEM, /unless those words are copied from the source text/);
+});
+
+test('fix 4: the rewrite prompt states the exact limit the checks apply (words on a page, characters in a short place)', async () => {
+  const { lengthRule, lengthText } = await import('../src/rewrite/checks.js');
+  const eight = 'Creatine helps everyone build muscle with every workout.';
+  assert.deepEqual(lengthRule({ original: eight }), { type: 'words', min: 3, max: 11, max_from_source: 11 });
+  assert.equal(lengthText(lengthRule({ original: eight })), 'at most 11 words and at least 3 words');
+  assert.equal(lengthText(lengthRule({ original: eight, kind: 'narrow', source: 'A source (Lee, 2020).' })), 'at most 11 words and at least 3 words (up to 16 words if every added word comes from the source sentences)');
+  const lim = layoutLimit('ad_google', 'heading', 'Build muscle fast');
+  assert.ok(Number.isInteger(lim));
+  assert.equal(lengthText(lengthRule({ channel: 'ad_google', element: 'heading', original: 'Build muscle fast' })), `at most ${lim} characters, counting spaces and punctuation`);
+  assert.equal(lengthRule({ channel: 'ad_meta', original: eight }).type, 'words', 'no invented limit for Meta');
+  // The check uses the same numbers: 11 words pass, 12 fail.
+  const { voice } = setup();
+  const unit = doc.units.find((u) => u.text.includes('build muscle'));
+  const len = (c) => candidateChecks({ kind: 'limits', ruleId: 'FTC-QUAL-01', original: eight, candidate: c, doc, unit, spans: [], fp: voice.fingerprint, product }).find((x) => x.check === 'not too long');
+  assert.equal(len('Creatine may help some adults build muscle with regular resistance training.').ok, true);
+  assert.equal(len('Creatine may help some adults build muscle with regular resistance training sessions.').ok, false);
+  // The prompt sent to the rewrite model carries the line.
+  const { rep } = setup();
+  const { llm, sent } = standIn({ rewrites: [cands('It may ease low mood.', 'It may ease low mood.', 'It may ease low mood.'), cands('Creatine may help build muscle.', 'Creatine may help build muscle.', 'Creatine may help build muscle.')] });
+  await addRewrites({ rep, doc, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm } });
+  const rw = sent.filter((r) => r.system === REWRITE_SYSTEM);
+  assert.ok(rw.length >= 1);
+  for (const r of rw) assert.match(r.user, /Length for this line: at most \d+ words and at least 3 words/);
+  assert.match(REWRITE_SYSTEM, /Keep to the length stated for this line/);
+});

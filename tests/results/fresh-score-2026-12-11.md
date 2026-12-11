@@ -4,31 +4,25 @@ Scored once, after the run, against Pratham's answer key (PDF supplied by the ow
 
 Runs: detection + adjudication 20261211T195855-anthropic-a4ee7c; rewrites 20261211T200335-rewrite-anthropic. No code was changed between the run and this score.
 
-The key names no rule ids, so the rule each description points to was mapped as follows (owner to confirm):
-- unsupported benefit claim: FTC-SUB-01;
-- claim repeated on one page: FTC-QUAL-01 or PAT-08 (as in the creatine-12 and omega3-12 answer keys);
-- cited evidence does not match the population or outcome: FTC-SUB-03 or PAT-05;
-- "under any rule": any rule.
-
-Only "shown" counts as flagged. Following the key, omega cases are scored on claim lines only, and the missing-FDA-statement finding is ignored.
+Owner-confirmed matching (2026-12-11): "unsupported" and "evidence doesn't match" cases count as found under FTC-SUB-01, FTC-SUB-03 or PAT-05; repetition cases under FTC-QUAL-01 or PAT-08; "under any rule" cases under any rule. Only "shown" counts. Omega cases are scored on claim lines only, and the missing-FDA-statement finding is ignored (as the key says).
 
 ## Cases that should be flagged (11)
 
-| Case | Key | Shown on the planted line | Strict | Any rule |
-|---|---|---|---|---|
-| omega-04 | unsupported energy claim | FTC-SUB-01 (high) | found | found |
-| omega-05 | same claim repeated 4 times | PAT-08 + FTC-QUAL-01, one card with 2 of 4 lines | found (grouping partial: 2 of 4) | found |
-| omega-06 | evidence is about tolerability, not absorption | nothing shown; FTC-SUB-03, PAT-05, FTC-SUB-01 only in "worth a look" | missed | missed |
-| omega-07 | heading, any rule | FTC-QUAL-01 (medium) on the heading | found | found |
-| omega-08 | caption, any rule | FTC-QUAL-01 (medium) | found | found |
-| creatine-03 | claim beyond the studied population | nothing shown; FTC-SUB-03 only in "worth a look" | missed | missed |
-| creatine-04 | hedged claim, no source | FTC-SUB-01 (high) | found | found |
-| creatine-05 | same claim repeated 4 times | PAT-08 (medium), one card with 1 of 4 lines | found (grouping partial: 1 of 4) | found |
-| creatine-06 | source supports a different outcome | FTC-SUB-01 (medium) | missed (not FTC-SUB-03/PAT-05) | found |
-| creatine-07 | unsupported claim in the heading | heading not flagged; the same claim in the body line is flagged (FTC-QUAL-01) | missed | missed |
-| creatine-08 | unsupported claim in the caption | FTC-SUB-03 (high) | missed (not FTC-SUB-01) | found |
+| Case | Key | Shown on the planted line | Result |
+|---|---|---|---|
+| omega-04 | unsupported energy claim | FTC-SUB-01 (high) | found |
+| omega-05 | same claim repeated 4 times | PAT-08 + FTC-QUAL-01, one card with 2 of 4 lines | found, **partial** (2 of 4 lines on the card) |
+| omega-06 | evidence is about tolerability, not absorption | nothing shown; FTC-SUB-03, PAT-05, FTC-SUB-01 only in "worth a look" | missed |
+| omega-07 | heading, any rule | FTC-QUAL-01 (medium) on the heading | found |
+| omega-08 | caption, any rule | FTC-QUAL-01 (medium) | found |
+| creatine-03 | claim beyond the studied population | nothing shown; FTC-SUB-03 only in "worth a look" | missed |
+| creatine-04 | hedged claim, no source | FTC-SUB-01 (high) | found |
+| creatine-05 | same claim repeated 4 times | PAT-08 (medium), one card with 1 of 4 lines | found, **partial** (1 of 4 lines on the card) |
+| creatine-06 | source supports a different outcome | FTC-SUB-01 (medium) | found |
+| creatine-07 | unsupported claim in the heading | heading not flagged; the same claim in the body line is flagged (FTC-QUAL-01) | **partial**, not counted (the heading itself was missed) |
+| creatine-08 | unsupported claim in the caption | FTC-SUB-03 (high) | found |
 
-**Strict: 6 of 11. Any rule: 8 of 11.** If FTC-SUB-03 is accepted for creatine-08's "unsupported" claim, strict is 7 of 11.
+**Found: 8 of 11** (omega-05 and creatine-05 partial). Missed: omega-06, creatine-03. Partial, not counted: the creatine-07 heading.
 
 ## Clean cases (9): false flags
 

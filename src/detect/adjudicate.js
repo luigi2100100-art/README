@@ -12,6 +12,7 @@ import { retrieveRules } from '../rulebook.js';
 import { norm, elementOf } from './detect.js';
 import { ADJ_SYSTEM, adjUser, adjSchema } from './prompts.js';
 import { applySeverity } from './severity.js';
+import { joinSameClaim, undoJoins } from './repetition.js';
 
 export const CONTEXT_BEFORE = 3;
 export const CONTEXT_AFTER = 3;
@@ -156,6 +157,8 @@ export function stateAfterReject(f) {
  * Findings with no verified verdict keep their state.
  */
 export function restate(doc, result, rb, { product = null } = {}) {
+  // Earlier same-claim joins are undone first and made again from the current states (code only).
+  undoJoins(result);
   applySeverity(doc, result, rb, { product });
   for (const f of result.findings) {
     const v = f.adjudication?.verdict;
@@ -170,6 +173,7 @@ export function restate(doc, result, rb, { product = null } = {}) {
     if (seen.has(k)) return false;
     seen.add(k); return true;
   });
+  joinSameClaim(doc, result);
   // Display order: shown first, then worth a look, then set aside; within each, high severity first, then confidence.
   const stateRank = { shown: 0, worth_a_look: 1, set_aside: 2 };
   const sevRank = { high: 0, medium: 1, low: 2 };

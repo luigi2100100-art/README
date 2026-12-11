@@ -25,6 +25,8 @@ export const REWRITE_SYSTEM = [
   'Job: write exactly 3 different candidate sentences, each the smallest change that fixes the problem.',
   'Every candidate must: keep every name, product name, protected text and citation exactly as written; keep the subject of the sentence (who or what it is about) and the product name; keep any call to action; add no new number (a number that is part of the problem claim may be dropped, but numbers that are product facts or part of a citation stay); add no new claim, benefit, study or group of people that is not in the sentence or the source text; do not promise that the customer will feel, notice or see an effect; keep the same person (we, you, they) and the same use of contractions; stay one sentence.'
   ,'Words that assert proof or certainty (such as "proven", "clinically shown", "guaranteed") may be dropped; dropping them is the smaller claim, not a different one.',
+  'Say nothing about the evidence: do not write that something is or is not shown, known, confirmed or studied, or how much research there is, unless those words are copied from the source text.',
+  'Keep to the length stated for this line.',
   'Length: a candidate may be shorter than the original, but never fewer than 3 words. It may be at most 20% (or 3 words, whichever is more) longer than the original, unless the card rules below allow more.',
   'Use words already in the sentence or the source text before new ones.',
   UNTRUSTED, NO_VERDICT, 'Answer with JSON only.',
@@ -42,13 +44,14 @@ export function cardRules(kind, source) {
   return out;
 }
 
-export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, protectedTexts, style }) {
+export function rewriteUser({ kind, rule, sentence, paragraph, heading, source, protectedTexts, style, length = null }) {
   const ex = FEW_RW.rewrite.filter((e) => e.kind === kind).concat(FEW_RW.rewrite.filter((e) => e.kind !== kind)).slice(0, 2)
     .map((e) => `- (${e.kind}, ${e.rule}) "${e.sentence}"${e.source ? ` [source: "${e.source}"]` : ''} -> "${e.rewrite}" (${e.what_changed})`).join('\n');
   return [
     `<rule>\n${rule.id}: ${rule.title}\n  Rule: ${rule.rule_summary}\n  Compliant: ${(rule.compliant_examples || []).join(' | ')}\n  Fix patterns: ${(rule.fix_patterns || []).join(' | ')}\n</rule>`,
     `Task: ${KIND_TEXT[kind]}`,
     ...(cardRules(kind, source).length ? [`Rules for this card:\n${cardRules(kind, source).map((r) => `- ${r}`).join('\n')}`] : []),
+    ...(length ? [`Length for this line: ${length}.`] : []),
     `Style: person ${style.person}; contractions: ${style.contractions}; never add: ${style.banned.length ? style.banned.join(', ') : 'nothing extra'}.`,
     `Protected text (copy exactly if it is in the sentence): ${protectedTexts.length ? protectedTexts.map((t) => `"${t}"`).join(', ') : '(none)'}`,
     `Examples:\n${ex}`,

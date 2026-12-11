@@ -59,6 +59,35 @@ export function benefitWords(quote, { exclude = [] } = {}) {
     && !conditionsIn(w).length && !conditionsIn(w.replace(/'s$/, '')).length && !dramaticIn(w).length && !/^\d/.test(w));
 }
 
+/**
+ * The length rule for one line, used both in the rewrite prompt and in the check (owner decision 2026-12-11: the prompt
+ * states the exact limit). Short places with a set limit: { type: 'characters', max }. Elsewhere the word rule:
+ * { type: 'words', min: 3, max: original + 20% or 3 words, max_from_source: twice the original on a narrow card with source sentences }.
+ */
+export function lengthRule({ channel = 'landing_page', element = 'paragraph', original = '', kind = null, source = null } = {}) {
+  const limit = layoutLimit(channel, element, original);
+  if (limit !== null) return { type: 'characters', max: limit };
+  const ow = words(original);
+  const max = ow + Math.max(Math.ceil(ow * 0.2), 3);
+  return { type: 'words', min: 3, max, max_from_source: kind === 'narrow' && source ? Math.max(ow * 2, max) : max };
+}
+/** The length rule as one line of the rewrite prompt. */
+export function lengthText(lr) {
+  if (lr.type === 'characters') return `at most ${lr.max} characters, counting spaces and punctuation`;
+  return `at most ${lr.max} words and at least ${lr.min} words${lr.max_from_source > lr.max ? ` (up to ${lr.max_from_source} words if every added word comes from the source sentences)` : ''}`;
+}
+
+// Words that say something about the evidence. A rewrite may use them only when they are copied from a source sentence.
+const EVIDENCE_WORDS = new Set(['evidence', 'study', 'studies', 'studied', 'research', 'researched', 'researchers', 'data', 'trial', 'trials',
+  'shown', 'proven', 'unproven', 'proof', 'known', 'unknown', 'confirmed', 'unconfirmed', 'established', 'demonstrated', 'clinically', 'clinical',
+  'scientific', 'scientifically', 'science', 'findings', 'suggests', 'unclear', 'inconclusive', 'limited', 'preliminary']);
+/** Evidence words the candidate adds (not in the original), minus those copied from the source sentences. */
+export function evidenceWordsAdded(original, candidate, source = null) {
+  const have = new Set(wordList(original));
+  const src = new Set(source ? wordList(source) : []);
+  return [...new Set(wordList(candidate).filter((w) => EVIDENCE_WORDS.has(w) && !have.has(w) && !src.has(w)))];
+}
+
 /** The character limit for a short place (heading-like element or ad channel), or null for a body line on a page. */
 export function layoutLimit(channel, element, original = null) {
   // Only verified channel limits are applied (owner decision 2026-12-11): an unverified figure is never used,
@@ -120,15 +149,14 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   const allFromSource = narrowWithSource && added.length > 0 && notFromSource.length === 0;
   // Length. Short places (headings, buttons, ad fields): a character limit from the layout or channel.
   // Body lines: no more than 20% or 3 words longer (2x when every added word comes from the source), at least 3 words.
-  const limit = layoutLimit(channel, element, o);
-  // A character limit applies only where one is set (owner decision 2026-12-11: no invented limits, for example for
-  // Instagram post captions or email subject lines); everywhere else the word rule applies.
+  const lr = lengthRule({ channel, element, original: o, kind, source });
+  const limit = lr.type === 'characters' ? lr.max : null;
   const short = limit !== null;
   if (short) {
     add('fits the layout or channel limit', c.length <= limit, `${c.length} characters, limit ${limit} (${element}${LAYOUT.channels[channel] ? `, ${channel}` : ''})`);
   } else {
     const ow = words(o), cw = words(c);
-    const max = allFromSource ? Math.max(ow * 2, ow + Math.max(Math.ceil(ow * 0.2), 3)) : ow + Math.max(Math.ceil(ow * 0.2), 3);
+    const max = allFromSource ? lr.max_from_source : lr.max;
     add('not too long', cw <= max, `${ow} to ${cw} words (at most ${max}${allFromSource ? ', 2x because every added word is from the source' : ''})`);
   }
   // At least 3 words, and the subject kept (body lines).
@@ -191,6 +219,10 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   const factsText = product ? JSON.stringify(product) : '';
   const invented = cites.filter((x) => !doc.canonicalText.includes(x) && !factsText.includes(x));
   add('source wording copied exactly', cites.length ? !invented.length : null, cites.length ? (invented.length ? `not on the page: ${invented.map((x) => `"${x}"`).join(', ')}` : `copied: ${cites.map((x) => `"${x}"`).join(', ')}`) : 'not applicable: no citation added');
+  // No statement about the evidence (owner decision 2026-12-11): words such as "not shown", "isn't known", "evidence",
+  // "studies" or "confirmed" that the candidate adds are allowed only when they are copied from a source sentence.
+  const evAdded = evidenceWordsAdded(o, c, source);
+  add('says nothing about the evidence', !evAdded.length, evAdded.length ? `adds "${evAdded.join('", "')}" about the evidence, not copied from a source sentence` : 'no new words about the evidence');
   add('no forbidden words', !FORBIDDEN.test(c), FORBIDDEN.test(c) ? `uses "${c.match(FORBIDDEN)[0]}"` : 'none');
   return out;
 }

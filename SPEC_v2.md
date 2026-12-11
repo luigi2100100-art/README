@@ -183,6 +183,7 @@ For conservative risk appetite, auto-fix is limited to deletions and required-di
     - Run A: 8 cards, wording on 4. After the subject fix, creatine-11 also passed (5/8).
     - Run B: 12 cards, wording on 8. After the certainty rule, hv2-05 also passed (9/12).
     - Together: 14 of 20 seen cards. The two Sonnet runs disagreed on 0/17 candidates (A) and 1/29 (B).
+  - **Fixes after the fresh-set review (2026-12-11).** Repetition cards (a sentence on 3+ lines, raised by code in Stage 3; the model only says whether it is a health claim) get no rewrite: "keep once" is recommended and names the line that stays. A rewrite may say nothing about the evidence unless the words are copied from a source sentence (code check). The rewrite prompt states the exact length limit the checks apply. Lines carrying the same claim as a shown finding join its card (code); a disease claim never merges with another kind.
   - **Known limits.** No wording for testimonial, before/after and group-defining claims (by design). No fresh (unseen) cards have been run, and no hedged-claim ("limits") card has been run at all. Meta and TikTok length limits are unverified. Claude models take no temperature setting; effort is used instead.
 
 ### Stage 7. Verification (all programmatic unless noted)

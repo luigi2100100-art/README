@@ -261,14 +261,15 @@ export function rescoreRun(runDir, { note = '' } = {}) {
 export function rescored(runDir, { note = '' } = {}) {
   const run = JSON.parse(fs.readFileSync(path.join(runDir, 'run.json'), 'utf8'));
   const rb = loadRulebook();
-  const items = new Map([...testSetItems({ set: 'all' }), ...testSetItems({ set: 'holdout-v4' })].map((i) => [i.id, i]));
+  const items = new Map([...testSetItems({ set: 'all' }), ...testSetItems({ set: 'holdout-v4' }), ...testSetItems({ set: 'fresh' })].map((i) => [i.id, i]));
   const results = run.results.map((r) => {
     const item = items.get(r.id);
     if (!item) throw new Error(`case ${r.id} is no longer in the test set`);
     // Severity and states follow the current rules on the saved model answers (no model calls).
     const doc = loadDoc(r.file);
     const result = restate(doc, structuredClone(r.result), rb, { product: productFacts(item.product) });
-    const score = r.kind === 'seeded' ? scoreSeeded(item.expected, doc, result) : scoreClean(result);
+    // Fresh files are scored by hand against their own answer key, never here.
+    const score = r.kind === 'seeded' ? scoreSeeded(item.expected, doc, result) : r.kind === 'fresh' ? null : scoreClean(result);
     return { ...r, result, score };
   });
   return { ...run, results, metrics: metrics(results), rescored: { from: run.run_id, at: new Date().toISOString().slice(0, 10), note } };

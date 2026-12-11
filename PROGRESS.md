@@ -227,7 +227,27 @@ Build order: SPEC_v2.md section 13.
 - Limits (owner decision): only verified limits are applied. No character limit for Instagram post captions or email subject lines: the word rule applies. Meta 125 and TikTok 100 are unverified, so they are no longer applied. The caption element (125) is for image captions (Word "Caption" paragraphs). Google ads (verified 30/90) and the page element defaults stay. Tests updated; 218/218 pass.
 - Run (approved): detection + adjudication $0.1932 (123 calls; run 20261211T195855-anthropic-a4ee7c); rewrite stage on all 10 eligible cards $0.2644 (82 calls; plan worst $0.593), wording on 2. Results: `tests/results/fresh-found-2026-12-11.md`, `tests/results/fresh-rewrites-2026-12-11.md`. Not scored; no code changed after approval. Waiting for the answer key.
 
+## Fresh set score and known limits (2026-12-11)
+- Blind score (owner-confirmed matching): **8 of 11 found**; omega-05 and creatine-05 partial (repeats not all on the card). Missed: omega-06, creatine-03. Partial, not counted: the creatine-07 heading. Clean: 0 false flags shown on 9 clean cases, 0 high. `tests/results/fresh-score-2026-12-11.md`. The fresh set is SEEN from now on.
+- Known limits:
+  - omega-06 and creatine-03: the re-check trusts the page's own description of its sources (it accepted "absorb more" as what the cited sources discuss, and did not see that the studies were in older adults who train). Fix: the step 8 source upload, so the check reads the source itself.
+  - creatine-07: the heading is worded differently from the body line ("May Support Power in Every Kind of Workout" vs "Creatine may support power across all of them…"); only the body line was flagged.
+
+## Four fixes after the fresh-set review (2026-12-11, code only, no paid calls)
+1. **Repetition and same-claim joins** (`src/detect/repetition.js`).
+   - A sentence on 3 or more lines (whole line, or inside a longer line) is a repetition finding (PAT-08) raised by code on every line. The model's own per-line repetition findings are replaced. Sonnet answers one question per repeated sentence: is it a health claim? No → set aside. Answer fails validation → stays shown.
+   - Never counted: source citations, required statements, lines pass 1 did not label as claims. In a series file (sections "Post 1", "Video 2", "Email 3" …) repetition is counted within each piece.
+   - A line that carries the same claim words (claim core of 3+ words) as a shown finding joins that finding's card, whatever its own second check said. A disease or drug claim never joins or merges with another kind. Joins are code only and re-made on saved runs.
+2. **Repetition cards get no rewrite.** "Keep once" is the recommended option and names the line that stays (the one next to a cited source, else the first).
+3. **Nothing about the evidence** in a rewrite ("shown", "known", "studies", "confirmed" …) unless the words are copied from a source sentence. New code check plus a prompt line.
+4. **The rewrite prompt states the exact limit** the checks apply ("at most 11 words and at least 3 words", or "at most 30 characters").
+- Also: `rescore` accepts the fresh run (fresh files are not scored by code); `rewrite --label seen` records a label in the log and folder name.
+- Effect on saved runs (no calls): original, holdout, v2, v3, v4 scores unchanged (joins add nothing there). Fresh run: creatine-05 card now holds all 4 lines (was 1), omega-05 all 4 (was 2); both recommend "keep once", no rewrite. The code repetition raise itself needs new detection runs (it is not in saved runs).
+- Watch: the clean Instagram series repeats some sentences 3-5 times within one post (caption, on-image text, alt text, table). If Sonnet calls them health claims, they will show as medium repetition cards on a clean file. Only a new detection run can measure this.
+- Tests: **228/228 pass** (10 new).
+
 ## Waiting on the owner
+- Approval for the "seen" rewrite re-run on the fresh files: 8 cards, about $0.362 (120 calls), at most $0.475 (184 calls).
 - Owner's go on the step 8 plan (order and the product-facts fields). Pratham's fresh step 6 cards and answer key.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

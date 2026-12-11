@@ -2,6 +2,7 @@
 // plus the Stage 3 gate: a finding is kept only if its quote exists in the
 // document and its rule or pattern id exists in the rulebook.
 import { applySeverity } from './severity.js';
+import { raiseRepetition, joinSameClaim } from './repetition.js';
 import { retrieveRules, citationExists, requiredStatements } from '../rulebook.js';
 import { PASS1_SYSTEM, PASS2_SYSTEM, PASS5_SYSTEM, HEADLINE_SYSTEM, pass1User, pass2User, pass5User, headlineUser, pass1Schema, pass2Schema, pass5Schema, headlineSchema } from './prompts.js';
 
@@ -241,13 +242,17 @@ export async function detectDocument(doc, { llm, rb, channel, product = null }) 
       record({ pass: 5, citation_id: f.citation_id, unit_ids: f.sentences.map((s) => bySid[s]?.id).filter(Boolean), evidence_quote: f.evidence_quote, why: f.why, confidence: f.confidence, model: r5.model });
     }
   }
+  // ---- Repetition (code): a sentence on 3 or more lines; the model only says whether it is a health claim.
+  await raiseRepetition(doc, out, { llm, record, requiredTexts: required.map((x) => x.text), claimIds: new Set(claimed.keys()) });
   out.findings.forEach((f, i) => { f.id = `F${String(i + 1).padStart(3, '0')}`; });
   applySeverity(doc, out, rb, { product });
+  // Lines carrying the same claim as a shown finding join its card (code only).
+  joinSameClaim(doc, out);
   return out;
 }
 
 /** Stage 3 gate. Valid findings get category, severity, location and state; others are discarded and counted. */
-function gate(doc, rb, f, out) {
+export function gate(doc, rb, f, out) {
   if (!citationExists(rb, f.citation_id)) { out.discarded.push({ pass: f.pass, reason: 'citation id not in rulebook', detail: f.citation_id }); return; }
   const rec = rb.ruleById[f.citation_id] || rb.patterns.find((p) => p.id === f.citation_id);
   let span = null;

@@ -342,14 +342,30 @@ test('length: an upper limit only (20% or 3 words longer); shorter is fine down 
   const longHead = 'A heading that is already fifty characters long ok';
   assert.match(len(longHead, longHead, { element: 'heading' }).said, /limit 60/, '1.5 x 50 = 75, so 60 applies');
   assert.equal(layoutLimit('landing_page', 'button', 'Buy'), 25, 'other elements keep their own limit');
-  // Ad channels: the channel field limit.
-  assert.equal(layoutLimit('ad_meta', 'body'), LAYOUT.channels.ad_meta.body);
+  // Ad channels: only a verified channel limit is applied (Google); unverified figures (Meta, TikTok) are not used.
   assert.equal(layoutLimit('ad_google', 'heading'), 30);
-  assert.equal(layoutLimit('ad_tiktok', 'body'), 100, 'TikTok: one ad text field');
-  assert.match(LAYOUT.channels.ad_meta.status, /recommended lengths before truncation, not hard caps, unverified/);
+  assert.equal(layoutLimit('ad_google', 'body'), 90);
+  assert.match(LAYOUT.channels.ad_meta.status, /unverified/);
   assert.match(LAYOUT.channels.ad_tiktok.status, /unverified/);
+  assert.equal(layoutLimit('ad_meta', 'body'), null, 'Meta 125 is unverified: no limit');
+  assert.equal(layoutLimit('ad_tiktok', 'body'), null, 'TikTok 100 is unverified: no limit');
   assert.equal(layoutLimit('landing_page', 'body'), null);
-  assert.equal(len('Short line.', 'y'.repeat(LAYOUT.channels.ad_meta.body + 1), { channel: 'ad_meta' }).ok, false);
+});
+
+test('no invented limits: an Instagram post caption or an email subject line gets no character limit and keeps the word rule', () => {
+  const { voice } = setup();
+  const unit = doc.units.find((u) => u.text.includes('depression'));
+  const len = (o, c, opts) => candidateChecks({ kind: 'soften', ruleId: 'FDA-DIS-01', original: o, candidate: c, doc, unit, spans: [], fp: voice.fingerprint, product, ...opts }).find((x) => /^not too long|^fits the layout/.test(x.check));
+  const twelve = 'Our daily omega-3 helps keep your heart strong through every busy week.';
+  for (const channel of ['ad_meta', 'social_post', 'email']) {
+    const ok = len(twelve, 'Our daily omega-3 helps support normal heart function through every busy week.', { channel });
+    assert.equal(ok.check, 'not too long', channel); assert.equal(ok.ok, true, channel);
+    const tooLong = len(twelve, twelve.replace('.', ' with extra words that go well past the word rule.'), { channel });
+    assert.equal(tooLong.check, 'not too long', channel); assert.equal(tooLong.ok, false, channel);
+  }
+  // The caption element (125) is for image captions (a Word "Caption" paragraph), not post captions.
+  assert.equal(layoutLimit('ad_meta', 'caption'), 125);
+  assert.equal(layoutLimit('email', 'body'), null, 'a subject line is a body line: no limit');
 });
 
 test('disease-claim cards: no benefit check; no disease or condition named (word list or medical word ending), product and subject kept', () => {

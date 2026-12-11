@@ -58,8 +58,13 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   const holdoutV4 = seeded.filter((x) => x.set === 'holdout-v4');
   // Consistency-pass cases (step 8): scored by code only, never part of the model detection runs.
   const factsV1 = seeded.filter((x) => x.set === 'facts-v1');
+  // Fresh unseen set (Pratham, 2026-12-11): files kept unchanged; product and channel from tests/fresh/manifest.json.
+  // Never scored by the runner (kind 'fresh'); scored blind later against an answer key kept outside the folder.
+  const freshManifest = path.join(ROOT, 'tests/fresh/manifest.json');
+  const fresh = fs.existsSync(freshManifest) ? JSON.parse(fs.readFileSync(freshManifest, 'utf8')).files
+    .map((f) => ({ kind: 'fresh', id: `fresh:${f.file.replace(/\.docx$/, '')}`, file: `tests/fresh/${f.file}`, channel: f.channel, product: f.product, set: 'fresh' })) : [];
   const ids = caseId == null ? null : [].concat(caseId);
-  const match = (i) => ids.some((c) => i.id === c || i.id === `clean:${c}`);
+  const match = (i) => ids.some((c) => i.id === c || i.id === `clean:${c}` || i.id === `fresh:${c}`);
   // 'cases': named cases from any set (e.g. one comparison run on hard cases); needs --case.
   if (set === 'cases') {
     if (!ids) throw new Error("set 'cases' needs at least one --case <id>");
@@ -79,6 +84,7 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   if (want('holdout-v4')) items.push(...holdoutV4);
   if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
   if (want('facts')) items.push(...factsV1);
+  if (want('fresh')) items.push(...fresh);
   return ids ? items.filter(match) : items;
 }
 
@@ -97,7 +103,7 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
     try {
       const r = await detectDocument(doc, { llm, rb, channel: item.channel, product: productFacts(item.product) });
       if (adjudicate) await adjudicateDocument(doc, r, { llm, rb, channel: item.channel, product: productFacts(item.product) });
-      const score = item.kind === 'seeded' ? scoreSeeded(item.expected, doc, r) : scoreClean(r);
+      const score = item.kind === 'seeded' ? scoreSeeded(item.expected, doc, r) : item.kind === 'fresh' ? null : scoreClean(r);
       results.push({ ...item, expected: undefined, result: r, score });
       log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded${r.adjudication ? `, adjudicated ${r.adjudication.candidates} (confirm ${r.adjudication.confirmed}, reject ${r.adjudication.rejected}, change ${r.adjudication.changed}, unverified ${r.adjudication.unverified})` : ''} (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
     } catch (e) {

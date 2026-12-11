@@ -189,7 +189,7 @@ if (cmd === 'rescore') {
 if (cmd === 'detect') {
   // node src/cli.js detect [all|seeded|clean|...] [--case <id>]... [--plan] [--check-model rewrite] [--fresh-cache <name>] [--adjudicate]
   const args = process.argv.slice(3);
-  const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2', 'holdout-v3', 'holdout-v4', 'cases'].includes(args[0]) ? args[0] : 'all';
+  const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2', 'holdout-v3', 'holdout-v4', 'cases', 'fresh'].includes(args[0]) ? args[0] : 'all';
   // --case <id> may be repeated. --check-model rewrite: run the checks on the model configured
   // for rewrites (one-off comparison). --fresh-cache <name>: ignore the saved answers and keep
   // this run's answers in tests/.llm-cache-fresh/<name>/ (re-use the name to continue a capped pass).

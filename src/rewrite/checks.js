@@ -61,7 +61,10 @@ export function benefitWords(quote, { exclude = [] } = {}) {
 
 /** The character limit for a short place (heading-like element or ad channel), or null for a body line on a page. */
 export function layoutLimit(channel, element, original = null) {
-  const ch = LAYOUT.channels[channel] || null;
+  // Only verified channel limits are applied (owner decision 2026-12-11): an unverified figure is never used,
+  // and the word rule applies instead.
+  const ch0 = LAYOUT.channels[channel] || null;
+  const ch = ch0 && /^verified\b/.test(ch0.status || '') ? ch0 : null;
   const head = ch?.headline ?? ch?.ad_text ?? null;
   const body = ch?.body ?? ch?.ad_text ?? null;
   if (SHORT_ELEMENTS.has(element)) {
@@ -118,9 +121,11 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   // Length. Short places (headings, buttons, ad fields): a character limit from the layout or channel.
   // Body lines: no more than 20% or 3 words longer (2x when every added word comes from the source), at least 3 words.
   const limit = layoutLimit(channel, element, o);
-  const short = limit !== null || SHORT_ELEMENTS.has(element) || SHORT_CHANNELS.test(channel);
+  // A character limit applies only where one is set (owner decision 2026-12-11: no invented limits, for example for
+  // Instagram post captions or email subject lines); everywhere else the word rule applies.
+  const short = limit !== null;
   if (short) {
-    add('fits the layout or channel limit', limit === null ? null : c.length <= limit, limit === null ? `no limit set for ${element} on ${channel}` : `${c.length} characters, limit ${limit} (${element}${LAYOUT.channels[channel] ? `, ${channel}` : ''})`);
+    add('fits the layout or channel limit', c.length <= limit, `${c.length} characters, limit ${limit} (${element}${LAYOUT.channels[channel] ? `, ${channel}` : ''})`);
   } else {
     const ow = words(o), cw = words(c);
     const max = allFromSource ? Math.max(ow * 2, ow + Math.max(Math.ceil(ow * 0.2), 3)) : ow + Math.max(Math.ceil(ow * 0.2), 3);

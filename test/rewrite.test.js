@@ -9,10 +9,10 @@ import { intake, parseDocument } from '../src/index.js';
 import { loadRulebook, requiredStatements } from '../src/rulebook.js';
 import { createLLM, loadConfig } from '../src/llm/provider.js';
 import { fixDocument } from '../src/fix/index.js';
-import { buildReport } from '../src/report/build.js';
+import { buildReport, CUSTOMER_WORDING_LABEL } from '../src/report/build.js';
 import { reportHtml } from '../src/report/html.js';
 import { voiceProfile } from '../src/voice/index.js';
-import { addRewrites, claimCheck, kindOf, NARROW_NOTE, rewriteTargets } from '../src/rewrite/index.js';
+import { addRewrites, claimCheck, kindOf, NARROW_NOTE, CUSTOMER_NOTE, rewriteTargets } from '../src/rewrite/index.js';
 import { candidateChecks, benefitWords, passes, FORBIDDEN } from '../src/rewrite/checks.js';
 import { REWRITE_SYSTEM, CLAIM_CHECK_SYSTEM, VOICE_SYSTEM, FEW_RW } from '../src/rewrite/prompts.js';
 import { PASS2_SYSTEM, ADJ_SYSTEM } from '../src/detect/prompts.js';
@@ -31,6 +31,8 @@ PeakFuel Creatine is one scoop of creatine monohydrate a day.
 It eases symptoms of depression. Take one scoop with food.
 
 ## Strength
+
+"I added 40 lbs to my squat in four weeks."
 
 Creatine helps everyone build muscle with every workout.
 
@@ -267,4 +269,38 @@ test('pick and plan make no model calls', () => {
   const plan = planRewrites(picked);
   assert.ok(plan.typical_usd >= 0 && plan.worst_usd >= plan.typical_usd && plan.calls_typical > 0);
   assert.ok(plan.calls_worst <= plan.cap_calls);
+});
+
+const SQUAT = '"I added 40 lbs to my squat in four weeks."';
+test('testimonial card: removing is recommended, the other option is a typical-results disclosure from the fix patterns, and no rewrite is an option', async () => {
+  const detection = { findings: [f(SQUAT, 'FTC-TEST-01')], claims: [] };
+  const fix = fixDocument(doc, detection, { rb, product, date: AT });
+  const rep = buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'rewrite.md', requiredTexts, at: AT, run: { run_id: 'test' } });
+  const card = cardFor(rep, 'squat');
+  assert.deepEqual(card.options.map((o) => o.label), ['Remove the line (remove results-based testimonials)', 'Keep it with a typical-results disclosure: add the generally expected results with evidence', 'Keep as is']);
+  assert.equal(card.options.find((o) => o.recommended).label, card.options[0].label);
+  assert.equal(card.customer_wording.label, CUSTOMER_WORDING_LABEL);
+  const voice = voiceProfile(doc, detection, { product, requiredTexts });
+  const { llm } = standIn({ rewrites: [cands('"I added 40 lbs to my squat in four weeks of training."', '"I added 40 lbs to my squat over four weeks."', '"I added 40 lbs to my squat in four weeks of lifting."')], claim: restates(null, 'testimonial', 'testimonial') });
+  const log = await addRewrites({ rep, doc, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm }, cardIds: [card.id] });
+  assert.ok(log[0].chosen);
+  // The wording is shown for the customer's approval only: never an option, and the recommendation is unchanged (even with a source on the page).
+  assert.ok(card.options.every((o) => !('rewrite' in o)));
+  assert.equal(card.options.find((o) => o.recommended).label, card.options[0].label);
+  assert.equal(card.customer_wording.text, log[0].candidates[log[0].chosen - 1].text);
+  assert.ok(card.customer_wording.notes.includes(CUSTOMER_NOTE));
+  const html = reportHtml(rep);
+  assert.match(html, /Suggested wording to send the customer for approval/);
+  assert.doesNotMatch(html, FORBIDDEN);
+});
+
+test('disease testimonial card: removing is recommended; the alternative is a testimonial about taste, label or routine', () => {
+  const detection = { findings: [f(SQUAT, 'FDA-DIS-04')], claims: [] };
+  const fix = fixDocument(doc, detection, { rb, product, date: AT });
+  const rep = buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'rewrite.md', requiredTexts, at: AT, run: { run_id: 'test' } });
+  const card = cardFor(rep, 'squat');
+  assert.match(card.options[0].label, /^Remove the line/);
+  assert.equal(card.options[0].recommended, true);
+  assert.equal(card.options[1].label, 'Replace it with a testimonial about taste, label or routine');
+  assert.ok(!card.keep_once);
 });

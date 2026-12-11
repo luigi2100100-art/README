@@ -9,6 +9,7 @@ import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
 import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
 import { candidateChecks, passes, benefitWords } from './checks.js';
+import { TESTIMONIAL_RULES, CUSTOMER_WORDING_LABEL } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
 export const KIND_BY_RULE = {
@@ -18,6 +19,7 @@ export const KIND_BY_RULE = {
 };
 export const kindOf = (ruleId) => Object.keys(KIND_BY_RULE).find((k) => KIND_BY_RULE[k].includes(ruleId)) || null;
 export const NARROW_NOTE = 'Check that your source covers this wording';
+export const CUSTOMER_NOTE = 'These are your customer\'s words: send this wording to the customer and use it only if they confirm it describes their own experience.';
 const RETRIES = 2;
 
 /** The document line a card's wording is written for: the line that stays (keep it once), else the first line. */
@@ -181,6 +183,19 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
 
 /** Put the wording (or its absence) on the card's option, and apply the evidence-first recommendation (Part 6). */
 function attach(card, kind, chosen, entry, source) {
+  // A testimonial or before/after line is a customer's own words: wording is never an option (never a drop-in edit).
+  // It is shown separately, as wording to send the customer for approval; the options and recommendation stay as built.
+  if (TESTIMONIAL_RULES.has(card.primary_rule)) {
+    card.customer_wording = {
+      label: CUSTOMER_WORDING_LABEL, text: chosen ? chosen.text : null,
+      status: chosen ? 'written and checked' : 'no wording passed our checks',
+      notes: chosen ? [CUSTOMER_NOTE, ...(kind !== 'soften' && source ? [NARROW_NOTE] : [])] : [],
+      side_by_side: chosen?.voice?.noticeable ? { before: entry.original, after: chosen.text, note: 'This line may read as edited. Compare it with the original before you send it.' } : null,
+    };
+    card.softening_pending = false;
+    card.rewrite = { kind, status: entry.status, source_on_page: Boolean(source), customer_wording: true };
+    return;
+  }
   const opts = card.options;
   let opt = kind === 'soften' ? opts.find((o) => /structure\/function|^Replace|^Soften/i.test(o.label))
     : kind === 'limits' ? opts.find((o) => o.keep_once) || opts.find((o) => /clear limits|once/i.test(o.label))

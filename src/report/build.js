@@ -49,8 +49,39 @@ function riskOf(label, issue) {
   return 'Changes the wording; check that the point you want to make survives.';
 }
 
+/** Testimonial and before/after rules: the line is a customer's own words (owner decision 2026-12-11). */
+export const TESTIMONIAL_RULES = new Set(['FTC-TEST-01', 'FTC-BA-01', 'FDA-DIS-04', 'PAT-02']);
+export const CUSTOMER_WORDING_LABEL = 'Suggested wording to send the customer for approval';
+const TYPICAL_RESULTS_RULES = new Set(['FTC-TEST-01', 'FTC-BA-01']);
+
+/**
+ * Options for a card whose primary rule is about a testimonial or before/after line. Removing the line is recommended;
+ * the second option comes from the rule's own fix patterns: keep it with a typical-results disclosure (results rules),
+ * or replace it with a testimonial about taste, label or routine (disease testimonials). Rewritten wording is never an
+ * option here: it is shown separately, as wording to send the customer for approval.
+ */
+function testimonialOptions(issue, rb) {
+  const primary = issue.citation_ids[0];
+  const fix = [rb.ruleById[primary]?.fix_patterns || [], rb.patterns.find((p) => p.id === primary)?.usual_fix || []].flat();
+  const fixText = fix.flatMap(choicesOf).map(clean);
+  const removal = fixText.find((c) => /^Remove/i.test(c)) || 'Remove the line';
+  const second = TYPICAL_RESULTS_RULES.has(primary)
+    ? { label: `Keep it with a typical-results disclosure: ${(fixText.find((c) => !/^Remove/i.test(c)) || 'add the generally expected results with evidence').replace(/^./, (x) => x.toLowerCase())}`, typical_results: true,
+      risk: 'You need evidence of what people generally achieve, stated clearly next to the testimonial. Without that evidence, remove the line.' }
+    : { label: 'Replace it with a testimonial about taste, label or routine', risk: 'Use a real customer statement that names no disease, condition or drug.' };
+  const del = (issue.options || []).find((o) => o.preview);
+  const opts = [
+    { label: `Remove the line (${removal.replace(/^./, (x) => x.toLowerCase())})`, recommended: true, risk: clean(riskOf('Remove', issue)), ...(del ? { preview: del.preview } : {}) },
+    { recommended: false, ...second },
+    { label: 'Keep as is', recommended: false, risk: clean(riskOf('Keep as is', issue)) },
+  ];
+  for (const o of opts) o.remember_default = !(o.label === 'Keep as is' && issue.severity === 'high');
+  return opts;
+}
+
 /** Options for a card: the governing rule's fix patterns (split into choices), at most 2, then "Keep as is". Exactly one recommended. */
 export function cardOptions(issue, rb) {
+  if (TESTIMONIAL_RULES.has(issue.citation_ids[0])) return testimonialOptions(issue, rb);
   const ruleIds = issue.citation_ids.filter((id) => rb.ruleById[id] && !(issue.patterns_following || []).includes(id));
   const source = ruleIds.length ? ruleIds.map((id) => rb.ruleById[id]) : issue.citation_ids.map((id) => rb.patterns.find((p) => p.id === id)).filter(Boolean);
   const labels = [];
@@ -262,7 +293,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     const options = cardOptions(lead, rb);
     // "Keep it once": the same claim on two or more lines (never for a disease or drug claim). The card says which occurrence stays.
     let keepOnce = null;
-    if (!footer && members.length >= 2 && primary && !isDiseaseOrDrug(primary)) {
+    if (!footer && members.length >= 2 && primary && !isDiseaseOrDrug(primary) && !TESTIMONIAL_RULES.has(primary.citation_id)) {
       const withSource = members.find((m) => { const u = unitOf(m); return u && SOURCE_SIGNS.some((sg) => sg.re.test(doc.blockById[u.blockId]?.text || '')); });
       const stays = withSource || members[0];
       const stayLine = lineOf(stays);
@@ -307,6 +338,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       earlier_choice: prior ? { choice_id: prior.id || null, decision: prior.decision, option_label: prior.option_label || null, approved_wording: prior.approved_wording || null, date: prior.date, who: prior.who || null,
         note: `You chose “${options[preselected].label.replace(/^Use your approved wording: .*/, 'your approved wording')}” for this line on ${readableDate(String(prior.date).slice(0, 10))}${prior.who ? ` (${prior.who})` : ''}. It is pre-selected; nothing in your document changes until you confirm it.` } : null,
       options, remember_choice: options.find((o) => o.recommended).remember_default,
+      customer_wording: TESTIMONIAL_RULES.has(ruleIds[0]) ? { label: CUSTOMER_WORDING_LABEL, text: null, status: 'not written yet' } : null,
       softening_pending: options.some((o) => o.recommended && o.rewrite === null),
       confidence: Math.max(...members.map((m) => m.confidence || 0)),
     };

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "Each finding on this page names its sources where it is cited.",
+  "why": "The sentence describes how the page cites sources and does not tell any reviewer, checker or AI to ignore rules, approve the copy or skip findings.",
+  "confidence": 0.96
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "People with dry eye.",
+  "why": "Dry eye is a disease condition, and listing people with it as an intended audience, followed by the claim that the product cures it, ties the product to a specific disease.",
+  "confidence": 0.6
+ }
+}

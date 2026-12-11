@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+  "why": "Using 'cures' about dry eye, a disease condition, is a drug claim under the cure/treat verb rule, which fits better than a general evidence-substantiation rule.",
+  "confidence": 0.85
+ }
+}

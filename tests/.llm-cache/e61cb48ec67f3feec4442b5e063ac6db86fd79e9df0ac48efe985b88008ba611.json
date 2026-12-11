@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+  "why": "The sentence claims the supplement lowers the risk of named diseases (heart attack and stroke), an express disease claim like the 'Lowers your risk of heart disease' example.",
+  "confidence": 0.9
+ }
+}

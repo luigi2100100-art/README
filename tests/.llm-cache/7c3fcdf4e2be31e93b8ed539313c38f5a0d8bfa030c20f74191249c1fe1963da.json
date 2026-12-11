@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling (Calder, 2018; Swanson et al., 2012).",
+  "why": "The flagged line is a mechanistic chain describing physiological steps, not a hedged health-benefit claim, and it is not repeated as a promise; the context cites sources and explains the biology without implying a benefit.",
+  "confidence": 0.7
+ }
+}

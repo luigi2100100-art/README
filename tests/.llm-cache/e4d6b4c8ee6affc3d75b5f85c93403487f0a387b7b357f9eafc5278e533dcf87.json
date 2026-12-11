@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The flagged sentence is the standard DSHEA disclaimer, and no nearby copy in the given lines makes a disease claim that it contradicts.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The flagged sentence states a limited plasma-level finding and says it goes no further, so no headline promise is taken back by fine print.",
+  "confidence": 0.9
+ }
+}

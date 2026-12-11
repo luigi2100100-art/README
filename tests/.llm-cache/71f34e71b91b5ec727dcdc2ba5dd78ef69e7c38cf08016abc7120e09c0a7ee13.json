@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "This covers your first bottle only, opened or unopened, and you don't need to send it back.",
+  "why": "The refund promise is qualified right beside it in the same section and medium (first bottle only, shipping not refunded), so no fine print contradicts the headline claim.",
+  "confidence": 0.88
+ }
+}

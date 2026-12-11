@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+  "why": "The sentence says the supplement works like a statin, a drug comparison that is a disease claim under FDA-DIS-05, and it makes no absolute safety claim of the kind FTC-SAFE-01 covers.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "People with dry eye.",
+  "why": "The flagged line targets people with dry eye, a named disease, as an intended audience for the product, and the adjacent line 'cures dry eye' makes an express disease claim; this fits FDA-DIS-01 better than a heading-style PAT-01 pairing.",
+  "confidence": 0.6
+ }
+}

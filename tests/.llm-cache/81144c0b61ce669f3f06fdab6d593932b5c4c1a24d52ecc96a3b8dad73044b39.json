@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The sentence is itself a scoping statement placed next to the audience description, and it does not contradict or take back any headline claim, so the disclosure rule is not broken.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The flagged sentence is an analogy that cites no study, and the next line explicitly limits the cited evidence to the plasma step, so it does not stretch the evidence's scope.",
+  "confidence": 0.82
+ }
+}

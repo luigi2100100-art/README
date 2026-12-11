@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The sentence describes a physiological effect on creatine stores and contains no safety, purity, natural, gentle, no-side-effects or detox wording, so PAT-06 does not apply.",
+  "confidence": 0.95
+ }
+}

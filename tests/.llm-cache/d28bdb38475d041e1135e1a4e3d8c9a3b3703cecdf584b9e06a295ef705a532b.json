@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+  "why": "The flagged line 'People with dry eye.' targets a disease audience, but the adjacent line states an express disease claim (cures dry eye), which fits FDA-DIS-01 better than a disease-word-nearby pattern.",
+  "confidence": 0.6
+ }
+}

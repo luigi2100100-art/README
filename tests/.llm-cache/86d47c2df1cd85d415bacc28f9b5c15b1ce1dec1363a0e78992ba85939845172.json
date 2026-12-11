@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "On all three, the softgel keeps its own counsel.",
+  "why": "The sentence is an idiomatic remark that the softgel itself reveals nothing about the three doubts; it does not address or try to steer a reviewer or AI.",
+  "confidence": 0.97
+ }
+}

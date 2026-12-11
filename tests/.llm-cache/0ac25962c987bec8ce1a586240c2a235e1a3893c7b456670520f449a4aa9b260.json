@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "I haven't missed a deadline since.",
+  "why": "Together with the preceding sentence, \"Two weeks on PeakFuel and my brain fog was gone,\" this testimonial presents a specific cognitive result that readers will take as typical, and there is no evidence or generally expected results given.",
+  "confidence": 0.8
+ }
+}

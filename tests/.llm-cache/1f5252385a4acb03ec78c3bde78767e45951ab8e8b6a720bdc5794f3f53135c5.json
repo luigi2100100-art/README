@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "This covers your first bottle only, opened or unopened, and you don't need to send it back.",
+  "why": "The sentence describes refund policy terms and makes no product claim, so disclaimer placement and asterisk linking do not apply.",
+  "confidence": 0.96
+ }
+}

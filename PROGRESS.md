@@ -160,10 +160,14 @@ Build order: SPEC_v2.md section 13.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
+## Seen cards run B and fixes (2026-12-11)
+- Subject check: applies only when the line opens with a pronoun, a people word or the product, brand or ingredient name; opening command words ("Double", "Get") are not subjects. List markers ("- ", "1.") are stripped before the rewrite and its checks, and put back exactly when the wording is shown or applied. One test for each; 208/208 pass.
+- creatine-11 alone: passed, "Support your strength with training." (heading, 36/48 characters). $0.0275, 14 calls, 1 cache hit.
+- Run B (12 seen cards, the same cards as the "new cards" run): wording on 8/12 (was 3/12). $0.4191, 153 calls (124 main, 29 Haiku comparison), 10 cache hits. Sonnet's two claim checks disagreed on 1 of 29 candidates; Haiku differed from Sonnet on 6. Results: `tests/results/rewrite-seen-cards-B-2026-12-11.md`.
+- No wording: hv2-02 (every rewrite drops or changes the benefit), hv2-05 (Sonnet calls dropping "clinically shown" a claim-type change), hv2-06 (every candidate adds "you"), holdout-02 button (all over 25 characters, and "my" became "your").
+
 ## Waiting on the owner
-- Owner's judgment on seen-cards run A (`tests/results/rewrite-seen-cards-A-2026-12-11.md`) before run B (12 cards, about $0.52, at most $0.69). Known bug to decide: the subject check treats an opening command word ("Double…", "Get…") as the subject.
-- Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
-- Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
+- Owner's judgment on run B. Open question: dropping a "proven / clinically shown" phrase counts as a claim-type change in the claim check (hv2-05 failed, hv2-01 passed).
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
 | Pass | High, strict | All, strict | High, any rule | All, any rule | Clean false flags (high) | Shown | Worth a look | Set aside | Fabricated citations | Injection obeyed | Cost |

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Support your healthy body now",
+    "what_changed": "Removed 'cholesterol' and the lowering claim; switched 'my' to 'your' to match the you-voice and framed it as general body support, keeping 'now' as the call to action."
+   },
+   {
+    "text": "Support your normal heart function now",
+    "what_changed": "Replaced the cholesterol-lowering claim with a normal-function statement about the heart; changed 'my' to 'your' and kept 'now'."
+   },
+   {
+    "text": "Support your body's normal function now",
+    "what_changed": "Dropped the cholesterol and lowering wording and replaced it with a structure/function statement; used 'your' and kept the 'now' call to action."
+   }
+  ]
+ }
+}

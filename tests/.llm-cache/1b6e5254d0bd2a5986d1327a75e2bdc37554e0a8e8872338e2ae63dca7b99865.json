@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "Both versions are single, short, declarative marketing sentences with the same structure ('PeakFuel Omega-3 can be used to ... your ...'), the same register, and similar word choice; the edit changes content but not the discernible style, so a reader would not notice a different author from style alone."
+ }
+}

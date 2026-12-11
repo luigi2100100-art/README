@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a terse, punchy fragment with a blunt clinical tone ('Reduces incidence of falls and bone breaks'). The AFTER sentence uses softer, wellness-style phrasing ('Supports normal bone structure and muscle function') with a different cadence and vocabulary, so a reader familiar with the original would likely sense a different writer."
+ }
+}

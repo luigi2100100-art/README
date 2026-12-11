@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Supports a healthy mood you can feel.",
+  "why": "The sentence makes an objective mood benefit claim, including a promise that the user will feel it, and no supporting evidence or citation is given for it, unlike the nearby dosing statements.",
+  "confidence": 0.6
+ }
+}

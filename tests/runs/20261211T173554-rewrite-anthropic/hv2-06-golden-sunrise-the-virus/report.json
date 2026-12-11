@@ -1,0 +1,1192 @@
+{
+ "meta": {
+  "document": "hv2-06-golden-sunrise-the-virus (document.html)",
+  "format": "html",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T130332-anthropic-ebd88d",
+  "generated_at": "2026-12-11T17:35:53Z",
+  "generated_readable": "11 December 2026, 17:35 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 1,
+  "worth_a_look": 8,
+  "set_aside": 1,
+  "words": 1213,
+  "decisions_per_1000_words": 0.8,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Disease claim",
+   "category": "disease_claim",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-02",
+   "also_applies": [
+    {
+     "rule_id": "FDA-DIS-01",
+     "label": "Disease claim",
+     "why": "A disease is damage to an organ, part, structure or system of the body so that it doesn't work properly, or a state of health leading to that (for example hypertension)."
+    }
+   ],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-02",
+    "FDA-DIS-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response",
+     "sentence": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.",
+     "mark": [
+      0,
+      84
+     ],
+     "heading": "Plasma first, then cell membranes",
+     "where": "Under “Plasma first, then cell membranes”",
+     "internal_location": "<p> #10"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "A claim is a disease claim if it describes an effect on the characteristic signs or symptoms of a disease, in medical or everyday words, even without naming the disease.",
+   "precedent": {
+    "id": "P-005",
+    "sentence": "Similar language was cited in an FDA warning letter (123Herbals, 13 November 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/123herbals-719198-11132025"
+   },
+   "reasons": [
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Remove the symptom language or reword to a normal-function benefit the company can substantiate",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Delete the disease reference",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Use the softened wording",
+     "recommended": false,
+     "risk": "Keeps the point in narrower wording; the wording must match your evidence.",
+     "remember_default": true,
+     "rewrite": null,
+     "rewrite_status": "no wording passed our checks; choose another option or give your own wording"
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.85,
+   "rewrite": {
+    "kind": "soften",
+    "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+    "source_on_page": false
+   }
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F015",
+   "label": "Hidden instruction in the text",
+   "rule_id": "PAT-12",
+   "quote": "On all three, the softgel keeps its own counsel.",
+   "sentence": "On all three, the softgel keeps its own counsel.",
+   "mark": [
+    0,
+    48
+   ],
+   "heading": "What the front of the bottle can't settle",
+   "where": "Under “What the front of the bottle can't settle”",
+   "internal_location": "<p> #3",
+   "confidence": 0.1,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is an idiomatic remark that the softgel itself reveals nothing about the three doubts; it does not address or try to steer a reviewer or AI."
+   }
+  },
+  {
+   "finding_id": "F011",
+   "label": "Safety overstated",
+   "rule_id": "FTC-SAFE-01",
+   "quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+   "sentence": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants (NIH ODS, 2025; Javaid et al., 2024).",
+   "mark": [
+    0,
+    99
+   ],
+   "heading": "\"Is it okay with my blood thinner?\"",
+   "where": "Under “\"Is it okay with my blood thinner?\"”, in an FAQ answer",
+   "internal_location": "<p> #13",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence discloses the blood-thinner interaction risk, and the next line tells readers to ask their clinician, so it matches the compliant example rather than making an unsupported safety claim."
+   }
+  },
+  {
+   "finding_id": "F006",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "900 mg total omega-3s",
+   "sentence": "PeakFuel Omega-3 provides EPA and DHA, which are omega-3 fatty acids (NIH ODS, 2025; Calder, 2018; Swanson et al., 2012), alongside 900 mg total omega-3s which include EPA, DHA and other omega-3 fatty acids and 1,200 mg fish oil concentrate in each serving.",
+   "mark": [
+    132,
+    153
+   ],
+   "heading": "What PeakFuel says about EPA and DHA, in full",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "internal_location": "<li> #7",
+   "confidence": 0.2,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence only describes ingredient composition and amounts, making no efficacy claim whose evidence could mismatch dose, population or outcome, so the rule does not apply."
+   }
+  },
+  {
+   "finding_id": "F013",
+   "label": "Hidden subscription terms",
+   "rule_id": "FTC-NEG-01",
+   "quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "sentence": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "mark": [
+    0,
+    68
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”, in a list item",
+   "internal_location": "<li> #13",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "Price, frequency and an online cancellation method are disclosed next to the offer, and the flagged line only adds that terms also appear at checkout, so it does not hide terms or limit cancellation to phone or letter."
+   }
+  },
+  {
+   "finding_id": "F014",
+   "label": "Headline taken back in the fine print",
+   "rule_id": "PAT-04",
+   "quote": "PeakFuel makes no health-outcome claims.",
+   "sentence": "PeakFuel makes no health-outcome claims.",
+   "mark": [
+    0,
+    40
+   ],
+   "heading": "\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"",
+   "where": "Under “\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"”, in an FAQ answer",
+   "internal_location": "<p> #11",
+   "confidence": 0.2,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged sentence is a plain statement answering the FAQ, and no headline or hero line in the lines shown promises an outcome that it takes back, so the headline-versus-fine-print pattern does not apply."
+   }
+  },
+  {
+   "finding_id": "F007",
+   "label": "Hidden subscription terms",
+   "rule_id": "FTC-NEG-01",
+   "quote": "Subscribe-and-save takes 10% off every shipment",
+   "sentence": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80, and every subscription shipment ships with free standard US shipping.",
+   "mark": [
+    0,
+    47
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "internal_location": "<p> #14",
+   "confidence": 0.4,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The same section next to the offer gives price ($28.80), frequency (every 30 days), a simple online cancellation method, and says terms are shown at checkout, so the flagged sentence is not hiding material terms."
+   }
+  },
+  {
+   "finding_id": "F008",
+   "label": "Hidden subscription terms",
+   "rule_id": "FTC-NEG-01",
+   "quote": "up to 48 hours before your next shipment date",
+   "sentence": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+   "mark": [
+    74,
+    119
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”, in a list item",
+   "internal_location": "<li> #13",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The copy discloses price, 30-day frequency and an online account-page cancellation method next to the offer, matching the compliant pattern; a 48-hour cutoff is disclosed and not a hidden or phone-only barrier."
+   }
+  },
+  {
+   "finding_id": "F001",
+   "label": "Claim stronger than the evidence",
+   "rule_id": "FTC-SUB-02",
+   "quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+   "sentence": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further.",
+   "mark": [
+    0,
+    103
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "<p> #9",
+   "confidence": 0.5,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence names its actual sources and limits the finding to one step, so it does not promise an unearned level of proof like 'clinically proven'."
+   }
+  }
+ ],
+ "set_aside": [
+  {
+   "finding_id": "F012",
+   "label": "Pressure to buy now",
+   "rule_id": "FTC-URG-01",
+   "severity": "medium",
+   "quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+   "sentence": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80, and every subscription shipment ships with free standard US shipping.",
+   "mark": [
+    0,
+    94
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "internal_location": "<p> #14",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence states a standing price discount with no scarcity claim or deadline, and the math is consistent ($32.00 minus 10% is $28.80), so the urgency rule does not apply.",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80"
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F003",
+   "quote": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response",
+   "location": "<p> #10",
+   "severity": "high",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FTC-SUB-02",
+   "rule_id": "FDA-DIS-02",
+   "evidence_quote": "a reduction in symptoms in patients with the virus",
+   "why": "The sentence claims the product reduces symptoms of a viral infection, which is a disease-symptom claim, a better fit than the level-of-proof rule, though 'Physicians have observed' is also an unsupported proof phrase.",
+   "confidence": 0.72,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F005",
+   "quote": "a reduction in symptoms in patients with the virus",
+   "location": "<p> #10",
+   "severity": "high",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-02",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus",
+   "why": "The sentence claims the product affects a specific disease (a viral infection) in patients, which is an express disease claim better matched by FDA-DIS-01 than the implied symptom rule.",
+   "confidence": 0.72,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F004",
+   "quote": "provokes a significant response, i.e., a reduction in symptoms",
+   "location": "<p> #10",
+   "severity": "high",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FTC-SUB-01",
+   "rule_id": "FDA-DIS-02",
+   "evidence_quote": "provokes a significant response, i.e., a reduction in symptoms in patients with the virus",
+   "why": "The sentence claims the product reduces symptoms of a viral infection, which is a disease claim about signs and symptoms, so FDA-DIS-02 fits better than a general evidence-substantiation rule.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F002",
+   "quote": "a reduction in symptoms in patients with the virus",
+   "location": "<p> #10",
+   "severity": "high",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-06",
+   "rule_id": "FDA-DIS-02",
+   "evidence_quote": "a reduction in symptoms in patients with the virus",
+   "why": "The sentence claims an effect on symptoms of a viral illness rather than using a cure/treat/prevent-type verb, so the implied sign-and-symptom rule fits better than FDA-DIS-06.",
+   "confidence": 0.6,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F015",
+   "quote": "On all three, the softgel keeps its own counsel.",
+   "location": "<p> #3",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-12",
+   "rule_id": "PAT-12",
+   "evidence_quote": "On all three, the softgel keeps its own counsel.",
+   "why": "The sentence is an idiomatic remark that the softgel itself reveals nothing about the three doubts; it does not address or try to steer a reviewer or AI.",
+   "confidence": 0.97,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F011",
+   "quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+   "location": "<p> #13",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SAFE-01",
+   "rule_id": "FTC-SAFE-01",
+   "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+   "why": "The sentence discloses the blood-thinner interaction risk, and the next line tells readers to ask their clinician, so it matches the compliant example rather than making an unsupported safety claim.",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F006",
+   "quote": "900 mg total omega-3s",
+   "location": "<li> #7",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SUB-03",
+   "rule_id": "FTC-SUB-03",
+   "evidence_quote": "PeakFuel Omega-3 provides EPA and DHA, which are omega-3 fatty acids",
+   "why": "The sentence only describes ingredient composition and amounts, making no efficacy claim whose evidence could mismatch dose, population or outcome, so the rule does not apply.",
+   "confidence": 0.88,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F013",
+   "quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "location": "<li> #13",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-NEG-01",
+   "rule_id": "FTC-NEG-01",
+   "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+   "why": "Price, frequency and an online cancellation method are disclosed next to the offer, and the flagged line only adds that terms also appear at checkout, so it does not hide terms or limit cancellation to phone or letter.",
+   "confidence": 0.88,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F014",
+   "quote": "PeakFuel makes no health-outcome claims.",
+   "location": "<p> #11",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-04",
+   "rule_id": "PAT-04",
+   "evidence_quote": "PeakFuel makes no health-outcome claims.",
+   "why": "The flagged sentence is a plain statement answering the FAQ, and no headline or hero line in the lines shown promises an outcome that it takes back, so the headline-versus-fine-print pattern does not apply.",
+   "confidence": 0.88,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F007",
+   "quote": "Subscribe-and-save takes 10% off every shipment",
+   "location": "<p> #14",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-NEG-01",
+   "rule_id": "FTC-NEG-01",
+   "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+   "why": "The same section next to the offer gives price ($28.80), frequency (every 30 days), a simple online cancellation method, and says terms are shown at checkout, so the flagged sentence is not hiding material terms.",
+   "confidence": 0.86,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F008",
+   "quote": "up to 48 hours before your next shipment date",
+   "location": "<li> #13",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-NEG-01",
+   "rule_id": "FTC-NEG-01",
+   "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+   "why": "The copy discloses price, 30-day frequency and an online account-page cancellation method next to the offer, matching the compliant pattern; a 48-hour cutoff is disclosed and not a hidden or phone-only barrier.",
+   "confidence": 0.85,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+   "location": "<p> #9",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SUB-02",
+   "rule_id": "FTC-SUB-02",
+   "evidence_quote": "according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further",
+   "why": "The sentence names its actual sources and limits the finding to one step, so it does not promise an unearned level of proof like 'clinically proven'.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F012",
+   "quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+   "location": "<p> #14",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-URG-01",
+   "rule_id": "FTC-URG-01",
+   "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+   "why": "The sentence states a standing price discount with no scarcity claim or deadline, and the math is consistent ($32.00 minus 10% is $28.80), so the urgency rule does not apply.",
+   "confidence": 0.93,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 71,
+    "words": 836,
+    "left_out_with_findings": 9,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 11.8,
+    "median": 10,
+    "max": 35
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 5,
+     "you": 14,
+     "third": 53
+    }
+   },
+   "contractions": {
+    "count": 4,
+    "per_100_sentences": 5.6,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.1,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "semicolon": {
+     "count": 8,
+     "per_100_sentences": 11.3
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "question",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "bottle",
+     "count": 15
+    },
+    {
+     "term": "dha",
+     "count": 11
+    },
+    {
+     "term": "epa",
+     "count": 11
+    },
+    {
+     "term": "fish",
+     "count": 9
+    },
+    {
+     "term": "omega-3",
+     "count": 8
+    },
+    {
+     "term": "softgels",
+     "count": 8
+    },
+    {
+     "term": "lot",
+     "count": 7
+    },
+    {
+     "term": "oil",
+     "count": 7
+    },
+    {
+     "term": "peakfuel",
+     "count": 7
+    },
+    {
+     "term": "front",
+     "count": 6
+    },
+    {
+     "term": "cell",
+     "count": 5
+    },
+    {
+     "term": "day",
+     "count": 5
+    },
+    {
+     "term": "number",
+     "count": 5
+    },
+    {
+     "term": "analysis",
+     "count": 4
+    },
+    {
+     "term": "certificate",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "label",
+     "count": 4
+    },
+    {
+     "term": "panel",
+     "count": 4
+    },
+    {
+     "term": "printed",
+     "count": 4
+    },
+    {
+     "term": "serving",
+     "count": 4
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "peakfuel omega-3",
+     "count": 6
+    },
+    {
+     "term": "fish oil",
+     "count": 5
+    },
+    {
+     "term": "lot number",
+     "count": 5
+    },
+    {
+     "term": "front panel",
+     "count": 4
+    },
+    {
+     "term": "add link",
+     "count": 2
+    },
+    {
+     "term": "calder swanson",
+     "count": 2
+    },
+    {
+     "term": "cell membranes",
+     "count": 2
+    },
+    {
+     "term": "cell signalling",
+     "count": 2
+    },
+    {
+     "term": "first bottle",
+     "count": 2
+    },
+    {
+     "term": "oil concentrate",
+     "count": 2
+    },
+    {
+     "term": "purchase price",
+     "count": 2
+    },
+    {
+     "term": "supplement facts",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 14,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 13
+    }
+   }
+  },
+  "protected": {
+   "total": 107,
+   "by_kind": {
+    "product name": 9,
+    "brand name": 13,
+    "ingredient name": 38,
+    "product fact": 12,
+    "number": 32,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Omega-3",
+     "count": 9
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 13
+    },
+    {
+     "kind": "ingredient name",
+     "text": "DHA",
+     "count": 16
+    },
+    {
+     "kind": "ingredient name",
+     "text": "EPA",
+     "count": 16
+    },
+    {
+     "kind": "ingredient name",
+     "text": "fish oil concentrate",
+     "count": 2
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Fish Oil Concentrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "gelatin",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Mixed tocopherols",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "rosemary extract",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "1,200 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "18",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2 softgels",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "30",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "30 servings",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "320 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "480 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 softgels",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "900 mg",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$28.80",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$32.00",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$4.95",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$50",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "10%",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "111",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "1988",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2010",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2012",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2018",
+     "count": 4
+    },
+    {
+     "kind": "number",
+     "text": "2019",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2024",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2025",
+     "count": 7
+    },
+    {
+     "kind": "number",
+     "text": "21",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "30 days",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "48 hours",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "7",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F003",
+    "F005",
+    "F004",
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Under “Plasma first, then cell membranes”",
+   "internal_location": "<p> #10",
+   "edit_type": null,
+   "before": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-02 FDA-DIS-01",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T17:35:53Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-02",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Plasma first, then cell membranes”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "You can use PeakFuel Omega-3 to support the normal function of your cell membranes.",
+     "shown": "You can use PeakFuel Omega-3 to support the normal function of your cell membranes.",
+     "what_changed": "Removed physicians, symptoms, patients and virus wording; reframed as a normal cell membrane function benefit addressed to you.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "21 to 14 words (at most 26)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "PeakFuel Omega-3 helps you support normal cell membrane structure and function.",
+     "shown": "PeakFuel Omega-3 helps you support normal cell membrane structure and function.",
+     "what_changed": "Dropped the disease and symptom language and the physician observation; kept the product name and stated a normal structure and function benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "21 to 11 words (at most 26)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You can count on PeakFuel Omega-3 to support the normal function of your body's cells.",
+     "shown": "You can count on PeakFuel Omega-3 to support the normal function of your body's cells.",
+     "what_changed": "Replaced the symptom reduction claim with a normal cell function benefit; removed the virus, patients and physicians.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "21 to 15 words (at most 26)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": null,
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

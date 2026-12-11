@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "Both versions are a single short declarative sentence with the same structure, subject, and plain marketing register; the AFTER sentence matches the BEFORE's rhythm and word choice closely enough that the change in claim strength is not evident from style alone."
+ }
+}

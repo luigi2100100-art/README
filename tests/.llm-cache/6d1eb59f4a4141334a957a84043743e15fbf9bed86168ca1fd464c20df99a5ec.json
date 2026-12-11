@@ -1,0 +1,27 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Get well in 28-48 hours.",
+    "claim_type": "disease",
+    "id": "O1"
+   },
+   {
+    "quote": "Get well in 28-48 hours.",
+    "claim_type": "dose",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Get the support you need.",
+    "claim_type": "other",
+    "same_as": null,
+    "relation": "new"
+   }
+  ]
+ }
+}

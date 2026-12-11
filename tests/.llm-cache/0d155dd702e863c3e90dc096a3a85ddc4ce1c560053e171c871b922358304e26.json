@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Two softgels a day support healthy circulation.",
+    "what_changed": "Removed 'clear clogged arteries' and replaced it with a general circulation function statement; kept the dose and the supportive verb."
+   },
+   {
+    "text": "Two softgels a day support your normal heart function.",
+    "what_changed": "Swapped the artery-clearing disease claim for a normal heart function statement and addressed the reader as 'you' in line with the style."
+   },
+   {
+    "text": "Two softgels a day support your cardiovascular health.",
+    "what_changed": "Replaced the condition wording with a general healthy-function benefit, keeping the two-softgel dose."
+   }
+  ]
+ }
+}

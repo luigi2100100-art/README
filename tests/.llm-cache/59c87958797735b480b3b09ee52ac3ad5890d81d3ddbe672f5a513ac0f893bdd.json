@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "support a woman's healthy heart function",
+    "why": "This is an objective health benefit claim presented without any cited competent and reliable scientific evidence, and the cited sources in S2 do not establish heart function benefits.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "EPA and DHA support a woman's healthy heart function.",
+    "why": "A structure/function statement needs substantiation, the FDA disclaimer, and FDA notification on file, and none is shown in the document.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

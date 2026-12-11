@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is punchy and confident, with a fragment-like rhythm and a bold, immediate claim ('from the very first softgel'). The AFTER sentence is plainer and more hedged, using 'you can take' and 'help support', which shifts the voice noticeably even though the structure is a single sentence."
+ }
+}

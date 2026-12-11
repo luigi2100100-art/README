@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3"
+    ],
+    "evidence_quote": "The omega-3 you can take to help support memory and focus.",
+    "why": "The hedged word 'help' is the only qualifier on a memory and focus benefit, which consumers may read as a firm promise without weak evidence being disclosed.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "PeakFuel Omega-3 can be used to support your normal heart function.",
+    "what_changed": "Replaced the blood pressure control claim with a normal heart function benefit and kept the product name, 'can be used to' and 'your'."
+   },
+   {
+    "text": "PeakFuel Omega-3 can be used to support your normal circulatory health.",
+    "what_changed": "Swapped 'control your blood pressure' for a normal-function circulatory benefit; no disease or treatment wording remains."
+   },
+   {
+    "text": "PeakFuel Omega-3 can support your heart's normal function.",
+    "what_changed": "Shortened the sentence and replaced the blood pressure treatment claim with a normal heart function statement, keeping the product name and 'you' voice."
+   }
+  ]
+ }
+}

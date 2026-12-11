@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "EPA and DHA support a woman's healthy heart function.",
+  "why": "This is a structure/function statement about healthy heart function, so FDA-SF-01 (substantiation, disclaimer, notification) fits better than the FTC evidence rule, and the visible copy carries no FDA disclaimer and cites no evidence for this specific claim.",
+  "confidence": 0.5
+ }
+}

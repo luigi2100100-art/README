@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The edited sentence keeps the same short, plain, declarative structure, the same subject-verb pattern ('Regular EPA and DHA intake helps...'), and similar vocabulary and length. Only the claim's content changed, so the style matches the BEFORE version and a reader would not notice a different author from style alone."
+ }
+}

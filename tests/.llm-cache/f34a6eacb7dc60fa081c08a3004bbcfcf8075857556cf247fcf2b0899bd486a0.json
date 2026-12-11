@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "support healthy circulation",
+    "why": "This structure/function claim has no visible FDA disclaimer or substantiation reference in the copy, so the conditions for such a statement are not shown as met.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

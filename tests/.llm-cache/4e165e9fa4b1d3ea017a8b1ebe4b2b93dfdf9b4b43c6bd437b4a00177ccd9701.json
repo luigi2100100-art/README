@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S2",
+     "S3"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 can be used to support your normal heart function.",
+    "why": "The cited absorption studies measure plasma EPA and DHA levels, but the heart-function wording goes beyond what those studies show, so the cited evidence does not match the outcome implied.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

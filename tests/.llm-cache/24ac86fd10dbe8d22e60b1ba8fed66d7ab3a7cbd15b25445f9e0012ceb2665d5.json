@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Supports a healthy mood you can feel.",
+    "why": "This objective claim about a health benefit has no cited competent and reliable evidence in the document, and 'you can feel' implies a noticeable effect the evidence may not show.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

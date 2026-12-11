@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S4"
+    ],
+    "evidence_quote": "Supports normal bone structure and muscle function in the elderly.",
+    "why": "The claim targets elderly readers with a structure/function statement but gives no substantiation or disclaimer context on this page, so the wording alone does not establish a supportable claim for that population.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

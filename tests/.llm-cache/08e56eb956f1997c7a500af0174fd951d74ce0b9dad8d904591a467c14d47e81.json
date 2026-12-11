@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps support normal heart function.",
+    "why": "The hedged word 'helps' is used for a heart-function benefit without signalling that evidence is limited, so consumers may read it as a firm promise.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

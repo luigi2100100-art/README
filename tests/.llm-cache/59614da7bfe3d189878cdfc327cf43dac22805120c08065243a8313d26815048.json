@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Supports normal bone structure and muscle function in the elderly.",
+  "why": "The sentence uses 'supports' for normal structure and function, not a vague hedge like may, helps, promising or preliminary, and it appears once rather than repeated, so the qualifier rule does not apply.",
+  "confidence": 0.8
+ }
+}

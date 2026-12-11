@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+    "claim_type": "disease",
+    "id": "O1"
+   },
+   {
+    "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+    "claim_type": "scientific_support",
+    "id": "O2"
+   },
+   {
+    "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+    "claim_type": "population",
+    "id": "O3"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "You can count on EPA and DHA to support a woman's normal heart function.",
+    "claim_type": "structure_function",
+    "same_as": "O1",
+    "relation": "weaker_same_area"
+   },
+   {
+    "quote": "You can count on EPA and DHA to support a woman's normal heart function.",
+    "claim_type": "population",
+    "same_as": "O3",
+    "relation": "same"
+   }
+  ]
+ }
+}

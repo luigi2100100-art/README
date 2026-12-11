@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "can be used to support your normal heart function",
+  "why": "The sentence makes a modest structure/function claim without implying any specific study, dose or population, and the cited absorption research is expressly limited to plasma EPA and DHA levels, so no study-claim mismatch is shown.",
+  "confidence": 0.72
+ }
+}

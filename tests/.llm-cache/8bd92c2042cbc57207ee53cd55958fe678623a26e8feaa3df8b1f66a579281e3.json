@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "EPA and DHA support a woman's healthy heart function.",
+  "why": "This is a structure/function claim about healthy heart function with no FDA disclaimer or asterisk in the provided lines, so the rule's required conditions are not shown as met.",
+  "confidence": 0.6
+ }
+}

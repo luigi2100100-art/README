@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a terse, clinical-claim fragment with a hard statistic, while the AFTER sentence is a softer, lifestyle-style full sentence with conversational phrasing (\"you can feel\"). The shift in rhythm, register, and word choice is stark enough that a reader familiar with the original would likely sense a different author wrote it."
+ }
+}

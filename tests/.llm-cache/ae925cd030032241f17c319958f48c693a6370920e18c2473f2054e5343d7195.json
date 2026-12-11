@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Get the support you need.",
+    "what_changed": "Removed the unsupported recovery claim and the 28-48 hour time limit; replaced with a vague, non-health statement, adding no new claim."
+   },
+   {
+    "text": "Get well with good rest.",
+    "what_changed": "Dropped the time range and the treatment promise; kept the 'Get well' wording and tied it to rest rather than a product outcome."
+   },
+   {
+    "text": "You may feel better soon.",
+    "what_changed": "Softened the certain recovery to a hedged 'may' and removed the hour range, keeping the second-person voice."
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a punchy, hyperbolic imperative with a bold promise, while the AFTER sentence is a flat, measured, generic statement. The shift in rhythm, boldness and word choice is apparent from style alone, so a reader who saw the BEFORE version would likely sense a different writer."
+ }
+}

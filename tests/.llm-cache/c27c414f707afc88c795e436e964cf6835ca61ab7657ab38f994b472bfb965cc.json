@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "Both versions are single short declarative sentences with the same structure, subject, and rhythm, and the word choice is similarly plain and promotional, so a reader would not detect a different author from style alone."
+ }
+}

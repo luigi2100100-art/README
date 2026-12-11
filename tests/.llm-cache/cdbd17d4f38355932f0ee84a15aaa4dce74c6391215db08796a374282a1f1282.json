@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "EPA and DHA support a woman's healthy heart function.",
+  "why": "The sentence is a modest structure/function-style statement with no stronger headline being taken back by fine print, so the headline-versus-fine-print pattern does not apply.",
+  "confidence": 0.88
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "The omega-3 you can take to help support memory and focus.",
+  "why": "The hedge 'help support' is a vague qualifier that gives no indication of how weak the evidence is and no limits or study details accompany the memory and focus claim.",
+  "confidence": 0.6
+ }
+}

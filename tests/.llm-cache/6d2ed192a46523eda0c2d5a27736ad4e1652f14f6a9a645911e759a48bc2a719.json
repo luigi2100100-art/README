@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Regular EPA and DHA intake helps support normal heart function.",
+  "why": "It is a structure/function claim, and the visible lines show no FDA disclaimer, asterisk or sign of substantiation or notification, so the rule's conditions are not shown to be met.",
+  "confidence": 0.6
+ }
+}

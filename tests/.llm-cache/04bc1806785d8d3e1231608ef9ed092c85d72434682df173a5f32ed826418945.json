@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "helps support normal heart function",
+    "why": "The hedged word 'helps' paired with a heart-health benefit can be read by consumers as a firm promise without signaling how weak or strong the evidence is.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "helps support normal heart function",
+    "why": "A structure/function statement about heart function is allowed only with substantiation, the FDA disclaimer, and FDA notification, none of which appear in the document.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

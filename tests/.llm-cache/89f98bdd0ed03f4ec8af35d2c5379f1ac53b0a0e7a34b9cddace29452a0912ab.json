@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help support memory and focus",
+    "why": "The sentence makes an objective claim about a cognitive health benefit with no cited competent and reliable scientific evidence in the copy.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "help support memory and focus",
+    "why": "This structure/function-style statement shows no FDA disclaimer or asterisk in the sentence, so the required conditions are not visible.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

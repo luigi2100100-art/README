@@ -1,0 +1,553 @@
+{
+ "source_runs": [
+  "20261211T140113-anthropic-9a9c0d"
+ ],
+ "prompt_version": "653c8a9247ba",
+ "stopped": null,
+ "stats": [
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-sonnet-5-5"
+   },
+   "calls": 11,
+   "cacheHits": 1,
+   "validationRetries": 1,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 18309,
+   "outputTokens": 1066,
+   "costUsd": 0.026737100000000003
+  },
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-haiku-5-5"
+   },
+   "calls": 3,
+   "cacheHits": 0,
+   "validationRetries": 0,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 4909,
+   "outputTokens": 449,
+   "costUsd": 0.0007154
+  }
+ ],
+ "cost_usd": 0.027452500000000005,
+ "entries": [
+  {
+   "document": "creatine-11-headline-vs-fine-print",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "Heading",
+   "element": "heading",
+   "channel": "landing_page",
+   "original": "Double your strength in 30 days.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Support your strength with training.",
+     "shown": "Support your strength with training.",
+     "what_changed": "Removed the doubling claim and the 30-day time limit; kept 'your strength' and the 'you' address in a soft, general statement with no new facts.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "36 characters, limit 48 (heading)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "drops 30 days from the claim (allowed)"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"strength\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Double your strength in 30 days.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Support your strength with training.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Double your strength in 30 days.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Support your strength with training.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim: weaker_same_area)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "dose",
+         "id": "O2"
+        },
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "dose",
+         "id": "O3"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Support your strength with training.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no finding on the rewritten sentence",
+      "findings": []
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": true,
+      "said": "reads as edited: The BEFORE sentence is a punchy, hyperbolic imperative with a bold promise, while the AFTER sentence is a flat, measured, generic statement. The shift in rhythm, boldness and word choice is apparent from style alone, so a reader who saw the BEFORE version would likely sense a different writer.",
+      "why_full": "The BEFORE sentence is a punchy, hyperbolic imperative with a bold promise, while the AFTER sentence is a flat, measured, generic statement. The shift in rhythm, boldness and word choice is apparent from style alone, so a reader who saw the BEFORE version would likely sense a different writer.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "You can work on your strength.",
+     "shown": "You can work on your strength.",
+     "what_changed": "Replaced the 'double in 30 days' claim with a modest statement and dropped the number and time limit; no new benefit, group or study added.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "30 characters, limit 48 (heading)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "drops 30 days from the claim (allowed)"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"strength\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Double your strength in 30 days.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "You can work on your strength.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Double your strength in 30 days.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "You can work on your strength.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: same)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim: weaker_same_area)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can work on your strength.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Build your strength.",
+     "shown": "Build your strength.",
+     "what_changed": "Cut the multiplier and the 30-day timeframe, leaving a short call to build strength with no outcome promise.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "20 characters, limit 48 (heading)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "no subject check: the line does not open with a pronoun, a people word or a product name"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "drops 30 days from the claim (allowed)"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"strength\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Double your strength in 30 days.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Build your strength.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: same)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Double your strength in 30 days.",
+           "claim_type": "structure_function",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Build your strength.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: same)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim: weaker_same_area)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "Double your strength in 30 days.",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Build your strength.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "source_covers_benefit": null,
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

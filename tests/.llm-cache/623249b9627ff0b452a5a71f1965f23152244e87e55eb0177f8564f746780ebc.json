@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "PeakFuel Omega-3 can be used to support your normal heart function.",
+  "why": "It is a structure/function claim about normal heart function with no FDA disclaimer or asterisk shown, and the nearby text only cites plasma absorption, so it gives no visible substantiation or notification for the heart claim.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "The omega-3 you can take to help support memory and focus.",
+  "why": "It is a structure/function claim about memory and focus with no FDA disclaimer or asterisk in the lines shown, and nothing shows substantiation or FDA notification, so the rule's conditions are not met.",
+  "confidence": 0.7
+ }
+}

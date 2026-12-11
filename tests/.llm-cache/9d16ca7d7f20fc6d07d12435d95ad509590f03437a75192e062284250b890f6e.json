@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Two softgels a day support healthy circulation.",
+  "why": "This is a structure/function claim on the front panel with no FDA disclaimer or asterisk, and nothing shown indicates substantiation or FDA notification, so the conditions in the rule are not met; it does not name a disease, so FDA-DIS-06 does not fit.",
+  "confidence": 0.72
+ }
+}

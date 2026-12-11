@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "The omega-3 that may help support memory and focus as part of your daily routine.",
+    "what_changed": "Dropped the 'very first softgel' speed claim and replaced 'sharpens' with softer 'may help support'; no new people, numbers or studies added."
+   },
+   {
+    "text": "The omega-3 that supports memory and focus when you take it.",
+    "what_changed": "Removed the 'from the very first softgel' timing and the strong verb 'sharpens'; kept the omega-3 subject and both outcomes."
+   },
+   {
+    "text": "The omega-3 you can take to help support memory and focus.",
+    "what_changed": "Replaced the immediate-effect 'sharpens ... from the very first softgel' with a general 'help support' framing in the 'you' voice; no new claims added."
+   }
+  ]
+ }
+}

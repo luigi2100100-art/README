@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption studies may not support a claim that all supplement forms produce this effect, so the claim stretches the size and scope of the evidence.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "support your normal heart function",
+    "why": "This structure/function statement has no shown substantiation, FDA disclaimer, or 30-day FDA notification.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

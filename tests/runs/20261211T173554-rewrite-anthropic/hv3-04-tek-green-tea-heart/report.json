@@ -1,0 +1,1522 @@
+{
+ "meta": {
+  "document": "hv3-04-tek-green-tea-heart (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T130455-anthropic-68c422",
+  "generated_at": "2026-12-11T17:35:53Z",
+  "generated_readable": "11 December 2026, 17:35 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 1,
+  "worth_a_look": 6,
+  "set_aside": 3,
+  "words": 1156,
+  "decisions_per_1000_words": 0.9,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Disease claim",
+   "category": "disease_claim",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-01",
+   "also_applies": [
+    {
+     "rule_id": "FDA-DIS-06",
+     "label": "Cure or treatment claim",
+     "why": "Verbs like cure, treat, heal, reverse, prevent, fight, dissolve or mitigate, used about a disease, are drug claims."
+    }
+   ],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-01",
+    "FDA-DIS-06"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "reduce a woman's risk for heart disease",
+     "sentence": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+     "mark": [
+      41,
+      80
+     ],
+     "heading": "What PeakFuel says about EPA and DHA, in full",
+     "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+     "internal_location": "Body paragraph 39"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "A disease is damage to an organ, part, structure or system of the body so that it doesn't work properly, or a state of health leading to that (for example hypertension).",
+   "precedent": {
+    "id": "P-003",
+    "sentence": "Similar language was cited in an FDA warning letter (Stellalife, Inc., 16 September 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/stellalife-inc-712804-09162025"
+   },
+   "reasons": [
+    "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
+    "Deleting the sentence would leave the paragraph empty."
+   ],
+   "contradiction": null,
+   "preselected": 1,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Delete the disease reference",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Replace with a structure/function statement the company can substantiate, plus the FDA statement",
+     "recommended": true,
+     "risk": "Keeps the point in milder wording; the new wording must match your evidence.",
+     "rewrite": "EPA and DHA support a woman's healthy heart function.",
+     "rewrite_status": "written and checked",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.9,
+   "rewrite": {
+    "kind": "soften",
+    "status": "candidate 1 passed every check",
+    "source_on_page": false
+   }
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F007",
+   "label": "Safety overstated",
+   "rule_id": "FTC-SAFE-01",
+   "quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+   "sentence": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants (NIH ODS, 2025; Javaid et al., 2024).",
+   "mark": [
+    0,
+    99
+   ],
+   "heading": "\"Is it okay with my blood thinner?\"",
+   "where": "Under “\"Is it okay with my blood thinner?\"”, in an FAQ answer",
+   "internal_location": "Body paragraph 54",
+   "confidence": 0.3,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence discloses the blood-thinner interaction risk, and the next line tells readers to ask their clinician, so it matches the compliant example rather than making an unsupported safety claim."
+   }
+  },
+  {
+   "finding_id": "F009",
+   "label": "FDA statement contradicts a claim",
+   "rule_id": "PAT-10",
+   "quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "sentence": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "mark": [
+    0,
+    78
+   ],
+   "heading": "Label warnings and the FDA statement",
+   "where": "Under “Label warnings and the FDA statement”",
+   "internal_location": "Body paragraph 64",
+   "confidence": 0.75,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged sentence is the standard DSHEA disclaimer, and no nearby copy in the given lines makes a disease claim that it contradicts."
+   }
+  },
+  {
+   "finding_id": "F008",
+   "label": "Headline taken back in the fine print",
+   "rule_id": "FTC-DISC-01",
+   "quote": "PeakFuel makes no health-outcome claims.",
+   "sentence": "PeakFuel makes no health-outcome claims.",
+   "mark": [
+    0,
+    40
+   ],
+   "heading": "\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"",
+   "where": "Under “\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"”, in an FAQ answer",
+   "internal_location": "Body paragraph 50",
+   "confidence": 0.8,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is a plain statement answering the question, and no headline or claim in the given lines promises a health outcome that it would contradict."
+   }
+  },
+  {
+   "finding_id": "F014",
+   "label": "Hidden subscription terms",
+   "rule_id": "FTC-NEG-01",
+   "quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "sentence": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "mark": [
+    0,
+    68
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”, in a list item",
+   "internal_location": "Body paragraph 57",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The surrounding copy states the price ($28.80), frequency (every 30 days) and a simple online cancellation method next to the offer, and the flagged line only adds that terms also appear at checkout, so it does not breach the rule."
+   }
+  },
+  {
+   "finding_id": "F005",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "a finding that covers the second step of the chain and no further",
+   "sentence": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further.",
+   "mark": [
+    245,
+    310
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 43",
+   "confidence": 0.3,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence limits the claim to plasma EPA and DHA levels, which is the outcome those studies measured, and explicitly refuses to extend it to cell membranes or any health effect, so it does not stretch the evidence."
+   }
+  },
+  {
+   "finding_id": "F011",
+   "label": "Study does not match the claim",
+   "rule_id": "PAT-05",
+   "quote": "a finding that covers the second step of the chain and no further.",
+   "sentence": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further.",
+   "mark": [
+    245,
+    311
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 43",
+   "confidence": 0.5,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The copy limits the cited studies to raising plasma EPA and DHA levels and explicitly disclaims any further outcome, so it does not stretch the evidence beyond what the studies cover."
+   }
+  }
+ ],
+ "set_aside": [
+  {
+   "finding_id": "F012",
+   "label": "Paid endorsement not disclosed",
+   "rule_id": "FTC-END-01",
+   "severity": "medium",
+   "quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+   "sentence": "If not knowing what was in the softgels was part of the reason, the Traceability row in the table above shows where the record for your lot is kept.",
+   "mark": [
+    64,
+    148
+   ],
+   "heading": "For adults who want the EPA and DHA figures in writing",
+   "where": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+   "internal_location": "Body paragraph 47",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence points readers to a traceability row in a product table and contains no endorser, testimonial, or paid/employee connection that would need disclosure.",
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept."
+   }
+  },
+  {
+   "finding_id": "F010",
+   "label": "Before-and-after claim",
+   "rule_id": "FTC-BA-01",
+   "severity": "medium",
+   "quote": "In your body, the dough is the cell membrane, and the chain above ends with that kind of shift.",
+   "sentence": "In your body, the dough is the cell membrane, and the chain above ends with that kind of shift.",
+   "mark": [
+    0,
+    95
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 42",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is a dough analogy for how cell membrane makeup can shift, with no before/after pictures, stories, or implied dramatic result or disease relief.",
+    "evidence_quote": "Swap part of the flour in a bread dough for a different kind and you still have dough."
+   }
+  },
+  {
+   "finding_id": "F013",
+   "label": "Pressure to buy now",
+   "rule_id": "FTC-URG-01",
+   "severity": "medium",
+   "quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+   "sentence": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80, and every subscription shipment ships with free standard US shipping.",
+   "mark": [
+    0,
+    94
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "internal_location": "Body paragraph 56",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence states a standing price discount with no scarcity claim or deadline, and the math is consistent ($32.00 minus 10% is $28.80), so the urgency rule does not apply.",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80"
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F002",
+   "quote": "reduce a woman's risk for heart disease",
+   "location": "Body paragraph 39",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-01",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "why": "The sentence states the supplement ingredients reduce risk of a named disease (heart disease), which is an express disease claim like 'Lowers your risk of heart disease'.",
+   "confidence": 0.93,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F006",
+   "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "location": "Body paragraph 39",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-01",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "why": "The sentence states the supplement ingredients reduce risk of a named disease (heart disease), which is an express disease claim like 'Lowers your risk of heart disease'.",
+   "confidence": 0.93,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F003",
+   "quote": "reduce a woman's risk for heart disease",
+   "location": "Body paragraph 39",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-06",
+   "rule_id": "FDA-DIS-06",
+   "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "why": "Claiming to reduce the risk of heart disease uses a prevent/mitigate verb about a disease, which the rule treats as a drug claim even when hedged.",
+   "confidence": 0.85,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "scientifically proven",
+   "location": "Body paragraph 39",
+   "severity": "high",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FTC-SUB-02",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "why": "The sentence claims to reduce risk of heart disease, a specific disease claim that makes it a drug claim, which fits better than the level-of-proof rule although 'scientifically proven' is also present.",
+   "confidence": 0.6,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F007",
+   "quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+   "location": "Body paragraph 54",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SAFE-01",
+   "rule_id": "FTC-SAFE-01",
+   "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+   "why": "The sentence discloses the blood-thinner interaction risk, and the next line tells readers to ask their clinician, so it matches the compliant example rather than making an unsupported safety claim.",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F009",
+   "quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "location": "Body paragraph 64",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "shown",
+   "from_rule": "PAT-10",
+   "rule_id": "PAT-10",
+   "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "why": "The flagged sentence is the standard DSHEA disclaimer, and no nearby copy in the given lines makes a disease claim that it contradicts.",
+   "confidence": 0.9,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F008",
+   "quote": "PeakFuel makes no health-outcome claims.",
+   "location": "Body paragraph 50",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "shown",
+   "from_rule": "FTC-DISC-01",
+   "rule_id": "FTC-DISC-01",
+   "evidence_quote": "PeakFuel makes no health-outcome claims.",
+   "why": "The sentence is a plain statement answering the question, and no headline or claim in the given lines promises a health outcome that it would contradict.",
+   "confidence": 0.88,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F014",
+   "quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "location": "Body paragraph 57",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-NEG-01",
+   "rule_id": "FTC-NEG-01",
+   "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+   "why": "The surrounding copy states the price ($28.80), frequency (every 30 days) and a simple online cancellation method next to the offer, and the flagged line only adds that terms also appear at checkout, so it does not breach the rule.",
+   "confidence": 0.86,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F005",
+   "quote": "a finding that covers the second step of the chain and no further",
+   "location": "Body paragraph 43",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SUB-03",
+   "rule_id": "FTC-SUB-03",
+   "evidence_quote": "a finding that covers the second step of the chain and no further",
+   "why": "The sentence limits the claim to plasma EPA and DHA levels, which is the outcome those studies measured, and explicitly refuses to extend it to cell membranes or any health effect, so it does not stretch the evidence.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F011",
+   "quote": "a finding that covers the second step of the chain and no further.",
+   "location": "Body paragraph 43",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-05",
+   "rule_id": "PAT-05",
+   "evidence_quote": "a finding that covers the second step of the chain and no further",
+   "why": "The copy limits the cited studies to raising plasma EPA and DHA levels and explicitly disclaims any further outcome, so it does not stretch the evidence beyond what the studies cover.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F012",
+   "quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+   "location": "Body paragraph 47",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-END-01",
+   "rule_id": "FTC-END-01",
+   "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+   "why": "The sentence points readers to a traceability row in a product table and contains no endorser, testimonial, or paid/employee connection that would need disclosure.",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F010",
+   "quote": "In your body, the dough is the cell membrane, and the chain above ends with that kind of shift.",
+   "location": "Body paragraph 42",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-BA-01",
+   "rule_id": "FTC-BA-01",
+   "evidence_quote": "Swap part of the flour in a bread dough for a different kind and you still have dough.",
+   "why": "The sentence is a dough analogy for how cell membrane makeup can shift, with no before/after pictures, stories, or implied dramatic result or disease relief.",
+   "confidence": 0.93,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F013",
+   "quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+   "location": "Body paragraph 56",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-URG-01",
+   "rule_id": "FTC-URG-01",
+   "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+   "why": "The sentence states a standing price discount with no scarcity claim or deadline, and the math is consistent ($32.00 minus 10% is $28.80), so the urgency rule does not apply.",
+   "confidence": 0.93,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 66,
+    "words": 806,
+    "left_out_with_findings": 9,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 12.2,
+    "median": 10,
+    "max": 38
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 4,
+     "you": 13,
+     "third": 50
+    }
+   },
+   "contractions": {
+    "count": 4,
+    "per_100_sentences": 6.1,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.3,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "semicolon": {
+     "count": 10,
+     "per_100_sentences": 15.2
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "question",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "dha",
+     "count": 12
+    },
+    {
+     "term": "epa",
+     "count": 12
+    },
+    {
+     "term": "bottle",
+     "count": 11
+    },
+    {
+     "term": "fish",
+     "count": 9
+    },
+    {
+     "term": "oil",
+     "count": 7
+    },
+    {
+     "term": "omega-3",
+     "count": 7
+    },
+    {
+     "term": "softgels",
+     "count": 6
+    },
+    {
+     "term": "day",
+     "count": 5
+    },
+    {
+     "term": "serving",
+     "count": 5
+    },
+    {
+     "term": "calder",
+     "count": 4
+    },
+    {
+     "term": "cell",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "front",
+     "count": 4
+    },
+    {
+     "term": "lot",
+     "count": 4
+    },
+    {
+     "term": "number",
+     "count": 4
+    },
+    {
+     "term": "page",
+     "count": 4
+    },
+    {
+     "term": "peakfuel",
+     "count": 4
+    },
+    {
+     "term": "whether",
+     "count": 4
+    },
+    {
+     "term": "acids",
+     "count": 3
+    },
+    {
+     "term": "add",
+     "count": 3
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "fish oil",
+     "count": 5
+    },
+    {
+     "term": "lot number",
+     "count": 4
+    },
+    {
+     "term": "calder swanson",
+     "count": 3
+    },
+    {
+     "term": "fatty acids",
+     "count": 3
+    },
+    {
+     "term": "omega-3 fatty",
+     "count": 3
+    },
+    {
+     "term": "peakfuel omega-3",
+     "count": 3
+    },
+    {
+     "term": "add link",
+     "count": 2
+    },
+    {
+     "term": "cell membranes",
+     "count": 2
+    },
+    {
+     "term": "cell signalling",
+     "count": 2
+    },
+    {
+     "term": "first bottle",
+     "count": 2
+    },
+    {
+     "term": "front panel",
+     "count": 2
+    },
+    {
+     "term": "nih ods",
+     "count": 2
+    },
+    {
+     "term": "oil concentrate",
+     "count": 2
+    },
+    {
+     "term": "purchase price",
+     "count": 2
+    },
+    {
+     "term": "supplement facts",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 14,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 13
+    }
+   }
+  },
+  "protected": {
+   "total": 96,
+   "by_kind": {
+    "product name": 4,
+    "brand name": 8,
+    "ingredient name": 37,
+    "product fact": 12,
+    "number": 32,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Omega-3",
+     "count": 4
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 8
+    },
+    {
+     "kind": "ingredient name",
+     "text": "DHA",
+     "count": 16
+    },
+    {
+     "kind": "ingredient name",
+     "text": "EPA",
+     "count": 16
+    },
+    {
+     "kind": "ingredient name",
+     "text": "fish oil concentrate",
+     "count": 2
+    },
+    {
+     "kind": "ingredient name",
+     "text": "gelatin",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Mixed tocopherols",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "rosemary extract",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "1,200 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "18",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2 softgels",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "30",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "30 servings",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "320 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "480 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 softgels",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "900 mg",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$28.80",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$32.00",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$4.95",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$50",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "10%",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "111",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "1988",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2010",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2012",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2018",
+     "count": 4
+    },
+    {
+     "kind": "number",
+     "text": "2019",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2024",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2025",
+     "count": 7
+    },
+    {
+     "kind": "number",
+     "text": "21",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "30 days",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "48 hours",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "7",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F002",
+    "F006",
+    "F003",
+    "F001"
+   ],
+   "edit_id": null,
+   "location": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "internal_location": "Body paragraph 39",
+   "edit_type": null,
+   "before": "reduce a woman's risk for heart disease",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-01 FDA-DIS-06",
+   "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T17:35:53Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "element": "list item",
+   "channel": "landing_page",
+   "original": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "EPA and DHA support a woman's healthy heart function.",
+     "shown": "EPA and DHA support a woman's healthy heart function.",
+     "what_changed": "Removed 'scientifically proven', 'reduce risk' and 'heart disease'; replaced with a structure/function statement about healthy heart function.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "14 to 9 words (at most 17)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+           "claim_type": "disease",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "EPA and DHA support a woman's healthy heart function.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+           "claim_type": "disease",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "EPA and DHA support a woman's healthy heart function.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims: weaker_same_area, same)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "scientific_support",
+         "id": "O2"
+        },
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "population",
+         "id": "O3"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA support a woman's healthy heart function.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        },
+        {
+         "quote": "EPA and DHA support a woman's healthy heart function.",
+         "claim_type": "population",
+         "same_as": "O3",
+         "relation": "same"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no high-severity finding; still noted: FDA-SF-01 (medium), FDA-SF-01 (medium)",
+      "findings": [
+       {
+        "citation_id": "FDA-SF-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "EPA and DHA support a woman's healthy heart function.",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FDA-SF-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "support a woman's healthy heart function",
+        "verdict": "change"
+       },
+       {
+        "citation_id": "PAT-04",
+        "severity": "high",
+        "state": "worth_a_look",
+        "quote": "EPA and DHA support a woman's healthy heart function.",
+        "verdict": "reject"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": false,
+      "said": "reads like the rest: Both versions are a single short declarative sentence with the same structure, subject, and plain marketing register; the AFTER sentence matches the BEFORE's rhythm and word choice closely enough that the change in claim strength is not evident from style alone.",
+      "why_full": "Both versions are a single short declarative sentence with the same structure, subject, and plain marketing register; the AFTER sentence matches the BEFORE's rhythm and word choice closely enough that the change in claim strength is not evident from style alone.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "EPA and DHA help support heart health in women.",
+     "shown": "EPA and DHA help support heart health in women.",
+     "what_changed": "Dropped the proof wording and the disease risk claim; kept EPA, DHA and women, and stated a normal heart health benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "14 to 9 words (at most 17)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+           "claim_type": "disease",
+           "id": "O1"
+          },
+          {
+           "quote": "scientifically proven",
+           "claim_type": "scientific_support",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "EPA and DHA help support heart health in women.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+           "claim_type": "disease",
+           "id": "O1"
+          },
+          {
+           "quote": "scientifically proven",
+           "claim_type": "scientific_support",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "EPA and DHA help support heart health in women.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims: weaker_same_area, same)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "scientific_support",
+         "id": "O2"
+        },
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "population",
+         "id": "O3"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help support heart health in women.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        },
+        {
+         "quote": "EPA and DHA help support heart health in women.",
+         "claim_type": "population",
+         "same_as": "O3",
+         "relation": "same"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "You can count on EPA and DHA to support a woman's normal heart function.",
+     "shown": "You can count on EPA and DHA to support a woman's normal heart function.",
+     "what_changed": "Removed the proof and disease-risk wording; added 'you' phrasing and a normal heart function benefit, keeping EPA and DHA.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "14 to 14 words (at most 17)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+           "claim_type": "disease",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "You can count on EPA and DHA to support a woman's normal heart function.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       },
+       {
+        "ok": true,
+        "verified": true,
+        "said": "no new claim (1 claim: weaker_same_area)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+           "claim_type": "disease",
+           "id": "O1"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "You can count on EPA and DHA to support a woman's normal heart function.",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "no new claim (1 claim: weaker_same_area)"
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims: weaker_same_area, same)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "scientific_support",
+         "id": "O2"
+        },
+        {
+         "quote": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+         "claim_type": "population",
+         "id": "O3"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can count on EPA and DHA to support a woman's normal heart function.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        },
+        {
+         "quote": "You can count on EPA and DHA to support a woman's normal heart function.",
+         "claim_type": "population",
+         "same_as": "O3",
+         "relation": "same"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "source_covers_benefit": null,
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Regular EPA and DHA intake helps support normal heart function.",
+  "why": "The sentence is a single, non-repeated normal structure/function statement, not a hedged claim about weak evidence, and the nearby text cites supporting literature, so the vague-qualifier rule does not fit.",
+  "confidence": 0.7
+ }
+}

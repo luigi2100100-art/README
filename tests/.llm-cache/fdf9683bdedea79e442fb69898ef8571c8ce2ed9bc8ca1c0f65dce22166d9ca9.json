@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "The omega-3 you can take to help support memory and focus.",
+  "why": "It makes an objective health benefit claim about memory and focus with no cited scientific evidence in the given context, and the 'help support' hedge does not remove the need for substantiation.",
+  "confidence": 0.6
+ }
+}

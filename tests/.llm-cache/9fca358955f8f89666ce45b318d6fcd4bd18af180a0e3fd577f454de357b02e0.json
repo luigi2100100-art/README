@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports normal bone structure and muscle function in the elderly.",
+    "what_changed": "Replaced falls and bone breaks with normal bone and muscle function; removed the reduction claim."
+   },
+   {
+    "text": "Supports healthy bones and steady muscle function for you.",
+    "what_changed": "Swapped the injury outcomes for healthy bone and muscle support and addressed the reader as you; dropped the elderly group."
+   },
+   {
+    "text": "Helps maintain normal bone strength in the elderly.",
+    "what_changed": "Removed falls, breaks and the reduction claim; kept the elderly group and a normal-function bone benefit."
+   }
+  ]
+ }
+}

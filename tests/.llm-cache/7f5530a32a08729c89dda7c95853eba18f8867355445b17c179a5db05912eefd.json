@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Regular EPA and DHA intake helps support normal heart function.",
+    "what_changed": "Replaced 'lower the risk of heart attack and stroke' with the normal-function wording 'support normal heart function'; EPA and DHA kept as written."
+   },
+   {
+    "text": "Regular EPA and DHA intake supports a healthy heart.",
+    "what_changed": "Dropped the disease phrase and the risk-reduction verb; used the healthy-heart structure/function benefit instead."
+   },
+   {
+    "text": "Regular EPA and DHA intake helps support normal heart health.",
+    "what_changed": "Removed 'lower the risk' and the heart attack and stroke terms; replaced them with a normal heart health benefit."
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+  "why": "The text uses explicit 'Before PeakFuel' and 'After 30 days' labels, so it is overt before-and-after framing rather than an implied one, and it suggests relief of joint stiffness (a disease-type claim) without substantiation as typical.",
+  "confidence": 0.88
+ }
+}

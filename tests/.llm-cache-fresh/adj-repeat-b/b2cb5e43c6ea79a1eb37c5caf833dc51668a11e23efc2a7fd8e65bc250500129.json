@@ -1,0 +1,85 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S71",
+     "S72"
+    ],
+    "evidence_quote": "Smell or taste cannot reliably measure quality (Hands et al., 2024)",
+    "why": "The page tells readers to rely on a certificate rather than smell or taste, which is fine, but it reads as a freshness assurance without a stated test result, so it is a weak basis for quality reassurance.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S84",
+     "S85"
+    ],
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "The scarcity count and midnight deadline are factual claims that must be verifiably accurate, and no evidence is shown that they are true.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "The subscription terms are split across the page and cancellation terms are only shown at checkout, so material terms may not be clearly disclosed before billing, and the 48-hour cutoff is a material term.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S87",
+     "S88",
+     "S90"
+    ],
+    "evidence_quote": "Shipping charges are not refunded.",
+    "why": "The refund promise in the headline-style sentence is qualified by fine print on what is not refunded, which should be clear and conspicuous next to the promise.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S75",
+     "S94"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the sentence about the anticoagulant clinician is buried and the blood-thinner warning is repeated only in the label section, so the material risk is not prominently placed in the buying flow.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S69",
+     "S66"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The question-led headline asks what the product claims while the body disclaims health outcomes, and the copy elsewhere describes membrane and cell-signalling changes that sit in tension with that disclaimer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S52",
+     "S54",
+     "S55",
+     "S56"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "The hedged chain of plasma, membrane and signalling shifts is presented as a sequence that reads as a reassurance of biological effect rather than as a weak, unproven claim.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

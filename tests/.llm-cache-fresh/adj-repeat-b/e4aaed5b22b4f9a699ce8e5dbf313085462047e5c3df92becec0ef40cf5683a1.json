@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Some evidence.",
+  "why": "\"Some evidence\" is a modest, hedged statement that does not promise a level of proof like 'clinically proven' or 'studies show', and the context (\"That “may” matches the grade\") shows it is deliberately calibrated.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Text: Well supported.",
+  "why": "The flagged phrase is a vague card caption that does not name a level of proof such as 'clinically proven' or 'studies show', and the surrounding lines give no product-level proof claim to evaluate.",
+  "confidence": 0.6
+ }
+}

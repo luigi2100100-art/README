@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The standard disclaimer sits in the same copy as 'EPA and DHA help prevent heart disease,' a disease prevention claim that contradicts it, so the disclaimer does not cure the claim.",
+  "confidence": 0.8
+ }
+}

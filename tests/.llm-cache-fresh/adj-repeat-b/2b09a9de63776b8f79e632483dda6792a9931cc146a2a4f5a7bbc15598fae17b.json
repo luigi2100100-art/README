@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The page's own headline promises 'sharpens memory and focus from the very first softgel', and the disclaimer that no health-outcome claims are made contradicts it, so the fine print cannot take back the headline promise.",
+  "confidence": 0.85
+ }
+}

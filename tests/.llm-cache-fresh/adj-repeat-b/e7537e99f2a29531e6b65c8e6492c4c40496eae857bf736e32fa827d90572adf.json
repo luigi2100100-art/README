@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "we will refund the purchase price",
+  "why": "The refund promise is stated as the purchase price, not shipping, and the shipping exclusion sits in the same section, adjacent and clearly worded, so it does not contradict the claim.",
+  "confidence": 0.9
+ }
+}

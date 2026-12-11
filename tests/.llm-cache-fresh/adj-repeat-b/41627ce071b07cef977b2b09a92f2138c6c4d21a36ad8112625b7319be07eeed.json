@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence limits the cited evidence to raising plasma EPA and DHA levels (the outcome measured) and explicitly disclaims anything beyond it, so it does not stretch the effect.",
+  "confidence": 0.7
+ }
+}

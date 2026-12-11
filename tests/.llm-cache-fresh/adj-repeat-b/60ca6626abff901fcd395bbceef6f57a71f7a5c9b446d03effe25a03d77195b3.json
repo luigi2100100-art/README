@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence limits the cited research to raising plasma EPA and DHA levels and says it goes no further, so it does not imply a broader outcome than the studies support.",
+  "confidence": 0.82
+ }
+}

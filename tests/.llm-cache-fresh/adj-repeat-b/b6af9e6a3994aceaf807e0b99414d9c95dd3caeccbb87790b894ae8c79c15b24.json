@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+  "why": "The before/after ordering (stiff knees, then up early and out for a run after 30 days) is a before-and-after story implying dramatic results and joint relief, which fits FTC-BA-01 better than a testimonial or disease-wording rule.",
+  "confidence": 0.8
+ }
+}

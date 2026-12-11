@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "The material renewal terms are pushed to checkout rather than disclosed clearly next to the subscription offer before billing details are taken.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "subscribe-and-save, which takes 10% off every shipment",
+    "why": "The offer does not state the shipment frequency or recurring charge next to the subscription price.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

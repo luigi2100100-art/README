@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "it may support joint comfort",
+  "why": "The sentence makes an objective joint-health benefit claim for the product with no cited evidence or trial support in the surrounding lines, unlike the cited-source compliant example.",
+  "confidence": 0.6
+ }
+}

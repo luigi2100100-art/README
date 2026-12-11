@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The standard disclaimer does not contradict or retract any headline promise, since the claims it sits beside are modest structure/function statements ('may support joint comfort') that agree with it.",
+  "confidence": 0.9
+ }
+}

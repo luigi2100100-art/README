@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Membrane findings: see last week’s carousel.",
+  "why": "\"Well supported.\" is a vague card label that doesn't name a specific level of proof like 'clinically proven' or 'studies show', and nearby text points to a source rather than claiming product-level proof.",
+  "confidence": 0.55
+ }
+}

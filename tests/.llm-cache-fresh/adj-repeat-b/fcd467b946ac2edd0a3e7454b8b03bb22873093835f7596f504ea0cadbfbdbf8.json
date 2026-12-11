@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-03",
+    "sentences": [
+     "S1"
+    ],
+    "evidence_quote": "PeakFuel CardioGuard Omega-3",
+    "why": "The product name 'CardioGuard' names a heart disease area on its own, which can make a disease claim regardless of the body copy.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S1",
+     "S91"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The 'not intended to treat any disease' disclaimer sits beside a product name that signals cardiovascular protection, so the name is still read as a disease claim.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Cancellation is routed through the account page or customer support, and the full renewal terms are only referenced at checkout rather than clearly disclosed, which is a subscription red flag.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

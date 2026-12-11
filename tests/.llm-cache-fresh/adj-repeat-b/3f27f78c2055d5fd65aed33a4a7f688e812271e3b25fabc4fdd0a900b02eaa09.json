@@ -1,0 +1,90 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The headline promises memory and focus benefits from day one, while the FAQ says the product makes no health-outcome claims.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "A disclaimer buried in an FAQ cannot take back the headline promise of sharper memory and focus.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The page walks readers from plasma levels to cell membrane changes and cell signalling, implying a health effect beyond what the cited absorption research shows.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S75"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Significant warfarin interaction risk is disclosed only as a request to ask a clinician, while the page is otherwise framed as a routine daily add-on.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S82"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "Pricing terms are stated in conflicting shipping and discount framing across the subscription and one-time sections, so the offer is not clearly presented.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are split across checkout and footer-style notes, and renewal terms are deferred to checkout rather than stated in the offer.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S2",
+     "S6"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The sections about the oil going off and whether it is worth buying after mixed headlines frame the product as resolving doubt, which together with the day-one promise reads as a transformation story.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The Traceability row links to a certificate with an unfilled [ADD LINK] placeholder, so the promised lot record is not actually available to consumers.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

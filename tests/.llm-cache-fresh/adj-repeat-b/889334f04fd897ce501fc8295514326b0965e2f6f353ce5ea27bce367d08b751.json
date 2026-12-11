@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "This may support joint comfort.",
+    "why": "This structure/function-style claim appears with no FDA disclaimer or substantiation shown in the document.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "This structure/function-style claim appears with no FDA disclaimer or substantiation shown in the document.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "This structure/function-style claim appears with no FDA disclaimer or substantiation shown in the document.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

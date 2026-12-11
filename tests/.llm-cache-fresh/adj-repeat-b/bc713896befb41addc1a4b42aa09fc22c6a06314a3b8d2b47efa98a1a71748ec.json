@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S99",
+     "S100",
+     "S101",
+     "S102"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants; talk to a healthcare provider",
+    "why": "The interaction risk with blood thinners is disclosed only in an FAQ far from the product panel and purchase path, so a material risk is not clearly placed beside the claims.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

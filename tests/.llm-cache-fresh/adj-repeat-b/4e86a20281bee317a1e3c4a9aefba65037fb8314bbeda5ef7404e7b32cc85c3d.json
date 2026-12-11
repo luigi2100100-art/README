@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported.",
+    "why": "'Well supported' asserts a level of proof for the product without naming the actual evidence behind it.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported.",
+    "why": "'Well supported' asserts a level of proof for the product without naming the actual evidence behind it.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Some evidence.",
+    "why": "Stating a level of proof without naming the source and findings leaves the claim unverifiable against the rule's standard.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

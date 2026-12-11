@@ -1,0 +1,121 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The same hedged joint-comfort benefit repeats across the page until it reads as a promise.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "may support joint comfort",
+    "why": "Hedge words repeated many times do not tell consumers the evidence is weak and read as a positive benefit claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S83"
+    ],
+    "evidence_quote": "so each bottle is $28.80",
+    "why": "Savings framing is stated without a deadline, so no urgency is claimed here; this is not a finding on its own.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S83",
+     "S84",
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pointed to rather than stated, and cancellation is limited to a 48-hour window through account or customer support, which may not be a simple way to stop recurring charges.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S78",
+     "S97",
+     "S24"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The blood-thinner interaction is disclosed only in the FAQ and warning area, not next to the buy or subscription copy that invites use alongside medication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S72",
+     "S73",
+     "S3"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says it makes no health-outcome claims while the body repeatedly states joint comfort benefits.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Joint comfort tied to a supplement with repeated use may be read as implying effect on a disease-related joint condition.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S96",
+     "S3",
+     "S50"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The general disclaimer sits far from the joint-comfort claims and does not qualify them in the same place.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S96",
+     "S3"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is separated from the claim by other content and is not linked by a symbol to the claim it qualifies.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S58",
+     "S56",
+     "S57"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "The cited studies support plasma increases, but the copy and the chain imply membrane and cell-signalling benefits that those studies do not show.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

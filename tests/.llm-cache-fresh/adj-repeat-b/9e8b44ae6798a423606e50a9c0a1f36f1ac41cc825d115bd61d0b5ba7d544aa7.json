@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment",
+    "why": "The subscription offer's recurring terms are stated inside the body, but the cancellation method and how to stop recurring charges are not disclosed next to the offer, so material terms may be unclear before billing.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscription: ships every 30 days.",
+    "why": "The recurring frequency is disclosed without the price or any cancellation method alongside it, so material subscription terms are incomplete at the offer.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the certificate of analysis for the lot number on your bottle, which shows what that batch was tested for",
+    "why": "This is a reference to testing rather than a quality or safety outcome claim, so it does not clearly stretch the evidence; included only as low-confidence context.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

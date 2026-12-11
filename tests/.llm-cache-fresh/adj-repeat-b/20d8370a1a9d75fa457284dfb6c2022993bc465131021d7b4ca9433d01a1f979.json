@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The flagged sentence is itself the disclaimer text, not a claim, and sits on the same page; the cited claim 'It may support joint comfort.' has no asterisk marking in the lines given, but the flagged sentence does not violate placement and linking by itself.",
+  "confidence": 0.6
+ }
+}

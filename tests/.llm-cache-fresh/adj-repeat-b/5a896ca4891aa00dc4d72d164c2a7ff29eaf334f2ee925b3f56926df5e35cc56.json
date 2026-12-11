@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+  "why": "The headline promises a memory and focus benefit from the first softgel, while the later statement 'PeakFuel makes no health-outcome claims' contradicts it, which is the fine-print-retracting-headline pattern the rule prohibits.",
+  "confidence": 0.88
+ }
+}

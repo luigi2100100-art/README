@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel Nutrition.",
+    "why": "Not a finding by itself; omitted.",
+    "confidence": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H1",
+    "fine_print": "F1",
+    "citation_id": "FTC-DISC-01",
+    "evidence_quote": "PeakFuel CardioGuard Omega-3",
+    "why": "The product name promises cardiovascular protection, but the fine print says PeakFuel makes no health-outcome claims, which takes back what the name implies.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

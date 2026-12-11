@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "We make no health-outcome claims.",
+  "why": "No headline or hero line promises an outcome that this sentence takes back; the copy only asks 'Does fish oil even work?' and then lists checkable ingredient facts, so there is no gap between a promise and the fine print.",
+  "confidence": 0.88
+ }
+}

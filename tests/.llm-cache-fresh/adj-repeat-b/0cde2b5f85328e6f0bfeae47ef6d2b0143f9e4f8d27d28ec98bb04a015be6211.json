@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The sentence names no disease or class of diseases; 'joint comfort' reads as a general structure/function statement, so an express disease claim is not made.",
+  "confidence": 0.8
+ }
+}

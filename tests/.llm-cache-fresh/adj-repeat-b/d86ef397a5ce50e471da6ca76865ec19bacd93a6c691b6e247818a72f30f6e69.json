@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Taking other supplements or any medication, including blood thinners?",
+  "why": "The sentence is a risk warning that mentions blood thinners and advises consulting a provider, which matches the compliant example rather than making an absolute safety claim.",
+  "confidence": 0.95
+ }
+}

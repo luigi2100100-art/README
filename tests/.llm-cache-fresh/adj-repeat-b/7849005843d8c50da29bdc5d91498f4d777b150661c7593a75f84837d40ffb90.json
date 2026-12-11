@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The flagged sentence is a FAQ answer, not a headline promise being taken back; the only outcome language is a hedged 'may support joint comfort' and no headline promises a stronger outcome that the fine print retracts, so PAT-04 does not fit.",
+  "confidence": 0.6
+ }
+}

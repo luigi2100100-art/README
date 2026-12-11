@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time",
+  "why": "The sentence attributes a definite finding to a cited source and uses no vague qualifier like 'may' or 'promising', and it is not a hedged claim repeated across the page.",
+  "confidence": 0.85
+ }
+}

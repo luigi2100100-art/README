@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscription: ships every 30 days.",
+  "why": "The offer states price and frequency but gives no cancellation method and no express consent or renewal terms next to the offer, so the material terms the rule requires are incomplete.",
+  "confidence": 0.55
+ }
+}

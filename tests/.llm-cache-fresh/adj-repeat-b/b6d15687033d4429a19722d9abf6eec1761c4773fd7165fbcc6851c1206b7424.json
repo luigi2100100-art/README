@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-03",
+  "evidence_quote": "PeakFuel CardioGuard Omega-3",
+  "why": "The heading has no qualifying fine print contradicting it, so FTC-DISC-01 does not fit, but the product name 'CardioGuard' may imply a heart disease prevention claim on its own, which FDA-DIS-03 covers.",
+  "confidence": 0.6
+ }
+}

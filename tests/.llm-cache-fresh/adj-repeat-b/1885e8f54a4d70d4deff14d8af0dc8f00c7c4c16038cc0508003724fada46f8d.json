@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S81",
+     "S95"
+    ],
+    "evidence_quote": "billed every 30 days until cancelled by phone.",
+    "why": "The subscription renews every 30 days and the only stated cancellation route is by phone, with the renewal terms placed in the footer-area label text rather than next to the offer at checkout.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

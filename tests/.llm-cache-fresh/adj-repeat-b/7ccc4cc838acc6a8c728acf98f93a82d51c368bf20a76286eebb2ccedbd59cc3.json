@@ -1,0 +1,40 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S36",
+     "S37"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time.",
+    "why": "The cited finding is about intramuscular creatine stores, while the email tells readers the dose works without an evidence-matched outcome, and the 5 g daily directions are presented alongside it.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S12",
+     "S13"
+    ],
+    "evidence_quote": "Supplementation also supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise, and that finding covers only that kind of effort.",
+    "why": "The copy cites a position stand for performance benefits, but the finding is limited to heavy anaerobic exercise, which the surrounding copy generalizes beyond.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S39",
+     "S40",
+     "S46"
+    ],
+    "evidence_quote": "The position stand states that supplemental creatine does not appear to lead to adverse or pathological water retention.",
+    "why": "A safety-leaning reassurance about bloating is given in an email with no balancing discussion of medication or condition interactions beyond a generic consult line.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

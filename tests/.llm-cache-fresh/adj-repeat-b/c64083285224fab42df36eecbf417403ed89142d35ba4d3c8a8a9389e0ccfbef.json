@@ -1,0 +1,91 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "The before/after pair of stiff knees and coffee dependence set up a transformation story with dramatic results, though no before/after words are used.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "After 30 days: up early, out for a run, no second coffee.",
+    "why": "Before-and-after framing with stiff knees implies arthritis-type joint relief and dramatic results the company has not substantiated as typical.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S66"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The headline-style results story of the 30-day transformation is undercut by a disclaimer that is not placed next to it, the reverse of the usual pattern, leaving the implied benefit standing.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning",
+    "why": "A customer-style testimonial about stiff knees improving describes treating a joint disease-like condition, which FDA treats as the company's disease claim.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S77"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in an FAQ answer, while the product's own copy and the subscribe flow give no prominent warning beside the anticoagulant question.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81",
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are placed in a list rather than clearly disclosed before billing, and cancellation requires account or customer support access with a 48-hour cutoff.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S43",
+     "S42"
+    ],
+    "evidence_quote": "Added antioxidants help preserve stability but do not replace proper packaging, storage and quality control (Hands et al., 2024).",
+    "why": "Hedged 'help preserve' language is used around freshness assurances, which consumers may read as a stronger promise of oil quality.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S62",
+     "S61"
+    ],
+    "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+    "why": "Combined with the framing for people who rarely eat oily fish, the copy positions the softgel as a substitute for a food-based source without claim support.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

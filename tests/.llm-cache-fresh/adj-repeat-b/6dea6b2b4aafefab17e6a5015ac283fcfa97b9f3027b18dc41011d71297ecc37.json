@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The flagged sentence is a standard DSHEA disclaimer, and no nearby copy makes a treatment claim that it contradicts; the only possible issue is the product name 'CardioGuard', which falls under a different rule and is not what was flagged.",
+  "confidence": 0.8
+ }
+}

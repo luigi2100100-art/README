@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H1",
+    "fine_print": "F1",
+    "citation_id": "FTC-DISC-01",
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The fine print says the product makes no health-outcome claims, which directly contradicts the headline's promise that it sharpens memory and focus from the first softgel, so the claim cannot be made truthful by the disclosure.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

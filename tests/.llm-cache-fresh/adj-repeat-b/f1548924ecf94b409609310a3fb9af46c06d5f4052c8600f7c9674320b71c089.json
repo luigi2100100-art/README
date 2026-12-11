@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The hedged 'may support joint comfort' claim is repeated across the page with no evidence or limits stated, so the vague qualifier reads as a promise, which is what the rule describes.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page's blood-thinner question is answered by an ambiguous 'ask the clinician' redirect in S75 while the product is sold without a clear stop-or-avoid statement for anticoagulant users.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pushed to checkout and cancellation is limited to account page or customer support, leaving material terms and an easy stop path unclear on this page.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S69",
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The FAQ question asks what PeakFuel claims and the answer disclaims outcomes, but the body's framing about EPA/DHA changing membranes and signalling is not reconciled with that disclaimer in the same place.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The page builds a membrane-change story with a bread-dough analogy, then the fine print limits the finding to plasma levels only.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

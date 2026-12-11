@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "it may support joint comfort",
+    "why": "A joint-health benefit claim is made without any cited competent and reliable scientific evidence for the product.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "may support joint comfort",
+    "why": "Structure/function-style joint claim lacks shown substantiation, FDA disclaimer, or FDA notification in the ad.",
+    "confidence": 0.45
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "free standard US shipping",
+    "why": "Stating free shipping on every subscription shipment is consistent with S12 only for one-time orders; the subscription shipping claim conflicts with the stated terms.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

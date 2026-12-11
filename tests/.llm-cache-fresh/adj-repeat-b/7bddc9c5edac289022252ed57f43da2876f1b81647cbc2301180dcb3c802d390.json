@@ -1,0 +1,109 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S322",
+     "S323"
+    ],
+    "evidence_quote": "we will refund the purchase price",
+    "why": "The refund guarantee is a material term in the video's on-screen beat, but the shipping exclusion appears only later, creating a term that is not clearly disclosed alongside the offer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S327",
+     "S366",
+     "S377"
+    ],
+    "evidence_quote": "Product page, subscriptions: link in bio.",
+    "why": "Subscription terms are pushed to a link in bio with no disclosure of recurring billing, cancellation or material terms in the copy.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S199",
+     "S200",
+     "S198"
+    ],
+    "evidence_quote": "Taking other supplements or any medication, including blood thinners?",
+    "why": "The safety-relevant interaction with blood thinners is presented as a pinned comment prompt rather than a clear risk disclosure in the video itself.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S199",
+     "S200",
+     "S202"
+    ],
+    "evidence_quote": "Check with your healthcare provider before you start.",
+    "why": "Blood thinner interaction is only raised in a pinned comment while the video ends with no risk disclosure, so the material interaction risk is not clearly communicated.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S52",
+     "S53",
+     "S54"
+    ],
+    "evidence_quote": "Smell or taste cannot reliably measure quality.",
+    "why": "Across the video, a softgel is compared to a cake and the sniff test is framed as a quality check, implying the product's freshness can be judged by consumers, which is a safety/quality implication the company cannot support.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S98",
+     "S100",
+     "S61"
+    ],
+    "evidence_quote": "Is your fish oil rancid?",
+    "why": "Paired with 'If it seems off, follow the label warning', the copy casts consumers as checking their own product for spoilage, implying a safety judgment without substantiation.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S150",
+     "S149",
+     "S151"
+    ],
+    "evidence_quote": "Meal: may improve tolerability.",
+    "why": "Hedged 'may improve' wording is used to suggest a benefit about taking with a meal, reading as a positive despite weak support.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S240",
+     "S241",
+     "S242",
+     "S283"
+    ],
+    "evidence_quote": "We make no health-outcome claims.",
+    "why": "The video's hook and answer frame promise an answer to whether fish oil works, while the disclaimer repeatedly takes back any health outcome, creating a headline-versus-fine-print tension.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S101",
+     "S102",
+     "S286",
+     "S287"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The standard disclaimer is shown in captions while the on-screen content asks whether the product works, so the disclosure may not be clear and conspicuous relative to the efficacy question.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

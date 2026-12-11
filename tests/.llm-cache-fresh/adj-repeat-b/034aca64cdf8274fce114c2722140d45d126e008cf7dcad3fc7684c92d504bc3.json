@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+  "why": "The flagged sentence states pricing and shipping terms, not a health or safety claim, so the scientific-evidence rule does not apply; the subscription terms are disclosed and cancellation is simple.",
+  "confidence": 0.93
+ }
+}

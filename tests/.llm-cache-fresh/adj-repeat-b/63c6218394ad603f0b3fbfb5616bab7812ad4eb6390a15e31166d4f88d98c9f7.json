@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "Smell or taste cannot reliably measure quality (Hands et al., 2024), so the record to check is the certificate of analysis for the lot number on your bottle",
+  "why": "The sentence makes no safety, purity, natural or detox claim; it cites a source and directs readers to batch test records, and nearby text adds a stop-use warning.",
+  "confidence": 0.95
+ }
+}

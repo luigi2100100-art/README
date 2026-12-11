@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Check with your healthcare provider before you start.",
+  "why": "The flagged pinned-comment idea is a safety caution to consult a healthcare provider and does not involve an endorser or any undisclosed material connection.",
+  "confidence": 0.96
+ }
+}

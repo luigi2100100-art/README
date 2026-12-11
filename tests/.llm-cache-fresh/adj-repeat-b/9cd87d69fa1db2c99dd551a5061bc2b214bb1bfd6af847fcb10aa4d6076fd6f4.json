@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-04",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The page leads with an outcome promise ('After 30 days: up early, out for a run, no second coffee.') while the FAQ line takes back any health-outcome claim, so the fine print contradicts the headline.",
+  "confidence": 0.7
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence is a plain statement within a bread-dough analogy, not a hedged health claim relying on vague qualifiers, and the context explicitly limits what the evidence covers.",
+  "confidence": 0.8
+ }
+}

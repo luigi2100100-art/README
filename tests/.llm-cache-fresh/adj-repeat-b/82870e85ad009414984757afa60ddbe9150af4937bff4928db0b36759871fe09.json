@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "prevent heart disease",
+    "why": "Naming a specific disease (heart disease) as the thing the supplement affects makes this a disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "Using the verb 'prevent' about a disease is a drug-type claim, and the hedge 'help' does not change that.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

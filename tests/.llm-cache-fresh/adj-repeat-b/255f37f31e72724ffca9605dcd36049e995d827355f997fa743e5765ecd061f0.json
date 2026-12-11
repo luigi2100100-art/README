@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "Scarcity claim is a factual statement that must be accurate, and nothing confirms it.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "The offer ends at midnight tonight.",
+    "why": "Deadline is a factual claim that must be verified as true; no evidence it is accurate.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Subscription pricing and renewal terms are presented in a way that should be clearly disclosed next to the offer before billing; the 'each bottle is $28.80' price is not stated alongside the subscription frequency and terms in the offer.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

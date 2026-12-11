@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscribe-and-save takes 10% off every shipment",
+  "why": "The subscription offer states price and 30-day frequency but nowhere discloses how to cancel or stop recurring charges, nor any consent step before billing, so material terms are incomplete.",
+  "confidence": 0.6
+ }
+}

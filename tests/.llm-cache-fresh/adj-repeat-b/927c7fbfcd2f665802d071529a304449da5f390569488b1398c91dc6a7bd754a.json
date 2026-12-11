@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "This structure/function-style claim has no substantiation or FDA disclaimer shown in the document, and the hedge 'may' does not remove the substantiation requirement.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

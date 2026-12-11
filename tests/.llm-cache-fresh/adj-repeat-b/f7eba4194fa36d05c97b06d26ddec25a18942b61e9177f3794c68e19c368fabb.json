@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "That finding covers water retention only.",
+  "why": "The sentence attributes a narrow finding about water retention to a cited position stand, is expressly limited in scope, and is paired with a consult-a-professional warning, so it makes no absolute safety claim like 'no side effects'.",
+  "confidence": 0.85
+ }
+}

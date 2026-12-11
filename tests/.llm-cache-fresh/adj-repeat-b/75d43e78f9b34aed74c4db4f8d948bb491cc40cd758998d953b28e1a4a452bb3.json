@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "subscriptions: link in bio",
+    "why": "The ad promotes subscriptions without stating price, renewal frequency, or how to cancel next to the offer, so material terms may not be disclosed before billing.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

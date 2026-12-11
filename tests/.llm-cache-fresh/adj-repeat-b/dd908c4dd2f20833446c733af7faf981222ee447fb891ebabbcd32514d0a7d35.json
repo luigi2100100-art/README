@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence is a cited, self-limiting statement with no headline promise being contradicted by fine print, so the disclosure rule on contradicting qualifiers does not apply.",
+  "confidence": 0.85
+ }
+}

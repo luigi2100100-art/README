@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Added antioxidants help preserve stability but do not replace proper packaging, storage and quality control",
+  "why": "The word 'help' describes a product-stability function of the antioxidants rather than a health-benefit claim, it is not repeated, and the sentence itself states clear limits, so it does not use a vague qualifier to soften a weak-evidence claim.",
+  "confidence": 0.88
+ }
+}

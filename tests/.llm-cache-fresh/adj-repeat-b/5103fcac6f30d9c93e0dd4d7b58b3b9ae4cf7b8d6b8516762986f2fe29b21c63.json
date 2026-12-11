@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Taking with a meal may improve tolerability.",
+  "why": "The line is a practical tip about taking the product with food, not a health-benefit claim that a vague qualifier is propping up, and it is not repeated across the page as a promise; sources are cited alongside it.",
+  "confidence": 0.6
+ }
+}

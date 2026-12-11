@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-03",
+  "evidence_quote": "PeakFuel CardioGuard Omega-3",
+  "why": "The product name includes 'CardioGuard', which mirrors the rule's violating example 'CardioGuard Omega-3' and implies protection against cardiovascular disease; the PeakFuel prefix does not remove that implication.",
+  "confidence": 0.8
+ }
+}

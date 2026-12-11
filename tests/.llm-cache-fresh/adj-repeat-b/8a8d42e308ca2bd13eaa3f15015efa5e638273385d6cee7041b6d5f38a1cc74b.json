@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Well supported.",
+  "why": "The flagged phrase is a bare table-cell label with no stated claim and no level-of-proof wording like 'clinically proven' or 'studies show', so the context does not show a violation of the rule as written.",
+  "confidence": 0.6
+ }
+}

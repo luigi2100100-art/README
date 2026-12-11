@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Skip, pause or cancel up to 48 hours before the next shipment date.",
+  "why": "The price, the discount and the cancellation terms (skip, pause or cancel up to 48 hours before shipment) are stated right beside the offer, and renewal terms are also shown at checkout, so material terms are not hidden.",
+  "confidence": 0.8
+ }
+}

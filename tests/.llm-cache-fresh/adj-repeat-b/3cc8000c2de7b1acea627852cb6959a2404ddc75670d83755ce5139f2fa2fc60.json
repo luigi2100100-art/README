@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "sharpens memory and focus from the very first softgel",
+  "why": "The claim asserts an immediate, definite cognitive effect from a single dose with no cited study, population, dose or outcome that matches, stretching the size and timing of the effect.",
+  "confidence": 0.6
+ }
+}

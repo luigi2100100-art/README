@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "Smell or taste cannot reliably measure quality (Hands et al., 2024).",
+  "why": "The question about rancid fish oil is a product-quality prompt that does not compare the product to drugs, doctors or prescriptions, so PAT-07 does not apply.",
+  "confidence": 0.96
+ }
+}

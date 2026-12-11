@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence limits its own claim to plasma EPA and DHA levels and says the evidence goes no further, so no headline promise is being withdrawn by fine print.",
+  "confidence": 0.88
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscriptions renew automatically and are billed every 30 days until cancelled by phone.",
+  "why": "The sentence states that cancellation is by phone only, which the rule lists as a red flag, and the renewal terms sit in the label-warnings section rather than next to the offer.",
+  "confidence": 0.85
+ }
+}

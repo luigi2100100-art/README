@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S12",
+     "S61"
+    ],
+    "evidence_quote": "EPA and DHA per serving are the figures that answer the fish oil vs omega-3 question.",
+    "why": "The page repeatedly steers readers to EPA and DHA as the answer while the headline-level and meta copy frames the product around fish oil weight, and the distinction is only explained in small text, so a reader may take the larger fish oil figure as the key one.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S99",
+     "S101",
+     "S103"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants; talk to a healthcare provider",
+    "why": "The interaction risk with blood thinners is disclosed only deep in an FAQ, while the product's own copy and label panel carry no matching warning next to the product claims.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

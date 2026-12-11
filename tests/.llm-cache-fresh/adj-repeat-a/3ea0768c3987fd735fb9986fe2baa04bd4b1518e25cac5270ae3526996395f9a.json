@@ -1,0 +1,76 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The same hedged joint-comfort benefit repeats across the page until it reads as a promise.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "may support joint comfort",
+    "why": "Hedge words like 'may support' are repeated for a benefit consumers read as a positive, without disclosing that the evidence is weak.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S72",
+     "S73"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page repeats joint-comfort benefit wording while the body says it makes no health-outcome claims, so the fine print takes back the benefit.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S78",
+     "S79",
+     "S97"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk with blood thinners is disclosed only in a question area and label warnings, not alongside the joint-comfort copy, and the advice is to ask a clinician rather than stating the risk plainly.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S83",
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pointed to checkout rather than stated clearly here, and the cancellation window of 48 hours before shipment is a material term placed in a list item.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S83"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment",
+    "why": "Not an endorser issue; included only as low-confidence noise check, no paid endorser appears in the document.",
+    "confidence": 0.05
+   }
+  ]
+ }
+}

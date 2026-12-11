@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Taking with a meal may improve tolerability (NIH ODS, 2025; Alijani et al., 2025)",
+  "why": "The 'may' is a single, cited, modest usage note about tolerability rather than a repeated hedged health promise, and the surrounding lines state plainly what is not established (no loading phase, no best time of day).",
+  "confidence": 0.7
+ }
+}

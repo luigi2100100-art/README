@@ -1,0 +1,53 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel Nutrition.",
+    "why": "No material connection or sponsor disclosure is evident for the feed posts, so endorsement context is unclear; weak signal, low confidence.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S410",
+     "S411",
+     "S412"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "Subscription auto-renewal terms are only pointed to at checkout rather than clearly disclosed before billing, and cancellation window is buried in the caption.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S81",
+     "S82",
+     "S35"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed at the end of the caption, far from the 'Our 1,200 mg line is the oil' claim and not linked by a symbol.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S405",
+     "S406",
+     "S408",
+     "S409"
+    ],
+    "evidence_quote": "Fish oil concentrate from anchovy and sardine, with no added flavoring and no added color.",
+    "why": "Purity framing in the product description is not a problem alone, but the repeated purity/quality cues across posts build an implied safety impression.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+  "why": "The sentence is a pricing offer for a subscription, with no endorser or undisclosed material connection, so the endorsement disclosure rule does not apply.",
+  "confidence": 0.96
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Product page, subscriptions: link in bio.",
+  "why": "The line is only a pointer to a product page and subscriptions; it states no offer, price, renewal term or cancellation method, and no billing details are being collected in the video, so the rule's disclosure and consent requirements are not breached by this sentence.",
+  "confidence": 0.7
+ }
+}

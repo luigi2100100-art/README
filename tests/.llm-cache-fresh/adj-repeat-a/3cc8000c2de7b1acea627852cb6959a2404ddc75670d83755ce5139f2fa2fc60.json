@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "sharpens memory and focus from the very first softgel",
+  "why": "The claim asserts an immediate, definitive cognitive effect from a single dose with no cited study or population, stretching the size, nature and timing of the effect beyond what omega-3 evidence typically covers.",
+  "confidence": 0.62
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "EPA and DHA help prevent heart disease.",
+  "why": "The sentence uses the verb 'prevent' about a specific disease (heart disease), which is a drug claim under the rule, and the surrounding mechanism text does not qualify it.",
+  "confidence": 0.93
+ }
+}

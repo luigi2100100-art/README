@@ -1,0 +1,83 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer that the product makes no health-outcome claims sits in a FAQ answer while the product copy presents EPA and DHA functions such as changing cell signalling and membrane composition, so the fine print does not make the page truthful.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S50"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The body cites absorption studies only for plasma levels, yet the page goes on to present membrane and cell-signalling changes that those studies do not show.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S23",
+     "S90"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The page discloses a blood-thinner interaction risk only in the warnings and FAQ, while the dosing section says loading and timing are settled and never addresses that risk up front.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64",
+     "S58"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability record is referenced with a placeholder link ([ADD LINK]) so the certificate is not actually accessible to buyers, undermining the claim that every lot is documented.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are placed in list items and the auto-renewal discount applies to the first shipment, while cancellation requires account access or support and the terms are referenced only as a checkout note rather than stated here.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S85",
+     "S86",
+     "S88"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The refund offer is stated as unconditional in the headline sentence, yet the next sentences limit it to the first bottle and exclude shipping, which takes back the broader promise.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S85",
+     "S86",
+     "S88"
+    ],
+    "evidence_quote": "we will refund the purchase price.",
+    "why": "The bold refund promise is narrowed by fine print that excludes shipping and limits the offer to the first bottle.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

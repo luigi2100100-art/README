@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-04",
+  "evidence_quote": "Smell or taste cannot reliably measure quality (Hands et al., 2024).",
+  "why": "The sentence cites a study about product quality, with no disease named in the citation and no testimonial describing disease treatment, so it is not a disease claim under this rule.",
+  "confidence": 0.95
+ }
+}

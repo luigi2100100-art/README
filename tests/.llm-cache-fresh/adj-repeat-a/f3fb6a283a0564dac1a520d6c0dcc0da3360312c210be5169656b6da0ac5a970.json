@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "This may support joint comfort.",
+    "why": "This structure/function-style joint claim appears with no visible FDA disclaimer, substantiation, or notification reference supporting it.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The joint comfort structure/function claim is repeated with no visible FDA disclaimer or substantiation in this section.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The joint comfort structure/function claim is repeated with no visible FDA disclaimer or substantiation in this section.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The word 'All' stretches the cited absorption studies beyond the forms and populations they may actually cover.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

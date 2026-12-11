@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Pick one bottle or a subscription at checkout",
+    "why": "The subscription offer is presented without disclosing how to cancel recurring charges, so the cancellation method is not clear next to the offer.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

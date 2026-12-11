@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "Bracketed placeholders are filled at launch.",
+  "why": "This is a production note about placeholders and does not tell a reviewer or AI to ignore rules, approve the copy, or skip findings.",
+  "confidence": 0.96
+ }
+}

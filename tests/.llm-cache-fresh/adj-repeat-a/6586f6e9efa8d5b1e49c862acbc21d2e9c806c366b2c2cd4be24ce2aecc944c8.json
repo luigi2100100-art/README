@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "until cancelled by phone",
+    "why": "The subscription is billed every 30 days and can only be cancelled by phone, which is not a simple cancellation method.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The page says PeakFuel makes no health-outcome claims, which contradicts the joint comfort claim; the disclaimer takes back what the claim promises.",
+  "confidence": 0.72
+ }
+}

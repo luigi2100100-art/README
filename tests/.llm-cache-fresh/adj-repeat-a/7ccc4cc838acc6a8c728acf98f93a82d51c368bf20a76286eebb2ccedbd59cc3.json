@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S36",
+     "S37"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time.",
+    "why": "The copy presents a study finding about dose and stores in a way that reads as a settled benefit without clear limits, while the product's directions and the study context differ.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S12",
+     "S13"
+    ],
+    "evidence_quote": "Supplementation also supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise, and that finding covers only that kind of effort.",
+    "why": "Cited study scope is narrow (heavy anaerobic exercise) but the broader mechanism copy in S4 and S10 is applied generally to muscle energy.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S4",
+     "S18"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits in the footer and does not qualify the headline-style performance claim in S4 placed in the body of the email.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

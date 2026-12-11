@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "This may support joint comfort.",
+  "why": "It is a structure/function-type claim about joint comfort with no FDA disclaimer or asterisk shown in the supplied lines, and no substantiation or FDA notification is indicated, so it does not meet the rule's conditions.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the finding names no group",
+    "why": "The sentence asserts a population-specific effect of daily creatine use while stating the cited finding names no group, so the evidence does not clearly match the population and outcome claimed.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

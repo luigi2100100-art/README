@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "Daily use supports intramuscular creatine stores",
+  "why": "The sentence makes a modest claim (supports creatine stores) attributed to a position stand, and it does not stretch the population, dose, or outcome; the absence of a named group is not an overreach of the evidence.",
+  "confidence": 0.6
+ }
+}

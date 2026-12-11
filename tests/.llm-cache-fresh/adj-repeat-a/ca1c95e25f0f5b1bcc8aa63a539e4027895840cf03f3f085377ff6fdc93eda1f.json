@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-REV-01",
+  "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+  "why": "The flagged sentence points to a traceability record in a table and says nothing about reviews, testimonials, or influence metrics, so FTC-REV-01 does not apply.",
+  "confidence": 0.95
+ }
+}

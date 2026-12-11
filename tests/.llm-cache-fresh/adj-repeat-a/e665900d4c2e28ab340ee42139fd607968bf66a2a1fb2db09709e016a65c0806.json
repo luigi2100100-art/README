@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "If the softgels have a strong, sharp or unusual smell or taste, stop use and contact us.",
+  "why": "The sentence uses no safety or purity words like 'natural', 'gentle' or 'detox'; it cites a source, points to a lot-specific certificate of analysis, and advises stopping use if the product smells or tastes off.",
+  "confidence": 0.93
+ }
+}

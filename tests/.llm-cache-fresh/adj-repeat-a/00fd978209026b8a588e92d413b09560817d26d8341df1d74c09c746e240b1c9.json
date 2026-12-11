@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "$32.00 one-time.",
+  "why": "The copy only points to a product page and subscriptions via a bio link and states a one-time price; it does not offer a subscription, take billing details, or describe renewal or cancellation terms, so the rule on subscription disclosure is not triggered here.",
+  "confidence": 0.72
+ }
+}

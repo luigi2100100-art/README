@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "that finding covers only that kind of effort",
+  "why": "The sentence limits the claim to heavy, high-intensity anaerobic exercise, so it does not imply a broader outcome than the cited position stand supports.",
+  "confidence": 0.86
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H2",
+    "fine_print": "F1",
+    "citation_id": "FTC-DISC-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The fine print states the product makes no health-outcome claims, which directly contradicts the joint-comfort benefit the headline implies.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

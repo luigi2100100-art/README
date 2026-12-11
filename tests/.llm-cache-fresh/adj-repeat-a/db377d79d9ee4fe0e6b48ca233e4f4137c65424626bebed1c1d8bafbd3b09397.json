@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "EPA and DHA per serving are the figures that answer the fish oil vs omega-3 question.",
+  "why": "The sentence is an educational label-reading statement with no headline claim for fine print to contradict or qualify, so the disclosure rule does not apply.",
+  "confidence": 0.92
+ }
+}

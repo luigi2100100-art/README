@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "The subscription's renewal and cancellation terms are referenced only at checkout rather than stated next to the subscribe-and-save offer in S8, which the rule's fix pattern asks for.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

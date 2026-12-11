@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "with no added flavoring and no added color",
+  "why": "The sentence factually describes ingredients (source fish and no added flavor or color) and does not use words like natural, gentle, detox or no side effects to imply safety or purity.",
+  "confidence": 0.93
+ }
+}

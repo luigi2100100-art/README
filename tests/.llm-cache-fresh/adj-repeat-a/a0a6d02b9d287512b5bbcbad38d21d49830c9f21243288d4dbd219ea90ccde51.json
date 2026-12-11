@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "This structure/function-style health statement appears without any shown substantiation, FDA disclaimer, or 30-day FDA notification.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

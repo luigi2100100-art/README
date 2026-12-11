@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Added antioxidants help preserve stability but do not replace proper packaging, storage and quality control (Hands et al., 2024).",
+  "why": "The sentence describes product stability, not a health benefit, and is not a hedged efficacy claim. It names the specific antioxidants, states its own limits, and cites a source, so it isn't a vague qualifier standing in for weak evidence.",
+  "confidence": 0.88
+ }
+}

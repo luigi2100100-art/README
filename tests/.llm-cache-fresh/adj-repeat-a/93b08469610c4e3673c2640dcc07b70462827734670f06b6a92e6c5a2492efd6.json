@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+  "why": "The sentence is a before-and-after story (continued by 'After 30 days: up early, out for a run') implying dramatic results and joint relief, and it does not set the product against drugs or medical care, so PAT-07 does not fit.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "EPA and DHA help prevent heart disease.",
+    "why": "Naming a specific disease (heart disease) as prevented makes this an express disease claim.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "The verb 'prevent' applied to a disease is a drug-type claim regardless of the softer 'help' wording.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "The cited studies only support increased plasma levels, but the surrounding copy stretches the evidence to membrane and signalling effects, which the sentence itself concedes are beyond the evidence.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FDA-INT-01",
+    "evidence_quote": "If not knowing what was in the softgels was part of the reason",
+    "why": "This is a reference to a traceability record in the context of a health-related purchase reason, which is promotional content that must be reviewed across all channels; the flag is for review only.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

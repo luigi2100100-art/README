@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S79",
+     "S95"
+    ],
+    "evidence_quote": "Subscriptions renew automatically and are billed every 30 days until cancelled by phone.",
+    "why": "The subscription offer and billing terms are presented without a cancellation method, and the only stated way to cancel is by phone, buried in the label warnings section.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption research is presented as supporting a blanket claim about all supplement forms, which goes beyond the studied forms and the second step of the chain only.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

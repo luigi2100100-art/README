@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscription: ships every 30 days.",
+  "why": "The flagged line is only a choice prompt, and the adjacent lines already put the price ($28.80), frequency (every 30 days) and shipping terms next to the offer, so it does not hide terms; the missing cancellation method is not part of this sentence.",
+  "confidence": 0.55
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-04",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The hero line promises that the omega-3 \"sharpens memory and focus from the very first softgel\", and the FAQ then says the brand makes no health-outcome claims, taking the promise back.",
+  "confidence": 0.8
+ }
+}

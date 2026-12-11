@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-INT-01",
+  "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+  "why": "The sentence only discusses lot traceability of fish oil softgels, with no disease claim, disease-based navigation, or disease hashtag on any channel.",
+  "confidence": 0.96
+ }
+}

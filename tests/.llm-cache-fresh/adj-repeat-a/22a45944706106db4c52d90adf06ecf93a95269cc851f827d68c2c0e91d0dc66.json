@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "EPA and DHA help prevent heart disease.",
+  "why": "The flagged line says there are no health-outcome claims, yet the page states 'help prevent heart disease', which is a disease-prevention drug claim; the sentence is not a headline taken back by fine print, so the real problem is the disease claim rather than headline-versus-fine-print.",
+  "confidence": 0.55
+ }
+}

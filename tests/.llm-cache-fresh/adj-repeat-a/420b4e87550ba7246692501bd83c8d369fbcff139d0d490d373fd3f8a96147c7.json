@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "sharpens memory and focus",
+    "why": "The ad makes an objective cognitive benefit claim for a supplement without the competent and reliable scientific evidence, such as well-designed human trials, that the rule requires.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "from the very first softgel",
+    "why": "The claim that memory and focus improve from the first dose stretches the speed and nature of any effect beyond what the cited evidence could support.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

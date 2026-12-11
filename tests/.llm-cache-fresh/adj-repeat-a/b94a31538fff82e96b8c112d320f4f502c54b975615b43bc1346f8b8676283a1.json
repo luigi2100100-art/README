@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence uses no vague qualifiers like 'may' or 'helps'; it states a sourced finding and explicitly limits its scope, which is the opposite of a hedged claim.",
+  "confidence": 0.9
+ }
+}

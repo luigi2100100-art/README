@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025)",
+  "why": "The sentence reports a cited absorption finding about plasma EPA and DHA levels and uses no safety, purity, natural, or detox wording, so PAT-06 does not apply.",
+  "confidence": 0.93
+ }
+}

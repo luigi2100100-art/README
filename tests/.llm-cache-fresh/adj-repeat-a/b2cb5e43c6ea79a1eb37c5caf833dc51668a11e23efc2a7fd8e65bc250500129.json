@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The subscription's renewal and cancellation terms are only pointed to at checkout, and cancellation is routed through the account page or customer support with a 48-hour cutoff, so the material terms are not clearly disclosed before billing.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S84",
+     "S85"
+    ],
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "The scarcity count and midnight deadline are factual urgency claims that must be true, and nothing on the page substantiates either one.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

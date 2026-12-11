@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "This scarcity claim is a factual statement that the document gives no evidence is accurate, so it must be confirmed by the company or removed.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "The offer ends at midnight tonight.",
+    "why": "This deadline is a factual claim with no evidence in the document that it is true, so it must be confirmed by the company or removed.",
+    "confidence": 0.75
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "Creatine supplementation supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+  "why": "The standard disclaimer does not contradict or take back the claim, which is a structure/function statement about phosphocreatine stores, so there is no headline-versus-fine-print conflict.",
+  "confidence": 0.93
+ }
+}

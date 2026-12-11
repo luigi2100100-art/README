@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "This covers your first bottle only, opened or unopened, and you don't need to send it back.",
+  "why": "The refund promise is a guarantee, not an outcome headline, and the following lines (first bottle only, shipping not refunded) clarify it without taking it back, so no headline is undercut by fine print.",
+  "confidence": 0.8
+ }
+}

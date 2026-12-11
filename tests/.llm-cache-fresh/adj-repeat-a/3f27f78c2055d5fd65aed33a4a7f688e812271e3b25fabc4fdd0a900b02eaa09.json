@@ -1,0 +1,80 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The headline promises cognitive outcomes from day one while the body only says 'no health-outcome claims', which does not take back the headline promise.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The hero line promises sharper memory and focus, and the fine print disclaims health-outcome claims, so the disclaimer contradicts the headline.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S56",
+     "S72"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The chain on the page moves from plasma to membranes and cell signalling, implying effects beyond what the cited absorption research supports.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S23"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "Material interaction risk with blood thinners is disclosed only in a generic check-with-provider line rather than clearly beside the product claims.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pointed to checkout and cancellation is only by account page or customer support, with the 48-hour window buried in a list.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64",
+     "S36"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability record is promised as shown but the cell says certificate link is 'ADD LINK', so the referenced substantiation is not actually available.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S91",
+     "S2"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the headline claim that the product sharpens memory and focus, and does not cover the cognitive outcome promised.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

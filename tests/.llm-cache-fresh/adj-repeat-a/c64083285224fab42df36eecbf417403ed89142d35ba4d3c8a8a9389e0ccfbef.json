@@ -1,0 +1,69 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "The before/after pair (stiff knees and three coffees, then up early and no second coffee) implies a transformation story from the order of text alone.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "After 30 days: up early, out for a run, no second coffee.",
+    "why": "Before-and-after framing with stiff knees implies joint-related disease relief and dramatic results that would need substantiation.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "Not an endorsement issue; omitted. (Low relevance.)",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S77"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page's broad framing and 'people who tried fish oil and stopped' copy do not clearly give the risk the same prominence as the product's benefits.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "Absorption claims are generalized across all forms while the page elsewhere says form comparisons are not made, a mismatch with cited research scope.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S43",
+     "S22"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "Hedged wording is repeated across the page while the headline-level claims about benefits remain unclear to consumers.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S322",
+     "S323",
+     "S324"
+    ],
+    "evidence_quote": "contact us within 30 days of delivery and we will refund the purchase price",
+    "why": "The refund terms are placed in a 'not satisfied' card while shipping charges are non-refundable, a material term only disclosed late and in a separate card, raising clarity concerns under the subscription and refund terms rules.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S327",
+     "S366",
+     "S377"
+    ],
+    "evidence_quote": "Product page, subscriptions: link in bio.",
+    "why": "Subscription terms are pushed to a link in bio with no disclosure of recurring billing, consent or cancellation terms in the video itself.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S199",
+     "S200",
+     "S149",
+     "S150"
+    ],
+    "evidence_quote": "Taking other supplements or any medication, including blood thinners?",
+    "why": "Omega-3 interaction with blood thinners is raised only in a pinned comment, and the video copy about meal timing offers tolerability claims without the risk disclosure being in the main caption.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S58",
+     "S59",
+     "S61",
+     "S62",
+     "S100",
+     "S108"
+    ],
+    "evidence_quote": "If it seems off, follow the label warning.",
+    "why": "The safety warning about rancid or off softgels is shortened to vague 'seems off' wording in captions and CTA, so the material warning is not clear and conspicuous.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S97",
+     "S101",
+     "S102"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is a block at the end of the caption, not tied to the claims by a symbol or placed next to the quality statements in Video 1.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S21",
+     "S52",
+     "S53",
+     "S99"
+    ],
+    "evidence_quote": "Smell or taste cannot reliably measure quality (Hands et al., 2024).",
+    "why": "Citing a study in a sniff-quality video while the content implies fish oil freshness testing could be read as a quality claim the study does not support.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S5",
+     "S6"
+    ],
+    "evidence_quote": "Bracketed placeholders are filled at launch.",
+    "why": "Placeholders such as [ADD LINK] and [PRODUCT SHOT PLACEHOLDER] mean the copy is unfinished, so the reviewed version is not the final text.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

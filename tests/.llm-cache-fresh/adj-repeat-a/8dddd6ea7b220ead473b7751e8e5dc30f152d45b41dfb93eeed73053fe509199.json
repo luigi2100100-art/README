@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-08",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The same hedged joint-comfort claim appears at least five times across sections of the page, including twice in one list and again near the purchase options, so it reads as a promise rather than a single qualified claim.",
+  "confidence": 0.88
+ }
+}

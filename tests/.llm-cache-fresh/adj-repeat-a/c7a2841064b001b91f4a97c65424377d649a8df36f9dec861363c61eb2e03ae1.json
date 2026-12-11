@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+  "why": "The sentence points readers to a lot-traceability table and involves no endorser, paid or otherwise, so there is no material connection to disclose.",
+  "confidence": 0.96
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+  "why": "The before/after story, with 'After 30 days: up early, out for a run', closely matches the rule's violating example and implies joint-relief results without substantiation.",
+  "confidence": 0.95
+ }
+}

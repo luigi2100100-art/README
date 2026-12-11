@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Well supported.",
+  "why": "The flagged cell is a bare table entry with no stated proof level such as 'clinically proven' or 'studies show', and the visible context gives nothing showing it promises a specific level of proof for the product.",
+  "confidence": 0.6
+ }
+}

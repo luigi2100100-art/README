@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The flagged sentence is the disclaimer itself, placed in the same post right after the FDA statement, and no claim carries an asterisk that lacks a matching one, so the placement rule is not broken.",
+  "confidence": 0.8
+ }
+}

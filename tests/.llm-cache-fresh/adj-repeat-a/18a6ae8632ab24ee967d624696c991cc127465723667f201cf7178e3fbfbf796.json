@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-04",
+  "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+  "why": "The hero line promises a memory and focus outcome from the first softgel, while the later body text states 'PeakFuel makes no health-outcome claims,' taking the promise back.",
+  "confidence": 0.9
+ }
+}

@@ -104,6 +104,14 @@ Build order: SPEC_v2.md section 13.
 - **Known limits** (not tuned): Neupathic (hv2-03) not flagged; creatine-11 is a strict miss but found under "any rule" (Haiku links the headline to the generic FDA statement, not the planted fine print).
 - Answers given on: severity of one claim hit by several rules, structure/function severity, disclaimer-line cards, decision cards per 1,000 words, call-cap scope; step 6 model plan proposed. Nothing built; waiting for approval.
 
+## 2026-12-11 (late night): Part 0 built (code only, approved with changes)
+- One card per claim: lines merge only for the same claim (same core phrase) and the same claim type; disease or drug claims never merge with another kind and are always high and primary. One primary rule and severity per card, the others under "Also applies"; every location listed.
+- "Keep it once" for a claim on two or more lines (not disease or drug): the card states which line stays (next to a cited source, else the first); choosing it logs one entry per location (`decisions.json`), document unchanged until edits are applied.
+- FTC-SUB-01 high only when dramatic, naming a disease, condition or injury, or unsourced; otherwise medium. Word lists in `src/detect/severity.js`. Rejected medium findings on FTC-SUB-*, FDA-SF-*, PAT-05 go to worth a look.
+- Contradicting disclaimer lines are a note on the claim's card; a disclaimer that contradicts nothing keeps its own card.
+- Re-scored from saved runs (option A passes and option C, all sets): `tests/results/part0-before-after-2026-12-11.md`. No planted serious problem dropped below high, no clean document gained a card, creatine-11 stays high, no planted result changed. Original set: cards 46 → 35 (pass A), 47 → 37 (pass B), 38 → 33 (option C); highest per 1,000 words 8.8 → 3.0; disclaimer lines as own card 4 → 0.
+- creatine-12 before and after: `examples/creatine-12-before/report.html`, `examples/creatine-12-after/report.html` (6 → 2 cards). 179/179 tests pass.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).

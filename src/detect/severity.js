@@ -59,7 +59,7 @@ export const SOURCE_SIGNS = [
 export const SEVERITY_BY_CLAIM_RULES = new Set(['FTC-SUB-01']);
 /** Disease and drug findings: always high, always the primary rule on a card. */
 export const DISEASE_DRUG_CATEGORIES = new Set(['disease_claim', 'cure_treat_prevent', 'implied_disease_name', 'drug_comparison', 'platform_incurable_disease']);
-export const DISEASE_DRUG_IDS = new Set(['FDA-DIS-04', 'PAT-01', 'PAT-07', 'PAT-11']);
+export const DISEASE_DRUG_IDS = new Set(['FDA-DIS-01', 'FDA-DIS-02', 'FDA-DIS-03', 'FDA-DIS-04', 'FDA-DIS-05', 'FDA-DIS-06', 'FDA-INT-01', 'TT-HC-01', 'META-HW-02', 'PAT-01', 'PAT-07', 'PAT-11']);
 export const isDiseaseOrDrug = (f) => DISEASE_DRUG_CATEGORIES.has(f.category) || DISEASE_DRUG_IDS.has(f.citation_id);
 
 export function dramaticIn(text) {

@@ -7,7 +7,7 @@ import { norm } from '../detect/detect.js';
 
 export const DEFAULT_CHOICES_STORE = 'data/client-rules.json';
 export const TYPES = ['claim', 'banned_word', 'always_keep', 'risk_preference', 'channel_preference'];
-export const DECISIONS = ['keep', 'delete', 'soften', 'replace', 'correct_page', 'update_facts', 'other'];
+export const DECISIONS = ['keep', 'keep_once', 'delete', 'soften', 'replace', 'correct_page', 'update_facts', 'other'];
 export const EXPIRY_DAYS = 365;
 const key = (company) => String(company || '').trim().toLowerCase();
 
@@ -27,6 +27,7 @@ function write(store, data) {
 /** The decision a card option stands for. */
 export function decisionOf(label) {
   if (/^Keep as is$/i.test(label)) return 'keep';
+  if (/^Keep the claim once/i.test(label)) return 'keep_once';
   if (/^Use your approved wording/i.test(label)) return 'replace';
   if (/structure\/function|^Replace|^Soften|reword/i.test(label)) return 'soften';
   if (/^(Delete|Remove|Drop)/i.test(label)) return 'delete';

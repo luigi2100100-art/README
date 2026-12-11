@@ -5,6 +5,7 @@ import { QUALIFIER, norm } from '../detect/detect.js';
 import { clean, SOFTEN } from '../fix/plan.js';
 import { findChoice, choiceStatus, decisionOf as decisionOfLabel } from '../memory/store.js';
 import { plainLabel, plainReason, plainFix, readableDate, contextOf, categoryOf, channelName, DISEASE_CATEGORIES, NOT_RECHECKED } from './plain.js';
+import { isDiseaseOrDrug, SOURCE_SIGNS } from '../detect/severity.js';
 
 export const NOT_LEGAL_ADVICE = 'This report is an automated risk screen. It is not legal advice.';
 export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against your sources. Upload your research brief to add this.';
@@ -100,6 +101,53 @@ function isFooterLine(doc, block, requiredTexts) {
   return i >= Math.floor(doc.blocks.length * 0.8) && QUALIFIER.test(block.text);
 }
 
+/** A phrase that can identify a claim: at least 3 words, 2 of them content words. */
+const STOP = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'your', 'you', 'it', 'is', 'are', 'be', 'may', 'can', 'could', 'might', 'this', 'that', 'our', 'we', 'us', 'its', 'by', 'at', 'as', 'from', 'more', 'help', 'helps', 'support', 'supports']);
+const wordsOf = (t) => (norm(String(t || '')).match(/[a-z0-9'’-]+/g) || []);
+/**
+ * The core of a claim phrase: its words without leading or trailing small words ("it may help you build muscle." -> "build muscle").
+ * Null unless at least 2 content words remain, so a short generic phrase never merges two claims.
+ */
+export function claimCore(p) {
+  const w = wordsOf(p);
+  while (w.length && STOP.has(w[0])) w.shift();
+  while (w.length && STOP.has(w[w.length - 1])) w.pop();
+  return w.filter((x) => !STOP.has(x)).length >= 2 ? w.join(' ') : null;
+}
+
+/** Card order for the primary rule: disease or drug first, then severity, then rule type, then a rule before a pattern. */
+const TIERS = [
+  ['safety_overclaim', 'ingredient_status', 'platform_unapproved_substance', 'fda_approval_claim'],
+  ['study_mismatch', 'substantiation_level'],
+  ['unsupported_claim', 'structure_function', 'implied_claim', 'testimonial_result', 'before_after', 'traditional_use', 'platform_weight_claims', 'platform_body_image'],
+  ['headline_vs_fine_print', 'hidden_subscription_terms', 'endorsement_disclosure', 'expert_endorsement', 'missing_disclaimer', 'disclaimer_placement', 'fake_reviews', 'third_party_literature', 'made_in_usa', 'fake_urgency', 'context_mismatch', 'disclaimer_no_cure', 'platform_age_targeting', 'platform_clickbait', 'platform_restricted_drug_terms'],
+  ['repeated_hedged_claim'],
+];
+export function primaryRank(f, rb) {
+  if (isDiseaseOrDrug(f)) return (rb.ruleById[f.citation_id] ? 0 : 1);
+  const sev = SEVERITY_ORDER[f.severity] ?? 3;
+  const isRule = Boolean(rb.ruleById[f.citation_id]);
+  const tier = isRule ? TIERS.findIndex((t) => t.includes(f.category)) : -1;
+  // Reading patterns come after every rule type of the same severity.
+  return 10 + sev * 100 + (isRule ? (tier < 0 ? TIERS.length : tier) : TIERS.length + 1) * 10;
+}
+
+/** The claim lines a disclaimer contradicts: lines the finding names, or claims quoted in its reasons that code finds in the document. */
+export function contradictedClaims(doc, unit, findings) {
+  const ids = new Set(findings.flatMap((f) => f.related_unit_ids || []));
+  for (const f of findings) {
+    for (const why of [f.why, f.adjudication?.why]) {
+      for (const m of String(why || '').matchAll(/['‘“"]([^'’”"]{15,})['’”"]/g)) {
+        const q = norm(m[1]);
+        const hit = doc.units.find((u) => u.id !== unit.id && norm(u.text).includes(q));
+        if (hit) ids.add(hit.id);
+      }
+    }
+  }
+  ids.delete(unit.id);
+  return doc.units.filter((u) => ids.has(u.id) && !QUALIFIER.test(u.text));
+}
+
 /**
  * Build the report for one document.
  * @returns report object (also the source of the HTML page and the audit log).
@@ -114,11 +162,12 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     return okIds && okQuote;
   };
   const issues = fix.issues.filter(passes).map((i) => ({ ...i }));
-  const unitOf = (i) => doc.units.find((u) => detection.findings.some((f) => i.finding_ids.includes(f.id) && (f.unit_ids || [])[0] === u.id));
+  const unitOf = (i) => i.anchor_unit || doc.units.find((u) => detection.findings.some((f) => i.finding_ids.includes(f.id) && (f.unit_ids || [])[0] === u.id));
   const blockOf = (i) => { const u = unitOf(i); return u ? doc.blockById[u.blockId] : null; };
   // The whole sentence with the phrase marked, and the nearest heading (owner request 2026-12-04).
   const lineOf = (i) => {
     const f = detection.findings.find((x) => i.finding_ids.includes(x.id) && x.evidence_quote === i.quote) || detection.findings.find((x) => i.finding_ids.includes(x.id));
+    if (i.anchor_unit) return { issue_id: i.id, quote: i.anchor_quote, ...contextOf(doc, i.anchor_unit, i.anchor_quote, null), internal_location: i.anchor_unit.location };
     return { issue_id: i.id, quote: i.quote, ...contextOf(doc, unitOf(i), i.quote || '', f?.offset ?? null), internal_location: i.location };
   };
 
@@ -149,20 +198,86 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     }
   }
   const decisions = issues.filter((i) => i.state === 'needs_decision');
-  const groups = new Map();
+  const findingsOf = (i) => detection.findings.filter((f) => i.finding_ids.includes(f.id));
+
+  // A disclaimer line that contradicts a claim is not its own card (owner decision 2026-12-11): it becomes a note
+  // on the card of the claim it contradicts. A disclaimer that contradicts no claim keeps its own card.
+  const disclaimerNotes = new Map(); // claim unit id -> [{ issue, line }]
   for (const i of decisions) {
-    const b = blockOf(i);
-    const key = b && isFooterLine(doc, b, requiredTexts) ? `footer:${b.id}` : `claim:${[...i.citation_ids].sort().join('+')}:${norm(i.quote)}`;
+    const u = unitOf(i);
+    if (!u || !QUALIFIER.test(u.text)) continue;
+    const targets = contradictedClaims(doc, u, findingsOf(i));
+    if (!targets.length) continue;
+    i.contradicts_units = targets.map((t) => t.id);
+  }
+  const claimCards = decisions.filter((i) => !i.contradicts_units);
+  for (const i of decisions.filter((x) => x.contradicts_units)) {
+    const line = lineOf(i);
+    const host = claimCards.find((c) => i.contradicts_units.includes(unitOf(c)?.id));
+    if (host) { if (!disclaimerNotes.has(host.id)) disclaimerNotes.set(host.id, []); disclaimerNotes.get(host.id).push({ issue: i, line }); continue; }
+    // The claim it contradicts has no card yet: the card is about the claim line, with the disclaimer quoted under it.
+    const claim = doc.units.find((x) => x.id === i.contradicts_units[0]);
+    const anchored = { ...i, anchor_unit: claim, anchor_quote: claim.text.replace(/^[\s\-–—•*]+/, '').trim(), disclaimer_line: line };
+    claimCards.push(anchored);
+    disclaimerNotes.set(anchored.id, [{ issue: i, line }]);
+  }
+
+  // One card per claim (owner decision 2026-12-11): lines merge only when they carry the same claim and the same
+  // claim type; a disease or drug claim never merges with another kind. Footer lines keep their own grouped card.
+  const claimTypeOf = (i) => (detection.claims || []).find((c) => c.unit_id === unitOf(i)?.id)?.claim_type || null;
+  const kindOf = (i) => (findingsOf(i).some(isDiseaseOrDrug) ? 'disease_or_drug' : 'other');
+  const phraseOf = (i) => findingsOf(i).map((f) => claimCore(f.evidence_quote)).filter(Boolean).sort((a, b) => a.length - b.length)[0] || null;
+  const sentenceNorm = (i) => ` ${wordsOf(unitOf(i)?.text || i.quote || '').join(' ')} `;
+  const groups = new Map();
+  const parent = new Map(claimCards.map((i) => [i.id, i.id]));
+  const find = (x) => (parent.get(x) === x ? x : find(parent.get(x)));
+  const footerKey = (i) => { const u = unitOf(i); const b = u ? doc.blockById[u.blockId] : null; return b && isFooterLine(doc, b, requiredTexts) ? `footer:${b.id}` : null; };
+  const plain = claimCards.filter((i) => !footerKey(i) && !i.document_level && unitOf(i));
+  for (let x = 0; x < plain.length; x++) for (let y = x + 1; y < plain.length; y++) {
+    const a = plain[x], b = plain[y];
+    if (claimTypeOf(a) !== claimTypeOf(b) || kindOf(a) !== kindOf(b)) continue;
+    const pa = phraseOf(a), pb = phraseOf(b);
+    if ((pa && sentenceNorm(b).includes(` ${pa} `)) || (pb && sentenceNorm(a).includes(` ${pb} `))) parent.set(find(b.id), find(a.id));
+  }
+  for (const i of claimCards) {
+    const key = footerKey(i) || (plain.includes(i) ? `claim:${find(i.id)}` : `issue:${i.id}`);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(i);
   }
   let n = 0;
   const cards = [...groups.entries()].map(([key, members]) => {
-    members.sort((a, b) => (SEVERITY_ORDER[a.severity] ?? 3) - (SEVERITY_ORDER[b.severity] ?? 3));
-    const lead = members[0];
+    // Every location stays listed, in reading order.
+    members.sort((a, b) => (unitOf(a)?.offset ?? 0) - (unitOf(b)?.offset ?? 0));
+    // One primary rule: a disease or drug finding first, then the highest severity, then the rule type, then confidence.
+    const all = members.flatMap((m) => findingsOf(m).map((f) => ({ f, m })));
+    all.sort((a, b) => primaryRank(a.f, rb) - primaryRank(b.f, rb) || (b.f.adjudication?.confidence ?? b.f.confidence ?? 0) - (a.f.adjudication?.confidence ?? a.f.confidence ?? 0));
+    const primary = all[0]?.f;
+    const others = [...new Set([...all.map((x) => x.f.citation_id), ...members.flatMap((m) => m.citation_ids)])].filter((id) => id !== primary?.citation_id);
+    const ruleIds = primary ? [primary.citation_id, ...others] : [...new Set(members.flatMap((m) => m.citation_ids))];
+    const lead0 = all[0]?.m || members[0];
+    const severity = primary ? (members.some((m) => m.severity === 'high') || primary.severity === 'high' ? 'high' : primary.severity) : (members.some((m) => m.severity === 'high') ? 'high' : lead0.severity);
+    const lead = { ...lead0, citation_ids: ruleIds, category: primary?.category || lead0.category, severity };
     const footer = key.startsWith('footer:') && members.length > 1;
     const { why, precedent } = whyOf(lead, rb);
-    const options = cardOptions({ ...lead, severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity }, rb);
+    const options = cardOptions(lead, rb);
+    // "Keep it once": the same claim on two or more lines (never for a disease or drug claim). The card says which occurrence stays.
+    let keepOnce = null;
+    if (!footer && members.length >= 2 && primary && !isDiseaseOrDrug(primary)) {
+      const withSource = members.find((m) => { const u = unitOf(m); return u && SOURCE_SIGNS.some((sg) => sg.re.test(doc.blockById[u.blockId]?.text || '')); });
+      const stays = withSource || members[0];
+      const stayLine = lineOf(stays);
+      keepOnce = {
+        stays: { issue_id: stays.id, where: stayLine.where, sentence: stayLine.sentence },
+        removed: members.filter((m) => m !== stays).map((m) => { const l = lineOf(m); return { issue_id: m.id, where: l.where, sentence: l.sentence }; }),
+        why: withSource ? 'it is the one next to your cited source' : 'it is the first time the claim appears',
+      };
+      const opt = { label: `Keep the claim once, with clear limits: keep the line ${stayLine.where.replace(/^Under/, 'under')} and remove the other ${members.length - 1}`,
+        keep_once: true, recommended: false, risk: clean(`Removes ${members.length - 1} repeat${members.length > 2 ? 's' : ''} of the claim; the kept line still needs wording your evidence supports.`), remember_default: true };
+      const keepAsIs = options.findIndex((o) => o.label === 'Keep as is');
+      const nonKeep = options.filter((o) => o.label !== 'Keep as is');
+      const drop = nonKeep.length >= 2 ? options.findIndex((o, k) => k > 0 && o.label !== 'Keep as is' && !o.recommended) : -1;
+      if (drop >= 0) options.splice(drop, 1, opt); else options.splice(keepAsIs, 0, opt);
+    }
     const prior = members.map((m) => earlier.get(m.id)).find(Boolean) || null;
     let preselected = options.findIndex((o) => o.recommended);
     if (prior) {
@@ -175,10 +290,16 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       preselected = same >= 0 ? same : byDecision >= 0 ? byDecision : preselected;
     }
     return {
-      id: `D${++n}`, number: n, label: footer ? 'Several problems on one footer line' : plainLabel(lead, rb), category: categoryOf(lead, rb), grouped: footer, group_reason: footer ? `${members.length} findings point to the same footer line; one decision covers them all.` : null,
-      severity: members.some((m) => m.severity === 'high') ? 'high' : lead.severity,
-      issue_ids: members.map((m) => m.id), rule_ids: [...new Set(members.flatMap((m) => m.citation_ids))],
+      id: `D${++n}`, number: n, label: footer ? 'Several problems on one footer line' : plainLabel(lead, rb), category: categoryOf(lead, rb), grouped: footer,
+      group_reason: footer ? `${members.length} findings point to the same footer line; one decision covers them all.` : members.length > 1 ? `The same claim appears on ${members.length} lines; one decision covers them all.` : null,
+      severity, primary_rule: ruleIds[0],
+      also_applies: ruleIds.slice(1).map((id) => { const r = rb.ruleById[id] || rb.patterns.find((p) => p.id === id); return { rule_id: id, label: plainLabel({ citation_ids: [id], category: r?.category }, rb), why: clean(firstSentence(r?.rule_summary || r?.description || '')) }; }),
+      issue_ids: [...members.map((m) => m.id), ...members.flatMap((m) => (disclaimerNotes.get(m.id) || []).map((d) => d.issue.id))],
+      rule_ids: ruleIds,
       lines: members.map(lineOf),
+      keep_once: keepOnce,
+      contradicting_lines: members.flatMap((m) => (disclaimerNotes.get(m.id) || []).map(({ issue, line }) => ({ issue_id: issue.id, rule_ids: issue.citation_ids, quote: line.quote, sentence: line.sentence, mark: line.mark, where: line.where,
+        note: 'This line takes back what the claim on this card says. The two contradict each other; deciding on the claim settles both.' }))),
       why, precedent,
       reasons: [...new Set([...members.map((m) => askAgain.get(m.id)).filter(Boolean), ...members.flatMap((m) => m.reasons).map(plainReason)])].map((x) => cap(clean(x))),
       contradiction: null,

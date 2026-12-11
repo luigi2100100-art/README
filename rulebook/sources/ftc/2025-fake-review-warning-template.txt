@@ -1,4 +1,5 @@
 Source: Federal Trade Commission, Division of Advertising Practices, warning letter template on the Consumer Review Rule (dated December 22, 2025; recipient left as XXXX).
+URL: https://www.ftc.gov/system/files/ftc_gov/pdf/2025-Fake-Review-Warning-Template.pdf (linked from the FTC press release of December 2025 on the Consumer Review Rule warning letters; link supplied by the owner).
 Taken from: owner Google Drive PDF "2025 Fake Review Warning Template" (file 1aF_SxWvQvYyWch-Yecq4c1kuy3N5Gy-O), text extracted with pdftotext, stored 11 December 2026.
 The letter's Attachment A (16 CFR Part 465, a scanned copy) is not repeated here; the rule text is stored in rulebook/sources/regulations/16-CFR-465.txt. U.S. government work (public domain).
 ----

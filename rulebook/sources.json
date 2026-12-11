@@ -380,7 +380,7 @@
       "id": "SRC-FTC-REV-TEMPLATE",
       "publisher": "Federal Trade Commission",
       "title": "Warning letter template: Consumer Review Rule (16 CFR Part 465)",
-      "url": "https://www.ftc.gov/",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2025-Fake-Review-Warning-Template.pdf",
       "date": "2025-12-22",
       "date_note": "Dated December 22, 2025 in the template; recipient fields left blank (XXXX).",
       "retrieved": "2026-12-11",
@@ -389,7 +389,7 @@
       ],
       "url_verified": false,
       "official": true,
-      "notes": "The exact ftc.gov page for this template has not been confirmed (ftc.gov refuses automated reading); the link points to the FTC home page. Owner: please add the page link if you have it. Used as the basis of holdout-v4 part 2 (template-based).",
+      "notes": "Link from the owner (2026-12-11): the template PDF is linked from the FTC press release 'FTC Warns 10 Companies about Possible Violations of the Agency's New Consumer Review Rule' (https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-warns-10-companies-about-possible-violations-agencys-new-consumer-review-rule). Not opened from this tool (ftc.gov refuses automated reading). Text from the owner's PDF copy. Used as the basis of holdout-v4 part 2 (template-based).",
       "local_text": "rulebook/sources/ftc/2025-fake-review-warning-template.txt"
     },
     {

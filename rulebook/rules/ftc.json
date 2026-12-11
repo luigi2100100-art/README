@@ -42,6 +42,23 @@
       "boost",
       "improve"
     ],
+    "source_quotes": [
+      {
+        "section": "HPCG, II.A",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "claims about the health benefits or safety of foods, dietary supplements, drugs, and other health-related products require substantiation in the form of competent and reliable scientific evidence."
+      },
+      {
+        "section": "HPCG, III.B",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "As a general matter, substantiation of health-related benefits will need to be in the form of randomized, controlled human clinical testing to meet the competent and reliable scientific standard."
+      },
+      {
+        "section": "HPCG, II.B",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "the FTC’s approach to advertising of health-related products is the same regardless of whether, under FDA law, the product is considered a food, a supplement, or a drug."
+      }
+    ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
   {
@@ -90,6 +107,18 @@
       "doctor recommended",
       "tested"
     ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.B.1",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "marketers of health-related products must have at least the level of support that they claim to have."
+      },
+      {
+        "section": "HPCG, III.B.1 (Example 16)",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "An ad for a supplement includes the statement “Scientists Now Agree!” in discussing the product’s benefit."
+      }
+    ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
   {
@@ -136,6 +165,23 @@
       "trial",
       "shown"
     ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.B.5",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "Advertisers should make sure that the research on which they rely isn’t just internally valid, but also relevant to their specific product and to the specific advertised benefit."
+      },
+      {
+        "section": "HPCG, III.B.5",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "How do the dosage and formulation of the advertised product compare to the product used in the study?"
+      },
+      {
+        "section": "HPCG, III.B.5",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "Claims that don’t match the research results, no matter how sound that research is, are likely to be deceptive."
+      }
+    ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
   {
@@ -179,6 +225,18 @@
       "season",
       "doctors",
       "cardiologists"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.A.1",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "Marketers can’t suggest benefits, safety, or other characteristics about their product indirectly that they couldn’t claim directly."
+      },
+      {
+        "section": "HPCG, III.A.1 (Example 5)",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "Even without the product name and images, the reference to nose and throat health during the winter season likely conveys a cold prevention claim."
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
@@ -226,6 +284,18 @@
       "promising",
       "preliminary"
     ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.A.3",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "it’s not enough to say that the product “may” have the claimed benefit or “helps” achieve the claimed benefit."
+      },
+      {
+        "section": "HPCG, III.A.3",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "consumers are likely to interpret modifiers such as “promising,” “preliminary,” “initial,” or “pilot” as positive product attributes, rather than as substantial disclaimers about the state of the science behind a claim"
+      }
+    ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
   {
@@ -269,6 +339,23 @@
       "*",
       "results may vary",
       "not intended"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.A.3",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "advertisers should present the information clearly and conspicuously, so it is difficult to miss (i.e., easily noticeable) and easily understandable by ordinary consumers."
+      },
+      {
+        "section": "HPCG, III.A.3",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "A disclosure should not be contradicted or mitigated by, or inconsistent with, anything else in the ad."
+      },
+      {
+        "section": "HPCG, III.A.3",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "A fine print disclosure of this fact at the bottom of the ad wouldn’t be clear and conspicuous."
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
@@ -316,6 +403,23 @@
       "harmless",
       "gentle",
       "natural"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.A.2",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "advertising that makes either an express or implied safety representation should include information about any significant safety risks."
+      },
+      {
+        "section": "HPCG, III.A.2",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "Even absent affirmative safety representations, advertisers may need to inform consumers of significant safety concerns related to the customary use of a product."
+      },
+      {
+        "section": "HPCG, III.A.2 (Example 9)",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "consumers would likely understand this ad to mean that the herbal product poses no risk of significant side effects."
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
@@ -427,6 +531,18 @@
       "after",
       "week 1",
       "transformation"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.A.1 (Example 6)",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "A “before” picture shows an elderly woman using a walker. An “after” picture shows her dancing with her husband."
+      },
+      {
+        "section": "HPCG, III.C.1 (Example 41)",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "A magazine ad for a weight-loss supplement features before-and-after photographs of a woman and quotes her as saying that she lost 16 pounds in eight weeks while using the product."
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
@@ -682,6 +798,23 @@
       "homeopathic",
       "remedy"
     ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.C.2",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "claims for products based on traditional use are subject to the same requirement of substantiation in the form of competent and reliable scientific evidence as any other product."
+      },
+      {
+        "section": "HPCG, III.C.2",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "a disclosure that there is no scientific basis for the traditional use should stand out and be in close proximity to the claim."
+      },
+      {
+        "section": "HPCG, III.C.2",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "marketers shouldn’t undercut a disclosure about the lack of science with additional positive statements, consumer endorsements, images, or other elements of the ad suggesting the product is effective."
+      }
+    ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
   {
@@ -726,6 +859,18 @@
       "fda-approved",
       "fda registered",
       "fda certified"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.C.3",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "the DSHEA disclaimer or similar statements won’t cure an otherwise deceptive ad, particularly where the deception concerns claims about the health-related benefits of a product."
+      },
+      {
+        "section": "HPCG, III.C.4",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "compliance with the DSHEA notification and disclaimer provisions doesn’t constitute FDA authorization, and advertisers shouldn’t imply that the FDA has specifically approved any claim on that basis."
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
@@ -838,6 +983,13 @@
       "hurry",
       "last chance",
       "limited"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, II.A",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "Advertising must be truthful and not misleading;"
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   },
@@ -985,6 +1137,18 @@
       "read more",
       "book",
       "article"
+    ],
+    "source_quotes": [
+      {
+        "section": "HPCG, III.C.5",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "marketers may be legally responsible for claims implied by their reference either directly or indirectly to third-party literature."
+      },
+      {
+        "section": "HPCG, III.C.5 (Example 51)",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+        "text": "The fact that the book is “two clicks” away from the marketer’s own website doesn’t insulate the marketer from responsibility for substantiating any implied claims"
+      }
     ],
     "notes": "Source link not checked from this tool; see sources.json."
   }

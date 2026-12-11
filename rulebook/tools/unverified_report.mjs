@@ -34,10 +34,10 @@ const table = (rows, note) => {
   L.push('', note, '');
 };
 L.push(`## 1. No stored source text (${groups.none.length} rules)`, '');
-table(groups.none, 'Sources: FTC Health Products Compliance Guidance (ftc.gov refuses automated reading; content was taken from your PDF on Google Drive and is not stored as text), Meta, TikTok and Google ad policies (pages change often and are not stored). Spot-check against the link or your PDF.');
+table(groups.none, 'Rules land here when their source has no stored text. Spot-check against the link.');
 L.push(`## 2. Stored source text, but no quote checked (${groups.unquoted.length} rules)`, '');
 table(groups.unquoted, 'The regulation or statute text is stored in `rulebook/sources/`, so these are the quickest to spot-check: open the stored file and find the section in the citation.');
-L.push(`## 3. Only the required wording checked (${groups.partial.length} rule)`, '');
+L.push(`## 3. Only the required wording checked (${groups.partial.length} rule${groups.partial.length === 1 ? "" : "s"})`, '');
 table(groups.partial, 'The exact statement text this rule inserts is checked word for word; the summary around it is not.');
 L.push(`## 4. Quotes checked word for word (${groups.verified.length} rules, for reference)`, '');
 L.push('| Rule | Citation | Quotes checked |', '|---|---|---|');

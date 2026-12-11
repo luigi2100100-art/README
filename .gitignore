@@ -4,3 +4,4 @@ node_modules/
 *.log
 tests/runs/*/run.json
 data/
+__pycache__/

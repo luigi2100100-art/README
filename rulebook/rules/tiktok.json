@@ -6,7 +6,7 @@
     "category": "platform_weight_claims",
     "rule_summary": "Weight-loss or muscle-gain claims must be restricted to 18+ and framed around a healthy lifestyle. They can't be unrealistic, suggest the product works without diet or exercise, or say results are easy or guaranteed.",
     "source_ref": "SRC-TT-WMBI",
-    "source_url": "https://ads.tiktok.com/help/",
+    "source_url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
     "source_title": "TikTok Advertising Policies: Weight Management and Body Image",
     "source_date": "2026-09-01",
     "citation": "TikTok Advertising Policies: Weight Management and Body Image",
@@ -40,7 +40,28 @@
       "no gym",
       "without exercise"
     ],
-    "notes": "Source link not checked from this tool; see sources.json."
+    "source_quotes": [
+      {
+        "section": "Weight Management",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Any weight loss or muscle gain claims must be restricted to audiences aged 18 years or older, and must do so via the promotion of a healthy lifestyle."
+      },
+      {
+        "section": "Weight Management",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "References to unrealistic muscle gain or weight loss."
+      },
+      {
+        "section": "Weight Management",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Claims that the product alone, without diet or exercise, can lead to weight loss or muscle gain."
+      },
+      {
+        "section": "Weight Management",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Suggestions that losing weight or gaining muscles is easy or guaranteed."
+      }
+    ]
   },
   {
     "id": "TT-BI-01",
@@ -49,7 +70,7 @@
     "category": "platform_body_image",
     "rule_summary": "Ads and landing pages can't shame bodies, suggest an ideal or 'perfect' look, or claim that changing appearance or weight brings confidence, success, happiness or popularity.",
     "source_ref": "SRC-TT-WMBI",
-    "source_url": "https://ads.tiktok.com/help/",
+    "source_url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
     "source_title": "TikTok Advertising Policies: Weight Management and Body Image",
     "source_date": "2026-09-01",
     "citation": "TikTok Advertising Policies: Weight Management and Body Image",
@@ -80,7 +101,28 @@
       "beach body",
       "ideal"
     ],
-    "notes": "Source link not checked from this tool; see sources.json."
+    "source_quotes": [
+      {
+        "section": "Body image",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Ad content and landing pages must not explicitly shame users about their bodies, suggest there is an ideal body type, or promote improved life circumstances or self-image as a result of changes in body appearance or weight."
+      },
+      {
+        "section": "Body image",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Suggesting users need to look a certain way, or that there is a \"right\" or \"perfect\" way to look"
+      },
+      {
+        "section": "Body image",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Claims that looking a certain way will make individuals more desirable, successful, happy, or popular"
+      },
+      {
+        "section": "Body image",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
+        "text": "Claims that body appearance determines a person's confidence, self-esteem, emotional wellbeing, desirability, popularity, or social standing"
+      }
+    ]
   },
   {
     "id": "TT-HC-01",
@@ -121,6 +163,28 @@
       "before",
       "after"
     ],
-    "notes": "The owner's file is a third-party summary; this rule was checked against the official page title and date only."
+    "notes": "Quotes checked against short excerpts of the official page (captured 2026-12-11). The page repeats the before-and-after line in several market lists; which markets apply is our reading.",
+    "source_quotes": [
+      {
+        "section": "Medical claims",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals",
+        "text": "Medicinal claims to treat, cure, heal, or prevent any medical condition, disease, or symptoms"
+      },
+      {
+        "section": "Medical claims",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals",
+        "text": "Suggestions that the product or service is equivalent or better than prescription-only medicines"
+      },
+      {
+        "section": "Medical claims",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals",
+        "text": "Suggestions or claims that the product or service is a \"miracle\" or \"holds the secret or cure\""
+      },
+      {
+        "section": "Medical claims",
+        "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals",
+        "text": "Before-and-after comparisons for over-the-counter medicines, medical devices, and food supplements"
+      }
+    ]
   }
 ]

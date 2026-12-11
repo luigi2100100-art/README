@@ -26,3 +26,14 @@ test('every rule with stored source text has quotes, and every quote is found wo
   assert.deepEqual(problems, []);
   assert.ok(checked >= 40, `only ${checked} quotes checked`);
 });
+
+test('platform policy excerpts carry the capture date on the first line and stay short', () => {
+  const dir = path.join(ROOT, 'rulebook/sources/platform-excerpts');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.txt'));
+  assert.equal(files.length, 4);
+  for (const f of files) {
+    const t = fs.readFileSync(path.join(dir, f), 'utf8');
+    assert.match(t.split('\n')[0], /^Captured: \d{1,2} [A-Z][a-z]+ \d{4}$/, f);
+    assert.ok(t.length < 4000, `${f} is ${t.length} chars; store short excerpts only`);
+  }
+});

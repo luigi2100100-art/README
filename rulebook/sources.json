@@ -1,5 +1,5 @@
 {
-  "about": "Every document the rulebook cites. url_verified = the link was opened from this tool and matched. local_text = public-domain text kept for quote checks.",
+  "about": "Every document the rulebook cites. url_verified = the link was opened from this tool and matched. local_text = text kept for quote checks: full public-domain texts, or (for copyrighted platform policies) short verbatim excerpts with the capture date.",
   "sources": [
     {
       "id": "SRC-FDA-WL-709661",
@@ -373,7 +373,8 @@
       ],
       "url_verified": false,
       "official": true,
-      "notes": "ftc.gov refuses automated requests from this tool, so the link was not checked from here. Content taken from the owner's PDF copy."
+      "notes": "ftc.gov refuses automated requests from this tool, so the link was not checked from here. Full text stored from the owner's PDF copy (11 December 2026); U.S. government work.",
+      "local_text": "rulebook/sources/ftc/health-products-compliance-guidance.txt"
     },
     {
       "id": "SRC-FTC-ENDORSE-FAQ",
@@ -457,13 +458,15 @@
       "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
       "date": "2026-07-23",
       "date_note": "Latest change-log entry in the owner's copy.",
-      "retrieved": "2026-11-27",
+      "retrieved": "2026-12-11",
       "obtained_from": [
-        "owner Google Drive file 1Dynv17o9md3ui_mRRTj6oBNkHxFhdiww",
+        "owner Google Drive PDF \"Health and Wellness|Transparency centre\" (file 1NKlrHkY93rrUbQq0lI_jB1-aHfMvSHtL), captured 2026-12-11",
+        "owner Google Drive file 1Dynv17o9md3ui_mRRTj6oBNkHxFhdiww (earlier copy)",
         "transparency.meta.com (page title matched; text loads by script, so content is from the owner's copy)"
       ],
       "url_verified": true,
-      "official": true
+      "official": true,
+      "local_text": "rulebook/sources/platform-excerpts/meta-health-wellness.txt"
     },
     {
       "id": "SRC-TT-HC",
@@ -472,43 +475,50 @@
       "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals",
       "date": "2026-09-01",
       "date_note": "'Last updated: September 2026' on the page; day not shown.",
-      "retrieved": "2026-11-27",
+      "retrieved": "2026-12-11",
       "obtained_from": [
-        "ads.tiktok.com (page title and date matched)",
-        "owner Google Drive file 1gGCmMv-j3ygGekqAuONbCVKXc2j8hb7C (a third-party summary, not official)"
+        "owner Google Drive PDF \"Tiktok Healthcare and Pharmaceuticals Advertising Policies\" (file 1VvtkboH8Jia9dID8EoCrgBKVKzcAAGWH), captured 2026-12-11, 'Last updated: September 2026'",
+        "ads.tiktok.com (page title and date matched)"
       ],
       "url_verified": true,
-      "official": true
+      "official": true,
+      "local_text": "rulebook/sources/platform-excerpts/tiktok-healthcare-pharmaceuticals.txt",
+      "notes": "Short excerpts stored from the owner's official PDF capture (replaces the earlier third-party summary)."
     },
     {
       "id": "SRC-TT-WMBI",
       "publisher": "TikTok",
       "title": "TikTok Advertising Policies: Weight Management and Body Image",
-      "url": "https://ads.tiktok.com/help/",
+      "url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-weight-management",
       "date": "2026-09-01",
-      "date_note": "'Last updated: September 2026' in the owner's copy.",
-      "retrieved": "2026-11-27",
+      "date_note": "'Last updated: September 2026' on the live page and in both owner copies; day not shown.",
+      "retrieved": "2026-12-11",
       "obtained_from": [
-        "owner Google Drive file 1tafk8CbnVj6YY5JJMPnbSpTNQodrXprc"
+        "owner Google Doc \"Advertisers - policies and security - Advertising policies...\" (file 1N70BSjNB56_vS5Oa7zd1HNq67BYTjxQY46bJZmebXfU), captured 2026-12-11",
+        "owner Google Drive file 1tafk8CbnVj6YY5JJMPnbSpTNQodrXprc (27 Nov copy; same wording)",
+        "ads.tiktok.com article page, read 2026-12-11 (loads; same wording and date)"
       ],
-      "url_verified": false,
+      "url_verified": true,
       "official": true,
-      "notes": "The exact article link could not be confirmed; the link points to the TikTok Ads Help Center. Owner: please add the article link."
+      "notes": "Re-checked 2026-12-11: the 27 Nov copy, the 11 Dec copy and the live page have the same wording and the same 'Last updated: September 2026'. The page names no May or July 2026 update.",
+      "local_text": "rulebook/sources/platform-excerpts/tiktok-weight-management-body-image.txt"
     },
     {
       "id": "SRC-GOOG-HC",
       "publisher": "Google",
       "title": "Google Ads policy: Healthcare and medicines",
       "url": "https://support.google.com/adspolicy/answer/176031",
-      "date": "2026-11-27",
-      "date_note": "No date shown on the page; date = retrieval date.",
-      "retrieved": "2026-11-27",
+      "date": "2026-12-11",
+      "date_note": "No date shown on the page; date = capture date.",
+      "retrieved": "2026-12-11",
       "obtained_from": [
-        "owner Google Drive file 1Yf99pkXV1kAKv2n_WocPzVfUE28rsxz3",
+        "owner Google Drive PDF \"Healthcare and medicines - Advertising Policies Help\" (file 1Tmsk6H90A8kgaHLEn6LcCFkXKH7DyS52), captured 2026-12-11",
+        "owner Google Drive file 1Yf99pkXV1kAKv2n_WocPzVfUE28rsxz3 (earlier copy)",
         "support.google.com (page title matched)"
       ],
       "url_verified": true,
-      "official": true
+      "official": true,
+      "local_text": "rulebook/sources/platform-excerpts/google-healthcare-medicines.txt"
     },
     {
       "id": "SRC-GOOG-US",

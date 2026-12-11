@@ -1,0 +1,14 @@
+Captured: 11 December 2026
+Source: Google Ads policy: Healthcare and medicines (Advertising Policies Help)
+Official URL: https://support.google.com/adspolicy/answer/176031
+Taken from: owner Google Drive PDF "Healthcare and medicines - Advertising Policies Help" (file 1Tmsk6H90A8kgaHLEn6LcCFkXKH7DyS52)
+Short verbatim excerpts only. This policy is copyrighted by its publisher; the full text is not stored here.
+Each line below is quoted word for word (quote marks and bullets normalised). Section names are ours.
+----
+[Restricted drug terms] Google restricts the use of prescription drug terms in ads, landing pages, and keywords.
+[Unapproved substances] Google doesn't allow the promotion of certain products, regardless of any claims of legality:
+[Unapproved substances] Herbal and dietary supplements with active pharmaceutical or dangerous ingredients
+[Unapproved substances] Products that imply they're as effective as prescription drugs or controlled substances
+[Unapproved substances] Non-government approved products that are marketed in a way that implies that they're safe or effective for use in preventing, curing, or treating a particular disease or ailment
+[Unapproved substances] Products that have been subject to any government or regulatory action or warning
+[Unapproved substances] Products with names that are confusingly similar to an unapproved pharmaceutical or supplement or controlled substance

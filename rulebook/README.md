@@ -13,7 +13,7 @@ Version and counts: see `manifest.json`. Rebuild after any edit, then check:
 | `precedents/fda-warning-letters-2025.json` | 30 precedents from the owner's 20 FDA warning letters (2025): a short quoted phrase, category and reasoning summary, with a link. |
 | `patterns/patterns.json` | 11 "reads as violating overall" patterns, each with 3 illustrative examples and the usual fix. |
 | `sources.json` | Every cited document: publisher, link, date, retrieval date, where it came from, and whether the link was opened and matched from this tool (`url_verified`). |
-| `sources/` | Public-domain texts kept for checking: the 20 FDA letters, 21 CFR 101.93, 21 U.S.C. 343(r)(6), 16 CFR 255/465/323, 15 U.S.C. 8403 and 15 U.S.C. 52 and 55. Copyrighted platform policies are not stored. |
+| `sources/` | Public-domain texts kept for checking: the 20 FDA letters, 21 CFR 101.93, 21 U.S.C. 343(r)(6), 16 CFR 255/465/323, 15 U.S.C. 8403 and 15 U.S.C. 52 and 55. Google, Meta and TikTok policies are copyrighted: only short verbatim excerpts are kept (`sources/platform-excerpts/`), each with its capture date on the first line. |
 | `schema/` | JSON schemas for every record type. |
 | `tools/` | The editable data (`rules_data.py`, `precedents_data.py`, `patterns_data.py`) and the builder. |
 

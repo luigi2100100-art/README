@@ -36,6 +36,13 @@
       "students",
       "under 18",
       "school"
+    ],
+    "source_quotes": [
+      {
+        "section": "Health and Wellbeing",
+        "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+        "text": "Ads promoting or marketing dietary, health, or weight loss or weight gain products and services must be targeted to people at least 18 years or older."
+      }
     ]
   },
   {
@@ -80,6 +87,18 @@
       "parkinson",
       "als",
       "hiv"
+    ],
+    "source_quotes": [
+      {
+        "section": "Guidelines",
+        "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+        "text": "Claims (including those from health professionals or health organizations) to cure, heal, or eliminate any of the following incurable diseases and/or terminal illnesses (exhaustive list): Diabetes, Herpes, Thyroid, Psoriasis, Ebola, Cancer, Autism, Alzheimer's, Parkinson's, Amyotrophic Lateral Sclerosis (ALS), Human immunodeficiency virus (HIV)"
+      },
+      {
+        "section": "Guidelines",
+        "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+        "text": "Note: This does not apply to claims about treating or managing symptoms of these conditions."
+      }
     ]
   },
   {
@@ -122,6 +141,23 @@
       "in 30 days",
       "overnight",
       "shocking"
+    ],
+    "source_quotes": [
+      {
+        "section": "Guidelines",
+        "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+        "text": "Contains statements of inferiority about physical appearance (i.e., terms, descriptions, or questions that are negative and attack an individual's appearance, specific body parts, or hygiene)."
+      },
+      {
+        "section": "Guidelines",
+        "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+        "text": "Close up on specific body area by pinching fat"
+      },
+      {
+        "section": "Guidelines",
+        "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/",
+        "text": "Employ clickbait tactics in a health, weight loss, or weight gain context, such as sensational language with exaggerated or extreme claims, or promises of specific outcomes within a set timeframe without disclaimers or qualifiers."
+      }
     ]
   }
 ]

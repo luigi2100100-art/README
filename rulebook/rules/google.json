@@ -8,7 +8,7 @@
     "source_ref": "SRC-GOOG-HC",
     "source_url": "https://support.google.com/adspolicy/answer/176031",
     "source_title": "Google Ads policy: Healthcare and medicines",
-    "source_date": "2026-11-27",
+    "source_date": "2026-12-11",
     "citation": "Google Ads policy: Healthcare and medicines > Unapproved substances",
     "last_reviewed": "2026-11-27",
     "severity": "high",
@@ -35,6 +35,38 @@
       "prescription",
       "cure",
       "treat"
+    ],
+    "source_quotes": [
+      {
+        "section": "Unapproved substances",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Google doesn't allow the promotion of certain products, regardless of any claims of legality:"
+      },
+      {
+        "section": "Unapproved substances",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Herbal and dietary supplements with active pharmaceutical or dangerous ingredients"
+      },
+      {
+        "section": "Unapproved substances",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Products that imply they're as effective as prescription drugs or controlled substances"
+      },
+      {
+        "section": "Unapproved substances",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Non-government approved products that are marketed in a way that implies that they're safe or effective for use in preventing, curing, or treating a particular disease or ailment"
+      },
+      {
+        "section": "Unapproved substances",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Products that have been subject to any government or regulatory action or warning"
+      },
+      {
+        "section": "Unapproved substances",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Products with names that are confusingly similar to an unapproved pharmaceutical or supplement or controlled substance"
+      }
     ]
   },
   {
@@ -46,7 +78,7 @@
     "source_ref": "SRC-GOOG-HC",
     "source_url": "https://support.google.com/adspolicy/answer/176031",
     "source_title": "Google Ads policy: Healthcare and medicines",
-    "source_date": "2026-11-27",
+    "source_date": "2026-12-11",
     "citation": "Google Ads policy: Healthcare and medicines > Restricted drug terms",
     "last_reviewed": "2026-11-27",
     "severity": "medium",
@@ -76,6 +108,13 @@
       "viagra",
       "statin",
       "metformin"
+    ],
+    "source_quotes": [
+      {
+        "section": "Restricted drug terms",
+        "url": "https://support.google.com/adspolicy/answer/176031",
+        "text": "Google restricts the use of prescription drug terms in ads, landing pages, and keywords."
+      }
     ]
   }
 ]

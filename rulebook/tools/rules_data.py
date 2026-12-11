@@ -275,7 +275,7 @@ dict(id="TT-HC-01", src="SRC-TT-HC", citation="TikTok Advertising Policies: Heal
  compliant_examples=["Creatine monohydrate, 5 g per serving."],
  fix_patterns=["Delete the claim; check the landing page says the same."],
  tags=["TikTok", "healthcare"], keywords=["miracle", "secret", "prescription", "cure", "before", "after"],
- notes="The owner's file is a third-party summary; this rule was checked against the official page title and date only."),
+ notes="Quotes checked against short excerpts of the official page (captured 2026-12-11). The page repeats the before-and-after line in several market lists; which markets apply is our reading."),
 # ---------------------------------------------------------------- Google
 dict(id="GOOG-US-01", src="SRC-GOOG-HC", citation="Google Ads policy: Healthcare and medicines > Unapproved substances",
  title="Google: drug-equivalence and disease claims for unapproved products", category="platform_unapproved_substance", severity="high", auto_fixable=False, applies_to=GOOG,
@@ -298,6 +298,58 @@ dict(id="GOOG-RDT-01", src="SRC-GOOG-HC", citation="Google Ads policy: Healthcar
 # Parts of a summary that are our own reading (for example "FDA cited these in
 # 2025 letters") are not covered by these quotes; see each rule's notes.
 _Q = {
+ "FTC-SUB-01": [
+  ("HPCG, II.A", "claims about the health benefits or safety of foods, dietary supplements, drugs, and other health-related products require substantiation in the form of competent and reliable scientific evidence."),
+  ("HPCG, III.B", "As a general matter, substantiation of health-related benefits will need to be in the form of randomized, controlled human clinical testing to meet the competent and reliable scientific standard."),
+  ("HPCG, II.B", "the FTC’s approach to advertising of health-related products is the same regardless of whether, under FDA law, the product is considered a food, a supplement, or a drug."),
+ ],
+ "FTC-SUB-02": [
+  ("HPCG, III.B.1", "marketers of health-related products must have at least the level of support that they claim to have."),
+  ("HPCG, III.B.1 (Example 16)", "An ad for a supplement includes the statement “Scientists Now Agree!” in discussing the product’s benefit."),
+ ],
+ "FTC-SUB-03": [
+  ("HPCG, III.B.5", "Advertisers should make sure that the research on which they rely isn’t just internally valid, but also relevant to their specific product and to the specific advertised benefit."),
+  ("HPCG, III.B.5", "How do the dosage and formulation of the advertised product compare to the product used in the study?"),
+  ("HPCG, III.B.5", "Claims that don’t match the research results, no matter how sound that research is, are likely to be deceptive."),
+ ],
+ "FTC-NET-01": [
+  ("HPCG, III.A.1", "Marketers can’t suggest benefits, safety, or other characteristics about their product indirectly that they couldn’t claim directly."),
+  ("HPCG, III.A.1 (Example 5)", "Even without the product name and images, the reference to nose and throat health during the winter season likely conveys a cold prevention claim."),
+ ],
+ "FTC-QUAL-01": [
+  ("HPCG, III.A.3", "it’s not enough to say that the product “may” have the claimed benefit or “helps” achieve the claimed benefit."),
+  ("HPCG, III.A.3", "consumers are likely to interpret modifiers such as “promising,” “preliminary,” “initial,” or “pilot” as positive product attributes, rather than as substantial disclaimers about the state of the science behind a claim"),
+ ],
+ "FTC-DISC-01": [
+  ("HPCG, III.A.3", "advertisers should present the information clearly and conspicuously, so it is difficult to miss (i.e., easily noticeable) and easily understandable by ordinary consumers."),
+  ("HPCG, III.A.3", "A disclosure should not be contradicted or mitigated by, or inconsistent with, anything else in the ad."),
+  ("HPCG, III.A.3", "A fine print disclosure of this fact at the bottom of the ad wouldn’t be clear and conspicuous."),
+ ],
+ "FTC-SAFE-01": [
+  ("HPCG, III.A.2", "advertising that makes either an express or implied safety representation should include information about any significant safety risks."),
+  ("HPCG, III.A.2", "Even absent affirmative safety representations, advertisers may need to inform consumers of significant safety concerns related to the customary use of a product."),
+  ("HPCG, III.A.2 (Example 9)", "consumers would likely understand this ad to mean that the herbal product poses no risk of significant side effects."),
+ ],
+ "FTC-BA-01": [
+  ("HPCG, III.A.1 (Example 6)", "A “before” picture shows an elderly woman using a walker. An “after” picture shows her dancing with her husband."),
+  ("HPCG, III.C.1 (Example 41)", "A magazine ad for a weight-loss supplement features before-and-after photographs of a woman and quotes her as saying that she lost 16 pounds in eight weeks while using the product."),
+ ],
+ "FTC-TRAD-01": [
+  ("HPCG, III.C.2", "claims for products based on traditional use are subject to the same requirement of substantiation in the form of competent and reliable scientific evidence as any other product."),
+  ("HPCG, III.C.2", "a disclosure that there is no scientific basis for the traditional use should stand out and be in close proximity to the claim."),
+  ("HPCG, III.C.2", "marketers shouldn’t undercut a disclosure about the lack of science with additional positive statements, consumer endorsements, images, or other elements of the ad suggesting the product is effective."),
+ ],
+ "FTC-FDA-01": [
+  ("HPCG, III.C.3", "the DSHEA disclaimer or similar statements won’t cure an otherwise deceptive ad, particularly where the deception concerns claims about the health-related benefits of a product."),
+  ("HPCG, III.C.4", "compliance with the DSHEA notification and disclaimer provisions doesn’t constitute FDA authorization, and advertisers shouldn’t imply that the FDA has specifically approved any claim on that basis."),
+ ],
+ "FTC-URG-01": [
+  ("HPCG, II.A", "Advertising must be truthful and not misleading;"),
+ ],
+ "FTC-TPL-01": [
+  ("HPCG, III.C.5", "marketers may be legally responsible for claims implied by their reference either directly or indirectly to third-party literature."),
+  ("HPCG, III.C.5 (Example 51)", "The fact that the book is “two clicks” away from the marketer’s own website doesn’t insulate the marketer from responsibility for substantiating any implied claims"),
+ ],
  "FDA-SF-01": [
   ("21 U.S.C. 343(r)(6)(A)", "describes the role of a nutrient or dietary ingredient intended to affect the structure or function in humans"),
   ("21 U.S.C. 343(r)(6)(B)", "the manufacturer of the dietary supplement has substantiation that such statement is truthful and not misleading"),
@@ -368,6 +420,48 @@ _Q = {
  ],
  "FTC-USA-01": [
   ("16 CFR 323.2", "to label any product as Made in the United States unless the final assembly or processing of the product occurs in the United States, all significant processing that goes into the product occurs in the United States, and all or virtually all ingredients or components of the product are made and sourced in the United States."),
+ ],
+  # Platform policies: short excerpts captured 2026-12-11 (rulebook/sources/platform-excerpts/).
+ "META-HW-01": [
+  ("Health and Wellbeing", "Ads promoting or marketing dietary, health, or weight loss or weight gain products and services must be targeted to people at least 18 years or older."),
+ ],
+ "META-HW-02": [
+  ("Guidelines", "Claims (including those from health professionals or health organizations) to cure, heal, or eliminate any of the following incurable diseases and/or terminal illnesses (exhaustive list): Diabetes, Herpes, Thyroid, Psoriasis, Ebola, Cancer, Autism, Alzheimer's, Parkinson's, Amyotrophic Lateral Sclerosis (ALS), Human immunodeficiency virus (HIV)"),
+  ("Guidelines", "Note: This does not apply to claims about treating or managing symptoms of these conditions."),
+ ],
+ "META-HW-03": [
+  ("Guidelines", "Contains statements of inferiority about physical appearance (i.e., terms, descriptions, or questions that are negative and attack an individual's appearance, specific body parts, or hygiene)."),
+  ("Guidelines", "Close up on specific body area by pinching fat"),
+  ("Guidelines", "Employ clickbait tactics in a health, weight loss, or weight gain context, such as sensational language with exaggerated or extreme claims, or promises of specific outcomes within a set timeframe without disclaimers or qualifiers."),
+ ],
+ "TT-WM-01": [
+  ("Weight Management", "Any weight loss or muscle gain claims must be restricted to audiences aged 18 years or older, and must do so via the promotion of a healthy lifestyle."),
+  ("Weight Management", "References to unrealistic muscle gain or weight loss."),
+  ("Weight Management", "Claims that the product alone, without diet or exercise, can lead to weight loss or muscle gain."),
+  ("Weight Management", "Suggestions that losing weight or gaining muscles is easy or guaranteed."),
+ ],
+ "TT-BI-01": [
+  ("Body image", "Ad content and landing pages must not explicitly shame users about their bodies, suggest there is an ideal body type, or promote improved life circumstances or self-image as a result of changes in body appearance or weight."),
+  ("Body image", 'Suggesting users need to look a certain way, or that there is a "right" or "perfect" way to look'),
+  ("Body image", "Claims that looking a certain way will make individuals more desirable, successful, happy, or popular"),
+  ("Body image", "Claims that body appearance determines a person's confidence, self-esteem, emotional wellbeing, desirability, popularity, or social standing"),
+ ],
+ "TT-HC-01": [
+  ("Medical claims", "Medicinal claims to treat, cure, heal, or prevent any medical condition, disease, or symptoms"),
+  ("Medical claims", "Suggestions that the product or service is equivalent or better than prescription-only medicines"),
+  ("Medical claims", 'Suggestions or claims that the product or service is a "miracle" or "holds the secret or cure"'),
+  ("Medical claims", "Before-and-after comparisons for over-the-counter medicines, medical devices, and food supplements"),
+ ],
+ "GOOG-US-01": [
+  ("Unapproved substances", "Google doesn't allow the promotion of certain products, regardless of any claims of legality:"),
+  ("Unapproved substances", "Herbal and dietary supplements with active pharmaceutical or dangerous ingredients"),
+  ("Unapproved substances", "Products that imply they're as effective as prescription drugs or controlled substances"),
+  ("Unapproved substances", "Non-government approved products that are marketed in a way that implies that they're safe or effective for use in preventing, curing, or treating a particular disease or ailment"),
+  ("Unapproved substances", "Products that have been subject to any government or regulatory action or warning"),
+  ("Unapproved substances", "Products with names that are confusingly similar to an unapproved pharmaceutical or supplement or controlled substance"),
+ ],
+ "GOOG-RDT-01": [
+  ("Restricted drug terms", "Google restricts the use of prescription drug terms in ads, landing pages, and keywords."),
  ],
 }
 import json as _json, os as _os

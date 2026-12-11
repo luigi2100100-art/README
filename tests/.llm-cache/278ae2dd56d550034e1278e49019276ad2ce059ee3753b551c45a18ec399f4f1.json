@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+  "why": "The sentence cites published research and is not an endorsement by a paid, employed or otherwise connected endorser, so the material-connection disclosure rule does not apply.",
+  "confidence": 0.93
+ }
+}

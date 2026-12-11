@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "(Jake R., verified buyer)",
+  "why": "The attribution identifies a customer reviewer as a verified buyer and nothing indicates he is paid, given free product, or an employee or relative, so there is no undisclosed material connection to flag under this rule.",
+  "confidence": 0.72
+ }
+}

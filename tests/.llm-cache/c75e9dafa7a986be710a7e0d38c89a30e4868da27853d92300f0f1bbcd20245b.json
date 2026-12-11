@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+  "why": "The flagged line is only a link placeholder and the nearby copy describes a one-time tub order with no subscription, auto-renewal or cancellation terms, so the subscription rule does not apply.",
+  "confidence": 0.9
+ }
+}

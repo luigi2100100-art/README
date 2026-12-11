@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "without the prescription or the side effects",
+  "why": "The line claims the product avoids side effects, which is the 'without the side effects of drugs' pattern, and no evidence is given to support it; the steroid comparison is a separate problem, but the candidate rule still fits the flagged phrase as written.",
+  "confidence": 0.6
+ }
+}

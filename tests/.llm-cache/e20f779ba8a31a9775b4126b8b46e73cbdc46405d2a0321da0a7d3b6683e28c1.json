@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The sentence is a standard disclaimer and sits among safety notices; no headline claim appears in these lines for it to contradict, so it does not break the rule.",
+  "confidence": 0.93
+ }
+}

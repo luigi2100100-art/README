@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The flagged sentence is a modest claim with a citation directly beneath it, and no fine print or disclaimer contradicts it, so FTC-DISC-01 does not apply.",
+  "confidence": 0.88
+ }
+}

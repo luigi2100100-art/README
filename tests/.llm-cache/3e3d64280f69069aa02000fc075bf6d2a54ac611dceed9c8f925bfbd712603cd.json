@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The sentence cites no study at all, so there is no evidence whose dose, form, population or outcome could be mismatched; any problem is the vague hedge, which is a different rule's concern, and no stretching of effect size or permanence is present.",
+  "confidence": 0.72
+ }
+}

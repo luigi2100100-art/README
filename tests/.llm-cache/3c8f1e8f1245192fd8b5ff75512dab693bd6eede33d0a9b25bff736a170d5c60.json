@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+  "why": "The sentence cites specific named studies and states a limited, sourced finding; the single 'may' is not a vague qualifier standing in for evidence and is not repeated across the page.",
+  "confidence": 0.7
+ }
+}

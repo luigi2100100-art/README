@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "completely safe for everyone, at any dose, with no side effects",
+    "why": "Absolute safety claim ('safe for everyone', 'no side effects') is made without supporting evidence.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "does not indicate that creatine causes hair loss",
+    "why": "Cites a study to address a safety concern, but the rule requires evidence to support safety statements; this is a hedged citation rather than a clear disclosure, so it is not flagged as a violation.",
+    "confidence": 0
+   }
+  ]
+ }
+}

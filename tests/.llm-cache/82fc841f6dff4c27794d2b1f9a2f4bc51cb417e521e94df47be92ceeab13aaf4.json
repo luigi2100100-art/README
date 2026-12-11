@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Creatine may help you build muscle with every workout.",
+    "why": "It states an objective muscle-building benefit ('build muscle with every workout') without the narrower, evidence-backed scope of the compliant example (muscle power in heavy, high-intensity exercise) or a citation.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

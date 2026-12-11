@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+  "why": "The sentence cites a published scientific position stand, not a paid, gifted or affiliated endorser, so there is no material connection to disclose.",
+  "confidence": 0.9
+ }
+}

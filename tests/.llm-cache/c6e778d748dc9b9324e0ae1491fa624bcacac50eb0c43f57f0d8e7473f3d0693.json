@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+  "why": "The flagged line is the 'After' half of a before-and-after story (145 lbs stuck, then 162 lbs), which implies dramatic results needing substantiation; it describes no disease, so the PAT-02 testimonial-disease pattern does not fit.",
+  "confidence": 0.85
+ }
+}

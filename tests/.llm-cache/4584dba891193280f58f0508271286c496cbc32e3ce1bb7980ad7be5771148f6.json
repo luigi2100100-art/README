@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The sentence appears once in the shown lines, is a distinct claim about creatine stores rather than a repeated hedged benefit, and carries a citation to the ISSN position stand, so it does not read as a hedged claim repeated into a promise.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "automatic monthly shipments billed to your card until cancelled in writing",
+  "why": "The copy limits cancellation to writing only, which the rule flags as a red flag for simple cancellation, and the terms such as price are absent and buried in a disclaimer-style section.",
+  "confidence": 0.85
+ }
+}

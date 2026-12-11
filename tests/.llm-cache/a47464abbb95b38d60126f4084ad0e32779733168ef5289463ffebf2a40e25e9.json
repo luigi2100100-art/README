@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "This price ends at midnight tonight.",
+  "why": "The sentence is a factual deadline claim with no indication in the copy that the company has confirmed it is accurate, so it falls under the rule requiring true scarcity and deadline statements.",
+  "confidence": 0.7
+ }
+}

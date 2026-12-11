@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "[ADD LINK]",
+  "why": "The flagged line is a placeholder for a product link, not an endorsement, so there is no endorser or material connection to disclose.",
+  "confidence": 0.96
+ }
+}

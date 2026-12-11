@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "These statements have not been evaluated by the Food and Drug Administration.",
+  "why": "The flagged sentence is a standard FDA disclaimer in a safety section, and no headline or hero claim appears in the lines shown for it to take back, so PAT-04 does not apply.",
+  "confidence": 0.88
+ }
+}

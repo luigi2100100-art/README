@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Double your strength in 30 days.",
+  "why": "The headline makes an objective efficacy claim with no study cited, so PAT-05 (a real study that doesn't match) does not fit; the problem is a lack of competent and reliable scientific evidence for the claim.",
+  "confidence": 0.8
+ }
+}

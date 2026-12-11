@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise",
+  "why": "The flagged line is a modest supports-type claim backed by the cited position stand, and no fine print takes it back, so there is no headline-versus-footer mismatch.",
+  "confidence": 0.88
+ }
+}

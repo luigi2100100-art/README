@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+  "why": "The claim is limited to heavy, high-intensity exercise and is tied to the Kreider et al., 2017 position stand, so it does not stretch the population or outcome; the steroid-comparison line is a separate issue.",
+  "confidence": 0.8
+ }
+}

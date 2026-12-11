@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence limits itself to raising plasma EPA and DHA levels, which is the outcome the cited NIH and absorption research measured, and it explicitly declines to stretch the claim to downstream effects.",
+  "confidence": 0.6
+ }
+}

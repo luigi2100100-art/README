@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "These statements have not been evaluated by the Food and Drug Administration.",
+  "why": "The flagged sentence is the disclaimer itself, and the visible lines contain no claim marked with an asterisk, so there is no claim whose placement or linking it could break; the lines shown give no basis for a placement violation.",
+  "confidence": 0.6
+ }
+}

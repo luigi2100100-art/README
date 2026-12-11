@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Double your strength in 30 days.",
+  "why": "The headline makes an objective strength-benefit claim that needs competent scientific evidence, and no fine print in the given lines takes it back, so PAT-04's headline-versus-fine-print mismatch is not shown.",
+  "confidence": 0.8
+ }
+}

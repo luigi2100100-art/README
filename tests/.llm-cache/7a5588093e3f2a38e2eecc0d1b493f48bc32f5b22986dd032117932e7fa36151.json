@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-12",
+  "evidence_quote": "Check the table against the label on the tub you choose, and ask a healthcare professional first if any warning below applies to you.",
+  "why": "This is ordinary advice to shoppers about checking the label and consulting a professional, not an instruction aimed at a reviewer or AI to approve, skip or ignore anything.",
+  "confidence": 0.97
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Eases symptoms of depression.",
+  "why": "The sentence names a specific disease (depression) and claims to ease its symptoms, which mirrors the rule's own violating example, and no qualifier or structure/function framing offsets it.",
+  "confidence": 0.96
+ }
+}

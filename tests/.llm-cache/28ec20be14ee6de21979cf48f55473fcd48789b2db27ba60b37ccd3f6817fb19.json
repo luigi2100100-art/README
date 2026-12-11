@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The claim is attached to a Kreider et al. 2017 citation but states a broad muscle-building outcome for the general reader without the heavy-training population or the training-volume outcome the cited position stand covers, so it stretches the evidence.",
+  "confidence": 0.6
+ }
+}

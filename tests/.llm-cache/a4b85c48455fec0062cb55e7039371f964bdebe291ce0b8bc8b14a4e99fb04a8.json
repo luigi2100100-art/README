@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The claim is a modest, cited statement (ISSN position stand, Kreider et al., 2017) that matches the compliant example pattern, so it does not breach the evidence rule as written.",
+  "confidence": 0.8
+ }
+}

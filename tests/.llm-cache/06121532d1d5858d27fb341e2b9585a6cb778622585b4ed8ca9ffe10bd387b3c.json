@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+  "why": "The sentence attributes the 'gold-standard form' description to a named position stand about creatine monohydrate, and the product is creatine monohydrate (5 g scoop), so no mismatch in form, dose or population is shown.",
+  "confidence": 0.8
+ }
+}

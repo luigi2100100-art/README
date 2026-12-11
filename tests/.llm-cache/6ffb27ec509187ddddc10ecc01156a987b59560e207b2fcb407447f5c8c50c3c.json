@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+  "why": "The sentence equates the supplement with a drug (anabolic steroids) and presents it as a prescription-free substitute, matching the rule's 'works like a drug' and 'without the prescription' pattern.",
+  "confidence": 0.9
+ }
+}

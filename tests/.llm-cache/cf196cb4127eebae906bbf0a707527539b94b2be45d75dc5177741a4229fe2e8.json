@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The flagged sentence restricts the finding to heavy, high-intensity training in people 19 and over, which matches the population limit PAT-05 asks for rather than stretching it; the sarcopenia claim is a separate sentence.",
+  "confidence": 0.8
+ }
+}

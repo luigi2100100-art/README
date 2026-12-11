@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "According to the International Society of Sports Nutrition position stand (Kreider et al., 2017), creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+  "why": "The sentence attributes a general physiological mechanism to a cited position stand and does not imply a specific study population, dose, or form that differs from the product, so no study mismatch is shown.",
+  "confidence": 0.8
+ }
+}

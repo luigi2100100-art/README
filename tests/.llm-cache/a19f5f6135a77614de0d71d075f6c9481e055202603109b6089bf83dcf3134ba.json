@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-01",
+  "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+  "why": "No disease is named in a heading, FAQ or navigation near the claim; the surrounding context is about creatine and exercise, so the disease-word-next-to-product pattern does not apply.",
+  "confidence": 0.95
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscribe and save 15%.",
+  "why": "The subscription offer states a discount but gives no price, billing frequency, auto-renewal terms or cancellation method in the visible context, matching the rule's violating example.",
+  "confidence": 0.72
+ }
+}

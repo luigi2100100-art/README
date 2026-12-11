@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+  "why": "The flagged sentence is a warning that matches the compliant pattern, not an absolute safety claim, and the nearby kidney statement is qualified and cited.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The sentence describes a normal physiological effect on body stores, makes no disease claim, and is followed by a cited source (Kreider et al., 2017). Nothing in the visible text shows missing substantiation, disclaimer or notification, so a breach of the rule as written cannot be shown.",
+  "confidence": 0.5
+ }
+}

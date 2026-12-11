@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Eases symptoms of depression.",
+  "why": "The sentence names a specific disease (depression) and claims to ease its symptoms, which is an express disease claim better fitting FDA-DIS-01 than the implied signs-and-symptoms rule.",
+  "confidence": 0.8
+ }
+}

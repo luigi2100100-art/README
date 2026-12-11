@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.\n International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+  "why": "The flagged claim is modest, and the next line cites the ISSN position stand, matching the compliant example's style of narrowly scoped, sourced claims.",
+  "confidence": 0.8
+ }
+}

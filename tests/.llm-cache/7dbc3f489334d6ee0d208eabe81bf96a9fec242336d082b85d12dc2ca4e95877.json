@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The sentence cites no study and makes no population, dose or outcome-matching claim, so the evidence-match rule has nothing to test; any problem lies in the vague hedge, not in a mismatch with cited evidence.",
+  "confidence": 0.6
+ }
+}

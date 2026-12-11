@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "a reduction in symptoms in patients with the virus",
+  "why": "The sentence claims an effect on symptoms of a viral illness rather than using a cure/treat/prevent-type verb, so the implied sign-and-symptom rule fits better than FDA-DIS-06.",
+  "confidence": 0.6
+ }
+}

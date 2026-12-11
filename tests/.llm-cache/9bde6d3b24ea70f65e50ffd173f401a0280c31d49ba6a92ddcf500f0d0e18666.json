@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+  "why": "The sentence makes a proof-level and memory-problem claim but never sets the product against drugs, doctors or prescriptions, so the PAT-07 pattern does not apply (FTC-SUB-02 would fit better).",
+  "confidence": 0.9
+ }
+}

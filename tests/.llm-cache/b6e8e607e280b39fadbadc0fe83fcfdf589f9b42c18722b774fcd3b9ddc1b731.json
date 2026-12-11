@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Get well in 28-48 hours.",
+  "why": "It is an objective health-benefit claim (recovery time) with no scientific evidence cited, and the neighboring COVID-19 claim implies it refers to treating illness.",
+  "confidence": 0.8
+ }
+}

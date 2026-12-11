@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+  "why": "It asserts a clinical level of proof for the product itself with no named study, and the surrounding text cites only general membrane-composition literature, not product trials on memory.",
+  "confidence": 0.82
+ }
+}

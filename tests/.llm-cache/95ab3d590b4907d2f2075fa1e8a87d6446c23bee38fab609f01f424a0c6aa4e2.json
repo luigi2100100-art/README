@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Scientifically proven to: lower depression by 55%.",
+  "why": "The sentence is not before-and-after framing; it claims to lower depression, a specific disease, which is an express disease claim (it also asserts a level of proof).",
+  "confidence": 0.8
+ }
+}

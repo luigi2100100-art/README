@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Proven natural treatment for COVID-19.",
+  "why": "Claims the product is a treatment for COVID-19, a disease, which is a drug claim under the treat-verb rule.",
+  "confidence": 0.95
+ }
+}

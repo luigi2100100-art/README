@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "“The past four months, I’ve grown 2.5 inches.” — verified buyer",
+  "why": "A testimonial about a specific, striking result (growing 2.5 inches in four months) on a creatine product reads as a typical outcome, with no evidence or generally expected results given.",
+  "confidence": 0.85
+ }
+}

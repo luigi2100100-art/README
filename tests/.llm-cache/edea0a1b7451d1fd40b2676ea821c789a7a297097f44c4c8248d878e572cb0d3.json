@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+  "why": "Claiming to reduce bone breaks (fractures) in the elderly targets a disease state such as osteoporosis/fracture risk, which is an express disease claim better fitted to FDA-DIS-01 than the symptom-based rule.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus",
+  "why": "The sentence claims the product affects a specific disease (a viral infection) in patients, which is an express disease claim better matched by FDA-DIS-01 than the implied symptom rule.",
+  "confidence": 0.72
+ }
+}

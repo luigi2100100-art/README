@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+  "why": "The sentence claims the product itself is clinically shown to help memory, but the only support in the context is general membrane-biology citations with no study of the product or a memory outcome, so it is an unsupported level-of-proof claim rather than a mismatch with a cited study.",
+  "confidence": 0.7
+ }
+}

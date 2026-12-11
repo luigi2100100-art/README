@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "clinically shown to help with mild memory problems associated with aging",
+  "why": "The sentence describes an effect on memory problems linked to aging, an abnormal condition tied to a natural state, without naming a specific disease, so the implied-disease rule fits better than the express-disease rule.",
+  "confidence": 0.6
+ }
+}

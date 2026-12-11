@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+  "why": "The sentence promises a level of proof ('clinically shown') for the product itself, yet the surrounding copy cites only general membrane-composition literature with no product trial, so FTC-SUB-02 fits better than the general substantiation rule.",
+  "confidence": 0.72
+ }
+}

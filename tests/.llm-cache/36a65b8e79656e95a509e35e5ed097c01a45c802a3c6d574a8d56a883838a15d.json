@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-02",
+  "evidence_quote": "provokes a significant response, i.e., a reduction in symptoms in patients with the virus",
+  "why": "The sentence claims the product reduces symptoms of a viral infection, which is a disease claim about signs and symptoms, so FDA-DIS-02 fits better than a general evidence-substantiation rule.",
+  "confidence": 0.7
+ }
+}

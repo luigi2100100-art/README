@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "“The past four months, I’ve grown 2.5 inches.” — verified buyer",
+  "why": "The quote is a dramatic growth result, not a disease claim, so PAT-02 fits poorly, but a testimonial like this implies typical results that the company would need evidence for.",
+  "confidence": 0.7
+ }
+}

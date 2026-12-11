@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+  "why": "The sentence points to a traceability record location and makes no level-of-proof claim such as clinically proven, studies show, or doctor recommended.",
+  "confidence": 0.96
+ }
+}

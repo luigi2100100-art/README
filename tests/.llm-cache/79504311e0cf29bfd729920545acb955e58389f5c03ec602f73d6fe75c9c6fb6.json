@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Reduces incidence of falls and bone breaks in the elderly.",
+  "why": "It is an objective health-benefit claim about reducing falls and fractures with no cited scientific evidence or qualification in the surrounding text.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "PeakFuel Omega-3 provides EPA and DHA, which are omega-3 fatty acids",
+  "why": "The sentence only describes ingredient composition and amounts, making no efficacy claim whose evidence could mismatch dose, population or outcome, so the rule does not apply.",
+  "confidence": 0.88
+ }
+}

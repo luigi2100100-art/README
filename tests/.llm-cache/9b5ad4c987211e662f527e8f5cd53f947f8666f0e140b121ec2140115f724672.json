@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I’ve grown 2.5 inches.",
+    "why": "A results-based testimonial about a key outcome (height gain) implies typical results the company has not substantiated.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "The past four months, I’ve grown 2.5 inches.",
+    "why": "The timeline-based account of growth presents a before-and-after style dramatic result the company must substantiate as typical.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

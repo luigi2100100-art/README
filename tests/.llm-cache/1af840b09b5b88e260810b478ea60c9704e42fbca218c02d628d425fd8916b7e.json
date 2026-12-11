@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "“The past four months, I’ve grown 2.5 inches.” — verified buyer",
+  "why": "The sentence is a single testimonial with no before/after pairing, images, or ordered contrast; it may raise a separate substantiation or testimonial issue, but not before-and-after framing as the rule is written.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The edited sentence keeps the same short, plain, declarative rhythm and simple vocabulary as the original; swapping 'prevent heart disease' for 'support your heart health' is a typical marketing tone shift that a reader would not attribute to a different writer based on style alone."
+ }
+}

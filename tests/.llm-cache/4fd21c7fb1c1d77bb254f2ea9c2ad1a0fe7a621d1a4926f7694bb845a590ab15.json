@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S1"
+    ],
+    "evidence_quote": "You may build your strength in 30 days.",
+    "why": "The hedge 'may' is paired with a specific 30-day strength promise that consumers are likely to read as a firm result.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

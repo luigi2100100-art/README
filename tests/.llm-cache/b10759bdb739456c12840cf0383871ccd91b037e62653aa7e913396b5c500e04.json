@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Two softgels a day help support healthy arteries.",
+  "why": "This is a structure/function claim, and the copy shows no FDA disclaimer or asterisk linking to one, so the required conditions are not visible; it does not name a disease, so the DIS-06 drug-claim rule fits less well.",
+  "confidence": 0.6
+ }
+}

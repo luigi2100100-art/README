@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE line is short, punchy and direct marketing language, while the AFTER line is longer, more hedged and softer in tone ('Supports your joint comfort'), with a noticeably different rhythm and word choice, so a reader familiar with the original would likely sense a different writer."
+ }
+}

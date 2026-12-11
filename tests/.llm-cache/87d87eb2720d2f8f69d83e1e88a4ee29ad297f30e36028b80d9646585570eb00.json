@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body, and you get them here.",
+    "what_changed": "Replaced the unsupported joint comfort claim with the source's own statement about cell membranes and tied it to the product with 'you get them here'."
+   },
+   {
+    "text": "You get EPA and DHA, which can influence cell signalling (Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Dropped the joint comfort claim and used the source's wording on EPA, DHA and cell signalling, with its citation copied exactly."
+   },
+   {
+    "text": "This may support how omega-3 fatty acids are incorporated into your cell membranes (Calder, 2018; Swanson et al., 2012).",
+    "what_changed": "Narrowed 'joint comfort' to the outcome the cited sources cover, membrane incorporation, and added the source citation."
+   }
+  ]
+ }
+}

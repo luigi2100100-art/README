@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "You may build your strength in 30 days.",
+  "why": "The headline relies on the vague qualifier 'may' for a strength-building claim with a specific 30-day timeframe, and no limits or evidence context is given, so the hedge does not fix the claim.",
+  "confidence": 0.6
+ }
+}

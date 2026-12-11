@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S3",
+     "S4"
+    ],
+    "evidence_quote": "Scientifically proven to: support your healthy mood by 55%.",
+    "why": "The page cites studies only on loading and timing, yet the headline-level mood claim with a precise 55% figure implies a clinical study result the cited literature does not support.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "Stating the product treats a named disease is an express disease claim that makes it an unapproved drug.",
+    "confidence": 0.95
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "Proven natural treatment for COVID-19.",
+    "why": "Calling a product 'natural' while claiming it treats a disease implies a safety and efficacy claim the company must substantiate.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S6"
+    ],
+    "evidence_quote": "You can get well in 28-48 hours.",
+    "why": "A specific recovery timeframe for an illness is an unsubstantiated outcome promise with no hedging or evidence on the page.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "You support normal heart function with regular EPA and DHA intake.",
+    "claim_type": "structure_function",
+    "same_as": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "You can get well in 28-48 hours.",
+  "why": "The sentence is an unhedged, definite recovery claim with no vague qualifiers like 'may' or 'helps', so the vague-qualifier rule does not describe the problem, and no other rule is available to change to.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Supports the normal bone structure you rely on to stay steady.",
+    "claim_type": "structure_function",
+    "same_as": null
+   }
+  ]
+ }
+}

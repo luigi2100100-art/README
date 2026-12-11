@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "People with dry eye.",
+    "claim_type": "population",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "People who want healthy eyes.",
+    "claim_type": "population",
+    "same_as": null
+   }
+  ]
+ }
+}

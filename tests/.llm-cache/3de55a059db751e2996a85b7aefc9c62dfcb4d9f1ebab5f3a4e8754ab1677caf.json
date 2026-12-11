@@ -1,0 +1,31 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Two softgels a day help clear clogged arteries.",
+    "claim_type": "disease",
+    "id": "O1"
+   },
+   {
+    "quote": "Two softgels a day",
+    "claim_type": "dose",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Two softgels a day help maintain the normal function of your arteries.",
+    "claim_type": "structure_function",
+    "same_as": "O1"
+   },
+   {
+    "quote": "Two softgels a day",
+    "claim_type": "dose",
+    "same_as": "O2"
+   }
+  ]
+ }
+}

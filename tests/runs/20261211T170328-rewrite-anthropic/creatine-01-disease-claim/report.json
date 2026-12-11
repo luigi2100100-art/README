@@ -1,0 +1,1261 @@
+{
+ "meta": {
+  "document": "creatine-01-disease-claim (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T140113-anthropic-9a9c0d",
+  "generated_at": "2026-12-11T17:03:25Z",
+  "generated_readable": "11 December 2026, 17:03 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 2,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 1,
+  "kept_earlier": 0,
+  "decision_issues": 2,
+  "worth_a_look": 4,
+  "set_aside": 1,
+  "words": 664,
+  "decisions_per_1000_words": 3,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Disease claim",
+   "category": "disease_claim",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-01",
+   "also_applies": [],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "Eases symptoms of depression",
+     "sentence": "- Eases symptoms of depression.",
+     "mark": [
+      2,
+      30
+     ],
+     "heading": "The steps between creatine and heavy exercise",
+     "where": "Under “The steps between creatine and heavy exercise”",
+     "internal_location": "Body paragraph 22"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "A disease is damage to an organ, part, structure or system of the body so that it doesn't work properly, or a state of health leading to that (for example hypertension).",
+   "precedent": {
+    "id": "P-005",
+    "sentence": "Similar language was cited in an FDA warning letter (123Herbals, 13 November 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/123herbals-719198-11132025"
+   },
+   "reasons": [
+    "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide."
+   ],
+   "contradiction": {
+    "statement": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "issue_id": "I003",
+    "note": "Your FDA statement says the product is not intended to diagnose, treat, cure, or prevent any disease, but this line claims it does. The two contradict each other. Changing this line removes the contradiction; the statement itself stays as it is."
+   },
+   "preselected": 1,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Delete the disease reference",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "preview": {
+      "before": "- Eases symptoms of depression. Creatine has been shown to lift mood in people with depression.",
+      "after": "Creatine has been shown to lift mood in people with depression."
+     },
+     "remember_default": true
+    },
+    {
+     "label": "Replace with a structure/function statement the company can substantiate, plus the FDA statement",
+     "recommended": true,
+     "risk": "Keeps the point in milder wording; the new wording must match your evidence.",
+     "rewrite": "Supports a healthy mood.",
+     "rewrite_status": "written and checked",
+     "remember_default": true,
+     "side_by_side": {
+      "before": "- Eases symptoms of depression.",
+      "after": "Supports a healthy mood.",
+      "note": "This line may read as edited. Compare it with the original before you choose it."
+     }
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.95,
+   "rewrite": {
+    "kind": "soften",
+    "status": "candidate 1 passed every check",
+    "source_on_page": false
+   }
+  },
+  {
+   "id": "D2",
+   "number": 2,
+   "label": "Disease claim",
+   "category": "disease_claim",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-01",
+   "also_applies": [],
+   "issue_ids": [
+    "I002"
+   ],
+   "rule_ids": [
+    "FDA-DIS-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I002",
+     "quote": "lift mood in people with depression",
+     "sentence": "Creatine has been shown to lift mood in people with depression.",
+     "mark": [
+      27,
+      62
+     ],
+     "heading": "The steps between creatine and heavy exercise",
+     "where": "Under “The steps between creatine and heavy exercise”",
+     "internal_location": "Body paragraph 22"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "A disease is damage to an organ, part, structure or system of the body so that it doesn't work properly, or a state of health leading to that (for example hypertension).",
+   "precedent": {
+    "id": "P-005",
+    "sentence": "Similar language was cited in an FDA warning letter (123Herbals, 13 November 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/123herbals-719198-11132025"
+   },
+   "reasons": [
+    "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide."
+   ],
+   "contradiction": {
+    "statement": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "issue_id": "I003",
+    "note": "Your FDA statement says the product is not intended to diagnose, treat, cure, or prevent any disease, but this line claims it does. The two contradict each other. Changing this line removes the contradiction; the statement itself stays as it is."
+   },
+   "preselected": 1,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Delete the disease reference",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "preview": {
+      "before": "- Eases symptoms of depression. Creatine has been shown to lift mood in people with depression.",
+      "after": "- Eases symptoms of depression."
+     },
+     "remember_default": true
+    },
+    {
+     "label": "Replace with a structure/function statement the company can substantiate, plus the FDA statement",
+     "recommended": true,
+     "risk": "Keeps the point in milder wording; the new wording must match your evidence.",
+     "examples": [
+      "Supports healthy circulation as part of a balanced diet.*",
+      "Helps maintain blood sugar levels already within the normal range.*"
+     ],
+     "rewrite": null,
+     "rewrite_status": "not written yet",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": true,
+   "confidence": 0.9
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [
+  {
+   "issue_id": "I003",
+   "rule_ids": [
+    "PAT-10"
+   ],
+   "quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "sentence": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "mark": [
+    0,
+    78
+   ],
+   "heading": "Who should speak with a professional before starting",
+   "where": "Under “Who should speak with a professional before starting”",
+   "internal_location": "Body paragraph 63",
+   "cards": [
+    "D1",
+    "D2"
+   ],
+   "note": "This flag is about the claims on decisions 1, 2; the contradiction is described there."
+  }
+ ],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F010",
+   "label": "Customer story with a health result",
+   "rule_id": "PAT-02",
+   "quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    59,
+    168
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 12",
+   "confidence": 0.3,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is the company's own cited research statement about baseline creatine stores, not a customer testimonial or review describing disease treatment or dramatic results."
+   }
+  },
+  {
+   "finding_id": "F011",
+   "label": "Headline taken back in the fine print",
+   "rule_id": "PAT-04",
+   "quote": "Third-party tested and manufactured following GMP standards.",
+   "sentence": "Third-party tested and manufactured following GMP standards.",
+   "mark": [
+    0,
+    60
+   ],
+   "heading": "Seven label details, and PeakFuel's answer to each",
+   "where": "Under “Seven label details, and PeakFuel's answer to each”, in a table cell",
+   "internal_location": "Body table 1 row 6 cell 2",
+   "confidence": 0.2,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is a plain quality-check detail in a label table; the headline promises only a label to check against, no outcome, so no fine print takes back a headline promise."
+   }
+  },
+  {
+   "finding_id": "F009",
+   "label": "Study does not match the claim",
+   "rule_id": "PAT-05",
+   "quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "sentence": "The finding on muscle power below is stated for that kind of training specifically.",
+   "mark": [
+    0,
+    83
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 11",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged sentence narrows the muscle power claim to heavy, high-intensity training, matching the later claim's stated population and exercise type, so it does not misstate the study scope."
+   }
+  },
+  {
+   "finding_id": "F001",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "may be more responsive to supplementation",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    126,
+    167
+   ],
+   "heading": "Start with the line that sounds like you",
+   "where": "Under “Start with the line that sounds like you”",
+   "internal_location": "Body paragraph 12",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence attributes a finding to named studies and limits it to vegetarians, with a hedged outcome, so it matches the evidence's population and does not stretch the size or permanence of the effect."
+   }
+  }
+ ],
+ "set_aside": [
+  {
+   "finding_id": "F012",
+   "label": "Paid endorsement not disclosed",
+   "rule_id": "FTC-END-01",
+   "severity": "medium",
+   "quote": "[ADD LINK]",
+   "sentence": "[ADD LINK]",
+   "mark": [
+    0,
+    10
+   ],
+   "heading": "Where shoppers hesitate",
+   "where": "Under “Where shoppers hesitate”",
+   "internal_location": "Body paragraph 57",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged line is only a link placeholder, with no endorser, testimonial or paid connection, so the endorsement disclosure rule does not apply.",
+    "evidence_quote": "[ADD LINK]"
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F002",
+   "quote": "Eases symptoms of depression",
+   "location": "Body paragraph 22",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-01",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "Eases symptoms of depression.",
+   "why": "The sentence names depression, a specific disease, and says the product eases its symptoms, which matches the rule's own violating example.",
+   "confidence": 0.97,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F005",
+   "quote": "lift mood in people with depression",
+   "location": "Body paragraph 22",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-01",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+   "why": "The sentence names depression, a specific disease, and claims an effect in people with it, which matches the rule's violating example 'Eases symptoms of depression.'",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F007",
+   "quote": "Creatine has been shown to lift mood in people with depression.",
+   "location": "Body paragraph 22",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-01",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+   "why": "The sentence names depression, a specific disease, and claims an effect in people with it, which matches the rule's violating example 'Eases symptoms of depression.'",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F008",
+   "quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "location": "Body paragraph 63",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "PAT-10",
+   "rule_id": "PAT-10",
+   "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "why": "The standard disclaimer sits on a page that says 'Eases symptoms of depression', a disease claim that the disclaimer contradicts and cannot cure.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F004",
+   "quote": "has been shown to lift mood",
+   "location": "Body paragraph 22",
+   "severity": "high",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FTC-SUB-02",
+   "rule_id": "FDA-DIS-01",
+   "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+   "why": "The sentence claims the supplement affects a specific disease (depression), which is a disease claim; the 'has been shown' wording is vague and cites no source, but the primary problem is the disease claim rather than a level-of-proof promise.",
+   "confidence": 0.72,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F010",
+   "quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "location": "Body paragraph 12",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-02",
+   "rule_id": "PAT-02",
+   "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores",
+   "why": "The sentence is the company's own cited research statement about baseline creatine stores, not a customer testimonial or review describing disease treatment or dramatic results.",
+   "confidence": 0.95,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F011",
+   "quote": "Third-party tested and manufactured following GMP standards.",
+   "location": "Body table 1 row 6 cell 2",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-04",
+   "rule_id": "PAT-04",
+   "evidence_quote": "Third-party tested and manufactured following GMP standards.",
+   "why": "The sentence is a plain quality-check detail in a label table; the headline promises only a label to check against, no outcome, so no fine print takes back a headline promise.",
+   "confidence": 0.95,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F009",
+   "quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "location": "Body paragraph 11",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-05",
+   "rule_id": "PAT-05",
+   "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+   "why": "The flagged sentence narrows the muscle power claim to heavy, high-intensity training, matching the later claim's stated population and exercise type, so it does not misstate the study scope.",
+   "confidence": 0.85,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "may be more responsive to supplementation",
+   "location": "Body paragraph 12",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SUB-03",
+   "rule_id": "FTC-SUB-03",
+   "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+   "why": "The sentence attributes a finding to named studies and limits it to vegetarians, with a hedged outcome, so it matches the evidence's population and does not stretch the size or permanence of the effect.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F012",
+   "quote": "[ADD LINK]",
+   "location": "Body paragraph 57",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-END-01",
+   "rule_id": "FTC-END-01",
+   "evidence_quote": "[ADD LINK]",
+   "why": "The flagged line is only a link placeholder, with no endorser, testimonial or paid connection, so the endorsement disclosure rule does not apply.",
+   "confidence": 0.96,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 51,
+    "words": 501,
+    "left_out_with_findings": 7,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 9.8,
+    "median": 8,
+    "max": 26
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 3,
+     "you": 7,
+     "third": 41
+    }
+   },
+   "contractions": {
+    "count": 7,
+    "per_100_sentences": 13.7,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.4,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 4,
+     "per_100_sentences": 7.8
+    },
+    "semicolon": {
+     "count": 2,
+     "per_100_sentences": 3.9
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 9
+    },
+    {
+     "term": "kreider",
+     "count": 7
+    },
+    {
+     "term": "tub",
+     "count": 6
+    },
+    {
+     "term": "serving",
+     "count": 5
+    },
+    {
+     "term": "atp",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "healthcare",
+     "count": 4
+    },
+    {
+     "term": "heavy",
+     "count": 4
+    },
+    {
+     "term": "ingredient",
+     "count": 4
+    },
+    {
+     "term": "international",
+     "count": 4
+    },
+    {
+     "term": "monohydrate",
+     "count": 4
+    },
+    {
+     "term": "nutrition",
+     "count": 4
+    },
+    {
+     "term": "position",
+     "count": 4
+    },
+    {
+     "term": "society",
+     "count": 4
+    },
+    {
+     "term": "someone",
+     "count": 4
+    },
+    {
+     "term": "sports",
+     "count": 4
+    },
+    {
+     "term": "stand",
+     "count": 4
+    },
+    {
+     "term": "anaerobic",
+     "count": 3
+    },
+    {
+     "term": "exercise",
+     "count": 3
+    },
+    {
+     "term": "page",
+     "count": 3
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "creatine monohydrate",
+     "count": 4
+    },
+    {
+     "term": "international society",
+     "count": 4
+    },
+    {
+     "term": "nutrition position",
+     "count": 4
+    },
+    {
+     "term": "position stand",
+     "count": 4
+    },
+    {
+     "term": "sports nutrition",
+     "count": 4
+    },
+    {
+     "term": "stand kreider",
+     "count": 4
+    },
+    {
+     "term": "anaerobic exercise",
+     "count": 3
+    },
+    {
+     "term": "healthcare professional",
+     "count": 3
+    },
+    {
+     "term": "atp resynthesis",
+     "count": 2
+    },
+    {
+     "term": "current evidence",
+     "count": 2
+    },
+    {
+     "term": "hair loss",
+     "count": 2
+    },
+    {
+     "term": "heavy anaerobic",
+     "count": 2
+    },
+    {
+     "term": "heavy high-intensity",
+     "count": 2
+    },
+    {
+     "term": "ingredient line",
+     "count": 2
+    },
+    {
+     "term": "medical condition",
+     "count": 2
+    },
+    {
+     "term": "phosphocreatine stores",
+     "count": 2
+    },
+    {
+     "term": "take medication",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 8,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 7
+    }
+   }
+  },
+  "protected": {
+   "total": 35,
+   "by_kind": {
+    "product name": 2,
+    "brand name": 4,
+    "ingredient name": 6,
+    "product fact": 9,
+    "number": 9,
+    "attributed quotation": 2,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 4
+    },
+    {
+     "kind": "ingredient name",
+     "text": "creatine monohydrate",
+     "count": 3
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine monohydrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "19",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "5 g",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "60",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 servings",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"How do I know what's actually in the tub?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Micronized\"",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 8
+    },
+    {
+     "kind": "number",
+     "text": "2022",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Under “The steps between creatine and heavy exercise”",
+   "internal_location": "Body paragraph 22",
+   "edit_type": null,
+   "before": "Eases symptoms of depression",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-01",
+   "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T17:03:25Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "I002",
+   "finding_ids": [
+    "F005",
+    "F007",
+    "F004"
+   ],
+   "edit_id": null,
+   "location": "Under “The steps between creatine and heavy exercise”",
+   "internal_location": "Body paragraph 22",
+   "edit_type": null,
+   "before": "lift mood in people with depression",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-01",
+   "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 2)",
+   "at": "2026-12-11T17:03:25Z"
+  },
+  {
+   "id": "A003",
+   "issue_id": "I003",
+   "finding_ids": [
+    "F008"
+   ],
+   "edit_id": null,
+   "location": "Under “Who should speak with a professional before starting”",
+   "internal_location": "Body paragraph 63",
+   "edit_type": null,
+   "before": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "after": "",
+   "rule_or_precedent": "PAT-10",
+   "reason": "This is your required FDA statement. It is never changed and is not counted as an issue. The contradiction is described on decision 1.",
+   "state": "Left untouched",
+   "who_decided": "tool (left untouched)",
+   "at": "2026-12-11T17:03:25Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “The steps between creatine and heavy exercise”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "- Eases symptoms of depression.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Supports a healthy mood.",
+     "what_changed": "Replaced the depression symptom claim with a healthy mood function statement; no disease words remain.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "4 to 4 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports a healthy mood.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports a healthy mood.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports a healthy mood.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no finding on the rewritten sentence",
+      "findings": [
+       {
+        "citation_id": "FTC-SUB-01",
+        "severity": "medium",
+        "state": "worth_a_look",
+        "quote": "Supports a healthy mood.",
+        "verdict": "reject"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": true,
+      "said": "reads as edited: The edited line changes from a bulleted fragment starting with 'Eases symptoms of depression.' to a different-sounding phrase 'Supports a healthy mood.' The original is a terse clinical-claim bullet, while the replacement uses softer wellness phrasing and drops the bullet format, so a reader fami...",
+      "why_full": "The edited line changes from a bulleted fragment starting with 'Eases symptoms of depression.' to a different-sounding phrase 'Supports a healthy mood.' The original is a terse clinical-claim bullet, while the replacement uses softer wellness phrasing and drops the bullet format, so a reader familiar with the BEFORE style could notice the different voice.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "Helps you maintain a normal, healthy mood.",
+     "what_changed": "Removed 'eases symptoms of depression' and addressed you with a normal mood function statement.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "4 to 7 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Helps you maintain a normal, healthy mood.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Helps you maintain a normal, healthy mood.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Helps you maintain a normal, healthy mood.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Helps you maintain a normal, healthy mood.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Supports your normal mood.",
+     "what_changed": "Removed the disease and symptom wording and used a structure/function phrase about normal mood.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "4 to 4 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports your normal mood.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports your normal mood.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Eases symptoms of depression.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports your normal mood.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you support phosphocreatine stores during heavy anaerobic exercise.",
+    "what_changed": "Replaced the broad 'build muscle' outcome with the source's outcome (phosphocreatine stores) and the condition it covers (heavy anaerobic exercise)."
+   },
+   {
+    "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you support ATP resynthesis during heavy anaerobic exercise.",
+    "what_changed": "Swapped 'build muscle' for the source's outcome, ATP resynthesis, and added the heavy anaerobic exercise condition."
+   },
+   {
+    "text": "International Society of Sports Nutrition position stand (Kreider et al., 2017) It may help you support phosphocreatine stores and ATP resynthesis in heavy anaerobic exercise.",
+    "what_changed": "Narrowed the muscle-building claim to the two outcomes and the exercise condition the cited source states."
+   }
+  ]
+ }
+}

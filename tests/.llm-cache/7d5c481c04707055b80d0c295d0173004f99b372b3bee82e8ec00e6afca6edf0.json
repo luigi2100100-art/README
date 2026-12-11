@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "supports the muscle strength you rely on as you age",
+    "why": "This structure/function claim comes with no visible FDA disclaimer, substantiation or FDA notification, and 'as you age' edges toward an age-related disease framing.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

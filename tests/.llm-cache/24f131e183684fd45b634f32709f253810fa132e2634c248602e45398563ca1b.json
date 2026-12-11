@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "PeakFuel Creatine supports your muscle function as you age.",
+    "claim_type": "structure_function",
+    "same_as": "O1"
+   }
+  ]
+ }
+}

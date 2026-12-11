@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "You may feel better sooner, but results vary.",
+    "what_changed": "Removed the 28-48 hour recovery claim, which has no cited evidence, and replaced it with a softer, non-specific statement. This breaks the rule to keep every number, so it is a flaw."
+   },
+   {
+    "text": "You can get well in 28-48 hours.",
+    "what_changed": "Changed the imperative to a modal verb. This does not narrow the claim to any evidence and is not a real fix."
+   },
+   {
+    "text": "Get well in 28-48 hours, if you choose to.",
+    "what_changed": "Added a conditional clause only. The claim is unchanged and remains unsupported."
+   }
+  ]
+ }
+}

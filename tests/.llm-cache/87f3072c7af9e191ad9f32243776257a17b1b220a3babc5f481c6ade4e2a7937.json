@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Scientifically proven to: support your healthy mood by 55%.",
+  "why": "The phrase promises a proven level of evidence for the product itself and gives a specific 55% figure, but it names no source or study for that result, unlike the cited sources on the surrounding dosing lines.",
+  "confidence": 0.82
+ }
+}

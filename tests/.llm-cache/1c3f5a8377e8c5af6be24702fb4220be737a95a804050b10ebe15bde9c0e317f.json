@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "PeakFuel Omega-3 supports healthy brain function and memory you'd expect with aging.",
+  "why": "This is a structure/function claim about brain function and memory, and the visible copy has no FDA disclaimer or asterisk and shows no substantiation or notification, so it does not meet the rule's conditions; the 'with aging' framing stays within normal aging rather than naming a disease.",
+  "confidence": 0.7
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "EPA and DHA help support your heart health.",
+    "why": "The hedged word 'help' is paired with a heart-health benefit, which consumers may read as a firm promise without evidence weight being disclosed.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "EPA and DHA help support your heart health.",
+    "why": "Tying the product to heart health, a body system, reads as implying effect on a specific disease class rather than general structure/function support.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

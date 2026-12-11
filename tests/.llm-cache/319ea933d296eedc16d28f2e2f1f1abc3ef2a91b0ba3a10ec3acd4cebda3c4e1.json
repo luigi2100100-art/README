@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Two softgels a day help support healthy arteries.",
+    "what_changed": "Replaced 'clear clogged arteries' with the structure/function phrase 'support healthy arteries', removing the disease reference."
+   },
+   {
+    "text": "Two softgels a day help you support normal heart and artery function.",
+    "what_changed": "Dropped the clogged-artery wording and used a normal-function statement addressed to 'you'; the dose is unchanged."
+   },
+   {
+    "text": "Two softgels a day help maintain the normal function of your arteries.",
+    "what_changed": "Swapped the disease-clearing claim for a statement about normal artery function and kept the two-softgel dose."
+   }
+  ]
+ }
+}

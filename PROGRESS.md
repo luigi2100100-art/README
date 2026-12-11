@@ -134,13 +134,20 @@ Build order: SPEC_v2.md section 13.
 - Owner edits before the paid runs: a heading's limit is the smaller of 60 characters or 1.5 times its own length; Meta 125/40 are recommended lengths before truncation, not hard caps, unverified; TikTok is one ad text field of 100, unverified. Citations in a rewritten line (author, year, named position stand) are protected text and must stay word for word. (The document-level protected spans of Stage 7 do not include citations; unchanged.)
 - **Step 12: verify the Meta and TikTok figures in `config/layout_limits.json` against the platforms' own pages.**
 
+## 2026-12-11 (late night): rewrite regression and 12 new cards (paid)
+- Regression, 8 cards: 5 got wording (first run: 1 of the same 8). $0.0615, 47 calls (18 cached rewrite answers re-judged by the new checks).
+- 12 new cards: 3 got wording. $0.2367, 102 calls. Total $0.2982.
+- Why the other 12 got none: length (mostly candidates shorter by more than 3 words), the new-claim check, the re-audit still flagging "proven", "55%" or "get well in 28-48 hours", a person change ("you"), or "cholesterol" in a 25-character button.
+- Sonnet and Haiku differed on the new-claim check for 14 of 35 compared candidates (Sonnet passed and Haiku failed 11 times).
+- Points for the owner: the chosen heading keeps "for good"; Sonnet's verdicts vary between near-identical candidates; narrowing creatine-12 to its source drops "build muscle". 199/199 tests pass.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Go for the two paid rewrite runs: regression (8 cards, about $0.20, at most $0.31) and 12 new cards (about $0.30, at most $0.47). Confirm the layout and channel limits in `config/layout_limits.json`.
+- Owner's judgment on the two rewrite runs (`tests/results/rewrite-regression-2026-12-11.md`, `tests/results/rewrite-new-cards-2026-12-11.md`). Nothing else is run until then.
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

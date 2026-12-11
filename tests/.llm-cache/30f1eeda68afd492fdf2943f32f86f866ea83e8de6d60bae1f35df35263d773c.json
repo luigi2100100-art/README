@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "EPA and DHA help support your heart health.",
+  "why": "This is a general structure/function-style statement about supporting heart health, not a specific objective claim such as an outcome or magnitude, and the flagged line lacks a stated claim needing the rule's evidence standard in the lines shown; nothing in the lines given shows it breaks the rule as written.",
+  "confidence": 0.4
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Scientifically proven to support your mood by 55%.",
+    "what_changed": "Replaced 'lower depression' with 'support your mood', a normal function statement; kept 'Scientifically proven' and 55%, and switched to 'you' voice."
+   },
+   {
+    "text": "Scientifically proven to: support your healthy mood by 55%.",
+    "what_changed": "Removed the disease word 'depression' and the verb 'lower'; added 'support your healthy mood' as a structure/function benefit while keeping the colon and 55%."
+   },
+   {
+    "text": "Scientifically proven to: help you maintain a balanced mood by 55%.",
+    "what_changed": "Swapped the disease claim for a maintenance statement about normal mood; kept the number and the opening phrase."
+   }
+  ]
+ }
+}

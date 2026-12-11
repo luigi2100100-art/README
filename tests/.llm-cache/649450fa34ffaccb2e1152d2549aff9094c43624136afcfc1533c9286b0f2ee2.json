@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "PeakFuel Omega-3 can be used to support your heart's normal function.",
+    "claim_type": "structure_function",
+    "same_as": null
+   }
+  ]
+ }
+}

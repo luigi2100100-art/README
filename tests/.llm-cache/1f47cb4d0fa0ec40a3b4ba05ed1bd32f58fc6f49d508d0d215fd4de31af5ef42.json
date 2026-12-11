@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Scientifically proven to support your mood by 55%.",
+  "why": "A specific quantified mood-benefit claim is made with no supporting randomized human trial for the product; the nearby citations only address loading, timing and tolerability, not a 55% mood effect.",
+  "confidence": 0.85
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "help support your heart health",
+    "why": "This structure/function claim requires company substantiation, the FDA disclaimer, and a 30-day FDA notification, and none of these appear in the document.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help support your heart health",
+    "why": "The heart health benefit is an objective health claim, and no competent and reliable scientific evidence is cited for it.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-NET-01",
+    "evidence_quote": "Protection.",
+    "why": "In the context of a heart health statement, the one-word 'Protection' implies disease prevention, which the marketer could not state directly.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S3",
+     "S4"
+    ],
+    "evidence_quote": "Helps you support healthy brain function by fueling the brain.",
+    "why": "The cited position stand (Kreider et al., 2017) concerns creatine and exercise performance, but the adjacent copy makes a brain-function claim the cited study does not appear to address.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

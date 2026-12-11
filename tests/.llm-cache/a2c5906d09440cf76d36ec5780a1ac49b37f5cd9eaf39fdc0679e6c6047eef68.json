@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports normal bone strength and steady balance as you age.",
+    "what_changed": "Removed the falls and bone breaks injury/disease outcome and the 'reduces incidence' treatment framing; replaced with normal bone and balance function, using 'you' voice."
+   },
+   {
+    "text": "Helps you maintain strong bones and steady balance.",
+    "what_changed": "Deleted 'falls', 'bone breaks' and 'elderly'; kept the bone benefit as a healthy structure/function statement addressed to 'you'."
+   },
+   {
+    "text": "Supports the normal bone structure you rely on to stay steady.",
+    "what_changed": "Replaced the fracture and falls reduction claim with a statement about normal bone structure and stability, with no disease or injury words."
+   }
+  ]
+ }
+}

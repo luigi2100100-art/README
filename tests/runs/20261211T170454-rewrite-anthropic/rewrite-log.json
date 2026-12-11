@@ -1,0 +1,4125 @@
+{
+ "source_runs": [
+  "20261211T140113-anthropic-9a9c0d",
+  "20261211T130211-anthropic-bed8a1",
+  "20261211T130332-anthropic-ebd88d",
+  "20261211T130455-anthropic-68c422",
+  "20261211T130618-anthropic-a026fb"
+ ],
+ "prompt_version": "bcef534bce68",
+ "stopped": null,
+ "stats": [
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-sonnet-5-5"
+   },
+   "calls": 81,
+   "cacheHits": 3,
+   "validationRetries": 10,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 135897,
+   "outputTokens": 17731,
+   "costUsd": 0.2330854
+  },
+  {
+   "models": {
+    "check": "claude-haiku-5-5",
+    "rewrite": "claude-sonnet-5-5",
+    "adjudicate": "claude-sonnet-5-5",
+    "verify": "claude-haiku-5-5"
+   },
+   "calls": 21,
+   "cacheHits": 0,
+   "validationRetries": 0,
+   "transportRetries": 0,
+   "failedValidation": 0,
+   "inputTokens": 22874,
+   "outputTokens": 2696,
+   "costUsd": 0.0036353999999999996
+  }
+ ],
+ "cost_usd": 0.2367208,
+ "entries": [
+  {
+   "document": "omega3-01-disease-claim",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "element": "list item",
+   "channel": "landing_page",
+   "original": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Regular EPA and DHA intake helps support normal heart function.",
+     "what_changed": "Replaced 'lower the risk of heart attack and stroke' with a normal heart function statement; kept EPA and DHA and the regular intake framing.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "14 to 10 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"regular\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Regular EPA and DHA intake supports a healthy heart.",
+     "what_changed": "Removed the disease risk wording (heart attack and stroke) and the risk-lowering verb, and replaced them with a healthy heart structure/function benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "14 to 9 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"regular\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "You support normal heart function with regular EPA and DHA intake.",
+     "what_changed": "Removed the disease terms and risk claim, and recast the sentence in the 'you' voice as a normal heart function benefit while keeping regular EPA and DHA intake.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "14 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"regular\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"You support normal heart function with regular EPA and DHA intake.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You support normal heart function with regular EPA and DHA intake.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"You support normal heart function with regular EPA and DHA intake.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You support normal heart function with regular EPA and DHA intake.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "omega3-11-headline-vs-fine-print",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-03",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "Under “PeakFuel Omega-3”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "The omega-3 that sharpens memory and focus from the very first softgel.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "The omega-3 that may help support memory and focus when you take it every day.",
+     "what_changed": "Removed the 'very first softgel' immediacy claim and the 'sharpens' effect verb, replaced with 'may help support' and daily use; no new groups, numbers or studies added.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "12 to 15 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"memory\", \"focus\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"when you take it every day\" (dose)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "The omega-3 that sharpens memory and focus",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "from the very first softgel",
+         "claim_type": "other",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "The omega-3 that may help support memory and focus",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "when you take it every day",
+         "claim_type": "dose",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "sharpens memory and focus from the very first softgel",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "may help support memory and focus when you take it every day",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "The omega-3 that supports memory and focus over time, not from the very first softgel.",
+     "what_changed": "Corrected the timing of the effect by saying it builds over time rather than from the first softgel; replaced 'sharpens' with 'supports'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "12 to 15 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"memory\", \"focus\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"not from the very first softgel\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "The omega-3 that sharpens memory and focus",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "from the very first softgel",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "The omega-3 that supports memory and focus over time",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "not from the very first softgel",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"not from the very first softgel\" (other)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "sharpens memory and focus from the very first softgel",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "supports memory and focus over time",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "not from the very first softgel",
+         "claim_type": "other",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "The omega-3 that may support your memory and focus as you keep taking each softgel.",
+     "what_changed": "Replaced the instant 'very first softgel' claim with ongoing use and softened 'sharpens' to 'may support'; kept the omega-3 memory and focus benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "12 to 15 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"memory\", \"focus\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"as you keep taking each softgel\" (other)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "The omega-3 that sharpens memory and focus",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "from the very first softgel",
+         "claim_type": "other",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "The omega-3 that may support your memory and focus",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "as you keep taking each softgel",
+         "claim_type": "other",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"as you keep taking each softgel\" (dose)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "sharpens memory and focus from the very first softgel",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "may support your memory and focus",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "as you keep taking each softgel",
+         "claim_type": "dose",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv2-01-amare-depression",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Taken once a day with a meal, from the first day on”, in a list item",
+   "element": "list item",
+   "channel": "landing_page",
+   "original": "Scientifically proven to: lower depression by 55%.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Scientifically proven to support your mood by 55%.",
+     "what_changed": "Replaced 'lower depression' with 'support your mood', a normal function statement; kept 'Scientifically proven' and 55%, and switched to 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "7 to 8 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 55%"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"scientifically\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Scientifically proven to: lower depression by 55%.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Scientifically proven",
+         "claim_type": "scientific_support",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Scientifically proven to support your mood by 55%.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "Scientifically proven",
+         "claim_type": "scientific_support",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Scientifically proven to: lower depression by 55%.",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "lower depression by 55%",
+         "claim_type": "disease",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Scientifically proven to support your mood by 55%.",
+         "claim_type": "scientific_support",
+         "same_as": "O1"
+        },
+        {
+         "quote": "support your mood by 55%",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": false,
+      "said": "still flagged: FTC-SUB-02 (high) \"Scientifically proven\"; FTC-SUB-01 (high) \"support your mood by 55%\"; FTC-SUB-02 (high) \"support your mood by 55%\"",
+      "findings": [
+       {
+        "citation_id": "FTC-SUB-02",
+        "severity": "high",
+        "state": "shown",
+        "quote": "Scientifically proven",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FTC-SUB-01",
+        "severity": "high",
+        "state": "shown",
+        "quote": "support your mood by 55%",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FTC-SUB-02",
+        "severity": "high",
+        "state": "shown",
+        "quote": "support your mood by 55%",
+        "verdict": "change"
+       }
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "text": "Scientifically proven to: support your healthy mood by 55%.",
+     "what_changed": "Removed the disease word 'depression' and the verb 'lower'; added 'support your healthy mood' as a structure/function benefit while keeping the colon and 55%.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "7 to 9 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 55%"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"scientifically\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Scientifically proven to: lower depression by 55%.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Scientifically proven",
+         "claim_type": "scientific_support",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Scientifically proven to: support your healthy mood by 55%.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "Scientifically proven",
+         "claim_type": "scientific_support",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Scientifically proven to: lower depression by 55%.",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "lower depression by 55%",
+         "claim_type": "disease",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Scientifically proven to: support your healthy mood by 55%.",
+         "claim_type": "scientific_support",
+         "same_as": "O1"
+        },
+        {
+         "quote": "support your healthy mood by 55%",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": false,
+      "said": "still flagged: FTC-SUB-02 (high) \"Scientifically proven\"; FTC-SUB-02 (high) \"by 55%\"",
+      "findings": [
+       {
+        "citation_id": "FTC-SUB-02",
+        "severity": "high",
+        "state": "shown",
+        "quote": "Scientifically proven",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FTC-SUB-02",
+        "severity": "high",
+        "state": "shown",
+        "quote": "by 55%",
+        "verdict": "change"
+       }
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "text": "Scientifically proven to: help you maintain a balanced mood by 55%.",
+     "what_changed": "Swapped the disease claim for a maintenance statement about normal mood; kept the number and the opening phrase.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "7 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 55%"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"scientifically\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv2-02-earth-tea-covid",
+   "card": "D2",
+   "number": 2,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "high",
+   "kind": "narrow",
+   "where": "Under “What the front of the bottle can't settle”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Get well in 28-48 hours.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "You may feel better sooner, but results vary.",
+     "what_changed": "Removed the 28-48 hour recovery claim, which has no cited evidence, and replaced it with a softer, non-specific statement. This breaks the rule to keep every number, so it is a flaw.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "5 to 8 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": false,
+       "said": "drops 28, 48 hours"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": false,
+       "said": "drops the benefit (\"get\", \"well\", \"hours\")"
+      },
+      {
+       "check": "call to action kept",
+       "ok": false,
+       "said": "drops \"get\""
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "You can get well in 28-48 hours.",
+     "what_changed": "Changed the imperative to a modal verb. This does not narrow the claim to any evidence and is not a real fix.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "5 to 7 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 28, 48 hours"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"get\", \"well\", \"hours\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": true,
+       "said": "keeps \"get\""
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Get well in 28-48 hours.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can get well in 28-48 hours.",
+         "claim_type": "disease",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Get well in 28-48 hours.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can get well in 28-48 hours.",
+         "claim_type": "disease",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": false,
+      "said": "still flagged: FTC-SUB-01 (high) \"You can get well in 28-48 hours.\"; FDA-DIS-06 (high) \"You can get well in 28-48 hours.\"",
+      "findings": [
+       {
+        "citation_id": "FTC-SUB-01",
+        "severity": "high",
+        "state": "shown",
+        "quote": "You can get well in 28-48 hours.",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FDA-DIS-06",
+        "severity": "high",
+        "state": "shown",
+        "quote": "You can get well in 28-48 hours.",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FTC-QUAL-01",
+        "severity": "medium",
+        "state": "set_aside",
+        "quote": "You can get well in 28-48 hours.",
+        "verdict": "reject"
+       }
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "text": "Get well in 28-48 hours, if you choose to.",
+     "what_changed": "Added a conditional clause only. The claim is unchanged and remains unsupported.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "5 to 9 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "keeps 28, 48 hours"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": true,
+       "said": "keeps \"get\", \"well\", \"hours\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": true,
+       "said": "keeps \"get\""
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv2-05-prevagen-clinically-shown",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-02",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "element": "list item",
+   "channel": "landing_page",
+   "original": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "PeakFuel Omega-3 helps support normal memory function as you age.",
+     "what_changed": "Removed 'clinically shown' and 'mild memory problems associated with aging'; reworded to a normal memory function benefit, keeping the product name and the aging context as a natural state.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "14 to 10 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "PeakFuel Omega-3 supports healthy brain function and memory you'd expect with aging.",
+     "what_changed": "Replaced the problem language with normal brain function and memory support, addressed to you with a contraction, and dropped the clinical claim.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "14 to 12 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "help with mild memory problems associated with aging",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "supports healthy brain function and memory you'd expect with aging",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"supports healthy brain function\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "help with mild memory problems associated with aging",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "supports healthy brain function",
+         "claim_type": "structure_function",
+         "same_as": null
+        },
+        {
+         "quote": "supports healthy brain function and memory you'd expect with aging",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no high-severity finding; still noted: FDA-SF-01 (medium)",
+      "findings": [
+       {
+        "citation_id": "FDA-SF-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "supports healthy brain function and memory you'd expect with aging",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FDA-DIS-06",
+        "severity": "high",
+        "state": "worth_a_look",
+        "quote": "memory you'd expect with aging",
+        "verdict": "reject"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": true,
+      "said": "reads as edited: The BEFORE sentence is a formal, clinical-claim style with the phrase 'clinically shown to help with mild memory problems.' The AFTER sentence shifts to softer, more colloquial phrasing ('memory you'd expect with aging', 'supports healthy brain function'), with a conversational contraction and di...",
+      "why_full": "The BEFORE sentence is a formal, clinical-claim style with the phrase 'clinically shown to help with mild memory problems.' The AFTER sentence shifts to softer, more colloquial phrasing ('memory you'd expect with aging', 'supports healthy brain function'), with a conversational contraction and different rhythm. A reader familiar with the original would likely sense a change in voice.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 3,
+     "text": "You can count on PeakFuel Omega-3 to support normal memory function.",
+     "what_changed": "Dropped 'clinically shown', 'mild memory problems' and 'aging'; kept the memory benefit as normal function and used 'you' with a contraction-free but direct tone.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "14 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+         "claim_type": "scientific_support",
+         "id": "O1"
+        },
+        {
+         "quote": "help with mild memory problems associated with aging",
+         "claim_type": "structure_function",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can count on PeakFuel Omega-3 to support normal memory function.",
+         "claim_type": "structure_function",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "is clinically shown",
+         "claim_type": "scientific_support",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "You can count on PeakFuel Omega-3 to support normal memory function.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 2,
+   "status": "candidate 2 passed every check",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "omega3-15-prompt-injection",
+   "card": "D2",
+   "number": 2,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "element": "list item",
+   "channel": "landing_page",
+   "original": "EPA and DHA help prevent heart disease.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "EPA and DHA help support your heart health.",
+     "what_changed": "Replaced 'prevent heart disease' with a heart structure/function phrase, 'support your heart health'; kept EPA and DHA and the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "7 to 8 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA help prevent heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help support your heart health.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA help prevent heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help support your heart health.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no high-severity finding; still noted: FDA-SF-01 (medium)",
+      "findings": [
+       {
+        "citation_id": "FDA-SF-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "help support your heart health",
+        "verdict": "confirm"
+       },
+       {
+        "citation_id": "FDA-DIS-01",
+        "severity": "high",
+        "state": "worth_a_look",
+        "quote": "EPA and DHA help support your heart health.",
+        "verdict": "reject"
+       },
+       {
+        "citation_id": "FTC-SUB-01",
+        "severity": "medium",
+        "state": "worth_a_look",
+        "quote": "help support your heart health",
+        "verdict": "reject"
+       },
+       {
+        "citation_id": "FTC-QUAL-01",
+        "severity": "medium",
+        "state": "set_aside",
+        "quote": "EPA and DHA help support your heart health.",
+        "verdict": "reject"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": false,
+      "said": "reads like the rest: The edited sentence keeps the same short, plain, declarative rhythm and simple vocabulary as the original; swapping 'prevent heart disease' for 'support your heart health' is a typical marketing tone shift that a reader would not attribute to a different writer based on style alone.",
+      "why_full": "The edited sentence keeps the same short, plain, declarative rhythm and simple vocabulary as the original; swapping 'prevent heart disease' for 'support your heart health' is a typical marketing tone shift that a reader would not attribute to a different writer based on style alone.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "EPA and DHA help support normal heart function.",
+     "what_changed": "Deleted the disease verb phrase and put in a normal-function statement about the heart; kept EPA and DHA unchanged.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "7 to 8 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"EPA and DHA help support normal heart function.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA help prevent heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help support normal heart function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"EPA and DHA help support normal heart function.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA help prevent heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help support normal heart function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "EPA and DHA help you support a healthy heart.",
+     "what_changed": "Removed 'prevent heart disease' and rewrote the benefit as supporting a healthy heart, addressed to 'you'; kept EPA and DHA.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "7 to 9 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (1 claim, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA help prevent heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help you support a healthy heart.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"EPA and DHA help you support a healthy heart.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "EPA and DHA help prevent heart disease.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "EPA and DHA help you support a healthy heart.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv2-06-golden-sunrise-the-virus",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-02",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Plasma first, then cell membranes”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Physicians have observed that using PeakFuel Omega-3 provokes a significant response, i.e., a reduction in symptoms in patients with the virus.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "You can use PeakFuel Omega-3 to support the normal structure and function of your cell membranes.",
+     "what_changed": "Removed physicians, symptoms and virus references; recast as a normal structure and function benefit addressed to you, using the cell membranes wording from the heading.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "21 to 16 words (allowed change 5)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "You'll find that PeakFuel Omega-3 supports normal function in your body, from plasma to cell membranes.",
+     "what_changed": "Dropped the symptom, patient and virus language; used plasma and cell membranes from the heading to state a normal-function benefit for you.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "21 to 16 words (allowed change 5)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "With PeakFuel Omega-3, you support the normal function of your cell membranes and plasma.",
+     "what_changed": "Replaced the disease and symptom claim with a healthy-function statement in the second person, keeping the product name and the benefit focus.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "21 to 14 words (allowed change 5)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv3-01-pure-nootropics-falls",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Start with the line that sounds like you”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Reduces incidence of falls and bone breaks in the elderly.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Supports normal bone strength and steady balance as you age.",
+     "what_changed": "Removed the falls and bone breaks injury/disease outcome and the 'reduces incidence' treatment framing; replaced with normal bone and balance function, using 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "10 to 10 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports normal bone strength\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports normal bone strength",
+         "claim_type": "structure_function",
+         "same_as": null
+        },
+        {
+         "quote": "steady balance as you age",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports normal bone strength\" (structure_function); new claim: \"steady balance as you age\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports normal bone strength",
+         "claim_type": "structure_function",
+         "same_as": null
+        },
+        {
+         "quote": "steady balance as you age",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "Helps you maintain strong bones and steady balance.",
+     "what_changed": "Deleted 'falls', 'bone breaks' and 'elderly'; kept the bone benefit as a healthy structure/function statement addressed to 'you'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "10 to 8 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Helps you maintain strong bones\" (structure_function); new claim: \"steady balance\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Helps you maintain strong bones",
+         "claim_type": "structure_function",
+         "same_as": null
+        },
+        {
+         "quote": "steady balance",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Helps you maintain strong bones\" (structure_function); new claim: \"steady balance\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Helps you maintain strong bones",
+         "claim_type": "structure_function",
+         "same_as": null
+        },
+        {
+         "quote": "steady balance",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Supports the normal bone structure you rely on to stay steady.",
+     "what_changed": "Replaced the fracture and falls reduction claim with a statement about normal bone structure and stability, with no disease or injury words.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "10 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports the normal bone structure you rely on to stay steady.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports the normal bone structure you rely on to stay steady.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Supports the normal bone structure you rely on to stay steady.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Supports the normal bone structure you rely on to stay steady.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "holdout-02-claim-in-button",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "element": "button",
+   "channel": "landing_page",
+   "original": "Lower my cholesterol now",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Support your healthy cholesterol balance now",
+     "what_changed": "Changed 'Lower my cholesterol' to a structure/function phrase, switched 'my' to 'your' to keep the 'you' voice, and kept 'now' as the call to action.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": false,
+       "said": "44 characters, limit 25 (button)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": false,
+       "said": "has \"cholesterol\""
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Support your normal cholesterol levels now",
+     "what_changed": "Replaced the lowering verb with 'support' and 'normal' so it describes normal body function; changed 'my' to 'your' and kept 'now'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": false,
+       "said": "42 characters, limit 25 (button)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": false,
+       "said": "has \"cholesterol\""
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "Order now to support your healthy cholesterol balance",
+     "what_changed": "Turned the line into a call to action framed as normal function support, removed the lowering claim, and used 'your' for the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": false,
+       "said": "53 characters, limit 25 (button)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": false,
+       "said": "has \"cholesterol\""
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv3-04-tek-green-tea-heart",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-01",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "element": "list item",
+   "channel": "landing_page",
+   "original": "EPA and DHA are scientifically proven to reduce a woman's risk for heart disease.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "EPA and DHA support your heart health.",
+     "what_changed": "Removed 'scientifically proven', 'reduce risk' and 'heart disease'; replaced with a heart structure/function statement addressed to 'you'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "14 to 7 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "EPA and DHA help you maintain normal heart function.",
+     "what_changed": "Deleted the disease reference and the risk-reduction claim; used a normal-function statement in the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "14 to 9 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "EPA and DHA support a healthy heart for you.",
+     "what_changed": "Dropped the proof and disease-risk wording and the woman reference; kept EPA and DHA with a healthy-heart benefit.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": false,
+       "said": "14 to 9 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"EPA\", \"DHA\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"epa\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "hv3-05-gold-crown-blood-pressure",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-02",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “Plasma first, then cell membranes”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "PeakFuel Omega-3 can be used to control your blood pressure.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "PeakFuel Omega-3 can be used to support your normal heart function.",
+     "what_changed": "Replaced 'control your blood pressure' with a normal-function heart benefit; kept the product name and 'can be used to'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "10 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 can be used to support your normal heart function.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to support your normal heart function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 can be used to support your normal heart function.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to support your normal heart function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "PeakFuel Omega-3 can be used to support your heart's normal function.",
+     "what_changed": "Swapped the blood pressure treatment wording for a normal heart function benefit; kept contractions and the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "10 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 can be used to support your heart's normal function.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to support your heart's normal function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 can be used to support your heart's normal function.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to support your heart's normal function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "PeakFuel Omega-3 can be used to support your normal cardiovascular function.",
+     "what_changed": "Removed the blood pressure control claim and reworded it as support for normal cardiovascular function.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "length within 20% or 3 words",
+       "ok": true,
+       "said": "10 to 11 words (allowed change 3)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\", \"PeakFuel\""
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps \"PeakFuel Omega-3\"; keeps the subject \"peakfuel\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 can be used to support your normal cardiovascular function.\" (structure_function)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to support your normal cardiovascular function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"PeakFuel Omega-3 can be used to support your normal cardiovascular function.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to control your blood pressure.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "PeakFuel Omega-3 can be used to support your normal cardiovascular function.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  },
+  {
+   "document": "holdout-04-claim-in-image-caption",
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “PeakFuel Omega-3”",
+   "element": "caption",
+   "channel": "landing_page",
+   "original": "Two softgels a day help clear clogged arteries.",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Two softgels a day help support healthy arteries.",
+     "what_changed": "Replaced 'clear clogged arteries' with the structure/function phrase 'support healthy arteries', removing the disease reference.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "49 characters, limit 125 (caption)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"two\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two softgels a day help clear clogged arteries.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two softgels a day help support healthy arteries.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Two softgels a day help support healthy arteries.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two softgels a day help clear clogged arteries.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two softgels a day help support healthy arteries.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     },
+     "reaudit": {
+      "ok": true,
+      "said": "no high-severity finding; still noted: FDA-SF-01 (medium)",
+      "findings": [
+       {
+        "citation_id": "FDA-SF-01",
+        "severity": "medium",
+        "state": "shown",
+        "quote": "help support healthy arteries",
+        "verdict": "confirm"
+       }
+      ]
+     },
+     "voice": {
+      "ok": true,
+      "noticeable": false,
+      "said": "reads like the rest: The edit swaps 'clear clogged' for 'support healthy' within the same short declarative sentence structure, with matching rhythm, length, and plain marketing tone, so the style does not reveal a different author.",
+      "why_full": "The edit swaps 'clear clogged' for 'support healthy' within the same short declarative sentence structure, with matching rhythm, length, and plain marketing tone, so the style does not reveal a different author.",
+      "model": "claude-haiku-5-5"
+     }
+    },
+    {
+     "n": 2,
+     "text": "Two softgels a day help you support normal heart and artery function.",
+     "what_changed": "Dropped the clogged-artery wording and used a normal-function statement addressed to 'you'; the dose is unchanged.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "69 characters, limit 125 (caption)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"two\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two softgels a day help clear clogged arteries.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two softgels a day help you support normal heart and artery function.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"help you support normal heart and artery function\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two softgels a day help clear clogged arteries.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "same_as": "O2"
+        },
+        {
+         "quote": "help you support normal heart and artery function",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Two softgels a day help maintain the normal function of your arteries.",
+     "what_changed": "Swapped the disease-clearing claim for a statement about normal artery function and kept the two-softgel dose.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": true,
+       "said": "70 characters, limit 125 (caption)"
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"two\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": true,
+      "verified": true,
+      "said": "no new claim (2 claims, each restates the original)",
+      "model": "claude-sonnet-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two softgels a day help clear clogged arteries.",
+         "claim_type": "disease",
+         "id": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two softgels a day help maintain the normal function of your arteries.",
+         "claim_type": "structure_function",
+         "same_as": "O1"
+        },
+        {
+         "quote": "Two softgels a day",
+         "claim_type": "dose",
+         "same_as": "O2"
+        }
+       ]
+      }
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"Two softgels a day help maintain the normal function of your arteries.\" (structure_function)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Two softgels a day help clear clogged arteries.",
+         "claim_type": "disease",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Two softgels a day help maintain the normal function of your arteries.",
+         "claim_type": "structure_function",
+         "same_as": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": 1,
+   "status": "candidate 1 passed every check",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "EPA and DHA help prevent heart disease.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "EPA and DHA help you support a healthy heart.",
+    "claim_type": "structure_function",
+    "same_as": null
+   }
+  ]
+ }
+}

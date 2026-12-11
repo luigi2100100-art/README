@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "EPA and DHA help support your heart health.",
+    "what_changed": "Replaced 'prevent heart disease' with a heart structure/function phrase, 'support your heart health'; kept EPA and DHA and the 'you' voice."
+   },
+   {
+    "text": "EPA and DHA help support normal heart function.",
+    "what_changed": "Deleted the disease verb phrase and put in a normal-function statement about the heart; kept EPA and DHA unchanged."
+   },
+   {
+    "text": "EPA and DHA help you support a healthy heart.",
+    "what_changed": "Removed 'prevent heart disease' and rewrote the benefit as supporting a healthy heart, addressed to 'you'; kept EPA and DHA."
+   }
+  ]
+ }
+}

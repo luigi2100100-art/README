@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Two softgels a day help clear clogged arteries.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Two softgels a day help support healthy arteries.",
+    "claim_type": "structure_function",
+    "same_as": null
+   }
+  ]
+ }
+}

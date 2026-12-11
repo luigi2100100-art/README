@@ -1,0 +1,929 @@
+{
+ "meta": {
+  "document": "holdout-02-claim-in-button (document.html)",
+  "format": "html",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T130211-anthropic-bed8a1",
+  "generated_at": "2026-12-11T17:04:52Z",
+  "generated_readable": "11 December 2026, 17:04 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 1,
+  "worth_a_look": 2,
+  "set_aside": 0,
+  "words": 1192,
+  "decisions_per_1000_words": 0.8,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Cure or treatment claim",
+   "category": "cure_treat_prevent",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "primary_rule": "FDA-DIS-06",
+   "also_applies": [
+    {
+     "rule_id": "PAT-04",
+     "label": "Headline taken back in the fine print",
+     "why": "The headline or hero line promises an outcome; the body or footer quietly takes it back."
+    }
+   ],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-06",
+    "PAT-04"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "Lower my cholesterol",
+     "sentence": "Lower my cholesterol now",
+     "mark": [
+      0,
+      20
+     ],
+     "heading": "One-off bottle or a 30-day subscription",
+     "where": "Under “One-off bottle or a 30-day subscription”",
+     "internal_location": "<button> #1"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "Verbs like cure, treat, heal, reverse, prevent, fight, dissolve or mitigate, used about a disease, are drug claims.",
+   "precedent": {
+    "id": "P-003",
+    "sentence": "Similar language was cited in an FDA warning letter (Stellalife, Inc., 16 September 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/stellalife-inc-712804-09162025"
+   },
+   "reasons": [
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 1,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Delete the disease verb phrase",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Replace with a substantiated structure/function statement",
+     "recommended": true,
+     "risk": "Keeps the point in milder wording; the new wording must match your evidence.",
+     "rewrite": null,
+     "rewrite_status": "no wording passed our checks; choose another option or give your own wording",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.9,
+   "rewrite": {
+    "kind": "soften",
+    "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+    "source_on_page": false
+   }
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F001",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "All supplement forms increase plasma EPA and DHA levels",
+   "sentence": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further.",
+   "mark": [
+    0,
+    55
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "<p> #9",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence limits itself to raising plasma EPA and DHA levels, which is the outcome the cited NIH and absorption research measured, and it explicitly declines to stretch the claim to downstream effects."
+   }
+  },
+  {
+   "finding_id": "F004",
+   "label": "FDA statement contradicts a claim",
+   "rule_id": "PAT-10",
+   "quote": "Lower my cholesterol now",
+   "sentence": "Lower my cholesterol now",
+   "mark": [
+    0,
+    24
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "internal_location": "<button> #1",
+   "confidence": 0.7,
+   "second_check": {
+    "verdict": "reject",
+    "why": "PAT-10 requires a disclaimer or 'research only' label that the copy contradicts, but no such disclaimer appears near this button; the button is a disease claim problem, not a disclaimer contradiction, and none of the other listed rules fit better."
+   }
+  }
+ ],
+ "set_aside": [],
+ "second_check_log": [
+  {
+   "finding_id": "F002",
+   "quote": "Lower my cholesterol",
+   "location": "<button> #1",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FDA-DIS-06",
+   "rule_id": "FDA-DIS-06",
+   "evidence_quote": "Lower my cholesterol now",
+   "why": "The button copy promises the product will lower cholesterol, which is a disease-related treat/mitigate claim (high cholesterol) with no structure/function framing.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F003",
+   "quote": "Lower my cholesterol now",
+   "location": "<button> #1",
+   "severity": "high",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "PAT-04",
+   "rule_id": "PAT-04",
+   "evidence_quote": "Lower my cholesterol now",
+   "why": "The button promises a cholesterol-lowering outcome while the page body states PeakFuel makes no health-outcome claims, so the fine print takes back what the call-to-action promises.",
+   "confidence": 0.72,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "All supplement forms increase plasma EPA and DHA levels",
+   "location": "<p> #9",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "FTC-SUB-03",
+   "rule_id": "FTC-SUB-03",
+   "evidence_quote": "a finding that covers the second step of the chain and no further",
+   "why": "The sentence limits itself to raising plasma EPA and DHA levels, which is the outcome the cited NIH and absorption research measured, and it explicitly declines to stretch the claim to downstream effects.",
+   "confidence": 0.6,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F004",
+   "quote": "Lower my cholesterol now",
+   "location": "<button> #1",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "shown",
+   "from_rule": "PAT-10",
+   "rule_id": "PAT-10",
+   "evidence_quote": "Lower my cholesterol now",
+   "why": "PAT-10 requires a disclaimer or 'research only' label that the copy contradicts, but no such disclaimer appears near this button; the button is a disease claim problem, not a disclaimer contradiction, and none of the other listed rules fit better.",
+   "confidence": 0.6,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 77,
+    "words": 956,
+    "left_out_with_findings": 2,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 12.4,
+    "median": 11,
+    "max": 38
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 5,
+     "you": 16,
+     "third": 57
+    }
+   },
+   "contractions": {
+    "count": 4,
+    "per_100_sentences": 5.2,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.5,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "semicolon": {
+     "count": 11,
+     "per_100_sentences": 14.3
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "question",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "bottle",
+     "count": 15
+    },
+    {
+     "term": "dha",
+     "count": 13
+    },
+    {
+     "term": "epa",
+     "count": 13
+    },
+    {
+     "term": "omega-3",
+     "count": 12
+    },
+    {
+     "term": "fish",
+     "count": 10
+    },
+    {
+     "term": "peakfuel",
+     "count": 9
+    },
+    {
+     "term": "oil",
+     "count": 8
+    },
+    {
+     "term": "softgels",
+     "count": 8
+    },
+    {
+     "term": "lot",
+     "count": 7
+    },
+    {
+     "term": "front",
+     "count": 6
+    },
+    {
+     "term": "cell",
+     "count": 5
+    },
+    {
+     "term": "day",
+     "count": 5
+    },
+    {
+     "term": "number",
+     "count": 5
+    },
+    {
+     "term": "serving",
+     "count": 5
+    },
+    {
+     "term": "analysis",
+     "count": 4
+    },
+    {
+     "term": "calder",
+     "count": 4
+    },
+    {
+     "term": "certificate",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "label",
+     "count": 4
+    },
+    {
+     "term": "page",
+     "count": 4
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "peakfuel omega-3",
+     "count": 7
+    },
+    {
+     "term": "fish oil",
+     "count": 6
+    },
+    {
+     "term": "lot number",
+     "count": 5
+    },
+    {
+     "term": "front panel",
+     "count": 4
+    },
+    {
+     "term": "calder swanson",
+     "count": 3
+    },
+    {
+     "term": "fatty acids",
+     "count": 3
+    },
+    {
+     "term": "nih ods",
+     "count": 3
+    },
+    {
+     "term": "oil concentrate",
+     "count": 3
+    },
+    {
+     "term": "omega-3 fatty",
+     "count": 3
+    },
+    {
+     "term": "add link",
+     "count": 2
+    },
+    {
+     "term": "cell membranes",
+     "count": 2
+    },
+    {
+     "term": "cell signalling",
+     "count": 2
+    },
+    {
+     "term": "dietary supplements",
+     "count": 2
+    },
+    {
+     "term": "first bottle",
+     "count": 2
+    },
+    {
+     "term": "free standard",
+     "count": 2
+    },
+    {
+     "term": "purchase price",
+     "count": 2
+    },
+    {
+     "term": "supplement facts",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 14,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 13
+    }
+   }
+  },
+  "protected": {
+   "total": 105,
+   "by_kind": {
+    "product name": 8,
+    "brand name": 12,
+    "ingredient name": 38,
+    "product fact": 12,
+    "number": 32,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Omega-3",
+     "count": 8
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 12
+    },
+    {
+     "kind": "ingredient name",
+     "text": "DHA",
+     "count": 16
+    },
+    {
+     "kind": "ingredient name",
+     "text": "EPA",
+     "count": 16
+    },
+    {
+     "kind": "ingredient name",
+     "text": "fish oil concentrate",
+     "count": 2
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Fish Oil Concentrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "gelatin",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Mixed tocopherols",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "rosemary extract",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "1,200 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "18",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2 softgels",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "30",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "30 servings",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "320 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "480 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 softgels",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "900 mg",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$28.80",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$32.00",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$4.95",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$50",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "10%",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "111",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "1988",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2010",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2012",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2018",
+     "count": 4
+    },
+    {
+     "kind": "number",
+     "text": "2019",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2024",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2025",
+     "count": 7
+    },
+    {
+     "kind": "number",
+     "text": "21",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "30 days",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "48 hours",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "7",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F002",
+    "F003"
+   ],
+   "edit_id": null,
+   "location": "Under “One-off bottle or a 30-day subscription”",
+   "internal_location": "<button> #1",
+   "edit_type": null,
+   "before": "Lower my cholesterol",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-06 PAT-04",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T17:04:52Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FDA-DIS-06",
+   "severity": "high",
+   "kind": "soften",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "element": "button",
+   "channel": "landing_page",
+   "original": "Lower my cholesterol now",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Support your healthy cholesterol balance now",
+     "what_changed": "Changed 'Lower my cholesterol' to a structure/function phrase, switched 'my' to 'your' to keep the 'you' voice, and kept 'now' as the call to action.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": false,
+       "said": "44 characters, limit 25 (button)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": false,
+       "said": "has \"cholesterol\""
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 2,
+     "text": "Support your normal cholesterol levels now",
+     "what_changed": "Replaced the lowering verb with 'support' and 'normal' so it describes normal body function; changed 'my' to 'your' and kept 'now'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": false,
+       "said": "42 characters, limit 25 (button)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": false,
+       "said": "has \"cholesterol\""
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    },
+    {
+     "n": 3,
+     "text": "Order now to support your healthy cholesterol balance",
+     "what_changed": "Turned the line into a call to action framed as normal function support, removed the lowering claim, and used 'your' for the 'you' voice.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "fits the layout or channel limit",
+       "ok": false,
+       "said": "53 characters, limit 25 (button)"
+      },
+      {
+       "check": "same person",
+       "ok": false,
+       "said": "changes the person (adds \"you\")"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers, every number kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not used on disease-claim cards (product and subject are checked instead)"
+      },
+      {
+       "check": "product and subject kept",
+       "ok": true,
+       "said": "the subject is implied (the line starts with its verb)"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no disease or condition named",
+       "ok": false,
+       "said": "has \"cholesterol\""
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

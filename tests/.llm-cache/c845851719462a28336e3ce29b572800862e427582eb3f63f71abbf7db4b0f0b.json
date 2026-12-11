@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "EPA and DHA support your heart health.",
+    "what_changed": "Removed 'scientifically proven', 'reduce risk' and 'heart disease'; replaced with a heart structure/function statement addressed to 'you'."
+   },
+   {
+    "text": "EPA and DHA help you maintain normal heart function.",
+    "what_changed": "Deleted the disease reference and the risk-reduction claim; used a normal-function statement in the 'you' voice."
+   },
+   {
+    "text": "EPA and DHA support a healthy heart for you.",
+    "what_changed": "Dropped the proof and disease-risk wording and the woman reference; kept EPA and DHA with a healthy-heart benefit."
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "supports healthy brain function and memory you'd expect with aging",
+  "why": "The sentence uses a 'supports' structure/function framing about normal brain function and age-typical memory, with no disease named and no cure, treat, prevent or mitigate verb.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "EPA and DHA help support your heart health.",
+  "why": "This is a structure/function-style claim about heart health, and the shown lines carry no FDA disclaimer or asterisk, so the rule's conditions are not met; it does not name a disease, so DIS-06 fits less well.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The edit swaps 'clear clogged' for 'support healthy' within the same short declarative sentence structure, with matching rhythm, length, and plain marketing tone, so the style does not reveal a different author."
+ }
+}

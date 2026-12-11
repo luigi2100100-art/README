@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "EPA and DHA help support your heart health.",
+  "why": "The sentence is a single general structure/function-style statement, not a hedged claim of weak evidence repeated across the page, so the vague-qualifier rule about repeated hedging does not fit, and it does not name a disease verb under FDA-DIS-06.",
+  "confidence": 0.6
+ }
+}

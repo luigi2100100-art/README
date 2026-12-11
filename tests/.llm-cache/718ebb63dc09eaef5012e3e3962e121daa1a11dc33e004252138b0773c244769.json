@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a formal, clinical-claim style with the phrase 'clinically shown to help with mild memory problems.' The AFTER sentence shifts to softer, more colloquial phrasing ('memory you'd expect with aging', 'supports healthy brain function'), with a conversational contraction and different rhythm. A reader familiar with the original would likely sense a change in voice."
+ }
+}

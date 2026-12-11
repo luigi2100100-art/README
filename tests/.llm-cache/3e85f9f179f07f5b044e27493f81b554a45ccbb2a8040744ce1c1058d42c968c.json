@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "You can get well in 28-48 hours.",
+  "why": "Read with the preceding line 'Proven natural treatment for COVID-19', the sentence promises recovery from a disease within a set time, which is an implied cure/treat claim.",
+  "confidence": 0.72
+ }
+}

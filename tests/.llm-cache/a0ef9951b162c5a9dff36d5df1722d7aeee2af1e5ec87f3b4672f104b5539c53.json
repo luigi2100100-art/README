@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Support your healthy cholesterol balance now",
+    "what_changed": "Changed 'Lower my cholesterol' to a structure/function phrase, switched 'my' to 'your' to keep the 'you' voice, and kept 'now' as the call to action."
+   },
+   {
+    "text": "Support your normal cholesterol levels now",
+    "what_changed": "Replaced the lowering verb with 'support' and 'normal' so it describes normal body function; changed 'my' to 'your' and kept 'now'."
+   },
+   {
+    "text": "Order now to support your healthy cholesterol balance",
+    "what_changed": "Turned the line into a call to action framed as normal function support, removed the lowering claim, and used 'your' for the 'you' voice."
+   }
+  ]
+ }
+}

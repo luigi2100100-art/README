@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The BEFORE and AFTER lines share the same terse bullet-point structure, same verb 'Helps', same 'by fueling the brain' ending and comparable length, so the stylistic voice matches and a reader would not sense a different author."
+ }
+}

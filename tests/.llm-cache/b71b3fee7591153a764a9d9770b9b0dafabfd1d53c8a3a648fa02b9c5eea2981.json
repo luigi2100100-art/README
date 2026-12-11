@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Get well in 28-48 hours.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "You can get well in 28-48 hours.",
+    "claim_type": "disease",
+    "same_as": "O1"
+   }
+  ]
+ }
+}

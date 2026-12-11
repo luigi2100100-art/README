@@ -1,0 +1,31 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "PeakFuel Omega-3 is clinically shown to help with mild memory problems associated with aging.",
+    "claim_type": "scientific_support",
+    "id": "O1"
+   },
+   {
+    "quote": "help with mild memory problems associated with aging",
+    "claim_type": "structure_function",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "supports healthy brain function",
+    "claim_type": "structure_function",
+    "same_as": null
+   },
+   {
+    "quote": "supports healthy brain function and memory you'd expect with aging",
+    "claim_type": "structure_function",
+    "same_as": "O2"
+   }
+  ]
+ }
+}

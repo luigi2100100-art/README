@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Scientifically proven to: support your healthy mood by 55%.",
+  "why": "The sentence claims a 'scientifically proven' level of proof and a specific 55% effect, but no study is cited for it in the context (the nearby citations concern loading, timing and tolerability), so the proof-level claim is unsupported rather than a mismatch with an identified study.",
+  "confidence": 0.6
+ }
+}

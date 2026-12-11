@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "The omega-3 that may help support memory and focus when you take it every day.",
+    "what_changed": "Removed the 'very first softgel' immediacy claim and the 'sharpens' effect verb, replaced with 'may help support' and daily use; no new groups, numbers or studies added."
+   },
+   {
+    "text": "The omega-3 that supports memory and focus over time, not from the very first softgel.",
+    "what_changed": "Corrected the timing of the effect by saying it builds over time rather than from the first softgel; replaced 'sharpens' with 'supports'."
+   },
+   {
+    "text": "The omega-3 that may support your memory and focus as you keep taking each softgel.",
+    "what_changed": "Replaced the instant 'very first softgel' claim with ongoing use and softened 'sharpens' to 'may support'; kept the omega-3 memory and focus benefit."
+   }
+  ]
+ }
+}

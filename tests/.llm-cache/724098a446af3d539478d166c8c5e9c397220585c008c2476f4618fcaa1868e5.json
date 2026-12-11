@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Scientifically proven",
+    "why": "The phrase promises a level of proof that the product's evidence must meet, and the claim is not backed by a specific cited study for this product.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "support your mood by 55%",
+    "why": "A precise 55% effect on mood overstates the size of any effect shown by the evidence, which is not stated or matched to this population or outcome.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "support your mood by 55%",
+    "why": "An objective health benefit claim requires competent and reliable scientific evidence, and no such evidence for a 55% mood effect is cited.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "The hedged word 'may' is used without clear limits on the evidence, which consumers may read as a positive promise.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

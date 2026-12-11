@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "sharpens memory and focus from the very first softgel",
+    "claim_type": "structure_function",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "may help support memory and focus when you take it every day",
+    "claim_type": "structure_function",
+    "same_as": "O1"
+   }
+  ]
+ }
+}

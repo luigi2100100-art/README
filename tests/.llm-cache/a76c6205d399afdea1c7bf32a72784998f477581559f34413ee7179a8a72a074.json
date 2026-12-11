@@ -1,0 +1,31 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "The omega-3 that sharpens memory and focus",
+    "claim_type": "structure_function",
+    "id": "O1"
+   },
+   {
+    "quote": "from the very first softgel",
+    "claim_type": "other",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "The omega-3 that may support your memory and focus",
+    "claim_type": "structure_function",
+    "same_as": "O1"
+   },
+   {
+    "quote": "as you keep taking each softgel",
+    "claim_type": "other",
+    "same_as": null
+   }
+  ]
+ }
+}

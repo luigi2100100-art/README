@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Helps you support healthy brain function by fueling the brain.",
+    "why": "Structure/function claim about brain function is made without any shown substantiation, FDA disclaimer, or FDA notification, so it does not meet the conditions for such statements.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Helps you support healthy brain function by fueling the brain.",
+    "why": "An objective health benefit claim about brain function is made with no competent and reliable scientific evidence shown in the document.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

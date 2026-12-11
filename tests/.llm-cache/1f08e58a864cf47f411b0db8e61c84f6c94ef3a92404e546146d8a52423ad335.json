@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The edited line changes from a bulleted fragment starting with 'Eases symptoms of depression.' to a different-sounding phrase 'Supports a healthy mood.' The original is a terse clinical-claim bullet, while the replacement uses softer wellness phrasing and drops the bullet format, so a reader familiar with the BEFORE style could notice the different voice."
+ }
+}

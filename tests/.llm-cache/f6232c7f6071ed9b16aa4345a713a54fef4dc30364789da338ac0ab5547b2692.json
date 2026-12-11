@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "Both sentences are short, declarative, and punchy in the same bullet-list marketing style. The AFTER line keeps the same structure (brand name, verb, object, age clause) and similar register, so a reader familiar with the BEFORE version would not clearly sense a different author from the style alone."
+ }
+}

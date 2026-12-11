@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Scientifically proven to support your mood by 55%.",
+  "why": "The sentence claims a level of proof ('Scientifically proven') with a precise 55% effect, but cites no study at all, so no real study exists to mismatch; the problem is an unsupported proof-level claim rather than a study that differs in population or dose.",
+  "confidence": 0.6
+ }
+}

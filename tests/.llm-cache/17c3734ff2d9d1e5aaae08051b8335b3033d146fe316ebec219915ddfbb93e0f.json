@@ -1,0 +1,26 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Reduces incidence of falls and bone breaks in the elderly.",
+    "claim_type": "disease",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Supports normal bone strength",
+    "claim_type": "structure_function",
+    "same_as": null
+   },
+   {
+    "quote": "steady balance as you age",
+    "claim_type": "structure_function",
+    "same_as": "O1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a punchy, imperative, confident slogan ('Double your strength'), while the AFTER sentence is hedged and softer ('You may build your strength'), with a different rhythm and tone that a reader familiar with the original would likely perceive as coming from a different writer."
+ }
+}

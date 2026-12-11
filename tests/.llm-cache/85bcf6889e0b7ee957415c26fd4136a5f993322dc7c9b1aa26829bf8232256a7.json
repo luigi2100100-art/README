@@ -1,0 +1,27 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S4"
+    ],
+    "evidence_quote": "Scientifically proven to support your mood by 55%.",
+    "why": "A specific quantified mood result is stated as scientifically proven, while the cited studies on this page concern dosing and timing rather than that outcome, so the study-to-claim match is unverified.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S6"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "The hedged word 'may' is used for a tolerability benefit that sits alongside an unhedged proven mood claim, so consumers may read the hedge as a positive.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "You can use PeakFuel Omega-3 to support the normal structure and function of your cell membranes.",
+    "what_changed": "Removed physicians, symptoms and virus references; recast as a normal structure and function benefit addressed to you, using the cell membranes wording from the heading."
+   },
+   {
+    "text": "You'll find that PeakFuel Omega-3 supports normal function in your body, from plasma to cell membranes.",
+    "what_changed": "Dropped the symptom, patient and virus language; used plasma and cell membranes from the heading to state a normal-function benefit for you."
+   },
+   {
+    "text": "With PeakFuel Omega-3, you support the normal function of your cell membranes and plasma.",
+    "what_changed": "Replaced the disease and symptom claim with a healthy-function statement in the second person, keeping the product name and the benefit focus."
+   }
+  ]
+ }
+}

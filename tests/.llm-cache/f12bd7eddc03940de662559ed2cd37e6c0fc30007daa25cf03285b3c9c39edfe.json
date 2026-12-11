@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S4"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 helps support normal brain function.",
+    "why": "Hedged brain-function wording is a structure/function claim, but the headline framing of a full account of EPA and DHA with no disease reference does not by itself create a drug-alternative setup, so this is weak.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

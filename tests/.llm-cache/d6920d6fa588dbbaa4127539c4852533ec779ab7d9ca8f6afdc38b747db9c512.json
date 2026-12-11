@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "PeakFuel Omega-3 helps support normal brain function.",
+    "what_changed": "Dropped 'clinically shown' and the memory problems linked to aging, and reworded to a normal brain function benefit."
+   },
+   {
+    "text": "PeakFuel Omega-3 helps support normal memory function as you age.",
+    "what_changed": "Removed the proof wording and 'mild memory problems', and stated a normal memory function benefit instead."
+   },
+   {
+    "text": "PeakFuel Omega-3 helps support healthy brain function.",
+    "what_changed": "Replaced the symptom language and the proof claim with a healthy brain function benefit."
+   }
+  ]
+ }
+}

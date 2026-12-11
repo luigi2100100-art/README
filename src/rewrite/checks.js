@@ -12,6 +12,21 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const LAYOUT = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/layout_limits.json'), 'utf8'));
 
+/**
+ * Wording that promises the customer will feel, notice or see an effect. It is a claim of its own (a perceived result),
+ * so a candidate that adds it makes a new claim, whatever the model says.
+ */
+export const PERCEIVED_EFFECT = /\b(?:you(?:'ll|\s+will|\s+can|\s+could|\s+may|\s+might|\s+should)?(?:\s+(?:really|actually|truly|quickly|soon|start\s+to|begin\s+to))?\s+(?:feel|notice|see|sense|experience)\b|feel\s+the\s+difference|noticeabl[ey]|visibl[ey]\s+(?:better|improve)|(?:you\s+can|you'll)\s+tell)/i;
+export function perceivedEffectAdded(original, candidate) {
+  const m = String(candidate).match(PERCEIVED_EFFECT);
+  return m && !PERCEIVED_EFFECT.test(String(original)) ? m[0] : null;
+}
+/** Words that assert proof or certainty. Dropping them makes a claim weaker; it never changes the claim's type. */
+export const CERTAINTY = /\b(?:(?:scientifically|clinically|medically)\s+(?:proven|shown|tested|studied|validated)|scientifically|clinically|proven|proves?|guarantee[sd]?|studies\s+(?:show|prove)|research\s+(?:shows|proves)|shown\s+to|definitely|certainly|100%\s+(?:effective|guaranteed))\b/i;
+export function certaintyDropped(original, candidate) {
+  return CERTAINTY.test(String(original)) && !CERTAINTY.test(String(candidate));
+}
+
 export const FORBIDDEN = /\b(compliant|approved|safe to publish)\b/i;
 const CTA = /\b(buy|shop|order|subscribe|try|get|start|join|sign up|add to cart|claim|save)\b/gi;
 const CONDITION_G = new RegExp(`\\b(?:${CONDITION_WORDS.join('|')})\\b`, 'gi');

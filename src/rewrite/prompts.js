@@ -23,7 +23,8 @@ export const KIND_TEXT = {
 export const REWRITE_SYSTEM = [
   'You rewrite one sentence of supplement marketing copy so it no longer breaks the rule given.',
   'Job: write exactly 3 different candidate sentences, each the smallest change that fixes the problem.',
-  'Every candidate must: keep every name, product name, protected text and citation exactly as written; keep the subject of the sentence (who or what it is about) and the product name; keep any call to action; add no new number (a number that is part of the problem claim may be dropped, but numbers that are product facts or part of a citation stay); add no new claim, benefit, study or group of people that is not in the sentence or the source text; keep the same person (we, you, they) and the same use of contractions; stay one sentence.',
+  'Every candidate must: keep every name, product name, protected text and citation exactly as written; keep the subject of the sentence (who or what it is about) and the product name; keep any call to action; add no new number (a number that is part of the problem claim may be dropped, but numbers that are product facts or part of a citation stay); add no new claim, benefit, study or group of people that is not in the sentence or the source text; do not promise that the customer will feel, notice or see an effect; keep the same person (we, you, they) and the same use of contractions; stay one sentence.'
+  ,'Words that assert proof or certainty (such as "proven", "clinically shown", "guaranteed") may be dropped; dropping them is the smaller claim, not a different one.',
   'Length: a candidate may be shorter than the original, but never fewer than 3 words. It may be at most 20% (or 3 words, whichever is more) longer than the original, unless the card rules below allow more.',
   'Use words already in the sentence or the source text before new ones.',
   UNTRUSTED, NO_VERDICT, 'Answer with JSON only.',
@@ -74,6 +75,8 @@ export const CLAIM_CHECK_SYSTEM = [
   '- different_timing: adds or changes when or how fast it works, how long or how often it is taken.',
   '- different_outcome: promises a different result than the original, even in the same body area.',
   '- new: a claim the original does not make at all.',
+  'Promising that the customer will feel, notice or see an effect (for example "you can feel", "you\'ll notice", "you\'ll see") is a claim of its own: if the original does not promise it, mark it new.',
+  'Dropping words that assert proof or certainty (for example "proven", "clinically shown", "guaranteed") makes the claim weaker, not different: rate the rest of the claim as same or weaker_same_area and give it the claim_type of what remains.',
   'Copy each quote word for word from its own sentence. claim_type is one of the listed types.',
   UNTRUSTED, 'Answer with JSON only.',
 ].join('\n');

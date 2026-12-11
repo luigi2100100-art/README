@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a bold, numeric clinical-style claim with a colon-led 'Scientifically proven to' structure, while the AFTER sentence is a short, soft, wellness-style phrasing. The shift in register, specificity, and rhythm is stark, so a reader would likely sense a different writer."
+ }
+}

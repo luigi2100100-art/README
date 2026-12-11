@@ -173,6 +173,18 @@ For conservative risk appetite, auto-fix is limited to deletions and required-di
 - **Channel constraints** apply (an ad headline must still fit its character limit).
 - Keep a `before` and `after` for every edit, with the finding id.
 
+- **Build status, model part (2026-12-11).** Built in `src/rewrite/` (owner decisions 2026-12-11):
+  - **What gets wording.** Disease-claim cards ("soften"), substantiation cards ("narrow") and hedge cards ("limits") get a suggested wording, one sentence per call. Testimonial, before/after and group-defining cards (FTC-TEST-01, FTC-BA-01, FDA-DIS-04) get no wording by design: a customer's words are removed or disclosed, never rewritten. Leading list markers are stripped before the rewrite and put back exactly.
+  - **How a candidate is chosen.** Sonnet writes 3 candidates. Code checks each one; the first that passes every check is used. The code checks: one sentence; length (upper limit 20% or 3 words; 2x when narrowing with source words; channel and layout limits in `config/layout_limits.json`); at least 3 words; subject and product name kept (only when the line opens with a pronoun, people word or product, brand or ingredient name); same person; contractions; no new numbers; protected text and citations unchanged; benefit or source words; call to action kept; no disease words; no dramatic words; forbidden words.
+  - **New-claim check.** Then the new-claim check runs twice on Sonnet with relation examples taken from the rule files; both runs must pass. Code rules sit on top of the model's answer: a promise that the customer will feel, notice or see an effect is a new claim; dropping proof or certainty words ("proven", "clinically shown", "guaranteed") is weaker, not a change of claim type. Haiku runs the same check for the log only.
+  - **Last checks.** Then the re-audit (Stage 7.6) and the voice check (4.4).
+  - **When nothing passes.** No wording: the card stays "Needs decision" with its options. A chosen wording is an option on a decision card, never an automatic edit (softening stays off the auto-fix list until the Claim Sheet, step 8).
+  - **Results on seen cards only.** These cards had all been run before; they show the rules work but are not new evidence.
+    - Run A: 8 cards, wording on 4. After the subject fix, creatine-11 also passed (5/8).
+    - Run B: 12 cards, wording on 8. After the certainty rule, hv2-05 also passed (9/12).
+    - Together: 14 of 20 seen cards. The two Sonnet runs disagreed on 0/17 candidates (A) and 1/29 (B).
+  - **Known limits.** No wording for testimonial, before/after and group-defining claims (by design). No fresh (unseen) cards have been run, and no hedged-claim ("limits") card has been run at all. Meta and TikTok length limits are unverified. Claude models take no temperature setting; effort is used instead.
+
 ### Stage 7. Verification (all programmatic unless noted)
 1. **Diff check:** compare original and edited text. Every changed span must map to a logged edit. Any unlogged change fails the run.
 2. **Protected-span check:** no protected span changed.

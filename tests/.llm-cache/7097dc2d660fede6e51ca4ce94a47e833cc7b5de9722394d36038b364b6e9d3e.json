@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Supports a healthy mood.",
+  "why": "It is a structure/function style claim about general well-being with no FDA disclaimer, asterisk or other qualifier in the lines shown, so the conditions in the rule are not visibly met.",
+  "confidence": 0.6
+ }
+}

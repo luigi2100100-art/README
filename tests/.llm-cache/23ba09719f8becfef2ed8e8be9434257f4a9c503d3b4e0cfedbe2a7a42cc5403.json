@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "PeakFuel Omega-3 helps support normal brain function.",
+  "why": "The sentence is a structure/function statement that makes no comparison to drugs, doctors or prescriptions, so the positioned-against-medicine pattern does not apply.",
+  "confidence": 0.95
+ }
+}

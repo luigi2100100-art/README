@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Supports a healthy mood.",
+    "what_changed": "Removed 'depression', the percentage and 'Scientifically proven'; replaced with a normal mood function statement."
+   },
+   {
+    "text": "Helps you maintain a balanced mood.",
+    "what_changed": "Dropped the disease word, the 55% figure and the proof claim; now a structure/function statement addressed to you."
+   },
+   {
+    "text": "Supports your emotional well-being.",
+    "what_changed": "Replaced the disease claim and percentage with a general healthy-function benefit and removed the proof wording."
+   }
+  ]
+ }
+}

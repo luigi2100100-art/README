@@ -8,7 +8,7 @@ import { norm, elementOf, detectDocument } from '../detect/detect.js';
 import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
 import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, claimExamples, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
-import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource, splitMarker } from './checks.js';
+import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource, splitMarker, perceivedEffectAdded, certaintyDropped } from './checks.js';
 import { claimCore } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
@@ -94,6 +94,11 @@ const replacement = (unit, text) => { const lead = unit.text.length - unit.text.
 export async function claimCheck(llm, original, candidate, { kind, doc, rb = null, source = null, run = '' }) {
   let lastError = '';
   const examples = rb ? claimExamples(rb) : [];
+  // A promise that the customer will feel, notice or see an effect is a new claim (code, not model judgment; no call needed).
+  const felt = perceivedEffectAdded(original, candidate);
+  if (felt) return { ok: false, verified: true, said: `new claim: "${felt}" promises the customer will feel or notice an effect`, model: null };
+  // Dropping proof or certainty words ("proven", "clinically shown") is weaker, not a change of claim type.
+  const certaintyGone = certaintyDropped(original, candidate);
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     const base = claimCheckUser(original, candidate, examples);
     const user = attempt ? `${base}\n\nYour previous answer failed our check: ${lastError}. Answer again.` : base;
@@ -113,7 +118,8 @@ export async function claimCheck(llm, original, candidate, { kind, doc, rb = nul
       if (copiedSource(x)) continue;
       if (!x.same_as || x.relation === 'new') { problems.push(`new claim: "${x.quote}" (${x.claim_type})`); continue; }
       const from = typeOf[x.same_as];
-      const typeOk = from === x.claim_type || (kind === 'soften' && from === 'disease' && x.claim_type === 'structure_function');
+      const typeOk = from === x.claim_type || (kind === 'soften' && from === 'disease' && x.claim_type === 'structure_function')
+        || (certaintyGone && from === 'scientific_support' && x.claim_type === 'structure_function');
       if (!typeOk) { problems.push(`"${x.quote}" changes the claim type from ${from} to ${x.claim_type}`); continue; }
       if (['same', 'weaker_same_area'].includes(x.relation)) continue;
       const narrowing = kind === 'narrow' && source && ['different_population', 'different_timing'].includes(x.relation)

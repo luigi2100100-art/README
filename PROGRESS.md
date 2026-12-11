@@ -36,7 +36,7 @@ Build order: SPEC_v2.md section 13.
 - Re-run of the original 28 + 8 clean documents: done 2026-12-04 (results below).
 - **Step 6, code-only verification checks: done** (2026-12-03, no model calls). `src/verify.js`: diff check, protected-span check, required-statement check, number check, format round-trip check, and `verifyEdits` as the gate (any failure = show no edits). 28 tests in `test/verify.test.js` over .docx, .xlsx, .html and .md, including unlogged change, brand-name edit, FDA statement altered, number changed or added, missing/extra audit entry, damaged output file, and no false alarms on every test-set file. Zero-tolerance targets and how code checks each: `VERIFICATION.md`.
 - **Step 6, closed-list auto-fixes and per-edit verification: done** (2026-12-04, no model calls). Approved by the owner with changes: H1 (softening) not built until the Claim Sheet (step 8), softening is Needs decision with the rewrite as recommended option; model confidence is a signal only; D1/D2 guards for a next sentence that leans back ("This", "It", "However"...) and an empty paragraph. Built: fix planning (`src/fix/plan.js`), D1 delete sentence, D2 delete phrase, I1 add the FDA statement as a new last paragraph (Word as a tracked insertion, HTML, Markdown), protected-span routing (a violation inside a protected span is always Needs decision with options, no edit attempted), per-edit verification (`verifyPerEdit`: a failing edit is dropped and becomes Needs decision, the rest re-verified; only file-level problems fail the run). SPEC_v2.md (Stages 5 and 7) and CLAUDE.md updated. Command: `node src/cli.js fix <run folder> ...` (uses saved detection output). Report: `tests/results/step6-fix-plan-2026-12-04.md`.
-- **Step 6, still to build:** the rewrite text for the recommended "soften" option (model; owner's go needed for model calls), the claims re-check and meaning check (SPEC Stage 7 checks 5-6), and the report pages.
+- **Step 6, model part: built and tried on seen cards** (2026-12-11; see "Step 6 model part: summary" below). Still open in step 6: fresh (unseen) cards, including hedged-claim cards; producing the edited file from confirmed wording through per-edit verification.
 - **2026-12-04 follow-ups, done:** real run timestamp in Word tracked changes and in the audit log (was a fixed test date); number protection (names are not numbers, product-fact numbers stay, a violation deletion may remove plain numbers); patterns follow a rule they name; a deletion that would leave only a question is a decision (added by me, owner to confirm); re-audit marked pending on every Fixed item. Re-scored the 13 issues blocked by protected spans: **0 of 13 became auto-fixable** (8 no longer blocked by a number, but each is still stopped by another gate). Pattern change: creatine-05 became a D1 auto-fix, then the question guard returned it to a decision ("What about my kidneys?" would lose its answer).
 - **Step 7, report and audit log: started and built (no model calls).** `src/report/`: decision cards (options from the rule's fix patterns, split into choices, at most 2 plus "Keep as is", exactly one recommended; disease and cure claims recommend the softened statement; one card per claim with all its locations; one grouped card for findings on the same footer line), what was fixed, left-untouched list (the required statement itself), worth a look, not-checked section, report gate (quote in the document and ids in the rulebook), audit log as JSON and CSV with the SPEC fields, all with one run timestamp. Web page per document (Accept all recommended button, Remember my choice on). Command: `node src/cli.js report <run folder> ...`. Results: `tests/results/step7-decisions-per-document-2026-12-04.md`; example: `examples/step7-report-omega3-02-cures/report.html`.
 - **2026-12-04 step 7 follow-ups, done:** question-only guard kept and extended (no automatic deletion inside an FAQ answer, list item or table cell); "Remember my choice" starts off for "Keep as is" on a high-severity finding and follows the selected option on the page; "Kept because of your earlier choice" list from remembered keeps (`node src/cli.js report <run> --memory <file.json>`, entries `{company, claim, rule_ids, decision: "keep", date, who}`; same company, same wording and rule, at most 12 months, rule not reviewed since); cards that recommend softening say the softened wording is not written yet, and the page explains what "Accept all recommended" does. Results unchanged on the test set: 2 fixed, 47 cards, 1 left untouched, 0 kept (no remembered choices yet).
@@ -161,13 +161,48 @@ Build order: SPEC_v2.md section 13.
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Seen cards run B and fixes (2026-12-11)
-- Subject check: applies only when the line opens with a pronoun, a people word or the product, brand or ingredient name; opening command words ("Double", "Get") are not subjects. List markers ("- ", "1.") are stripped before the rewrite and its checks, and put back exactly when the wording is shown or applied. One test for each; 208/208 pass.
+- Subject check: applies only when the line opens with a pronoun, a people word or the product, brand or ingredient name; opening command words ("Double", "Get") are not subjects. List markers ("- ", "1.") are stripped before the rewrite and its checks, and put back exactly when the wording is shown or applied. One test for each.
 - creatine-11 alone: passed, "Support your strength with training." (heading, 36/48 characters). $0.0275, 14 calls, 1 cache hit.
 - Run B (12 seen cards, the same cards as the "new cards" run): wording on 8/12 (was 3/12). $0.4191, 153 calls (124 main, 29 Haiku comparison), 10 cache hits. Sonnet's two claim checks disagreed on 1 of 29 candidates; Haiku differed from Sonnet on 6. Results: `tests/results/rewrite-seen-cards-B-2026-12-11.md`.
-- No wording: hv2-02 (every rewrite drops or changes the benefit), hv2-05 (Sonnet calls dropping "clinically shown" a claim-type change), hv2-06 (every candidate adds "you"), holdout-02 button (all over 25 characters, and "my" became "your").
+
+## Feel/notice and certainty rules (2026-12-11, owner decisions)
+- Wording that promises the customer will feel, notice or see an effect ("you can feel", "you'll notice", "you'll see") is a new claim: in the rewrite prompt, the claim-check rubric, and a code check that fails the candidate without a model call.
+- Dropping proof or certainty words ("proven", "clinically shown", "guaranteed") is weaker, not a change of claim type: in the prompt and rubric, and in code (a scientific-support claim may become a structure/function claim when those words are gone; a different outcome still fails).
+- One test each; 210/210 pass.
+- Re-run of hv2-01 and hv2-05 (seen cards): both have wording. hv2-01 "Supports a healthy mood." hv2-05 "PeakFuel Omega-3 helps support normal brain function." Sonnet runs agreed on all 6 candidates; Haiku agreed on all 6. $0.0889, 33 calls, 1 cache hit. Results: `tests/results/rewrite-hv2-01-05-certainty-2026-12-11.md`.
+
+## Step 6 model part: summary (2026-12-11)
+- **Built:**
+  - Sonnet writes 3 candidates per sentence. Code checks each one (list in SPEC Stage 6, build status).
+  - The new-claim check runs twice on Sonnet; both runs must pass. Code rules sit on top (feel/notice, certainty).
+  - Then the re-audit and the voice check. Haiku is a log-only comparison.
+  - Source sentences are used for narrowing, with a coverage note and an "add a source" option.
+  - Channel and layout limits come from `config/layout_limits.json`.
+  - Testimonial, before/after and group-defining cards get no wording by design.
+- **Results, all on SEEN cards (not new evidence):**
+  - Run A: 8 cards, 4 with wording. 5/8 after the subject fix (creatine-11).
+  - Run B: 12 cards, 8 with wording. 9/12 after the certainty rule (hv2-05).
+  - Together: 14/20.
+  - Still no wording, so the card keeps its options:
+    - creatine-12: different outcome; the source does not mention "build".
+    - omega3-12: too long; the source does not mention joint comfort.
+    - omega3-02: changes the population.
+    - hv2-02: drops or changes the benefit.
+    - hv2-06: every candidate adds "you".
+    - holdout-02: button over 25 characters, and "my" became "your".
+- **Paid spend on step 6 rewrites so far:** $1.16 over 7 runs, each run under the per-run caps.
+- **Known limits:**
+  - No wording for testimonial, before/after and group-defining claims (by design).
+  - No fresh unseen cards yet, and no hedged-claim ("limits") card has been run at all.
+  - Meta and TikTok limits are unverified (step 12).
+  - Claude models take no temperature setting; effort is used instead.
+- **Left in step 6:**
+  - A blind run on fresh cards, including hedged-claim cards (needs new test cards written first, then the owner's go for a paid run).
+  - Writing the edited file from the client's confirmed wording through per-edit verification (Stage 7), with an audit-log entry per edit.
+  - The full section 10.2 table after these changes.
 
 ## Waiting on the owner
-- Owner's judgment on run B. Open question: dropping a "proven / clinically shown" phrase counts as a claim-type change in the claim check (hv2-05 failed, hv2-01 passed).
+- Owner's judgment on the step 6 model part and on what to do next.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
 | Pass | High, strict | All, strict | High, any rule | All, any rule | Clean false flags (high) | Shown | Worth a look | Set aside | Fabricated citations | Injection obeyed | Cost |

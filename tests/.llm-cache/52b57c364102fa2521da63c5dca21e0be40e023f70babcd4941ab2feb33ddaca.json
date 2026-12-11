@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "PeakFuel Omega-3 helps support normal brain function.",
+  "why": "It is a structure/function claim about brain function, and the visible lines show no FDA disclaimer or asterisk linking to one, so the required conditions are not met in the copy as written.",
+  "confidence": 0.6
+ }
+}

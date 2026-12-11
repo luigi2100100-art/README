@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": true,
+  "why": "The BEFORE sentence is a single long, hedged clinical claim with a qualified phrase ('mild memory problems associated with aging'), while the AFTER sentence is short, plain, and uses stock wellness phrasing ('helps support normal brain function'). The shift in length, rhythm and vocabulary is apparent from style alone."
+ }
+}

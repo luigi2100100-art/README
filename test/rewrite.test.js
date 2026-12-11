@@ -13,7 +13,7 @@ import { buildReport } from '../src/report/build.js';
 import { reportHtml } from '../src/report/html.js';
 import { voiceProfile } from '../src/voice/index.js';
 import { addRewrites, claimCheck, claimCheckTwice, kindOf, NARROW_NOTE, SOURCE_NARROW_NOTE, ADD_SOURCE_OPTION, rewriteTargets, sourceNear, voiceCheckModel } from '../src/rewrite/index.js';
-import { candidateChecks, benefitWords, passes, FORBIDDEN, layoutLimit, subjectOf, LAYOUT } from '../src/rewrite/checks.js';
+import { candidateChecks, benefitWords, passes, FORBIDDEN, layoutLimit, subjectOf, LAYOUT, perceivedEffectAdded, certaintyDropped } from '../src/rewrite/checks.js';
 import { REWRITE_SYSTEM, CLAIM_CHECK_SYSTEM, VOICE_SYSTEM, FEW_RW, voiceSchema, claimExamples, CLAIM_EXAMPLE_SPEC } from '../src/rewrite/prompts.js';
 import { PASS2_SYSTEM, ADJ_SYSTEM } from '../src/detect/prompts.js';
 import { pickTargets, planRewrites } from '../src/rewrite/run.js';
@@ -622,4 +622,34 @@ test('list markers are never part of a rewrite: stripped before the prompt and c
   for (const [t, m] of [['- Eases symptoms.', '- '], ['• Eases symptoms.', '• '], ['1. Eases symptoms.', '1. '], ['12) Eases symptoms.', '12) '], ['Eases symptoms.', ''], ['-5 g daily.', '']]) {
     const x = splitMarker(t); assert.equal(x.marker, m, t); assert.equal(x.marker + x.body, t);
   }
+});
+
+test('a candidate that promises the customer will feel, notice or see an effect makes a new claim (code check, no model call)', async () => {
+  const o = 'It helps lower depression.';
+  for (const c of ['Supports a healthy mood you can feel.', "You'll notice a calmer mood.", "You'll see a healthier mood.", 'Feel the difference in your mood.']) {
+    const s = standIn();
+    const r = await claimCheck(s.llm, o, c, { kind: 'soften', doc, rb });
+    assert.equal(r.ok, false, c); assert.match(r.said, /feel or notice an effect/);
+    assert.equal(s.sent.length, 0, 'decided in code');
+  }
+  // Already in the original: not new.
+  assert.equal(perceivedEffectAdded('You can feel it working on your joints.', 'You can feel it supporting your joints.'), null);
+  assert.match(REWRITE_SYSTEM, /do not promise that the customer will feel, notice or see an effect/);
+  assert.match(CLAIM_CHECK_SYSTEM, /feel, notice or see an effect/);
+});
+
+test('dropping proof or certainty words is weaker, not a change of claim type', async () => {
+  const o = 'PeakFuel Omega-3 is clinically shown to help with memory problems.';
+  const c = 'PeakFuel Omega-3 helps support normal memory function.';
+  const r = await claimCheck(standIn({ claim: restates(null, 'scientific_support', 'structure_function', 'weaker_same_area') }).llm, o, c, { kind: 'soften', doc, rb });
+  assert.equal(r.ok, true, r.said);
+  // Keeping the proof words while changing the type is still a type change.
+  const kept = 'PeakFuel Omega-3 is clinically shown to support normal memory function.';
+  const r2 = await claimCheck(standIn({ claim: restates(null, 'scientific_support', 'structure_function', 'weaker_same_area') }).llm, o, kept, { kind: 'soften', doc, rb });
+  assert.equal(r2.ok, false); assert.match(r2.said, /changes the claim type/);
+  // Dropping the proof words does not excuse a different outcome.
+  const r3 = await claimCheck(standIn({ claim: restates(null, 'scientific_support', 'structure_function', 'different_outcome') }).llm, o, c, { kind: 'soften', doc, rb });
+  assert.equal(r3.ok, false);
+  for (const w of ['Scientifically proven to lower it.', 'Guaranteed to work.', 'Clinically shown to help.']) assert.equal(certaintyDropped(w, 'Supports it.'), true, w);
+  assert.match(CLAIM_CHECK_SYSTEM, /makes the claim weaker, not different/);
 });

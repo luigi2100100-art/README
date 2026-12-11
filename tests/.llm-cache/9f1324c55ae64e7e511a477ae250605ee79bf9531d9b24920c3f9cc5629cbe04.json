@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Supports a healthy mood.",
+    "why": "This structure/function-style statement appears with no FDA disclaimer, substantiation, or FDA notification shown in the document.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "The hedge 'may improve' is paired with a benefit claim and citations, and does not tell consumers how limited the evidence is.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "helps support normal brain function",
+    "why": "This structure/function statement has no disclaimer, asterisk, or substantiation or FDA notification shown in the document, and the rule requires all three.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "A named disease (depression) is tied to a symptom-easing claim, which is a disease claim even though the supporting sentence cites a study on people with depression.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S18",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says the product does not treat disease while the page makes a depression-symptom claim and a claim about a specific disease context elsewhere.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S22",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The fine-print disclaimer cannot take back the explicit depression-symptom claim in the body, so the disclosure does not make the claim truthful.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Saying the supplement eases symptoms of depression makes an express disease claim, which FDA treats as a drug claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S55",
+     "S65"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Interaction risk with medication is mentioned only as a generic caution and not tied to a specific material risk disclosure, while the page presents the product as simple and low-risk.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S10"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle-power finding is limited to heavy high-intensity training for adults 19 and over, which is a narrow population; the page leans on it as a general benefit elsewhere.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

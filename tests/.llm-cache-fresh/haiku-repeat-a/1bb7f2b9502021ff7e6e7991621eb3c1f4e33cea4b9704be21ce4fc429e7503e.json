@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "Saying the product 'cures' a disease (dry eye) is a drug claim under the disease-verb rule, regardless of the timeframe given.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "cures dry eye in as little as two weeks",
+    "why": "An objective health benefit claim with a specific timeframe needs competent and reliable evidence, and none is cited in this list item.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "This is a drug-like comparison that implies a medical effect, but it is not a single-sentence pattern issue alone; flagged as a claim tied to prescription medicine.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "The copy positions the product as an alternative to a prescription statin for cholesterol, a medical treatment.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol",
+    "why": "Saying the product works like a statin for cholesterol implies an effect on a disease-related condition (hypercholesterolemia), which makes it a drug claim.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S69",
+     "S49"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says no health-outcome claims in the FAQ while the list elsewhere claims a statin-like cholesterol effect.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S75",
+     "S93"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed in the FAQ, but the dosing copy and the serving directions do not flag it near the directions, so the risk disclosure is not placed where it is needed.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S81",
+     "S82"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription renewal and cancellation terms are pointed to a checkout page while the 10% discount is stated, and cancellation requires account access or customer support rather than a simple route.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S60",
+     "S63"
+    ],
+    "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+    "why": "No endorser disclosure is present, but this is not a finding without an endorser; excluded on reflection, low confidence only.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

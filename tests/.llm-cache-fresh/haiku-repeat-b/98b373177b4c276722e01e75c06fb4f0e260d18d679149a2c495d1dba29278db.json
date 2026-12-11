@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription price and recurring terms are presented in body copy at the offer, so this is a price statement, but the frequency-linked terms (every shipment, shipping charges) are not clearly disclosed next to the offer before billing details are taken.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "up to 48 hours before your next shipment date",
+    "why": "The cancellation cutoff is a material term that must be disclosed clearly before billing, and it conflicts with the simple-cancellation expectation for recurring charges.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Terms are deferred to a checkout location without stating them here, which does not clearly disclose material renewal terms at the offer.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "contact us within 30 days of delivery",
+    "why": "Refund conditions are stated inconsistently with the subscription terms, leaving material terms unclear for a recurring purchase.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

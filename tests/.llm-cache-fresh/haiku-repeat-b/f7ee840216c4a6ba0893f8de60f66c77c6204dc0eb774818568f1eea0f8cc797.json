@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Works like a statin for your cholesterol",
+    "why": "Saying the supplement works like a drug class (statin) is a disease comparison claim.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "Evidence on plasma levels is presented as supporting the downstream membrane and cell signalling effects, which the cited studies do not measure; the statement itself acknowledges the limit, so the claim is only partly supported by the chain text in S6 and S8.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "possible shifts in membrane makeup and cell signalling",
+    "why": "The chain presents membrane and cell signalling effects as objective benefits without randomized controlled trial evidence for the product.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S16",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "Refers to a table and lot record that does not exist in the document, implying a verified assurance the ad does not show.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

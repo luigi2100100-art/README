@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Saying the product reverses a disease-related muscle loss condition is a drug-style treatment claim about a disease.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "sarcopenia, the muscle loss that comes with age",
+    "why": "Naming sarcopenia as a condition the product addresses makes it a specific disease claim.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "An objective claim of reversing a health condition needs competent and reliable evidence, and none is shown for this claim.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

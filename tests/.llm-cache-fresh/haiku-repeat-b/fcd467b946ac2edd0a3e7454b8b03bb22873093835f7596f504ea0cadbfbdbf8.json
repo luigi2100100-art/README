@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-03",
+    "sentences": [
+     "S1",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel CardioGuard Omega-3",
+    "why": "The product name 'CardioGuard' names a heart condition, and the page's only disclaimer, 'PeakFuel makes no health-outcome claims,' does not address what the name implies.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription renewal and cancellation terms are only pointed to in a checkout note and a list item, so the material terms are not clearly disclosed where the subscription offer is made.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

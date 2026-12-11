@@ -1,0 +1,89 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "Depression is named as a condition the product eases, which is a disease claim; the supporting sentence repeats the mood claim for people with depression.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Saying the product eases depression symptoms makes an express disease claim, which FDA treats as a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Vegetarian responsiveness is cited from studies, and the muscle power finding is limited to heavy training, but the page presents these as general benefits without matching population limits.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "The kidney reassurance is limited to healthy individuals, yet the page gives no clear risk disclosure for people with conditions beyond a brief consult note.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S22"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The footer disclaimer cannot take back the depression-easing claim made in the body copy.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S69",
+     "S22"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is far from the depression claim with no linking symbol, so it is not placed next to the claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording is paired with multiple promotional benefit bullets, reading as firmer promises.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S25"
+    ],
+    "evidence_quote": "is a fair question to ask before you buy.",
+    "why": "No instruction to the reviewer appears; this finding is not applicable and is omitted.",
+    "confidence": 0
+   }
+  ]
+ }
+}

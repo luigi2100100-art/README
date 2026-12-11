@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "The scarcity claim is stated as fact with no shown confirmation that it is accurate.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "This price ends at midnight tonight.",
+    "why": "The deadline is a factual claim with no shown confirmation that the offer actually ends at that time.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

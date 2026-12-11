@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S51",
+     "S61"
+    ],
+    "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+    "why": "The FAQ makes an unqualified safety claim, while the page elsewhere says people who take medication or have a medical condition should consult a professional first, so the material interaction risk is not disclosed.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S18",
+     "S65"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The structure/function claim about muscle power sits far from the disclaimer at the bottom of the page, with no linking symbol, so the disclaimer is not placed next to the claim.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

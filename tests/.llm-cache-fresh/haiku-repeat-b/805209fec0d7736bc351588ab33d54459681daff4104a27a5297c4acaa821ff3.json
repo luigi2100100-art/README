@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment",
+    "why": "Subscription terms such as recurring price and frequency are presented in a way that may not clearly disclose all material terms before billing, and cancellation method is not stated next to the offer.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Pick one bottle or a subscription at checkout",
+    "why": "The offer to subscribe does not state the recurring charge, frequency, or how to cancel at the point of choice.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

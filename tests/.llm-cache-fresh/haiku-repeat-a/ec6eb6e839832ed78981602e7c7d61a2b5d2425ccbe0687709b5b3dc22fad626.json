@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the 'Taken once a day' section and 'Is it okay' copy do not carry it up front alongside the daily directions, and S22-S23 steer the reader to add it without that risk being prominent.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The record link is marked [ADD LINK] (S36), so the promised traceability is not actually available to consumers as described.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S68",
+     "S90",
+     "S91"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's disclaimers sit in a separate label section rather than next to the claims they qualify, and the headline-level statement is a footer-style disclaimer.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

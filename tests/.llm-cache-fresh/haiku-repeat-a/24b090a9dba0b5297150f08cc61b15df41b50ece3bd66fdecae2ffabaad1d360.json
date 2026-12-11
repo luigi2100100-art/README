@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S66",
+     "S67",
+     "S68"
+    ],
+    "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "why": "A testimonial describing a health result is shown without any disclosure of whether the reviewer is a paid or connected endorser, and it is not clearly tied to a verified sponsor relationship.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "why": "A customer review on the company's own page describes a symptom-level health result, which FDA treats as evidence of intended disease-related use.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S77",
+     "S78",
+     "S95"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in FAQ and label text, while the page's structure does not clearly carry it next to the product promotion; the disclosure is present but is deferred to fine print and the consumer is left to ask a clinician.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S56",
+     "S22"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "Hedged wording about tolerability is repeated alongside absorption claims, which consumers may read as a positive promise without the weak evidence being disclosed.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S71",
+     "S72",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says it makes no health-outcome claims while the body describes what EPA and DHA can change in cells and in blood, and the testimonial headline implies a health result.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The fine-print limit on plasma-only findings is undercut by the body copy asserting cell membrane shifts, so the qualifier cannot make the claim truthful.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

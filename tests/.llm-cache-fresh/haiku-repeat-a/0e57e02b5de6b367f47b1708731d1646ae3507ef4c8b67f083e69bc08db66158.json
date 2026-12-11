@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Scarcity claim must be accurate; nothing confirms the stock count is true.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "This price ends at midnight tonight.",
+    "why": "Deadline claim must be truthful; no evidence the offer actually ends at midnight.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

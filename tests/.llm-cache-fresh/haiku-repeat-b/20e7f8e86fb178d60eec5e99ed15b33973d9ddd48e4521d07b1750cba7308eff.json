@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Product page, subscriptions: link in bio.",
+    "why": "The subscription terms and cancellation method are not shown next to the offer; they are only referenced by a link, which may hide material renewal terms.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "The copy points to checkout for renewal terms rather than stating the renewal frequency and cancellation method next to the subscribe-and-save offer, so material terms are not clearly disclosed before billing.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

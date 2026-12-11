@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Creatine may help you build muscle with every workout.",
+    "why": "A muscle-building benefit claim is made without cited competent and reliable evidence tied to the product's own studies.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "The order call-to-action appears without disclosed recurring terms, price frequency, or cancellation method, which matters if this leads to a subscription.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

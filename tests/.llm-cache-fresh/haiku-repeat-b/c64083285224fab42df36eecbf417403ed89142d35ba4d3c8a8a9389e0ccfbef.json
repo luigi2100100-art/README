@@ -1,0 +1,93 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page pairs a no-health-outcome disclaimer with a before-and-after story of stiff knees easing and no second coffee, so the disclaimer is contradicted by the body copy.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "After 30 days: up early, out for a run, no second coffee.",
+    "why": "Before and after lines with stiff knees and coffee reduction imply dramatic results and a joint-related benefit that the company would need to substantiate as typical.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "The ordered before and after lines set up a transformation story without using before or after claim language.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "Testimonial-style account of stiff knees improving implies treating a joint condition, which FDA treats as the company's disease claim.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64",
+     "S65"
+    ],
+    "evidence_quote": "If not knowing what was in the softgels was part of the reason, the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "Testimonial-like before and after content sits beside the page's own copy without clear disclosure of whether the account is from a paid or connected endorser.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81",
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are split across the page and cancellation is limited to a 48-hour window, with terms only shown at checkout, which may not give clear material terms before billing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants (NIH ODS, 2025; Javaid et al., 2024).",
+    "why": "The taking-with-a-meal tolerability message is not paired with a prominent interaction warning in the same section, so the material risk is weakly presented.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S22",
+     "S56"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "Hedged wording about tolerability and plasma increases is repeated in several places, reading as a stronger benefit than the evidence supports.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

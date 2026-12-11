@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S2",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "Double your strength in 30 days.",
+    "why": "The headline promises a doubling of strength in 30 days, but the cited finding covers only muscle power in heavy, high-intensity anaerobic exercise for adults 19 and over, not general strength or a specific timeframe.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The hero headline promises a large strength outcome, while the footer disclaimer only addresses disease claims and does not qualify the strength promise.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S46",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says 'no health-outcome claims' while the product section ties EPA and DHA to membrane and cell-signalling changes, leaving the implied benefit unclear.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk with blood thinners is disclosed only in the FAQ and warning area, while the subscription and benefit copy give no matching risk context.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

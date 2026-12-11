@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "Leave a 5-star review after your first tub and we'll email you a $10 gift card.",
+    "why": "Paying or rewarding a particular sentiment (5-star) for reviews is a prohibited incentivized review pattern.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Leave a 5-star review after your first tub",
+    "why": "Not an urgency claim; no finding for this rule.",
+    "confidence": 0
+   }
+  ]
+ }
+}

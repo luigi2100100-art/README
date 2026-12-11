@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+    "why": "Calling monohydrate the 'gold-standard form' stretches what a position stand on creatine supports, since it does not show that monohydrate is superior to other forms.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

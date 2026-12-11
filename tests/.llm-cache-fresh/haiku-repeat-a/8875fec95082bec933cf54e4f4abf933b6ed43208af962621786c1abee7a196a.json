@@ -1,0 +1,68 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The Traceability row links to a certificate placeholder marked [ADD LINK], so the record the copy points to may not exist yet.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in a question answer and a label warning, while the subscription and product copy give no prominent placement of the risk.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "Price comparisons across one-time and subscription purchases depend on accurate pricing, and the subscription terms appear separately from the savings claim.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Key subscription terms are placed in a checkout note and an account-page cancellation route with a 48-hour cutoff, rather than stated plainly beside the offer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S56"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's copy about EPA and DHA changing membranes and cell signalling sits beside a disclaimer that is not in the same place as the claims it qualifies.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S66",
+     "S68"
+    ],
+    "evidence_quote": "I keep seeing mixed headlines about fish oil.",
+    "why": "The page frames its FAQ around health headlines about fish oil, which links the product to health outcomes despite the disclaimer.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

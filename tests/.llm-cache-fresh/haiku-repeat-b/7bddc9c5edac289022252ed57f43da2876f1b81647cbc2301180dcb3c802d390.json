@@ -1,0 +1,51 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S322",
+     "S326"
+    ],
+    "evidence_quote": "contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The refund terms are stated in the video, but the shipping-not-refunded line appears later and only as a separate beat, so material refund conditions are not clearly presented alongside the guarantee.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S327",
+     "S377",
+     "S366"
+    ],
+    "evidence_quote": "Product page, subscriptions: link in bio.",
+    "why": "Subscriptions are promoted by link only, with no visible disclosure of recurring terms or cancellation in the video copy, and the link placeholder is unfilled.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S199",
+     "S200",
+     "S189"
+    ],
+    "evidence_quote": "Taking other supplements or any medication, including blood thinners?",
+    "why": "Omega-3 interaction risk with blood thinners is raised only in a pinned comment and a note to check with a provider, while the dosing video gives no interaction disclosure in the main content.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S323",
+     "S324"
+    ],
+    "evidence_quote": "Card 2 (0:12 to 0:19): Not satisfied with your first bottle?",
+    "why": "The guarantee and price are presented in a way that could be read as a deadline or offer, but no verifiable terms are shown alongside it.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

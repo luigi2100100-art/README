@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "help you build muscle",
+    "why": "The cited position stand covers heavy-exercise contexts and phosphocreatine and ATP effects, so an unqualified muscle-building outcome stretches what the evidence shows.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Supports intramuscular creatine stores",
+    "why": "This structure/function statement appears without the required FDA disclaimer or visible substantiation, so the conditions for such a claim are not shown.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S2",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S11",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S12",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S13",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S14",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S17",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S18",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S19",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S20",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S21",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S22",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S23",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

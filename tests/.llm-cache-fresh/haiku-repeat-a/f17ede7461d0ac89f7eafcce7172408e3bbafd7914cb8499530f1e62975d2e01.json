@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "is safe for everyone, with no side effects",
+    "why": "An absolute safety claim with no side effects requires evidence and omits the need to check before starting, which conflicts with the rule on disclosing material risks such as blood thinner interactions.",
+    "confidence": 0.95
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited studies are framed as covering a specific absorption finding, but the claim stretches it to all supplement forms, which the evidence as described does not establish.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling",
+    "why": "This describes how an ingredient affects body structure or function, and nothing in the document shows the required FDA disclaimer or substantiation on file.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

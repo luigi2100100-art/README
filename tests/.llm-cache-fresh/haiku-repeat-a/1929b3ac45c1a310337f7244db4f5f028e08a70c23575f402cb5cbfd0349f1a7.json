@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "my brain fog was gone",
+    "why": "A results-based testimonial about clearing brain fog implies buyers will generally get that result, without evidence of typical results.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I haven't missed a deadline since.",
+    "why": "The testimonial implies a typical performance benefit from the product that the company has not substantiated.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+    "why": "The sequence of a condition followed by its resolution after using the product works as before-and-after framing implying a dramatic result.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment",
+    "why": "The subscription price and recurring terms are presented as an offer, with cancellation and renewal details appearing separately in list items rather than next to the offer.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

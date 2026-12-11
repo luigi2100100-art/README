@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+    "why": "A before-and-after story implies dramatic results that the company must substantiate as typical.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+    "why": "The after half of the before-and-after framing implies a dramatic strength gain attributed to the product without typical-results substantiation.",
+    "confidence": 0.75
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "162 lbs and a new personal best.",
+    "why": "A customer's results-based story about a key outcome is read as what buyers will generally get, which the company has not substantiated.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

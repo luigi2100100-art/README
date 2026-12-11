@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S11",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "$25 bonus for every friend or family member who posts a 5-star review",
+    "why": "Paying staff and relatives for reviews that express a particular sentiment, without disclosing the connection, is a fake or insider review practice the rule prohibits.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

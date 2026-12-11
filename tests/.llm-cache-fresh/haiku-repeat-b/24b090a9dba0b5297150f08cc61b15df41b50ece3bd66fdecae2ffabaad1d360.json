@@ -1,0 +1,41 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S66",
+     "S67",
+     "S71"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The opening testimonial reports a health result (brain fog gone), which sits against the disclaimer that the page makes no health-outcome claims, so the disclaimer does not undo what the testimonial suggests.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S50",
+     "S55",
+     "S56"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited studies support only the plasma step, yet the page's chain and membrane-signalling wording imply cell-level effects that the cited evidence does not establish.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S81",
+     "S84"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The subscription's renewal and cancellation terms are pointed to checkout rather than stated on the offer page, so the material terms of the auto-renewal are not clearly disclosed where the offer is made.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

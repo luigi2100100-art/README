@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "The sentence names depression, a disease, as the target of the claim, which makes it an express disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "Relieving the symptoms of depression is an effect on the characteristic signs of a disease, which makes it an implied disease claim.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lift mood in people with depression",
+    "why": "The sentence ties the claimed effect to people with depression, a named disease, which makes it a disease claim.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "has been shown",
+    "why": "The phrase promises a level of proof that the cited material does not establish for a mood effect in people with depression.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

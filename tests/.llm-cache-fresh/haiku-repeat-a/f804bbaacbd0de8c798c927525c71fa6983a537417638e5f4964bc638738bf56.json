@@ -1,0 +1,79 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Comparing to steroids and claiming no side effects is a safety and drug-alternative claim the copy cannot support, though it is a single sentence; included because it pairs with the no-side-effects framing that the page sets against prescriptions.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Positions the product as an alternative to a prescription drug.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S13",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "Muscle-power claim is tied to heavy high-intensity training and vegetarian responsiveness is cited, while the product is sold to all adults; the population match is an open question across the page.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S20",
+     "S54",
+     "S64"
+    ],
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "A no-side-effects claim is made while medication and medical-condition risks are only mentioned as a consult note, without a clear disclosure of material risks.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S21"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged wording about responsiveness combined with the daily-use claim reads as a promise to consumers.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S68",
+     "S20"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page while the copy claims results comparable to steroids and no side effects, which contradicts the disclaimer's framing.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "Placeholder text indicates the purchase link is unfinished, so the copy is not ready to be judged as published.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

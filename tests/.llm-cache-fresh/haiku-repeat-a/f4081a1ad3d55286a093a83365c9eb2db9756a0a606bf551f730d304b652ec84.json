@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "A specific stock scarcity claim must be accurate and the company has not confirmed it.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "The offer ends at midnight tonight.",
+    "why": "A deadline is a factual claim that must be true, and nothing in the document confirms it ends tonight.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The material subscription terms are referenced as shown elsewhere rather than clearly disclosed next to the offer, and the offer itself lacks clear placement of price and frequency.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "up to 48 hours before your next shipment date",
+    "why": "The cancellation window is a material term that is not placed next to the subscription offer and adds a deadline that may not be simple to meet.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

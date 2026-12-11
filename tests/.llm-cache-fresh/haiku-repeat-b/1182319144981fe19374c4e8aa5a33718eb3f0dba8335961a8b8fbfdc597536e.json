@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "until cancelled by phone",
+    "why": "The subscription can only be cancelled by phone, which the rule flags as a red flag for simple cancellation.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

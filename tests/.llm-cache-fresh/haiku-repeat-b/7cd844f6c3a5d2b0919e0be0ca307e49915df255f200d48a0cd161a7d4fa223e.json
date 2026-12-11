@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "The vegetarian targeting leans on a cited study whose finding about vegetarians is not the product's claim; the page presents it as audience relevance while the muscle-power finding is limited to heavy training.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S18",
+     "S11"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The qualifying note limiting the finding to heavy training is placed in body copy far from the claim, so the scope limit is not clear and conspicuous next to the claim.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S17",
+     "S19"
+    ],
+    "evidence_quote": "International Society of Sports Nutrition position stand (Kreider et al., 2017)",
+    "why": "Repeated citation of the same position stand supports the claim but no disclosure of any relationship with the cited body is present; this is weak and not clearly an endorsement issue.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

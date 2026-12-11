@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "Naming depression as the disease being eased makes this an express disease claim, which makes the supplement an unapproved drug.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Eases symptoms of depression",
+    "why": "Describing easing of depression symptoms is an implied disease claim through signs and symptoms.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "has been shown",
+    "why": "The phrase promises a level of proof for the product that the cited evidence does not establish for mood effects in depression.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "people with depression",
+    "why": "Framing the claim around people with depression is an express disease claim.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

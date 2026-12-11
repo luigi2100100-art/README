@@ -1,0 +1,79 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "A before/after story (stiff knees and three coffees, then up early and no second coffee) implies a health-outcome transformation from the product, which the page's no-outcome-claims line does not cover.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S65",
+     "S66"
+    ],
+    "evidence_quote": "After 30 days: up early, out for a run, no second coffee.",
+    "why": "The order of the before and after lines implies dramatic results from the product that would need substantiation as typical.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S66"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page states no health-outcome claims in its body, while the 30-day story implies one (stiff knees gone, no second coffee).",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "Traceability row link is marked [ADD LINK] and the record is not yet provided, so the lot record claim cannot be verified by consumers.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S62"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The product is marketed to adults without a prominent interaction warning beside the product claims, though the risk is disclosed in the label warnings.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S82",
+     "S88"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "The subscription terms are split across the page with a 48-hour cancellation window and the refund rules set apart, so the material terms are not disclosed together before purchase.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S93",
+     "S56"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits in a separate section while the page's claims about membrane and cell signalling suggest effects on body function beyond structure/function wording.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

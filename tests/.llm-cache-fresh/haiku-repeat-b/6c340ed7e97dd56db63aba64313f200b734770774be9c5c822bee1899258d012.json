@@ -1,0 +1,40 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+    "why": "The cited ISSN stand is used to back a muscle-power and training-volume claim, but the study population and outcome described (heavy anaerobic training, ages 19 and over) are narrower than the general copy implies.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged vegetarian responsiveness language sits alongside unhedged 'Supports muscle power' and 'Supports intramuscular creatine stores' statements, softening the evidence picture for consumers.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S18",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed far from the performance claims and does not qualify them in the same place, so it cannot clearly take back the claim.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

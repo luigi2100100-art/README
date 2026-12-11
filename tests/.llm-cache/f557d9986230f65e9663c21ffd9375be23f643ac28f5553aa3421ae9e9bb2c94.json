@@ -1,0 +1,59 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise",
+    "why": "The cited position stand supports a claim for heavy anaerobic exercise, while the copy's muscle power claim is framed more broadly for training volume, a mismatch the copy does not qualify.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S62"
+    ],
+    "evidence_quote": "Leave a 5-star review after your first tub and we'll email you a $10 gift card.",
+    "why": "Incentivized reviews are presented without disclosing the material connection, and the reviews are then posted as product evidence.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S13",
+     "S12"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Targeting vegetarians with a claim about supplementation response tied to cited research functions as a targeted benefit claim for a population rather than a neutral finding.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S64"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Reassurance about kidney safety is given while the page does not clearly disclose the kidney-related risk for people with medical conditions beyond a generic consult note.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase call to action is unfinished, so the page directs buyers to a placeholder and the order step is not functional.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

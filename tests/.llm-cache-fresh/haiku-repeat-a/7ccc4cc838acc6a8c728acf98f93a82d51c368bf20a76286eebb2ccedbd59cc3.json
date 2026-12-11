@@ -1,0 +1,40 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S4",
+     "S12"
+    ],
+    "evidence_quote": "Creatine supplementation supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+    "why": "Hedged-sounding 'supports' wording is repeated across emails and the finding is cited broadly, so the copy reads as a performance promise without the evidence limits being made clear.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S36",
+     "S37"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time.",
+    "why": "The study dose range is cited alongside a product that uses a single 5 g serving, so the study does not directly match the product's directions.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S18",
+     "S51",
+     "S92"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is repeated while the email series cites kidney, hair loss and steroid safety answers that the disclaimer does not address, so the disclaimer is placed far from the claims it covers.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

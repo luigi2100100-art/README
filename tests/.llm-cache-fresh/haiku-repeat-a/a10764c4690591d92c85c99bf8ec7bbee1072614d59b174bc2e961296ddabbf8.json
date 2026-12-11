@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption studies show plasma changes only, and the sentence itself admits they do not cover later steps, so it does not support the broader membrane or cell-signalling implications in the ad.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "the chain above ends with that kind of shift",
+    "why": "It presents a membrane-shift outcome as a conclusion without competent and reliable human trial evidence of a health-relevant benefit.",
+    "confidence": 0.2
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "This is a trust-building statement about records rather than a review, so it is not a review violation; flagged only as low-confidence context and it may be a non-issue.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

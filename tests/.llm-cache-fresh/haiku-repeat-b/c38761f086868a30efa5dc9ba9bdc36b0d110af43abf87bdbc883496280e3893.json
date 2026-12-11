@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported.",
+    "why": "'Well supported' asserts a level of proof for the product without naming the actual studies, which the company may not be able to back up.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported.",
+    "why": "'Well supported' asserts a level of proof for the product without naming the actual studies, which the company may not be able to back up.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

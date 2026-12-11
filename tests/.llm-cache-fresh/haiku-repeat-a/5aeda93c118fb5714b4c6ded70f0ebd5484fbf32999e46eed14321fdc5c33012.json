@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "Claiming to prevent a disease (heart disease) is a drug claim even when softened with 'help'.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "EPA and DHA help prevent heart disease",
+    "why": "An objective health benefit claim about preventing heart disease needs competent and reliable evidence, which the document does not show.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+    "why": "Attributing a finding to NIH and absorption research makes a level-of-proof claim about all forms that the cited sources may not establish for every product.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Protection.",
+    "why": "Heading implies a protective effect against disease, which is a prevention claim without a substantiated structure/function basis.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

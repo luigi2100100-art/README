@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S50",
+     "S51"
+    ],
+    "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+    "why": "The FAQ on kidneys is answered with an unqualified safety claim ('safe for everyone, at any dose, no side effects') that the cited study does not support, and no risks or interactions are disclosed.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S50",
+     "S51"
+    ],
+    "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+    "why": "Absolute safety wording answers a health concern about kidneys, implying a safety claim the company cannot support.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

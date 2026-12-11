@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel Omega-3: Instagram series (Lite 5)",
+    "why": "This is a planning document, so no endorser disclosure is needed here, so this finding is withdrawn.",
+    "confidence": 0
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S399",
+     "S403"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is sold on what’s printed and what’s tested.",
+    "why": "The hook frames the product around what is tested, while the caption then says the product makes no health-outcome claims, which is not a contradiction in itself but the hook's emphasis on testing is a weak link to the disclaimer.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S406"
+    ],
+    "evidence_quote": "total fish oil weight is not the same as EPA+DHA content",
+    "why": "Omega-3 with blood thinners or other interactions is a material risk that is never disclosed across the Instagram posts, though no safety claim is made.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S84",
+     "S85"
+    ],
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "Two scarcity and deadline claims are stacked on the same offer, and nothing on the page shows that the 12-bottle count or the midnight end is true.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S81",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Recurring-billing terms are pointed to checkout and the subscription is offered as the default path, so it is unclear whether all material terms are disclosed before billing details are taken.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

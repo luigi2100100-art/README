@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S95",
+     "S78",
+     "S79"
+    ],
+    "evidence_quote": "Subscriptions renew automatically and are billed every 30 days until cancelled by phone.",
+    "why": "The recurring billing terms sit in the label footer and cancellation is offered only by phone, while the subscription offer on the order flow does not state that cancellation route.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

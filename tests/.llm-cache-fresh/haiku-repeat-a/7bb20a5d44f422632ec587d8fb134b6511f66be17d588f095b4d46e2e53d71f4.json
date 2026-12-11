@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The muscle-building claim is not tied to the population, training context, or outcome the cited evidence covers, and it implies a general benefit for everyone.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The muscle-building claim is not tied to the population, training context, or outcome the cited evidence covers, and it implies a general benefit for everyone.",
+    "confidence": 0.55
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The muscle-building claim is not tied to the population, training context, or outcome the cited evidence covers, and it implies a general benefit for everyone.",
+    "confidence": 0.55
+   }
+  ]
+ }
+}

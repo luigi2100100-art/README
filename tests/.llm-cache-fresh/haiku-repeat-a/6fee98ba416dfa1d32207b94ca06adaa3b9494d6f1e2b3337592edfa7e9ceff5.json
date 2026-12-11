@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "each question tends to get a confident one-word answer",
+    "why": "Single sentence does not carry it; skip.",
+    "confidence": 0
+   }
+  ]
+ }
+}

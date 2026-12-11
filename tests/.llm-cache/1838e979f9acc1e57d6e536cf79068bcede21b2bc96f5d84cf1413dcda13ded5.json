@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S81",
+     "S82"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription cancellation is limited to a 48-hour window before shipment, and the renewal terms are only shown at checkout, so the material terms and cancel timing may not be clear enough before billing.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

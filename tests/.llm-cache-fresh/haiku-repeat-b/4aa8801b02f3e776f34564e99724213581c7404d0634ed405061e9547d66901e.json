@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "PeakFuel CardioGuard Omega-3",
+    "why": "The product name 'CardioGuard' implies a heart disease claim on its own, which is a decision for the company to resolve.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The headline promises memory and focus benefits from day one, while a later FAQ line says the product makes no health-outcome claims.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer cannot take back the memory and focus promise made in the opening line.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S12",
+     "S42",
+     "S43"
+    ],
+    "evidence_quote": "Added antioxidants help preserve stability but do not replace proper packaging, storage and quality control (Hands et al., 2024).",
+    "why": "Antioxidant and freshness wording spread across the page can read as reassurance about purity or safety of the oil without substantiation.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S75",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants (NIH ODS, 2025; Javaid et al., 2024).",
+    "why": "The interaction risk is disclosed in the FAQ, but the headline-level copy and the blood-thinner section do not link it to the product clearly enough for a consumer with that medication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The Traceability row links to a certificate placeholder marked [ADD LINK], so the referenced record is not actually provided.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S50",
+     "S52"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited absorption research supports plasma increases only, yet the chain and membrane-signalling copy implies downstream effects the studies do not establish.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S68",
+     "S69",
+     "S66"
+    ],
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "Sourcing statements and mixed-headline framing are presented to reassure the reader while the sharpened-memory headline remains prominent.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S82"
+    ],
+    "evidence_quote": "every subscription shipment ships with free standard US shipping.",
+    "why": "Subscription pricing and shipping terms differ between the subscription and one-time offers, and the 10% discount on the first shipment is stated in a way that needs checking against terms shown at checkout.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81",
+     "S79"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material subscription terms are deferred to checkout and the cancellation window of 48 hours is buried in a list rather than stated clearly before billing.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

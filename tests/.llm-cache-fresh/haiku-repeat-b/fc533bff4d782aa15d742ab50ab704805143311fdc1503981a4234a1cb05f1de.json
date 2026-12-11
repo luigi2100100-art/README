@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help you build muscle with every workout",
+    "why": "This is an objective muscle-building benefit claim with no cited competent and reliable evidence, and it is broader than the cited evidence supports.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

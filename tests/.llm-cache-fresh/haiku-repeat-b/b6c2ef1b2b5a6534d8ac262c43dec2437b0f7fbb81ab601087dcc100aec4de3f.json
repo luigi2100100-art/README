@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Tested by an independent lab.",
+    "why": "A 'tested' claim implies a level of proof about the finished product, and the sentence does not say what was tested or against which standard.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "Statin comparison and 'without the prescription' position the supplement against a medical drug, a disease-treatment implication, though this is single-sentence; included only because it pairs with the drug framing elsewhere.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "Claiming the product works like a statin for cholesterol implies treatment of a specific disease (hypercholesterolemia), which is a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Positions the product as an alternative to a prescribed medicine for cholesterol.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S18",
+     "S75",
+     "S76"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Warfarin interaction risk is disclosed only as a referral, while the page elsewhere says nothing about the interaction on the purchase path, leaving a material risk underdisclosed in the sales flow.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S79",
+     "S78"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "Discount math is internally consistent, so no problem found there; low-confidence note only.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S81",
+     "S82"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Cancellation is allowed online but the renewal terms are only referenced to checkout rather than stated here, so material terms are not clearly disclosed at the offer point.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S88",
+     "S86"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The refund promise is conditioned by later fine print on shipping and scope, which is a limitation placed away from the headline offer.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S92",
+     "S49"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits alongside copy saying the product works like a statin for cholesterol, which is treatment-type copy the disclaimer contradicts.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S6",
+     "S8"
+    ],
+    "evidence_quote": "On all three, the softgel keeps its own counsel.",
+    "why": "No problem here; the text is a rhetorical framing and does not show before-and-after results.",
+    "confidence": 0.05
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S36",
+     "S65"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability link is a placeholder ([ADD LINK]), so the record that substantiates batch claims is not actually accessible to consumers.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S69",
+     "S49"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says no health-outcome claims while the list asserts the product works like a statin for cholesterol.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S57",
+     "S56"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The copy's cell-membrane and signalling framing outruns the plasma-level evidence it cites, so the cited study does not support the implied outcome.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S12",
+     "S42"
+    ],
+    "evidence_quote": "Mixed tocopherols and rosemary extract.",
+    "why": "No safety wording here; not a finding on its own.",
+    "confidence": 0.05
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S92",
+     "S49"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed in a separate label section far from the statin comparison it should qualify.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

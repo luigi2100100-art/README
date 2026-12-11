@@ -1,0 +1,68 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+    "why": "A before/after transformation story with dramatic results is set up across the two consecutive lines, implying typical outcomes the company has not substantiated.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+    "why": "The before/after order of text sets up a transformation story from weight and lifting results that is not substantiated as typical.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S20",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page while the copy elsewhere makes performance and muscle claims, and a disclaimer cannot override a claim made in the copy.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The hedged word 'may' is repeated in cited-research framing that consumers will read as a positive, and it is not clearly tied to the product claim.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S49",
+     "S19"
+    ],
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+    "why": "Citing an external body's position stand alongside sales copy without disclosing any material connection is a weak point, though no endorser is named here.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S63",
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is an unfinished placeholder, so the terms and link that should sit next to the offer are missing.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

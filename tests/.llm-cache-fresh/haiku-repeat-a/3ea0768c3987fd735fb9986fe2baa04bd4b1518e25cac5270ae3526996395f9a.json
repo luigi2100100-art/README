@@ -1,0 +1,169 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The hedged joint-comfort benefit is repeated across the page until it reads as a promise.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "may support joint comfort",
+    "why": "The hedge 'may support' is used repeatedly and consumers may read it as a positive promise rather than weak evidence.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "Repeated joint-comfort wording on a supplement page, with no disease named, leaves the benefit reading as a disease-related effect given the surrounding copy.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S13",
+     "S31",
+     "S33"
+    ],
+    "evidence_quote": "No added flavoring, no added color",
+    "why": "Purity-style wording is presented beside other purity cues without any safety claim being substantiated, implying safety.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S78",
+     "S79",
+     "S24"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed but the product's blood-thinner guidance is deferred to a clinician without a clear conspicuous warning in the purchase path.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S83",
+     "S88"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Pricing offers are presented without a clear statement of the material subscription terms beside the offer.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S83",
+     "S85",
+     "S86",
+     "S88"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material renewal terms are pushed to checkout and cancellation requires account or support contact, which may not be the simple stop mechanism expected.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S72",
+     "S73",
+     "S3"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says it makes no health-outcome claims while the body repeatedly states joint-comfort benefits.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S72",
+     "S50",
+     "S62"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer sits far from the joint-comfort claims it is supposed to qualify and cannot make those claims truthful.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S96",
+     "S3",
+     "S50"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is contradicted by joint-comfort copy that implies a disease-related benefit.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S58",
+     "S52",
+     "S49"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "The cited studies support only plasma increases, but the page implies downstream membrane and signalling effects tied to joint comfort.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S54",
+     "S55",
+     "S56",
+     "S57"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "The bread-dough analogy sets up a transformation story from supplement to membrane change, which reads as a before-and-after narrative of effect.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S96",
+     "S3",
+     "S50"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is far from the joint-comfort claim with no linking symbol, so it does not qualify that claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S79",
+     "S78"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Positioning the supplement relative to prescribed anticoagulant care is a light form of setting it against medical treatment.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

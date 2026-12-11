@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "sharpens memory and focus",
+    "why": "A flat claim that the product improves memory and focus is a health benefit claim with no competent and reliable scientific evidence cited for this product.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "from the very first softgel",
+    "why": "The immediate effect from the first softgel is not matched by the cited evidence, which S8 says establishes no loading phase, so the claimed speed and permanence of the effect is unsupported.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

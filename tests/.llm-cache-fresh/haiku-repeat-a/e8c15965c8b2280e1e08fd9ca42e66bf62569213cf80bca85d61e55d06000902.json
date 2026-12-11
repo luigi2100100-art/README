@@ -1,0 +1,41 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "Double your strength in 30 days.",
+    "why": "The headline promises a strength doubling in 30 days, while the footer disclaimers say the statements were not evaluated by the FDA and the product is not intended to treat any disease.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S2",
+     "S18",
+     "S19"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited position stand supports power and training volume, but the headline promises doubled strength in 30 days, which the cited finding does not establish.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "The page reassures about kidney safety but does not clearly disclose that medication or medical-condition interactions are a material risk beyond a general consult line.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "headline": "H1",
+    "fine_print": "F1",
+    "citation_id": "PAT-04",
+    "evidence_quote": "PeakFuel Omega-3",
+    "why": "The product name itself carries no outcome promise, so the fine print does not take back anything the headline asserts; this is a weak match and is included only as a low-confidence check.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

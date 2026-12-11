@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Helps prevent Alzheimer's disease",
+    "why": "The verb 'prevent' used about a named disease is a drug claim, and the 'helps' hedge does not change that.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Alzheimer's disease",
+    "why": "Naming a specific disease as the thing the supplement affects makes it an unapproved drug claim.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "by fueling the brain",
+    "why": "The mechanism-based health benefit for the brain and Alzheimer's prevention has no competent and reliable scientific evidence cited in the document.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

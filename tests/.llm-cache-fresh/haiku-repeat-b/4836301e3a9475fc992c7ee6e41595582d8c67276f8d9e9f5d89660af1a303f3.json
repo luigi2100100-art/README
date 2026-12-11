@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "gold-standard form",
+    "why": "The cited ISSN position stand is used to support a claim that creatine monohydrate is the superior form, which may go beyond what that source's evidence on outcomes shows.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

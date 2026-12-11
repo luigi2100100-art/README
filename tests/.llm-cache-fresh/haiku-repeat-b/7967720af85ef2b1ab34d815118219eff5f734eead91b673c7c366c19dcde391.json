@@ -1,0 +1,80 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A verified-buyer testimonial claims a dramatic strength result that the careful product copy does not substantiate as typical.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S20",
+     "S49"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "The testimonial sets up a dramatic before/after transformation story on the same page as the daily-use copy.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S2",
+     "S33"
+    ],
+    "evidence_quote": "No fillers and no proprietary blends.",
+    "why": "Purity framing with 'one ingredient' and 'no fillers' can be read as a safety assurance, which the page does not substantiate.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The 'supports' benefit wording recurs across the page and reads as a firm performance promise rather than a limited finding.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A dramatic performance result is presented as a before-and-after style outcome without showing it is typical.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55",
+     "S65"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "The kidney reassurance is limited to healthy people and the medical-condition and medication caution is separated, so a material risk for affected users is not clearly disclosed where the reassurance appears.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S69",
+     "S18"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page while the copy describes performance benefits with 'supports' wording, which is structure/function and not contradicted outright, so this is a weak tension only.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

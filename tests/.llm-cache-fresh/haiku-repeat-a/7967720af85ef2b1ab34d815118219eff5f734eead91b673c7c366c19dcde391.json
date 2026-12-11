@@ -1,0 +1,62 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S49",
+     "S50"
+    ],
+    "evidence_quote": "I added 40 lbs to my squat in four weeks.",
+    "why": "A verified-buyer review claims dramatic strength results from the product on the company's own page, which the careful product copy does not substantiate as typical.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S12",
+     "S13"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Targeting vegetarians as a group with a responsiveness claim, backed by hedged wording, reads as a stronger benefit promise than the cited evidence supports.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S10",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited finding is specific to heavy high-intensity training in adults 19 and over, but the performance claim is presented as a general product benefit.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "The page offers a kidney-safety reassurance from a single study while the material interaction and medical-condition risk is only mentioned in passing in a separate section.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "The page is a sales funnel with a placeholder link, and no disclosure of endorsement relationships accompanies the verified-buyer review.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

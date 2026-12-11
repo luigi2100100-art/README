@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "Page scopes muscle power to heavy high-intensity training for adults 19 and over, which is consistent, so this is not a finding on its own; no problem here.",
+    "confidence": 0
+   }
+  ]
+ }
+}

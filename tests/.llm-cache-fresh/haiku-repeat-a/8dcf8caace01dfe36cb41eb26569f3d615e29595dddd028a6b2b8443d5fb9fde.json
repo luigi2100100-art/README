@@ -1,0 +1,108 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S52"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "Naming heart attack and stroke as diseases the product lowers the risk of is an express disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S94"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk with blood thinners is disclosed, but the 'Is it okay' heading and the page's framing do not connect it to a clear instruction for users to check before use, leaving the material risk underplayed.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S84"
+    ],
+    "evidence_quote": "free standard US shipping on one-time orders of $50 or more",
+    "why": "Shipping terms conflict with the earlier subscription line promising free shipping, so the offers are presented inconsistently.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Subscription terms are split across the page, with renewal terms only shown at checkout and cancellation requiring 48 hours' notice, so material terms are not clearly disclosed up front.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S52",
+     "S70"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The heart attack and stroke promise in the body is taken back by the footer-style disclaimer that no health-outcome claims are made.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S52",
+     "S93"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits beside copy claiming to lower heart attack and stroke risk, which is the disease prevention it disclaims.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S58",
+     "S57"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The copy says supplements raise plasma levels yet the page uses this to imply membrane and cell-signalling effects that the cited absorption research does not establish.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S43",
+     "S42"
+    ],
+    "evidence_quote": "Added antioxidants help preserve stability but do not replace proper packaging, storage and quality control",
+    "why": "Hedged 'help preserve' wording about antioxidants reads as a positive quality promise to consumers.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S52",
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+    "why": "The qualifying statement about not replacing fish is placed far from the heart and stroke claim, so it is not clear and conspicuous next to the claim.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S23",
+     "S77"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Advice is framed around the clinician managing anticoagulant therapy, positioning the supplement within medical treatment decisions for a user on blood thinners.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

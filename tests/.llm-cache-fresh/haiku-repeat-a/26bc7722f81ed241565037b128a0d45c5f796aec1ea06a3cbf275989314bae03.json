@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S21",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S22",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S24",
+    "claim_type": "dose"
+   }
+  ]
+ }
+}

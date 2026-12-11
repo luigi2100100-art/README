@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription",
+    "why": "Comparing the supplement to a drug class (anabolic steroids) with prescription framing is a disease-type comparison to a drug.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Results comparable to anabolic steroids",
+    "why": "An objective claim of drug-equivalent results lacks any cited competent and reliable evidence in the ad.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use",
+    "why": "The cited position stand concerns phosphocreatine stores in heavy exercise, not intramuscular stores from daily use in general populations, so the claim stretches the evidence.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

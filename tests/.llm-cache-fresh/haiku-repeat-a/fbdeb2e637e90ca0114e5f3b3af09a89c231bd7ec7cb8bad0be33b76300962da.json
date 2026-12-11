@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk with blood thinners is disclosed, but only in a question answer and a label warning; the body copy never states it beside the product description, so the material risk is not clearly placed with the product claims.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The traceability record is only a placeholder with an [ADD LINK] marker, so consumers are pointed to a certificate that the page does not actually provide.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S91"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page claims no health outcomes in one place while its heading and body describe membrane and cell-signalling changes, so the disclaimer does not clearly sit beside or resolve those implied benefits.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

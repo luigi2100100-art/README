@@ -1,0 +1,78 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "A disease-cure claim for dry eye is a drug claim, and it sits in a list of people with a named condition.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "People with dry eye.",
+    "why": "Targeting dry eye and claiming a cure makes the product an unapproved drug claim for a specific disease.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S77"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The page discloses the interaction risk but the blood-thinner FAQ and the terms do not make the risk prominent next to the purchase path; combined with the no-claims headline it reads as mitigated only by fine print.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page says it makes no health-outcome claims while elsewhere it asserts a dry-eye cure, so the fine print contradicts the body copy.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "The subscription terms are split across a list and a footer-style line, and the first shipment discount is tied to auto-renewal terms only shown at checkout, so material terms may not be disclosed before billing.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S66"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability pointer leads to a placeholder link ([ADD LINK]) so the record cannot be checked by consumers, undermining the claimed verification.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S46"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited studies support a plasma effect only, yet the page extends the chain to membrane and signalling changes with no matching evidence for this product's form.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

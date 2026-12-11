@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S7",
+     "S25"
+    ],
+    "evidence_quote": "Every ingredient and serving detail is in the table below, so you can check each one against the tub.",
+    "why": "Not a before/after pattern, so this finding is unrelated; leaving it out.",
+    "confidence": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "This may support joint comfort.",
+    "why": "The joint comfort statement is a structure/function-style claim with no substantiation or FDA disclaimer shown in the document.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The joint comfort statement appears without shown substantiation, the FDA disclaimer, or FDA notification.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The joint comfort statement appears without shown substantiation, the FDA disclaimer, or FDA notification.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The claim that all supplement forms raise plasma levels stretches the cited absorption studies beyond the forms and products they may have tested.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

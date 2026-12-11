@@ -1,0 +1,99 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S11",
+     "S10"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "A disease-named outcome (sarcopenia) is tied to an audience of people over 60, with the product claimed to reverse it, which is a disease claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Saying the product reverses a named disease state is an express disease claim that makes it a drug claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer that the product does not treat or cure disease sits on a page where S11 claims the product reverses sarcopenia.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is separated from the reversal claim by other content and is not linked to it by a symbol.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S15",
+     "S19",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged wording about vegetarians and supportive findings is repeated across the page and reads as a stronger promise.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S20"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The finding is stated for heavy high-intensity training for ages 19 and over, but the general product copy broadens who it applies to.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S55",
+     "S65"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Medication and medical condition warnings are present, but the page's sarcopenia claim targets an age-related condition without naming the professional's role, so the warning is weak against the reversal claim.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Kidney safety is claimed from a study limited to healthy individuals while the page does not clearly state the risk for people with medical conditions or medication users beyond a general consult notice.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S62",
+     "S60"
+    ],
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "The purchase call to action follows a checklist with no urgency, so this is not a before/after; this finding is low confidence and may be a false positive.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

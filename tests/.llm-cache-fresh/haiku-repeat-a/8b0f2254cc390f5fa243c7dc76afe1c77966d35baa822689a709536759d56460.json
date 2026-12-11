@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the finding names no group",
+    "why": "The sentence says daily use supports stores without specifying the population or condition, so the evidence scope is unclear and the claim may overreach the studied population.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

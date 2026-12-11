@@ -1,0 +1,59 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+    "why": "The cited position stand is about creatine in heavy exercise, but the product copy broadens the benefit to muscle power and training volume, which the study population and outcomes may not directly match.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Hedged wording is fine, but it is a targeted group claim; this is weak and mainly a context note, so low confidence.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Kidney safety is asserted from a study about healthy people, while medication and medical-condition risks are only pushed to a later professional-consult line, so the safety reassurance is not balanced by a clearly placed risk disclosure.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S66",
+     "S67"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the benefit copy in the page footer section, and the reassurance about kidneys and medication is not placed beside the claims it qualifies.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S13",
+     "S19"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report",
+    "why": "Cited studies are presented as support for product use without any disclosure of relationship to the company; this is not clearly a sponsor issue, so confidence is low.",
+    "confidence": 0.08
+   }
+  ]
+ }
+}

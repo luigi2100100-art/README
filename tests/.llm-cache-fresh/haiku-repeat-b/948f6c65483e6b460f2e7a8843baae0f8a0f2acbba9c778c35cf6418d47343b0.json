@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S19",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S21",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S23",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S24",
+    "claim_type": "scientific_support"
+   }
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Blanket safety claim with no side effects, and it contradicts the blood-thinner interaction and pregnancy/medical warnings elsewhere on the page.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23",
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "so there's nothing to check before you start.",
+    "why": "The page says there is nothing to check, yet elsewhere says to consult a professional and notes warfarin interaction risk, so the material risk is contradicted.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S91"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "Disclaimers say no health claims while the copy describes membrane and cell-signalling changes and the 'Plasma first, then cell membranes' chain implying a health pathway.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are split across lines and a 48-hour cutoff, with the renewal terms only shown at checkout, and the subscribe price applies to the first shipment, so material terms are not clearly disclosed up front.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "This covers your first bottle only, opened or unopened, and you don't need to send it back.",
+    "why": "Refund conditions are split across sentences and the refund is conditional, so the terms are not clearly placed next to the offer.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S21",
+     "S22",
+     "S56"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "Hedged benefit wording repeated across the page, combined with absorption claims, reads as a promise of effect.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S46"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "Cited absorption studies are used to claim all forms work, but the page itself says it does not make form-versus-form comparisons, so the study scope is broader than the evidence.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S1",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page leads with an omega-3 and cell-membrane story while the footer-level statement disavows health outcomes.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S82"
+    ],
+    "evidence_quote": "free standard US shipping on one-time orders of $50 or more.",
+    "why": "Shipping terms differ between subscription and one-time orders in a way that may confuse; not a deadline, so low confidence.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "It may support joint comfort.",
+    "why": "The same hedged joint-comfort benefit is repeated across the page until it reads as a promise.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S50",
+     "S62",
+     "S66",
+     "S81"
+    ],
+    "evidence_quote": "may support joint comfort",
+    "why": "The hedge 'may support' repeated five times does not tell consumers the evidence is weak and reads as a positive promise.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S72",
+     "S73"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page keeps repeating joint-comfort benefit lines while the FAQ answer disclaims health outcomes, so the disclaimer contradicts the body copy.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S96",
+     "S3"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on the page alongside repeated joint-comfort benefit copy, a disease-adjacent claim the disclaimer does not cure.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S83",
+     "S87"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "Price and shipping terms differ between subscription and one-time offers in ways that could mislead without clear comparison.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S84",
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Renewal terms are only referenced rather than clearly stated on the page, and cancellation needs account or support contact, which may not be a simple method.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S78",
+     "S79",
+     "S24"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The blood-thinner interaction risk is disclosed only deep in an FAQ rather than next to the purchase or dosing directions, which weakens the material risk disclosure.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S58",
+     "S57"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited absorption research supports only plasma levels, yet the page's chain implies changes in cell membranes and signalling.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

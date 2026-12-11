@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported.",
+    "why": "The label asserts a specific level of proof for the fish oil line, and the document does not name the studies that would back that grade.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Well supported.",
+    "why": "The label asserts a specific level of proof for a fish oil line, and the document does not name the studies that would back that grade.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "It is an objective claim about a product benefit, and the hedge does not remove the need for competent and reliable evidence that taking it with a meal improves tolerability.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

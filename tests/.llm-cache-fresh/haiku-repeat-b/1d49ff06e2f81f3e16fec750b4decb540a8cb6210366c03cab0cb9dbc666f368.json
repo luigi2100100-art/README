@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S12",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "Using 'cures' about a disease (dry eye) is a drug claim, and the rule applies this even to the product's own benefit statement.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "cures dry eye in as little as two weeks",
+    "why": "A specific cure timeframe for a disease is an objective health-benefit claim that needs well-designed randomized human trial evidence, and none is cited.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "People with dry eye.",
+    "why": "Naming dry eye as the target group ties the product to a specific disease, which is a disease claim under FDA's view.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S60",
+     "S61",
+     "S68"
+    ],
+    "evidence_quote": "By ordering you agree to automatic monthly shipments billed to your card until cancelled in writing.",
+    "why": "Recurring billing terms appear only at the bottom and require cancellation in writing, not a simple online cancel, with an unfinished subscribe link.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Study findings on heavy training and vegetarians are used to support the product's muscle power claim for a broader audience than the studied population.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Reassurance about kidney safety is given while the page's safety guidance is limited to a general consult-if-medication note, leaving the risk for people with kidney conditions under-disclosed.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S18",
+     "S20",
+     "S47"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Combined with the wider page, claims about standard muscle function stay structure/function, but the repeated study framing edges toward implying treatment of a condition; low confidence.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S66",
+     "S67",
+     "S59"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the claims it is meant to qualify and is not linked by a symbol to the benefit statements.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

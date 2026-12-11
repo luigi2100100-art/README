@@ -1,0 +1,63 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "A disclaimer that no health outcome is claimed sits beside page copy that frames fish oil as answering mixed headlines, so the disclosure does not clarify what the product does.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The cited studies support only plasma increases, yet the page moves on to cell-membrane shifts and dough analogies that imply the evidence reaches further down the chain.",
+    "confidence": 0.45
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S90",
+     "S75"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed in the FAQ, but the product's main copy about taking it with a meal and any medication is not tied to this risk, leaving the material warning split across sections.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are pushed to checkout and cancellation is limited to account page or customer support, so the material terms are not clearly disclosed on the offer itself.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S85",
+     "S86",
+     "S88"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The refund terms are split across several sentences with conditions and exclusions added later, so the core promise is qualified away from the claim itself.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

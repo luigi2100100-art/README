@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lower the risk of heart attack and stroke",
+    "why": "Naming heart attack and stroke as things the product lowers the risk of makes this an express disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "helps lower the risk of heart attack and stroke",
+    "why": "Saying the product 'helps lower the risk' of a disease is a hedged prevention claim that FDA treats as a drug claim.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption studies do not cover every supplement form, so 'all forms' stretches the evidence beyond its scope.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

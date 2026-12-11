@@ -1,0 +1,57 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S78"
+    ],
+    "evidence_quote": "free standard US shipping",
+    "why": "Not relevant; skip.",
+    "confidence": 0
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S84"
+    ],
+    "evidence_quote": "PeakFuel team members earn a $25 bonus for every friend or family member who posts a 5-star review of PeakFuel Omega-3.",
+    "why": "Paid reviews by employees and their friends/family are undisclosed material connections, and no disclosure is shown in the review context.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Renewal terms are only pointed to at checkout, and cancellation is tied to a 48-hour window, which is not clearly disclosed before billing.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FDA-DIS-04",
+    "sentences": [
+     "S56"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "Study citations used to support absorption claims are fine alone, but combined with the chain on this page the copy extends toward unestablished cell-level effects.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S93"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page elsewhere offers no safety assurance; this is a disclosure-consistency check and is adequately disclosed.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S36",
+     "S37"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time.",
+    "why": "Placed right after 'No loading phase is required', the cited finding about gradual store-building over time can read as showing that PeakFuel's single 5 g daily serving works quickly, which the study does not establish.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "sharpens memory and focus",
+    "why": "The headline states an objective cognitive health benefit with no competent and reliable scientific evidence cited for this product.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

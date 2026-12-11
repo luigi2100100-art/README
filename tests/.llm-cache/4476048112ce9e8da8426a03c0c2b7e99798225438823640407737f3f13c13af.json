@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "written by our marketing team",
+    "why": "Testimonials presented as customer reviews were written by the company's own marketing team, which is a fake or company-written review.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

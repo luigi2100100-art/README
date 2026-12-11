@@ -1,0 +1,61 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "Someone doing heavy, high-intensity training, 19 and over.",
+    "why": "Targeted audience framing for heavy training is fine, but the muscle power finding is tied to a specific audience that may read as a performance promise; low severity.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S63",
+     "S53",
+     "S52"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "A kidney safety assurance is presented as a reassurance while the page's own caution about medication and medical conditions is buried, so the safety message is not balanced with material risk.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S47",
+     "S17",
+     "S19"
+    ],
+    "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+    "why": "Citing a position stand to call this product's form gold-standard, when the stand is about creatine generally, stretches the study beyond what it supports (study-claim mismatch).",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S47",
+     "S17"
+    ],
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+    "why": "The cited position stand supports creatine's effects but the gold-standard wording applied to this product's form is not what the study claims.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S55"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged vegetarian responsiveness claim sits alongside other hedged wording, which can read as a promise to vegetarian buyers.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

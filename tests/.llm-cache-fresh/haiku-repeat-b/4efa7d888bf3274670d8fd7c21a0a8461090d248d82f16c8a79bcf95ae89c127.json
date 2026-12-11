@@ -1,0 +1,72 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "my brain fog was gone",
+    "why": "A testimonial about a key result (brain fog resolved in two weeks) implies buyers will generally get that result without evidence of typical results.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I haven't missed a deadline since.",
+    "why": "The testimonial implies a performance result (productivity) that the company has no evidence buyers will generally achieve.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-END-01",
+    "evidence_quote": "(Dana K., verified buyer)",
+    "why": "No disclosure is given of whether Dana received free product, a discount or other material connection; 'verified buyer' does not disclose that.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "Implies every claim is backed by named sources, a level-of-proof assurance the page may not be able to substantiate for each claim.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "have the potential to interact with warfarin and similar anticoagulants",
+    "why": "This is a disclosed significant interaction, so it is not a violation; no finding.",
+    "confidence": 0
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription price and renewal frequency are in the body but the offer is presented before the consent step; the terms should be placed next to the offer.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material renewal terms are deferred to checkout rather than disclosed next to the subscription offer, which the rule treats as a red flag.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "up to 48 hours before your next shipment date",
+    "why": "The cancellation deadline is a material term placed in a list item away from the offer and is not clearly disclosed before billing.",
+    "confidence": 0.3
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "the record to check is the certificate of analysis",
+    "why": "Certificate of analysis is a batch test rather than a level-of-proof claim; no violation.",
+    "confidence": 0
+   }
+  ]
+ }
+}

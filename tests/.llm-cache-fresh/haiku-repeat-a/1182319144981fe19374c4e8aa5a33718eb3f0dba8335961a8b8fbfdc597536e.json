@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "cancelled by phone",
+    "why": "Cancellation only by phone is a red flag under the simple-cancellation requirement for auto-renewing subscriptions.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

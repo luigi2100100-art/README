@@ -1,0 +1,82 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S6",
+     "S7",
+     "S8"
+    ],
+    "evidence_quote": "On all three, the softgel keeps its own counsel.",
+    "why": "The page raises doubts about label accuracy, freshness and quality but leaves them unresolved, which reads as implicit reassurance without evidence.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S56"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The hedge is attached to a list of citations rather than placed next to a claim, so consumers may not connect the limitation to the plasma-versus-membrane claim.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S84",
+     "S85"
+    ],
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "Scarcity and deadline claims must be verifiable; the page gives no evidence that the stock count or the midnight end is true.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription material terms such as the 10% discount applying to every shipment and the 48-hour skip window are only referenced rather than clearly disclosed before billing.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S75",
+     "S94"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page then asks the consumer to check with a clinician without stating the risk clearly alongside the product offer.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S2",
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "Someone who already knows what EPA and DHA are can still doubt the bottle in front of them.",
+    "why": "The sequence of doubt-then-answer framing is mild but no substantiated claim is made about the product's typical results, so this is low risk.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The FAQ disclaimer conflicts with the product copy describing EPA and DHA changing cell membranes and signalling, which implies biological effects.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

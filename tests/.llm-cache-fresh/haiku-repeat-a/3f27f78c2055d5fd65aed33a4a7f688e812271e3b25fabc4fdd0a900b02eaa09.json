@@ -1,0 +1,78 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S2",
+     "S68"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "The headline-level promise of sharper memory and focus from day one is not taken back by the fine-print statement that PeakFuel makes no health-outcome claims, and the disclaimer sits far from the claim.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S56",
+     "S46"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The page hedges the plasma-only finding while the headline and other copy imply cell-level or cognitive benefit, so hedging does not establish what consumers will take from it.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S2",
+     "S5"
+    ],
+    "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+    "why": "Memory and focus claims paired with the page's disease-adjacent framing of EPA and DHA risk implying an effect on a disease state of the body, which is a drug claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in a question block and a label warning, while the product page never states the risk next to the purchase path.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The subscription price and renewal terms are spread across sections and cancellation is limited to account page or customer support, which may not be a simple stop method and the terms are not placed next to the offer.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability row contains a placeholder link, so the record consumers are told to check is not actually available.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S36"
+    ],
+    "evidence_quote": "certificate of analysis by lot number on the product page [ADD LINK]",
+    "why": "A placeholder shows the batch-testing record is not yet live, undermining the quality claims that depend on it.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

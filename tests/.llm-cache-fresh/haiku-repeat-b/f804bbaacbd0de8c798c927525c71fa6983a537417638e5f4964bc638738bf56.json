@@ -1,0 +1,121 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Single sentence already flagged elsewhere; but combined with S67-S68 it is an unsupported safety/drug-comparison claim, so keep only as cross-check.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S20"
+    ],
+    "evidence_quote": "without the prescription",
+    "why": "Positions the product as an alternative to prescription drugs, which is a drug-substitute framing rather than a structure/function claim.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S20",
+     "S54"
+    ],
+    "evidence_quote": "without the prescription or the side effects.",
+    "why": "A 'no side effects' comparison to steroids needs evidence, and the page gives only a generic consult-a-professional note with no interaction disclosure.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S68",
+     "S18",
+     "S21"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits on a page whose copy describes supporting muscle power and intramuscular stores, and the disclaimer itself is far from those claims, not clearly tied to them.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S68",
+     "S18"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed far from the claims it would qualify and is not linked by a symbol, so it is not clearly and conspicuously tied to them.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S13",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged benefit language about muscle power and responsiveness is repeated across the page, reading more like a promise.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S23",
+     "S24",
+     "S25"
+    ],
+    "evidence_quote": "\"How do I know what's actually in the tub?\"",
+    "why": "The question-and-answer structure is not a before/after story, so this is a weak signal and likely not a real finding.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S48",
+     "S17"
+    ],
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form.",
+    "why": "Cited position stands are presented as endorsements of the product without disclosing any sponsor relationship; weak signal only.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18",
+     "S53"
+    ],
+    "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+    "why": "Study is about heavy anaerobic training while the product copy generalizes to muscle power and training volume, and the S10 target group is limited to 19+, so the scope match needs checking.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Vague hedging about vegetarians is not clearly tied to the product and could be read as a positive benefit claim.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S61",
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "The purchase path is an unfinished placeholder, so terms and cancellation for the ordering step cannot be verified.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

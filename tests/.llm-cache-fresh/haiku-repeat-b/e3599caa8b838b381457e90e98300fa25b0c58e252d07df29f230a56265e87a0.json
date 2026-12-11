@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "help you build muscle",
+    "why": "The muscle-building claim is made for all buyers, but the cited evidence covers heavy, high-intensity training in specific populations.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "help you build muscle",
+    "why": "The muscle-building claim is made for all buyers, but the cited evidence covers heavy, high-intensity training in specific populations.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "help you build muscle",
+    "why": "The muscle-building claim is made for all buyers, but the cited evidence covers heavy, high-intensity training in specific populations.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

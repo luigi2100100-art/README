@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-03",
+    "sentences": [
+     "S1",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel CardioGuard Omega-3",
+    "why": "The product name 'CardioGuard' points to a heart disease, while the footer copy says the product makes no health-outcome claims, so the name alone makes a disease claim.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-11",
+    "sentences": [
+     "S1",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The heart-related product name implies a cardiac disease while the visible copy stays in careful wording.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S1",
+     "S91"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits alongside a 'CardioGuard' name that implies a heart-disease effect, which the disclaimer does not cancel.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

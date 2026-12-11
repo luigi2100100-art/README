@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S52",
+     "S93"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "The disclaimer 'not intended to diagnose, treat, cure, or prevent any disease' sits on the page, but S52 makes a disease-risk claim about heart attack and stroke, so the disclaimer is contradicted by the copy.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S52"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The answer to 'What is PeakFuel claiming?' says there are no health-outcome claims, yet the 'Who it helps' section promises lower risk of heart attack and stroke.",
+    "confidence": 0.75
+   }
+  ]
+ }
+}

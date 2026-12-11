@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S3",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S6",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S10",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S12",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S13",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S14",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S15",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S16",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S17",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S18",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S20",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S21",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S22",
+    "claim_type": "offer_terms"
+   },
+   {
+    "sentence": "S23",
+    "claim_type": "offer_terms"
+   }
+  ]
+ }
+}

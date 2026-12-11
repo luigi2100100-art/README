@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S13",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "Only 12 bottles left at this price.",
+    "why": "Scarcity claim presented as fact with no evidence it is accurate.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FTC-URG-01",
+    "evidence_quote": "The offer ends at midnight tonight.",
+    "why": "Deadline is a factual claim that must be true; nothing in the document confirms it.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "Subscription price is stated in a sentence that does not clearly tie the recurring charge and frequency to the offer before billing; terms should be clear next to the offer.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "If the softgels have a strong, sharp or unusual smell or taste, stop use and contact us.",
+    "why": "This is a usage caution, not a violation; no finding.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

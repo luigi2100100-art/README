@@ -1,0 +1,80 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+    "why": "A before/after weight and performance story is set up by the order of the text, implying dramatic transformation the company has not substantiated as typical.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S14",
+     "S15"
+    ],
+    "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+    "why": "Before and after framing with dramatic performance results is presented as a story without substantiation of typicality.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S20",
+     "S22"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The 'supports' benefit is restated across the page in several places and reads as a promise despite hedged wording.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Hedged vegetarian responsiveness claim is used as a targeting cue; no disease issue but qualifies as weak hedged wording.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55",
+     "S65"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Kidney safety is asserted from a study while significant risk for medication users and people with conditions is only generically referred to a professional, so the material risk is not clearly disclosed alongside the claim.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S4",
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "Disclaimer sits in footer fine print while the page's before/after and performance copy makes outcome promises; the disclaimer cannot take back those promises.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+    "why": "Call to action is followed by an unfinished placeholder link, leaving the purchase path unverified rather than a scarcity issue; low-confidence note on incomplete ordering information.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

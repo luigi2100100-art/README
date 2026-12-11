@@ -1,0 +1,98 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S64",
+     "S63"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "A dry-eye disease claim sits in a list with no disclaimer, and the only qualifier on the page is a general 'no health-outcome claims' line far away.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "Saying the product cures a named disease is an express disease claim that makes it a drug in FDA's view.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S66",
+     "S70"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page contradicts itself with a health-outcome claim in S64 while S70 denies any, and the disclaimer is not placed next to the claim.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The headline-like promise of curing dry eye is taken back by a fine-print denial of health-outcome claims.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S93",
+     "S64"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer that the product does not treat or cure disease sits on a page where a list item says it cures dry eye.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S83"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants (NIH ODS, 2025; Javaid et al., 2024).",
+    "why": "Material interaction risk is disclosed in a FAQ, but the subscription and checkout copy does not carry it, so the risk is only partly disclosed where people buy.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S82",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Renewal terms are only pointed to at checkout by a line rather than clearly stated, and cancellation requires a 48-hour window before the shipment.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S46",
+     "S56"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited research supports only plasma increases, while the page elsewhere implies downstream membrane and cell effects that the studies do not establish across forms.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S52",
+     "S55"
+    ],
+    "evidence_quote": "EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
+    "why": "The chain from supplement to membrane shift presents a progression story that moves readers toward a transformation effect the cited work does not show.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

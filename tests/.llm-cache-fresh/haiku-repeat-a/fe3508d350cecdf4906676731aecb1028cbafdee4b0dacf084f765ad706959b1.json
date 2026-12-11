@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "The kidney-safety reassurance is stated for healthy people, while the only caveat, that medication or medical conditions need a professional, sits in a separate sentence and does not name kidney concerns.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

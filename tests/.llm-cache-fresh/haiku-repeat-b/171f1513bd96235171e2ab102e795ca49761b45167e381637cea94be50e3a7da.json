@@ -1,0 +1,64 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Scarcity and deadline claims are factual statements that must be accurate, and nothing on the page substantiates the stock count or the midnight price end.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S18",
+     "S19",
+     "S11"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited position stand supports the claim only for heavy training in a specific population, while the page presents it as a general product benefit.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S17",
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation.",
+    "why": "Hedged wording such as 'may' and 'supports' repeated across the page reads to consumers as a firm benefit promise.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S50",
+     "S52",
+     "S53"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Kidney and medication concerns are answered with a reassurance drawn from a study, and the page does not clearly disclose interaction risks for people on medication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S68",
+     "S69",
+     "S45"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits in footer fine print while the page's body copy describes muscle power and performance benefits, so it does not clearly qualify the claims.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

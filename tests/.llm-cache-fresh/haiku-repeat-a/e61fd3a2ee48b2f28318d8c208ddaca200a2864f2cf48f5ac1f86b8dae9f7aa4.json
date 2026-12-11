@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Reversing sarcopenia, a age-related muscle loss condition, is a disease treatment claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "sarcopenia, the muscle loss that comes with age",
+    "why": "Naming sarcopenia as the condition the product acts on is an express disease claim.",
+    "confidence": 0.75
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The cited studies are not shown to support this responsiveness claim for the product, so the implied level of proof may not be met.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

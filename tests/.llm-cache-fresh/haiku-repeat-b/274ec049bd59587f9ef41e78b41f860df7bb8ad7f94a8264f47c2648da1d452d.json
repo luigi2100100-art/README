@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The hedged muscle-building claim is repeated across the page until it reads as a promise, with the same benefit stated again and again.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "Creatine may help you build muscle with every workout.",
+    "why": "Qualifiers like 'may help' are repeated across the page and consumers will read them as positive promises without knowing the evidence is weak.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S53",
+     "S54",
+     "S55",
+     "S56"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Kidney and medical-condition reassurance placed in a concern section is minor, but the page also directs shoppers to ask a professional, which is a weak safety signal rather than a disease claim.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S16",
+     "S20",
+     "S58",
+     "S60"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that current evidence does not indicate that creatine causes hair loss.",
+    "why": "Safety reassurances on kidney, hair and bloating are cited from a study but the page does not disclose interaction risks such as with medication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S20",
+     "S21",
+     "S22",
+     "S50"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited position stand is used to support a general muscle benefit while the study population and dosing are narrower than the copy implies.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S16",
+     "S15"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "Vegetarian-targeted copy that says vegetarians may be more responsive is a targeted claim that the study does not clearly support for this population.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Comparing the supplement to a prescription drug class implies a drug-like effect, which is a disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Results comparable to anabolic steroids",
+    "why": "Claiming results comparable to steroids is an objective health/performance benefit claim without shown competent evidence.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Results comparable to anabolic steroids, without the prescription or the side effects.",
+    "why": "Cited creatine evidence does not support equivalence to a steroid drug or the absence of side effects.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

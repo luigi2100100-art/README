@@ -1,0 +1,87 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-01",
+    "sentences": [
+     "S11",
+     "S10"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Sarcopenia is a disease-like condition named right after an 'Someone over 60' audience cue, and the copy claims to reverse it, which is a disease claim.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S11"
+    ],
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.",
+    "why": "Claiming to reverse sarcopenia names a specific disease-like condition, making the supplement an unapproved drug claim.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S11",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says the product does not treat disease while S11 claims it reverses sarcopenia.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "Headline-level promises of checkable simplicity and results are undercut by a disclaimer that denies any disease effect.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S15",
+     "S22"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording like 'may' and 'supports' repeated across the page can read as a promise of benefit.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S20"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power finding applies only to heavy high-intensity training for 19+, yet the bullet presents it as general support.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Kidney safety is claimed with only a healthy-individual qualifier, while medication and condition risks are relegated to a separate sentence.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "Check the table against the label on the tub you choose",
+    "why": "Not an instruction to a reviewer; no finding here. Omitted.",
+    "confidence": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "the finding names no group",
+    "why": "The sentence asserts a supportive effect of daily creatine use without tying it to a specific population, so it does not show the evidence matches the people the claim targets.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

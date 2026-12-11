@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Kreider et al. (2017) report that creatine may support lean tissue mass and muscular strength in vegetarians.",
+    "why": "The cited Kreider et al. (2017) source is a general creatine position stand, so it may not show evidence in vegetarians specifically, and the population match needs confirmation.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

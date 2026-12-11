@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "The scarcity line and the midnight price deadline are factual urgency claims placed beside the order call-to-action, and nothing on the page shows they are accurate.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

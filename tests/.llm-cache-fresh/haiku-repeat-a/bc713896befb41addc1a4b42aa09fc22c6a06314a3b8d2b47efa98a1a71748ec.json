@@ -1,0 +1,52 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S12",
+     "S15",
+     "S18"
+    ],
+    "evidence_quote": "On PeakFuel Omega-3, the largest milligram figure is the weight of the oil.",
+    "why": "The page's own emphasis on the largest figure as the oil weight is a repeated framing that could lead consumers to read fish oil weight as the omega-3 dose, which the page itself says differs.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S99",
+     "S101",
+     "S102"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants; talk to a healthcare provider",
+    "why": "The interaction risk with blood thinners is disclosed only in a buried FAQ answer, not beside the product panel or the directions, which are silent on it.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S10",
+     "S47"
+    ],
+    "evidence_quote": "Below, the fish oil vs omega-3 question gets answered on one label, PeakFuel Omega-3’s, from the front panel down.",
+    "why": "Educational-style content promoting the brand's product is presented without a clear sponsor disclosure, though this is a weak signal.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S95",
+     "S105",
+     "S106"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits at the bottom of the page far from the product claims about EPA and DHA and the omega-3 content it addresses.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

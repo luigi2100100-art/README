@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "The subscription's renewal and cancellation terms are deferred to checkout rather than disclosed next to the offer, which the rule treats as a red flag.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

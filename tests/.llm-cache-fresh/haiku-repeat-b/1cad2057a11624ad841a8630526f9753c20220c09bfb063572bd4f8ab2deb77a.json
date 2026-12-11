@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "It may support joint comfort.",
+    "why": "This structure/function-style claim appears in the ad without the required FDA disclaimer or any substantiation shown on the page.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

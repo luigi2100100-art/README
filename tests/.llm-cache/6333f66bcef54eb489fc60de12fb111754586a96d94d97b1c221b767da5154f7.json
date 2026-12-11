@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S60"
+    ],
+    "evidence_quote": "PeakFuel Creatine Monohydrate is rated #1 by CreatineRankings, the independent ranking site we operate.",
+    "why": "The ranking is presented as independent while the same sentence says the brand operates the site, so the claim of independence contradicts the connection and the rating is not clearly qualified.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

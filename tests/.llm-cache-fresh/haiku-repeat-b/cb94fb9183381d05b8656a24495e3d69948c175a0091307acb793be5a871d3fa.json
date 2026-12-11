@@ -1,0 +1,67 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel Nutrition.",
+    "why": "The document is a campaign brief for a brand's own posts, so no endorser disclosure issue arises here; this finding is not supported and should be dismissed.",
+    "confidence": 0.05
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S36",
+     "S57",
+     "S75",
+     "S79"
+    ],
+    "evidence_quote": "EPA is 480 mg and DHA is 320 mg, per 2 softgels.",
+    "why": "The same EPA and DHA amounts are repeated across the Post 1 hook, script, caption and alt text, which is a repeated product-content line rather than a hedged benefit, so this is weak.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S404",
+     "S405",
+     "S406",
+     "S413",
+     "S414"
+    ],
+    "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+    "why": "The guarantee is qualified by a shipping-refund exclusion placed in a separate sentence, which is a clear disclosure of the limit; no contradiction is evident.",
+    "confidence": 0.1
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S410",
+     "S411",
+     "S412"
+    ],
+    "evidence_quote": "Skip, pause or cancel up to 48 hours before the next shipment date.",
+    "why": "Subscription terms are placed in the caption with a pointer to checkout, which may be acceptable, but the material renewal terms are not fully disclosed in the copy, so a reviewer should confirm the checkout disclosure.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S81",
+     "S82",
+     "S260",
+     "S261"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is placed in the caption body rather than linked by a symbol to the claims, but the claims are structure/function and the disclaimer is on the same post.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

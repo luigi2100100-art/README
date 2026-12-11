@@ -1,0 +1,76 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S5",
+     "S6",
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The page's own qualifiers narrow claims to specific groups, but the cross-references are inconsistent with the blanket framing and this is not a clear headline-versus-fine-print conflict, so confidence is low.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Targeting vegetarians as more responsive to this supplement implies a benefit for a specific group without substantiation on the page.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S3",
+     "S4",
+     "S17",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "Performance claims are attributed to a position stand that describes mechanisms, and the disclosure of who it applies to sits in separate fine print rather than next to the claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S50",
+     "S52",
+     "S53",
+     "S63"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "A reassurance about kidneys is given for healthy people while people with medical conditions are only referred elsewhere, leaving the material risk for those groups unaddressed.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S58",
+     "S59"
+    ],
+    "evidence_quote": "If the ingredient line, serving size and directions match what you were looking for, the next step is the product page.",
+    "why": "Hedged or conditional wording steering toward purchase does not tell consumers the evidence is limited.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S16",
+     "S17",
+     "S52",
+     "S55"
+    ],
+    "evidence_quote": "Kreider et al. (2017) reports that current evidence does not indicate that creatine causes hair loss.",
+    "why": "Multiple cited findings that address kidney and hair safety reference disease-related outcomes, which together signal disease relevance on a supplement page.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

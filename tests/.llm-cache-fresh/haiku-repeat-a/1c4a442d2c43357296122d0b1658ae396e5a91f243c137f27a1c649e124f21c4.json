@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The hedge 'may be more responsive' is a vague qualifier that consumers may read as a positive promise about the product's effect in vegetarians, without stating how weak the underlying evidence is.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-SF-01",
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "This structure/function-style claim appears in the copy with no FDA disclaimer shown and no evidence of substantiation or FDA notification on file.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The cited ISSN position stand addresses power, training volume and phosphocreatine/ATP support in heavy exercise, not muscle building, so the outcome claim goes beyond the evidence.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "until cancelled in writing",
+    "why": "Cancellation only by written letter is a red flag under the rule, which requires a simple way to stop recurring charges.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe and save 15%.",
+    "why": "The subscription offer lacks clearly disclosed material terms such as billing frequency, price and cancellation method next to the offer.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

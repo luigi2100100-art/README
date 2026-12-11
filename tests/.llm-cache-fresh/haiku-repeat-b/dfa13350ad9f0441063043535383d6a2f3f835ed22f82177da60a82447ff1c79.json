@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S12",
+     "S13"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Vegetarian targeting combined with a study framed as supplementation response reads as a tailored benefit for a population segment, not a general label fact.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "Someone doing heavy, high-intensity training, 16 and over.",
+    "why": "The page targets ages 16 and over while the disclosure says adults 19 and over, and no safety statement addresses minors 16 to 18.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S64",
+     "S10"
+    ],
+    "evidence_quote": "This page is for adults 19 and over; anyone under 19 should speak with a healthcare provider.",
+    "why": "The fine print age limit of 19 conflicts with the 16-and-over audience the copy invites, so the disclosure does not match the targeting.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S60",
+     "S61"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "An unfinished purchase link placeholder remains in the sales path, so the order step is not functional or clearly presented.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

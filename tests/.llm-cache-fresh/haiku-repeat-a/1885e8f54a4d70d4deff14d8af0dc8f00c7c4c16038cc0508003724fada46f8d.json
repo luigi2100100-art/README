@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S95",
+     "S78"
+    ],
+    "evidence_quote": "Subscriptions renew automatically and are billed every 30 days until cancelled by phone.",
+    "why": "The subscription auto-renews and is billed until cancelled, and cancellation is offered only by phone, which is not a simple way to stop recurring charges, and the renewal terms sit in the label warnings area rather than at the offer.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S50",
+     "S55"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page disclaims health outcomes while body copy says EPA and DHA can influence cell signalling and that the chain ends with a membrane shift, which reads as a physiological promise the disclaimer takes back.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

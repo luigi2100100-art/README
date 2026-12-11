@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The phrase 'All supplement forms' claims broad proof across forms, which the cited sources (absorption research on specific forms) may not establish for every form the product could be compared against.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NET-01",
+    "evidence_quote": "the chain above ends with that kind of shift",
+    "why": "The dough analogy implies the cell-membrane shift produces a health effect in the body, which is an implied benefit the evidence does not show.",
+    "confidence": 0.2
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Omega-3 fatty acids are incorporated into cell membranes throughout the body",
+    "why": "The cited sources describe incorporation in general, but the ad presents it for this product without matching it to the product's dose, form or population.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

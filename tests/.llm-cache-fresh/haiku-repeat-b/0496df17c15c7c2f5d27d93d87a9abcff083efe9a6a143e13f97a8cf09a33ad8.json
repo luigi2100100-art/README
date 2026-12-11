@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "EPA and DHA help prevent heart disease.",
+    "why": "Saying the supplement prevents a specific disease is an express disease claim that makes it an unapproved drug claim.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "Using the verb prevent about a disease is a drug claim regardless of the hedge or wording.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025)",
+    "why": "The claim that all supplement forms raise plasma levels overstates what the cited sources show about the product itself, so the level of proof is not supported.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S15",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "It points to a record and implies lot-level verification that the copy does not establish, which overstates the level of proof behind the product.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

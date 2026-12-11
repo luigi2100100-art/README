@@ -1,0 +1,59 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The Traceability row only says the certificate is on the product page with a placeholder link, so the record a reader is pointed to is not actually available.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed, but the page does not state it plainly beside the product's advertised benefits, and the disclaimer is buried in label warnings.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Key subscription terms such as the 10% discount applying to every shipment and cancellation timing are spread across sections and only referenced at checkout rather than clearly disclosed up front.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S85",
+     "S86"
+    ],
+    "evidence_quote": "This covers your first bottle only, opened or unopened, and you don't need to send it back.",
+    "why": "The refund terms in the satisfaction guarantee are qualified in separate paragraphs rather than placed next to the refund promise.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S56"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's sections describe EPA and DHA shifting membrane makeup and cell signalling, while the FAQ says no health-outcome claims are made, creating tension between headline-style content and the disclaimer.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

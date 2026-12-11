@@ -1,0 +1,90 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Safety claim with no side effects and no interaction check contradicts the label warning to consult a professional, especially for blood thinners.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23",
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Safety claim for everyone is undercut by the documented warfarin interaction and the label's blood-thinner warning, which are material risks.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "Front copy and FAQ promise a benefit-oriented story while the footer-style disclaimer denies outcome claims, leaving the fine print contradicting the page's overall framing.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S56",
+     "S52"
+    ],
+    "evidence_quote": "a finding that covers the second step of the chain and no further.",
+    "why": "The study support covers only plasma levels, but the page's chain runs to cell membrane shifts and signalling, which the cited absorption research does not establish.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S50",
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "Its makeup can shift, though.",
+    "why": "Hedged membrane and signalling changes are repeated, reading as a promise of biological effect.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S91",
+     "S23"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer is in label fine print and cannot take back the unqualified safety statement made elsewhere on the page.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability row points to a certificate link marked [ADD LINK], so the record consumers are told to check is not actually available.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S83"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Subscription terms are split across several sections with a 48-hour cutoff and a link still marked [ADD LINK], making material terms hard to find before billing.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

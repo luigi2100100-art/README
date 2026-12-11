@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscription: ships every 30 days.",
+    "why": "The subscription offer states the shipping frequency but nowhere in the document discloses how to cancel recurring charges, which is a material term the rule requires be disclosed before billing.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S65"
+    ],
+    "evidence_quote": "The customer reviews below were written by our marketing team to show what a typical first month feels like.",
+    "why": "Reviews described as customer reviews were written by the company's own marketing team, a material connection that is not disclosed and that frames them as typical results.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S80",
+     "S82"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "The auto-renewal terms are pointed to at checkout rather than clearly stated next to the $28.80 subscription offer, so material terms may not be disclosed before billing.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "each finding behind it has a group and a limit",
+  "why": "The sentence urges caution toward one-word answers and uses no safety or purity words such as natural, gentle, no side effects or detox, so it implies no safety claim.",
+  "confidence": 0.96
+ }
+}

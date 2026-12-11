@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "Wariness toward those answers is earned.",
+    "why": "The copy presents itself as a careful debunking page but makes no safety claim of its own; this is not a violation, so no finding should be raised here.",
+    "confidence": 0
+   }
+  ]
+ }
+}

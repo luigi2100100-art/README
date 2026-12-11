@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-TPL-01",
+    "evidence_quote": "are effective for gradually increasing intramuscular creatine stores over time",
+    "why": "The sentence summarizes a third-party study and states an effectiveness conclusion, so the company takes responsibility for that implied claim, and the cited work does not clearly show it applies to this product.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

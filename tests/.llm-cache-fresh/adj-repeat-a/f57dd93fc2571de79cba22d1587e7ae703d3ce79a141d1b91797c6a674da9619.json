@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+  "why": "The cited position stand is about creatine monohydrate, which is the form the product contains (PeakFuel Creatine Monohydrate), so the cited source and the product match and no population, dose or outcome mismatch is shown.",
+  "confidence": 0.72
+ }
+}

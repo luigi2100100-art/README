@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-TPL-01",
+  "evidence_quote": "Kreider et al. (2017) describe short-term loading as one studied approach and report that lower daily doses of 3 to 5 g per day are effective",
+  "why": "The sentence cites a position stand by name to describe what it reports about creatine dosing, without linking to an article that implies unsupported product claims or an undisclosed company-owned 'independent' site.",
+  "confidence": 0.8
+ }
+}

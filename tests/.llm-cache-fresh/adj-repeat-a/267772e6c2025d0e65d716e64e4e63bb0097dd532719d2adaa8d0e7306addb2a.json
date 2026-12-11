@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "PeakFuel is third-party tested and manufactured following GMP (good manufacturing practice) standards.",
+  "why": "The sentence describes testing and manufacturing processes and uses no vague qualifiers like 'may' or 'helps', so the hedged-claim rule does not apply.",
+  "confidence": 0.9
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S52",
+     "S54"
+    ],
+    "evidence_quote": "The International Society of Sports Nutrition position stand (Kreider et al., 2017) describes creatine monohydrate as the gold-standard form.",
+    "why": "The 'gold-standard' wording comes from a general description of the monohydrate form, but it sits beside a specific product's listing, which could imply endorsement of this product.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S69",
+     "S70"
+    ],
+    "evidence_quote": "PeakFuel is third-party tested and manufactured following GMP (good manufacturing practice) standards.",
+    "why": "The testing claim names no tester, and the page itself admits the statement does not say who carried it out, so consumers cannot verify it.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

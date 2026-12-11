@@ -174,3 +174,21 @@ test('Anthropic: Haiku for checks, priced per model; the key is read from TOOL_A
   assert.ok(Math.abs(llm.stats.costUsd - (pr.input + pr.output)) < 1e-9);
   assert.ok(!JSON.stringify({ m: llm.metadata(), s: llm.stats, n: llm.notice }).includes(secret));
 });
+
+test('useModelOf runs checks on the rewrite model (names from config), priced and cached under that model', async () => {
+  const cfg = loadConfig();
+  const sent = [];
+  const dir = tmpCache();
+  const mk = (useModelOf) => createLLM({ env: { LLM_PROVIDER: 'anthropic', TOOL_ANTHROPIC_KEY: 'x' }, cacheDir: dir, sleep: async () => {}, useModelOf,
+    send: async (req) => { sent.push(req.model); return { text: '{"n":1}', usage: { input: 1_000_000, output: 0 } }; } });
+  const big = mk({ check: 'rewrite' });
+  assert.equal(big.models.check, cfg.providers.anthropic.models.rewrite);
+  assert.equal(big.metadata().models.check, cfg.providers.anthropic.models.rewrite);
+  await big.call('check', { system: 's', user: 'u', schema });
+  assert.equal(sent[0], cfg.providers.anthropic.models.rewrite);
+  assert.ok(Math.abs(big.stats.costUsd - cfg.providers.anthropic.pricing_per_million_usd[cfg.providers.anthropic.models.rewrite].input) < 1e-9);
+  const small = mk();
+  await small.call('check', { system: 's', user: 'u', schema });
+  assert.equal(small.stats.cacheHits, 0, 'the default model must not reuse the larger model\'s saved answer');
+  assert.throws(() => mk({ check: 'nope' }), /useModelOf/);
+});

@@ -152,21 +152,31 @@ if (cmd === 'rescore') {
   process.exit(0);
 }
 if (cmd === 'detect') {
-  // node src/cli.js detect [all|seeded|clean] [--case <id>] [--plan]
+  // node src/cli.js detect [all|seeded|clean|...] [--case <id>]... [--plan] [--check-model rewrite] [--fresh-cache <name>]
   const args = process.argv.slice(3);
-  const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2', 'holdout-v3', 'holdout-v4'].includes(args[0]) ? args[0] : 'all';
-  const ci = args.indexOf('--case');
-  const caseId = ci >= 0 ? args[ci + 1] : undefined;
+  const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2', 'holdout-v3', 'holdout-v4', 'cases'].includes(args[0]) ? args[0] : 'all';
+  // --case <id> may be repeated. --check-model rewrite: run the checks on the model configured
+  // for rewrites (one-off comparison). --fresh-cache <name>: ignore the saved answers and keep
+  // this run's answers in tests/.llm-cache-fresh/<name>/ (re-use the name to continue a capped pass).
+  const opt = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : undefined; };
+  const caseIds = args.flatMap((a, i) => (a === '--case' ? [args[i + 1]] : []));
+  const caseId = caseIds.length > 1 ? caseIds : caseIds[0];
+  const llmOpts = {};
+  if (opt('--check-model')) llmOpts.useModelOf = { check: opt('--check-model') };
+  if (opt('--fresh-cache')) {
+    if (!/^[a-z0-9-]+$/.test(opt('--fresh-cache'))) { console.error('--fresh-cache name: lowercase letters, digits and hyphens only'); process.exit(2); }
+    llmOpts.cacheDir = path.join('tests', '.llm-cache-fresh', opt('--fresh-cache'));
+  }
   const { createLLM } = await import('./llm/provider.js');
   const run = await import('./detect/run.js');
   try {
     if (args.includes('--plan')) {
-      const llm = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
+      const llm = createLLM({ ...llmOpts, send: async () => { throw new Error('plan mode makes no calls'); } });
       console.log(llm.notice);
       const p = await run.planTestSet({ set, caseId, llm });
       console.log(`Plan (${llm.label}): at most ${p.needed} new model calls, ${p.cached} already cached; per-run cap ${p.cap}.`);
     } else {
-      const { run: r, dir } = await run.runTestSet({ set, caseId });
+      const { run: r, dir } = await run.runTestSet({ set, caseId, llm: createLLM(llmOpts) });
       console.log(`Report: ${path.relative(process.cwd(), path.join(dir, 'report.md'))}`);
       if (r.stopped) process.exitCode = 3;
     }

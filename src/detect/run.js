@@ -56,6 +56,17 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   const holdoutV4 = seeded.filter((x) => x.set === 'holdout-v4');
   // Consistency-pass cases (step 8): scored by code only, never part of the model detection runs.
   const factsV1 = seeded.filter((x) => x.set === 'facts-v1');
+  const ids = caseId == null ? null : [].concat(caseId);
+  const match = (i) => ids.some((c) => i.id === c || i.id === `clean:${c}`);
+  // 'cases': named cases from any set (e.g. one comparison run on hard cases); needs --case.
+  if (set === 'cases') {
+    if (!ids) throw new Error("set 'cases' needs at least one --case <id>");
+    const pool = [...clean, htmlClean, ...seeded.filter((x) => x.set !== 'facts-v1')];
+    const picked = pool.filter(match);
+    const missing = ids.filter((c) => !picked.some((i) => i.id === c || i.id === `clean:${c}`));
+    if (missing.length) throw new Error(`unknown case id(s): ${missing.join(', ')}`);
+    return picked;
+  }
   const want = (...names) => names.includes(set);
   if (want('all', 'clean', 'original')) items.push(...lps);
   if (want('all', 'seeded', 'original')) items.push(...original);
@@ -66,7 +77,7 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   if (want('holdout-v4')) items.push(...holdoutV4);
   if (want('all', 'clean', 'original')) items.push(...clean.filter((c) => c.channel !== 'landing_page'));
   if (want('facts')) items.push(...factsV1);
-  return caseId ? items.filter((i) => i.id === caseId || i.id === `clean:${caseId}`) : items;
+  return ids ? items.filter(match) : items;
 }
 
 export async function runTestSet({ set = 'all', caseId, llm, log = console.log, outDir } = {}) {
@@ -93,7 +104,7 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
   }
   const run = {
     run_id: runId, started: started.toISOString(), finished: new Date().toISOString(), notice: llm.notice,
-    llm: llm.metadata(), prompt_version: PROMPT_VERSION, rulebook_version: rb.version, set, case: caseId || null,
+    llm: llm.metadata(), prompt_version: PROMPT_VERSION, rulebook_version: rb.version, set, case: caseId ?? null,
     documents_planned: items.length, documents_done: results.length, stopped, stats: { ...llm.stats },
     metrics: metrics(results), results,
   };

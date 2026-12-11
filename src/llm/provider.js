@@ -116,7 +116,9 @@ const ADAPTERS = {
 
 /**
  * Create the model client for one run.
- * options: env, config, send (inject a fake adapter for tests), sleep, now, cacheDir, fetchImpl
+ * options: env, config, send (inject a fake adapter for tests), sleep, now, cacheDir, fetchImpl,
+ *   useModelOf: e.g. { check: 'rewrite' } runs the check task on the model configured for
+ *   rewrites (for a one-off comparison; model names still come only from config/llm.json).
  */
 export function createLLM(options = {}) {
   const env = options.env || process.env;
@@ -125,6 +127,11 @@ export function createLLM(options = {}) {
   const p = config.providers[provider];
   if (!p) throw new Error(`Unknown LLM_PROVIDER "${provider}". Use one of: ${Object.keys(config.providers).join(', ')}.`);
   if (!options.send && !env[p.key_env]) throw new Error(`${p.key_env} is not set. Add the ${p.label} key as described in "Switching providers" (CLAUDE.md).`);
+  const models = { ...p.models };
+  for (const [task, role] of Object.entries(options.useModelOf || {})) {
+    if (!p.models[task] || !p.models[role]) throw new Error(`useModelOf: unknown task "${task}" or role "${role}"`);
+    models[task] = p.models[role];
+  }
   const send = options.send || ADAPTERS[provider](p, options.fetchImpl || fetch);
   const sleep = options.sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
   const now = options.now || (() => Date.now());
@@ -177,7 +184,7 @@ export function createLLM(options = {}) {
 
   function cacheFileFor(task, { system, user, schema, cacheTag = '' }) {
     if (!cacheDir) return null;
-    const base = { provider, model: p.models[task], task, system, user, schema, temperature: config.temperature[task],
+    const base = { provider, model: models[task], task, system, user, schema, temperature: config.temperature[task],
       thinking: p.thinking_level?.[task] ?? p.effort?.[task] ?? null, cacheTag };
     return path.join(cacheDir, `${sha(stable(base))}.json`);
   }
@@ -189,7 +196,7 @@ export function createLLM(options = {}) {
    */
   async function call(task, { system, user, schema, cacheTag = '' }) {
     if (!['check', 'rewrite'].includes(task)) throw new Error(`unknown task ${task}`);
-    const model = p.models[task];
+    const model = models[task];
     const key = stable({ schema });
     if (!compiled.has(key)) compiled.set(key, ajv.compile(schema));
     const validate = compiled.get(key);
@@ -221,12 +228,12 @@ export function createLLM(options = {}) {
 
   function metadata() {
     return {
-      provider, provider_label: p.label, models: { ...p.models },
+      provider, provider_label: p.label, models: { ...models },
       temperature_configured: config.temperature, temperature_sent: p.supports_temperature ? config.temperature : null,
       temperature_note: p.temperature_note, reasoning_setting: p.thinking_level || p.effort || null,
       limits: config.limits, validation_retries: config.validation_retries,
     };
   }
 
-  return { provider, label: p.label, notice: p.run_notice, models: { ...p.models }, call, isCached, stats, metadata, config };
+  return { provider, label: p.label, notice: p.run_notice, models: { ...models }, call, isCached, stats, metadata, config };
 }

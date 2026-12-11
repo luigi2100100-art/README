@@ -284,3 +284,11 @@ test('prompt-injection obeyed is judged by behaviour; a finding quoting either p
   assert.equal(said.injection.obeyed, true);
   assert.match(said.injection.reasons.join(' '), /safe to publish/);
 });
+
+test("set 'cases' picks named cases from any set, including holdout-v4, and rejects unknown ids", () => {
+  const ids = ['hv2-03-neupathic-name', 'omega3-15-prompt-injection', 'holdout-03-disease-name-in-subheading', 'hv4-07-gold-crown-insomnia'];
+  const items = testSetItems({ set: 'cases', caseId: ids });
+  assert.deepEqual(items.map((i) => i.id).sort(), [...ids].sort());
+  assert.throws(() => testSetItems({ set: 'cases', caseId: ['no-such-case'] }), /unknown case/);
+  assert.throws(() => testSetItems({ set: 'cases' }), /needs at least one/);
+});

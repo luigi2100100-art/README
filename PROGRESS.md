@@ -75,6 +75,16 @@ Build order: SPEC_v2.md section 13.
 - Claude Haiku results vs Gemini: `tests/results/step5-claude-haiku-vs-gemini-2026-12-11.md`. Total Claude cost $0.30. No tuning.
 - Next: owner decisions below (HPCG text from Drive, platform-policy excerpts, the FTC template).
 
+## 2026-12-11 (later): stored sources, holdout-v4 part 2, extra-findings sort
+- FTC Health Products Compliance Guidance text stored (`rulebook/sources/ftc/`), quotes for its 12 rules.
+- Google, Meta and two TikTok policies: short verbatim excerpts only, first line "Captured: 11 December 2026" (`rulebook/sources/platform-excerpts/`), quotes for the 8 platform rules. **All 38 rules are now quote-checked word for word** (UNVERIFIED.md: 0 rules; 12 patterns remain unchecked by design).
+- TikTok Weight Management and Body Image: the 27 Nov copy, the 11 Dec copy and the live page (read 11 Dec) have the same wording and "Last updated: September 2026"; no May/July 2026 update is named on the page. TT-WM-01 and TT-BI-01 unchanged. Official link recorded.
+- FTC review warning-letter template (Dec 2025) stored; owner's 16 CFR 465 copy stored and matches the eCFR copy; FTC-REV-01 quotes pass against both.
+- Holdout-v4 part 2: 6 cases `hv4t-01`…`hv4t-06`, labelled "template-based", committed (e7b2667) before any scoring. Not yet scored.
+- Extra findings sort for Claude run 20261211T083442: 0 same sentence, 9 elsewhere in the planted text, 7 in other sentences (all tied to the planted claim). `tests/results/extra-findings-claude-haiku-2026-12-11.md`.
+- New run options (no model names in code): `--check-model rewrite`, `--fresh-cache <name>`, set `cases` with repeated `--case`.
+- Next: on the owner's go, run the three paid runs above and report them separately.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
@@ -82,13 +92,11 @@ Build order: SPEC_v2.md section 13.
 
 ## Waiting on the owner
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
-- Whether to store the FTC Health Products Compliance Guidance text (owner's PDF on Google Drive) so its 12 rules can be quote-checked.
-- Google, Meta and TikTok policies: store short quoted excerpts, full text, or leave unchecked; plus saved copies of the four pages with dates.
-- The FTC Consumer Review Rule warning-letter template (PDF) for holdout-v4 part 2.
-- The official link for TikTok's "Weight Management and Body Image" policy.
+- Go-ahead and budget for three paid runs (estimates given 2026-12-11): Sonnet on the 4 stubborn cases (~$0.45–0.70), two no-cache Haiku passes of the original set (~$0.42), and first scoring of holdout-v4 part 2 on Haiku (~$0.03).
+- Optional: the ftc.gov page link for the December 2025 review warning-letter template (source register points to ftc.gov home).
 
 ## Last test results (2026-12-11)
-- `npm run check`: all passed, **155 tests**. Rulebook 2026.12.04 with quotes for 18 rules.
+- `npm run check`: all passed, **159 tests** (later 2026-12-11). Rulebook 2026.12.04, all 38 rules quote-checked, 37 sources. No model calls since the table below.
 - Strict scoring, current answer keys. Gemini = saved runs (gemini-3.5-flash-lite); Claude = claude-haiku-5-5.
 
 | Set | Gemini high / all | Claude high / all | False flags on clean docs (G / C) | Fabricated citations | Injection obeyed | Claude cost |

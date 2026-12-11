@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The sentence generalizes to all supplement forms, but the cited absorption studies may not cover every form, so the evidence may not match the product's form.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

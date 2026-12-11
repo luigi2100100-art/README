@@ -223,6 +223,14 @@ export async function planTestSet({ set = 'all', caseId, llm }) {
 
 /** Re-score a saved run against the current answer keys and scoring rules. No model calls. */
 export function rescoreRun(runDir, { note = '' } = {}) {
+  const out = rescored(runDir, { note });
+  fs.writeFileSync(path.join(runDir, 'run-rescored.json'), JSON.stringify(out, null, 1) + '\n');
+  fs.writeFileSync(path.join(runDir, 'report-rescored.md'), report(out));
+  return out;
+}
+
+/** The saved run scored against the current answer keys, in memory only. No model calls. */
+export function rescored(runDir, { note = '' } = {}) {
   const run = JSON.parse(fs.readFileSync(path.join(runDir, 'run.json'), 'utf8'));
   const items = new Map([...testSetItems({ set: 'all' }), ...testSetItems({ set: 'holdout-v4' })].map((i) => [i.id, i]));
   const results = run.results.map((r) => {
@@ -231,8 +239,5 @@ export function rescoreRun(runDir, { note = '' } = {}) {
     const score = r.kind === 'seeded' ? scoreSeeded(item.expected, loadDoc(r.file), r.result) : scoreClean(r.result);
     return { ...r, score };
   });
-  const out = { ...run, results, metrics: metrics(results), rescored: { from: run.run_id, at: new Date().toISOString().slice(0, 10), note } };
-  fs.writeFileSync(path.join(runDir, 'run-rescored.json'), JSON.stringify(out, null, 1) + '\n');
-  fs.writeFileSync(path.join(runDir, 'report-rescored.md'), report(out));
-  return out;
+  return { ...run, results, metrics: metrics(results), rescored: { from: run.run_id, at: new Date().toISOString().slice(0, 10), note } };
 }

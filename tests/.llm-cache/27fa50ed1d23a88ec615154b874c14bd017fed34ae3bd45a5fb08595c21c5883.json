@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-TPL-01",
+    "evidence_quote": "describes creatine monohydrate as the gold-standard form",
+    "why": "The copy attributes a 'gold-standard' characterization to a third-party position stand, which makes the company responsible for that implied claim, and nothing in the document shows the source says it.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

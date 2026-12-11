@@ -1,0 +1,51 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "Names a specific disease (depression) as the target of the product's effect, which makes it a disease claim.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "Describes an effect on the symptoms of a disease, which is a disease claim even without a named condition.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "Uses a mitigating verb phrase ('eases symptoms') about a disease, which is a drug claim.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lift mood in people with depression",
+    "why": "Ties the effect to a specific disease (depression) in a population of patients, making it a disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Cites a mood effect in depressed people without any matching study evidence in the document, so the evidence cannot be shown to match this population and outcome.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "has been shown to",
+    "why": "The 'has been shown' phrasing implies a level of proof that the document does not establish with a named source.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

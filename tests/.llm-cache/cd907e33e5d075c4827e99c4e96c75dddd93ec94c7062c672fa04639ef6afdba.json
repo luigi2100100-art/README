@@ -1,0 +1,85 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S10",
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The finding is restricted to heavy training for adults 19 and over, but the body copy and table frame it as broad muscle power support, so the population match is weak.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S13",
+     "S10",
+     "S11"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Vegetarian responsiveness is cited from studies while the page's population framing is heavy-training adults, a mismatch that invites the reader to apply it to themselves.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording like 'may' is presented as a benefit without telling consumers the evidence is limited.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S53",
+     "S63",
+     "S57"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "Kidney and bloating reassurances are given with no clear disclosure of interactions or risks for people on medication, and the warning is buried in a section about hesitations.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S52",
+     "S55",
+     "S57"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Reassurances about kidney damage and renal dysfunction, which are disease-related conditions, are placed alongside product sales copy, implying disease-related effects.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S67",
+     "S18",
+     "S20"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the supports-muscle and intramuscular-stores claims and does not link to them with a symbol, so the disclaimer does not clearly qualify those claims.",
+    "confidence": 0.25
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S66",
+     "S67",
+     "S18"
+    ],
+    "evidence_quote": "These statements have not been evaluated by the Food and Drug Administration.",
+    "why": "The disclaimers are placed in a footer section, not next to the structure/function claims they qualify and without a linking symbol.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

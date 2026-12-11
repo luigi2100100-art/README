@@ -34,12 +34,14 @@ const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const stable = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((key) => [key, x[key]])) : x));
 
 /** Strip keywords providers often reject; our own validation still uses the full schema. */
-function providerSchema(schema) {
-  const drop = new Set(['$id', '$schema', 'pattern', 'format', 'title']);
+function providerSchema(schema, extra = []) {
+  const drop = new Set(['$id', '$schema', 'pattern', 'format', 'title', ...extra]);
   const walk = (v) => (Array.isArray(v) ? v.map(walk) : v && typeof v === 'object'
     ? Object.fromEntries(Object.entries(v).filter(([k]) => !drop.has(k)).map(([k, x]) => [k, walk(x)])) : v);
   return walk(schema);
 }
+
+const ANTHROPIC_UNSUPPORTED = ['minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf', 'minLength', 'maxLength', 'maxItems'];
 
 function parseJson(text) {
   const t = String(text ?? '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -92,7 +94,8 @@ const ADAPTERS = {
         msg = await client.messages.create({
           model, max_tokens: maxTokens, system,
           messages: [{ role: 'user', content: user }],
-          output_config: { format: { type: 'json_schema', schema: providerSchema(schema) }, effort: p.effort?.[task] || 'low' },
+          // Claude's structured output rejects numeric and length limits; our Ajv check still enforces them.
+          output_config: { format: { type: 'json_schema', schema: providerSchema(schema, ANTHROPIC_UNSUPPORTED) }, effort: p.effort?.[task] || 'low' },
         });
       } catch (e) {
         if (e instanceof Anthropic.RateLimitError) {

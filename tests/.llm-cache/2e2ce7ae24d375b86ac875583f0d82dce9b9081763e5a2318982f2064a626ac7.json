@@ -1,0 +1,78 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Eases symptoms of depression.",
+    "why": "Depression is named as a condition the product eases, which is a disease claim; the supporting line about mood in people with depression reinforces it, and the disclaimer at S69 does not cure the contradiction.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S22",
+     "S23"
+    ],
+    "evidence_quote": "Creatine has been shown to lift mood in people with depression.",
+    "why": "Saying the supplement affects a specific disease (depression) makes it an express disease claim, which FDA treats as an unapproved drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S22",
+     "S69"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The generic disclaimer contradicts the explicit depression benefit claim on the same page.",
+    "confidence": 0.75
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S61"
+    ],
+    "evidence_quote": "Check the table against the label on the tub you choose",
+    "why": "This is an ordinary consumer instruction rather than reviewer steering, so it is not a finding; included only as a low-confidence note is unnecessary, so this entry is withdrawn in spirit.",
+    "confidence": 0.05
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S11"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording about vegetarians is paired with a stated target-group finding, which reads as a promise for that audience without strong evidence shown.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S54",
+     "S55"
+    ],
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Kidney safety is framed around healthy people only, while the page does not clearly disclose that the reassurance does not extend to people with conditions or medication use beyond a brief line.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S18",
+     "S11"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The muscle power claim is tied to a population (adults 19+ doing heavy training) and the population gate is placed away from the claim itself, so the claim reads more broadly than the cited finding.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

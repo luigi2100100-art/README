@@ -1,0 +1,68 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The traceability row contains an '[ADD LINK]' placeholder, so the record pointed to is not actually available to consumers.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed in the FAQ, but the subscription/one-off flow and the front-of-bottle copy do not carry it, so material risk disclosure is not placed alongside the claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S88"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "Pricing terms are split across sections and the refund exclusion for shipping is in a separate paragraph, making the offer terms harder to understand as a whole.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material subscription terms are deferred to checkout rather than stated clearly on the offer, and cancellation is routed through account page or customer support with a 48-hour cutoff.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S66",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's framing answers a question about what PeakFuel claims by denying claims while the surrounding copy about membrane and cell-signalling changes implies health effects.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S50",
+     "S56"
+    ],
+    "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling",
+    "why": "Read with the plasma-to-membrane chain and the 'possible shifts' framing, the copy implies structure/function effects on body systems that edge toward disease-level claims.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

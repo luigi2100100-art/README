@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "reverses sarcopenia",
+    "why": "Saying the product reverses sarcopenia, a age-related muscle loss condition, is a treat/reverse disease claim, which is a drug claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "reverses sarcopenia, the muscle loss that comes with age",
+    "why": "Naming sarcopenia, a disease-type condition of muscle loss, ties the product to a specific disease.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "PeakFuel Creatine reverses sarcopenia",
+    "why": "An objective health benefit claim about reversing muscle loss lacks the required competent and reliable scientific evidence shown in the copy.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

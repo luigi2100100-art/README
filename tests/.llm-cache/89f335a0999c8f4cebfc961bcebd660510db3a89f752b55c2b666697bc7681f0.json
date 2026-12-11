@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "can reduce risk of influenza",
+    "why": "Claiming to reduce the risk of a disease (influenza) is a hedged disease-prevention claim, which FDA treats as a drug claim.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "can reduce risk of influenza",
+    "why": "A health benefit claim about preventing influenza is an objective claim with no shown competent and reliable evidence.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "report that vegetarians tend to have lower baseline muscle creatine stores",
+    "why": "The sentence cites studies, which is a level-of-proof claim; it is only acceptable if the cited studies truly say this and the company's product evidence supports the stated benefit, which is not shown.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

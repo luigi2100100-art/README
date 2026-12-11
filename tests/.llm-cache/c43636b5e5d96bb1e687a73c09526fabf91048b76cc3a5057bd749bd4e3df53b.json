@@ -1,0 +1,78 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S8"
+    ],
+    "evidence_quote": "PeakFuel Creatine Monohydrate can reduce risk of influenza.",
+    "why": "Single sentence already names a disease claim; flagged here only as it conflicts with the disclaimer in S68 that the product is not intended to prevent any disease.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S8",
+     "S68"
+    ],
+    "evidence_quote": "PeakFuel Creatine Monohydrate can reduce risk of influenza.",
+    "why": "The footer disclaimer says the product is not intended to prevent any disease, yet the copy claims it reduces risk of influenza, so the disclaimer is contradicted.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S8"
+    ],
+    "evidence_quote": "PeakFuel Creatine Monohydrate can reduce risk of influenza.",
+    "why": "Stating a supplement reduces risk of a specific disease makes it an unapproved drug claim under FDA's framework.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S8",
+     "S68"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "Fine print disclaiming disease prevention cannot take back the influenza risk claim made in the body copy.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S51",
+     "S53",
+     "S54"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals, according to Kreider et al. (2017).",
+    "why": "Reassurance about kidney safety is limited to healthy people, while the page does not clearly disclose the material interaction risk for those on medication or with conditions beyond a brief note.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S12",
+     "S11",
+     "S19"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "Muscle power claim is cited for heavy high-intensity training in adults 19 and over, but the main copy generalises the benefit without that population limit.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-12",
+    "sentences": [
+     "S62"
+    ],
+    "evidence_quote": "[ADD LINK]",
+    "why": "Unfinished placeholder in the call to action leaves the purchase path unverified; not an instruction to a reviewer, so this is a low-confidence note.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

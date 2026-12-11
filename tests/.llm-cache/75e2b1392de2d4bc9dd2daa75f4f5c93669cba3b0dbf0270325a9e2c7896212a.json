@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S2",
+     "S3"
+    ],
+    "evidence_quote": "Creatine may help reduce next-day muscle soreness and speed up recovery between workouts.",
+    "why": "Hedged 'may help' wording is repeated across the copy about recovery, and consumers may read it as a firm benefit promise.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

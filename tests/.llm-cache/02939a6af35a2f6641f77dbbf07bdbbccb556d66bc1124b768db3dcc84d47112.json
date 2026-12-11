@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "For people trying to stay consistent with their training, that could make it easier to return to the gym without feeling as worn out.",
+    "claim_type": "structure_function",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "For people trying to stay consistent with their training, that hasn't been shown to make it easier to return to the gym without feeling as worn out.",
+    "claim_type": "structure_function",
+    "same_as": "O1",
+    "relation": "same"
+   }
+  ]
+ }
+}

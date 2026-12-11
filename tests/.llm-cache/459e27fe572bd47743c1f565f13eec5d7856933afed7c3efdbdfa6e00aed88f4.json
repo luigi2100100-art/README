@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Understanding the relationship between phosphocreatine and ATP helps explain the mechanism being studied.",
+  "why": "The word 'helps' here describes how understanding explains a physiological mechanism, not a hedged efficacy claim about the product, so the vague-qualifier rule does not apply.",
+  "confidence": 0.88
+ }
+}

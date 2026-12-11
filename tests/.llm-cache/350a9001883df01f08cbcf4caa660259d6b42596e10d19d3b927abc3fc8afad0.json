@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "reduce next-day muscle soreness and speed up recovery",
+    "why": "The sentence makes objective health-benefit claims about soreness and recovery without any cited competent and reliable evidence.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may help",
+    "why": "The hedge 'may help' does not signal weak evidence to consumers and still reads as a promised benefit.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "could make it easier",
+    "why": "The hedge 'could make it easier' softens an implied recovery benefit that consumers may still read as a positive promise.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

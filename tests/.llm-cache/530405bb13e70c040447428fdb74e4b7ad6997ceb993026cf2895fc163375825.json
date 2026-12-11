@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "Another brand’s creatine monohydrate powder may support muscle power and training volume during heavy, high-intensity (anaerobic) exercise, according to Kreider et al. (2017), the International Society of Sports Nutrition position stand.",
+  "why": "The sentence attributes the claim to creatine monohydrate powder in general (not this product) and cites a position stand on that same ingredient and form for the matching outcome of high-intensity exercise, so no study-claim mismatch is shown.",
+  "confidence": 0.72
+ }
+}

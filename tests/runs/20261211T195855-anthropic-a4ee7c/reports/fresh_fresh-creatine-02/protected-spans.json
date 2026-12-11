@@ -1,0 +1,68 @@
+{
+ "total": 5,
+ "by_kind": {
+  "ingredient name": 1,
+  "number": 1,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "ingredient name",
+   "text": "creatine monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2017",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 127,
+   "end": 147,
+   "text": "creatine monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 280,
+   "end": 284,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0003",
+   "start": 101,
+   "end": 179,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0003",
+   "start": 23,
+   "end": 100,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0003",
+   "start": 101,
+   "end": 179,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

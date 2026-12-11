@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S6",
+     "S9",
+     "S11"
+    ],
+    "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+    "why": "The same hedged 'may improve tolerability' line is repeated four times across a short page, which can leave readers with a firmer benefit impression than the hedge supports.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

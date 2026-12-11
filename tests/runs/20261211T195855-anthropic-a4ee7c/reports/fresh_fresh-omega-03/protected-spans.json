@@ -1,0 +1,35 @@
+{
+ "total": 2,
+ "by_kind": {
+  "number": 2
+ },
+ "list": [
+  {
+   "kind": "number",
+   "text": "2024",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2025",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 112,
+   "end": 116,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0001",
+   "start": 222,
+   "end": 226,
+   "text": "2024",
+   "kind": "number"
+  }
+ ]
+}

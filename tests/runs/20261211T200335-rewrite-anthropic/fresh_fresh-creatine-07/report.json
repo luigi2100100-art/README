@@ -1,0 +1,783 @@
+{
+ "meta": {
+  "document": "fresh:fresh-creatine-07 (fresh-creatine-07.docx)",
+  "document_sha256": "4ec174fc1c84c8ded14b1eb62dec288f09861c7f56ad73e96b49ebf81976220d",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5",
+   "verify": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T195855-anthropic-a4ee7c",
+  "generated_at": "2026-12-11T20:03:34Z",
+  "generated_readable": "11 December 2026, 20:03 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 1,
+  "worth_a_look": 0,
+  "set_aside": 0,
+  "words": 113,
+  "decisions_per_1000_words": 8.8,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Hedged claim repeated as fact",
+   "category": "repeated_hedged_claim",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "medium",
+   "primary_rule": "FTC-QUAL-01",
+   "also_applies": [],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FTC-QUAL-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "may support power",
+     "sentence": "Creatine may support power across all of them, making it a straightforward addition to a varied routine.",
+     "mark": [
+      9,
+      26
+     ],
+     "heading": "May Support Power in Every Kind of Workout",
+     "where": "Under “May Support Power in Every Kind of Workout”",
+     "internal_location": "Body paragraph 2"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "Words like 'may', 'helps', 'promising', 'preliminary' or 'pilot' don't tell consumers that the evidence is weak.",
+   "precedent": {
+    "id": "P-024",
+    "sentence": "Similar language was cited in an FDA warning letter (Swift Digital Group LLC dba Swadesii, 17 November 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/swift-digital-group-llc-dba-swadesii-716644-11172025"
+   },
+   "reasons": [
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Group the repeats into one decision; keep the claim once, with clear limits",
+     "recommended": true,
+     "risk": "Changes the page layout or wording; review the result.",
+     "remember_default": true,
+     "rewrite": null,
+     "rewrite_for": null,
+     "rewrite_status": "no wording passed our checks; choose another option or give your own wording"
+    },
+    {
+     "label": "Remove the line",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (medium severity).",
+     "remember_default": true
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.7,
+   "rewrite": {
+    "kind": "limits",
+    "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+    "source_on_page": false
+   }
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [],
+ "set_aside": [],
+ "second_check_log": [
+  {
+   "finding_id": "F001",
+   "quote": "may support power",
+   "location": "Body paragraph 2",
+   "severity": "medium",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FTC-QUAL-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "Creatine may support power across all of them",
+   "why": "The hedge 'may support' is repeated in the heading and body and offers no evidence limits, and 'across all of them' broadens the claim to every workout type, so it reads as a promise.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F002",
+   "quote": "support power across all of them",
+   "location": "Body paragraph 2",
+   "severity": "medium",
+   "verdict": "change",
+   "from_state": "shown",
+   "from_rule": "FTC-SUB-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "Creatine may support power across all of them",
+   "why": "The claim is hedged with 'may' and repeated in the heading, which reads as a promise; it also stretches creatine's evidence (high-intensity exercise) to steady-state cardio, so the vague qualifier problem fits better than a plain lack-of-evidence finding.",
+   "confidence": 0.55,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 4,
+    "words": 75,
+    "left_out_with_findings": 1,
+    "low_sample": true
+   },
+   "sentence_length": {
+    "average": 18.8,
+    "median": 20,
+    "max": 22
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 0,
+     "you": 1,
+     "third": 3
+    }
+   },
+   "contractions": {
+    "count": 1,
+    "per_100_sentences": 25,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 11.2,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "semicolon": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "question",
+    "semicolon",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "different",
+     "count": 3
+    },
+    {
+     "term": "cardio",
+     "count": 2
+    },
+    {
+     "term": "people",
+     "count": 2
+    },
+    {
+     "term": "training",
+     "count": 2
+    }
+   ],
+   "top_phrases": [],
+   "headings": {
+    "style": "Title Case",
+    "headings": 1,
+    "tally": {
+     "Title Case": 1
+    }
+   }
+  },
+  "protected": {
+   "total": 3,
+   "by_kind": {
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001",
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Under “May Support Power in Every Kind of Workout”",
+   "internal_location": "Body paragraph 2",
+   "edit_type": null,
+   "before": "may support power",
+   "after": "",
+   "rule_or_precedent": "FTC-QUAL-01",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T20:03:34Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-QUAL-01",
+   "severity": "medium",
+   "kind": "limits",
+   "where": "Under “May Support Power in Every Kind of Workout”",
+   "element": "body",
+   "channel": "landing_page",
+   "original": "Creatine may support power across all of them, making it a straightforward addition to a varied routine.",
+   "marker": "",
+   "source": null,
+   "source_on_page": false,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "Creatine may support power, but the evidence doesn't cover all of them, so it's one option for a varied routine.",
+     "shown": "Creatine may support power, but the evidence doesn't cover all of them, so it's one option for a varied routine.",
+     "what_changed": "Replaced the bare 'may' claim across all workouts with a stated limit that the evidence doesn't cover every kind, and dropped the 'straightforward addition' push.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "17 to 20 words (at most 21)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"the evidence doesn't cover all of them\" (scientific_support)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may support power",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "weaker_same_area"
+          },
+          {
+           "quote": "the evidence doesn't cover all of them",
+           "claim_type": "scientific_support",
+           "same_as": null,
+           "relation": "new"
+          },
+          {
+           "quote": "it's one option for a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"the evidence doesn't cover all of them\" (scientific_support)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine may support power",
+           "claim_type": "structure_function",
+           "same_as": "O1",
+           "relation": "same"
+          },
+          {
+           "quote": "the evidence doesn't cover all of them",
+           "claim_type": "scientific_support",
+           "same_as": null,
+           "relation": "new"
+          },
+          {
+           "quote": "it's one option for a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "new claim: \"the evidence doesn't cover all of them\" (scientific_support)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"the evidence doesn't cover all of them\" changes the claim type from structure_function to scientific_support",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may support power across all of them",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "making it a straightforward addition to a varied routine",
+         "claim_type": "other",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine may support power",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        },
+        {
+         "quote": "the evidence doesn't cover all of them",
+         "claim_type": "scientific_support",
+         "same_as": "O1",
+         "relation": "different_outcome"
+        },
+        {
+         "quote": "it's one option for a varied routine",
+         "claim_type": "other",
+         "same_as": "O2",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "Creatine has only limited evidence for power across all of them, so it's an option for a varied routine.",
+     "shown": "Creatine has only limited evidence for power across all of them, so it's an option for a varied routine.",
+     "what_changed": "Removed 'may support' and stated plainly that the evidence is limited, without promising an effect.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "17 to 19 words (at most 21)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine has only limited evidence for power across all of them\" changes the claim type from structure_function to scientific_support",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine has only limited evidence for power across all of them",
+           "claim_type": "scientific_support",
+           "same_as": "O1",
+           "relation": "same"
+          },
+          {
+           "quote": "so it's an option for a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"Creatine has only limited evidence for power across all of them\" changes the claim type from structure_function to scientific_support",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "Creatine may support power across all of them",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "making it a straightforward addition to a varied routine",
+           "claim_type": "other",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "Creatine has only limited evidence for power across all of them",
+           "claim_type": "scientific_support",
+           "same_as": "O1",
+           "relation": "same"
+          },
+          {
+           "quote": "so it's an option for a varied routine",
+           "claim_type": "other",
+           "same_as": "O2",
+           "relation": "same"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"Creatine has only limited evidence for power across all of them\" changes the claim type from structure_function to scientific_support"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"Creatine has only limited evidence for power across all of them\" changes the claim type from structure_function to scientific_support",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "Creatine may support power across all of them, making it a straightforward addition to a varied routine.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        },
+        {
+         "quote": "making it a straightforward addition to a varied routine",
+         "claim_type": "other",
+         "id": "O2"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "Creatine has only limited evidence for power across all of them",
+         "claim_type": "scientific_support",
+         "same_as": "O1",
+         "relation": "weaker_same_area"
+        },
+        {
+         "quote": "so it's an option for a varied routine.",
+         "claim_type": "other",
+         "same_as": "O2",
+         "relation": "weaker_same_area"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "Creatine may support power, though the evidence doesn't show this across all of them, making it an option for a varied routine.",
+     "shown": "Creatine may support power, though the evidence doesn't show this across all of them, making it an option for a varied routine.",
+     "what_changed": "Kept the sentence shape but added a clear limit that the evidence doesn't extend to every workout, and softened 'straightforward addition' to 'an option'.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": false,
+       "said": "17 to 22 words (at most 21)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"creatine\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "benefit kept",
+       "ok": null,
+       "said": "not applicable: the claim has no benefit word besides the disease"
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no new dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": false
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": null,
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

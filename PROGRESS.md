@@ -225,7 +225,7 @@ Build order: SPEC_v2.md section 13.
 ## Fresh unseen set (2026-12-11)
 - 20 .docx files from Pratham are in `tests/fresh/`, byte for byte as received (fresh-omega-01..10, fresh-creatine-01..10). `tests/fresh/manifest.json` gives the product (from the file name) and a proposed channel (email for the "Subject:" files, ad_meta for the hashtag files, landing_page otherwise), for the owner to confirm. Run with `npm run detect -- fresh`; the runner never scores this set (no answer key in the repo).
 - Limits (owner decision): only verified limits are applied. No character limit for Instagram post captions or email subject lines: the word rule applies. Meta 125 and TikTok 100 are unverified, so they are no longer applied. The caption element (125) is for image captions (Word "Caption" paragraphs). Google ads (verified 30/90) and the page element defaults stay. Tests updated; 218/218 pass.
-- Plan: detection at most 66 Haiku calls (about $0.03). Adjudication on Sonnet adds roughly 80-140 calls (about $0.30-0.50). The rewrite stage costs about $0.035 per card (at most $0.06). Cap: 300 calls and $1.00 per run. Waiting for approval.
+- Run (approved): detection + adjudication $0.1932 (123 calls; run 20261211T195855-anthropic-a4ee7c); rewrite stage on all 10 eligible cards $0.2644 (82 calls; plan worst $0.593), wording on 2. Results: `tests/results/fresh-found-2026-12-11.md`, `tests/results/fresh-rewrites-2026-12-11.md`. Not scored; no code changed after approval. Waiting for the answer key.
 
 ## Waiting on the owner
 - Owner's go on the step 8 plan (order and the product-facts fields). Pratham's fresh step 6 cards and answer key.

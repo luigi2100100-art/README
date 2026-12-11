@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Creatine may support power, but the evidence doesn't cover all of them, so it's one option for a varied routine.",
+    "what_changed": "Replaced the bare 'may' claim across all workouts with a stated limit that the evidence doesn't cover every kind, and dropped the 'straightforward addition' push."
+   },
+   {
+    "text": "Creatine has only limited evidence for power across all of them, so it's an option for a varied routine.",
+    "what_changed": "Removed 'may support' and stated plainly that the evidence is limited, without promising an effect."
+   },
+   {
+    "text": "Creatine may support power, though the evidence doesn't show this across all of them, making it an option for a varied routine.",
+    "what_changed": "Kept the sentence shape but added a clear limit that the evidence doesn't extend to every workout, and softened 'straightforward addition' to 'an option'."
+   }
+  ]
+ }
+}

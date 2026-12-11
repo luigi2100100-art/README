@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "May Help Protect Your Heart",
+  "why": "The rule covers disease verbs (cure, treat, prevent, mitigate) used about a disease, and 'protect your heart' names no disease. The surrounding text only gives nutrient amounts and label details, so FDA-DIS-06 does not fit as written.",
+  "confidence": 0.55
+ }
+}

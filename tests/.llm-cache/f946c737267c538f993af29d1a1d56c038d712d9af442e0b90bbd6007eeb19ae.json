@@ -1,0 +1,38 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "For people trying to stay consistent with their training",
+    "claim_type": "population",
+    "id": "O1"
+   },
+   {
+    "quote": "that could make it easier to return to the gym",
+    "claim_type": "other",
+    "id": "O2"
+   },
+   {
+    "quote": "without feeling as worn out",
+    "claim_type": "other",
+    "id": "O3"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "For people trying to stay consistent with their training",
+    "claim_type": "population",
+    "same_as": "O1",
+    "relation": "same"
+   },
+   {
+    "quote": "that hasn't been confirmed to make it easier to return to the gym",
+    "claim_type": "other",
+    "same_as": "O2",
+    "relation": "same"
+   }
+  ]
+ }
+}

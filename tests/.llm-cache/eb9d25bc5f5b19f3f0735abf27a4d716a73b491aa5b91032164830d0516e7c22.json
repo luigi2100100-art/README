@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "discuss taking omega-3 with a meal, so moving your softgels to breakfast could improve the amount your body takes in",
+  "why": "The claim is limited to absorption from taking omega-3 softgels with a meal, which matches what the cited sources are said to discuss, and it does not stretch the outcome, population or permanence of the effect.",
+  "confidence": 0.6
+ }
+}

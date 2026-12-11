@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Creatine may help reduce next-day muscle soreness and speed up recovery between workouts.",
+  "why": "The sentence makes an objective health benefit claim (less soreness, faster recovery) with no cited scientific evidence, and the hedge 'may help' does not remove the need for substantiation.",
+  "confidence": 0.78
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "maintain energy and endurance through longer aerobic workouts",
+    "why": "The creatine evidence cited in the rules covers heavy, high-intensity or resistance training, so claiming benefits for longer aerobic workouts stretches the evidence to a different outcome and population.",
+    "confidence": 0.7
+   }
+  ]
+ }
+}

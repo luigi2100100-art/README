@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+  "why": "It makes an objective health benefit claim (steady energy) for an omega-3 product with no cited evidence, and the 'may help' hedge does not substitute for competent and reliable scientific evidence.",
+  "confidence": 0.7
+ }
+}

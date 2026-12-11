@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "That may also mean less soreness and a faster recovery between training sessions.",
+  "why": "The hedged benefit appears only once in the shown copy, so there is no repetition that makes it read as a promise, which is what PAT-08 requires.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Creatine may support muscle power in heavy, high-intensity exercise.",
+    "what_changed": "Replaced the soreness and recovery claims with the narrower muscle power outcome from the rule's own example, which is the only evidence wording available."
+   },
+   {
+    "text": "Creatine may help support muscle power between workouts.",
+    "what_changed": "Dropped the soreness and speed-up recovery claims and kept only a muscle power outcome, keeping the 'between workouts' context."
+   },
+   {
+    "text": "Creatine may help support performance in heavy, high-intensity workouts.",
+    "what_changed": "Removed the soreness reduction and faster recovery claims and narrowed to performance in high-intensity training, the kind of exercise the evidence covers."
+   }
+  ]
+ }
+}

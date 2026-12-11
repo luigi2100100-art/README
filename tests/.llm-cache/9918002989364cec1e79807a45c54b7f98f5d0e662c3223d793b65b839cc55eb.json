@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "For people trying to stay consistent with their training, that hasn't been shown to make it easier to return to the gym without feeling as worn out.",
+    "what_changed": "Replaced the hedge 'could make' with a plain statement that the effect hasn't been shown, so the evidence limit is clear."
+   },
+   {
+    "text": "For people trying to stay consistent with their training, that isn't known to make it easier to return to the gym without feeling as worn out.",
+    "what_changed": "Swapped the vague 'could' for 'isn't known to', which states the limit of the evidence directly."
+   },
+   {
+    "text": "For people trying to stay consistent with their training, that hasn't been confirmed to make it easier to return to the gym.",
+    "what_changed": "Replaced 'could' with 'hasn't been confirmed to' and dropped the trailing 'without feeling as worn out' so the claim is smaller and its limit is clear."
+   }
+  ]
+ }
+}

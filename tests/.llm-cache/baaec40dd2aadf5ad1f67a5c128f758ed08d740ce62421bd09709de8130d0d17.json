@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Could your daily omega-3 help keep your mind sharp when the calendar fills up?",
+  "why": "The sentence is a hedged question implying a cognitive benefit, with no stated evidence; the 'help' qualifier is the vague softener that FTC-QUAL-01 addresses, and it is not a flat objective claim of the kind FTC-SUB-01 targets.",
+  "confidence": 0.55
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Creatine may help you support training volume in heavy resistance training.",
+    "what_changed": "Replaced the aerobic endurance claim with the resistance-training context and outcome that creatine evidence covers, adding no new studies or numbers."
+   },
+   {
+    "text": "Creatine may help you maintain energy in short, high-intensity workouts.",
+    "what_changed": "Narrowed the claim from longer aerobic workouts to short, high-intensity exercise and dropped the endurance outcome."
+   },
+   {
+    "text": "Creatine may help you maintain energy during heavy resistance training.",
+    "what_changed": "Dropped endurance and aerobic workouts and limited the claim to the kind of training the evidence covers."
+   }
+  ]
+ }
+}

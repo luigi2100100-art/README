@@ -1,0 +1,107 @@
+{
+ "sample": {
+  "sentences": 5,
+  "words": 79,
+  "left_out_with_findings": 0,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 15.8,
+  "median": 15,
+  "max": 18
+ },
+ "person": {
+  "main": "third",
+  "sentences": {
+   "we": 0,
+   "you": 0,
+   "third": 5
+  }
+ },
+ "contractions": {
+  "count": 0,
+  "per_100_sentences": 0,
+  "habit": "avoids"
+ },
+ "reading_level": {
+  "grade": 11.6,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "semicolon": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "question",
+  "semicolon",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "creatine",
+   "count": 3
+  },
+  {
+   "term": "older",
+   "count": 3
+  },
+  {
+   "term": "training",
+   "count": 3
+  },
+  {
+   "term": "adults",
+   "count": 2
+  },
+  {
+   "term": "candow",
+   "count": 2
+  },
+  {
+   "term": "muscle",
+   "count": 2
+  },
+  {
+   "term": "resistance",
+   "count": 2
+  },
+  {
+   "term": "strength",
+   "count": 2
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "older adults",
+   "count": 2
+  },
+  {
+   "term": "resistance training",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "no headings",
+  "headings": 0
+ }
+}

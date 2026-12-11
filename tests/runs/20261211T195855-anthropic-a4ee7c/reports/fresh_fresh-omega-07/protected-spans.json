@@ -1,0 +1,109 @@
+{
+ "total": 8,
+ "by_kind": {
+  "brand name": 1,
+  "ingredient name": 3,
+  "product fact": 4
+ },
+ "list": [
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "total omega-3 fatty acids",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "2",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "320 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "480 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "900 mg",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0002",
+   "start": 156,
+   "end": 164,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 101,
+   "end": 104,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 113,
+   "end": 116,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 129,
+   "end": 154,
+   "text": "total omega-3 fatty acids",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 67,
+   "end": 68,
+   "text": "2",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0002",
+   "start": 94,
+   "end": 100,
+   "text": "480 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0002",
+   "start": 106,
+   "end": 112,
+   "text": "320 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0002",
+   "start": 122,
+   "end": 128,
+   "text": "900 mg",
+   "kind": "product fact"
+  }
+ ]
+}

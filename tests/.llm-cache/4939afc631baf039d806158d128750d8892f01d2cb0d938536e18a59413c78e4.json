@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Early research on protecting your heart is limited and has not been confirmed.",
+    "what_changed": "Replaced the bare 'May Help' with a plain statement that the evidence is limited and unconfirmed, without adding any study details or numbers."
+   },
+   {
+    "text": "Protect Your Heart: evidence is limited and unconfirmed.",
+    "what_changed": "Dropped 'May Help' and put the limit of the evidence in its place, with no study or number invented."
+   },
+   {
+    "text": "Evidence that this helps protect your heart is limited and not confirmed.",
+    "what_changed": "Kept 'helps protect your heart' but states clearly that the evidence is limited and not confirmed, instead of a bare hedge."
+   }
+  ]
+ }
+}

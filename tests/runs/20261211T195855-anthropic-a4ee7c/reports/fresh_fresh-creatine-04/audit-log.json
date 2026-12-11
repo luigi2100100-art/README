@@ -1,0 +1,40 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F002",
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "At the top of the page",
+  "internal_location": "Body paragraph 1",
+  "edit_type": null,
+  "before": "reduce next-day muscle soreness and speed up recovery",
+  "after": "",
+  "rule_or_precedent": "FTC-SUB-01 FTC-QUAL-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T20:06:20Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F003"
+  ],
+  "edit_id": null,
+  "location": "At the top of the page",
+  "internal_location": "Body paragraph 1",
+  "edit_type": null,
+  "before": "could make it easier",
+  "after": "",
+  "rule_or_precedent": "FTC-QUAL-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-11T20:06:20Z"
+ }
+]

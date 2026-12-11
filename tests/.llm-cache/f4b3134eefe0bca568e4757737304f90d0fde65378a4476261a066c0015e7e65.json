@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+  "why": "The hedged claim appears only once in the lines given, not repeated across the page, and the rule targets hedges used to dress up weak evidence or repeated until they read as a promise, so this single use does not match the violating pattern.",
+  "confidence": 0.5
+ }
+}

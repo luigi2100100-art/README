@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "describes how lower daily intakes can gradually increase intramuscular creatine stores over time",
+  "why": "The flagged sentence only reports a study finding on creatine stores, with no stated mismatch in population, dose, form or outcome; the soreness and recovery extension is a separate sentence and is not the one flagged.",
+  "confidence": 0.7
+ }
+}

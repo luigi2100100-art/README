@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "For adults 19+, creatine plays a role in phosphocreatine stores and ATP resynthesis during heavy, high-intensity (anaerobic) exercise.",
+    "what_changed": "Replaced the bare 'may support muscle power and training volume' with the source's narrower finding about phosphocreatine stores and ATP resynthesis."
+   },
+   {
+    "text": "For adults 19+, creatine supplementation plays a role in phosphocreatine stores and ATP resynthesis during heavy, high-intensity (anaerobic) exercise (Kreider et al., 2017).",
+    "what_changed": "Limited the claim to the source's described role and added the source citation exactly, dropping the muscle power and training volume benefits."
+   },
+   {
+    "text": "For adults 19+, creatine is described as playing a role in ATP resynthesis during heavy, high-intensity (anaerobic) exercise.",
+    "what_changed": "Attributed the claim to the source's description and narrowed it to ATP resynthesis, removing the unsupported muscle power and training volume benefits."
+   }
+  ]
+ }
+}

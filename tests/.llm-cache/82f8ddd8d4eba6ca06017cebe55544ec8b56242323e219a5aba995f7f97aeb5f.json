@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S2"
+    ],
+    "evidence_quote": "Another brand’s creatine monohydrate powder may support muscle power and training volume during heavy, high-intensity (anaerobic) exercise",
+    "why": "The cited study concerns another brand's creatine monohydrate, so it may not match this product's ingredient, dose or form; the page does not show that the study applies to the product being sold.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

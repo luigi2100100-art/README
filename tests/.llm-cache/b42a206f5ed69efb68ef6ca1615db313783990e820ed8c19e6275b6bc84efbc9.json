@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "that hasn't been shown to make it easier to return to the gym without feeling as worn out",
+  "why": "The flagged sentence says the benefit \"hasn't been shown\", which directly contradicts the preceding claim that creatine \"may help reduce next-day muscle soreness and speed up recovery\", so the qualifier takes back the headline promise instead of the claim being changed.",
+  "confidence": 0.6
+ }
+}

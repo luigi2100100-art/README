@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "Creatine may support muscle mass and strength in older adults, according to Candow et al. (2019) and Candow et al. (2022).",
+  "why": "The flagged sentence stays within the cited evidence: it names older adults, uses hedged wording (\"a reason to look more closely\"), and does not claim a guaranteed or permanent effect, so it does not stretch the population, outcome or size of effect.",
+  "confidence": 0.8
+ }
+}

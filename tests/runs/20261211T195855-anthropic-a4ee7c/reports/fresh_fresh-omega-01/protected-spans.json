@@ -1,0 +1,56 @@
+{
+ "total": 4,
+ "by_kind": {
+  "product name": 1,
+  "brand name": 1,
+  "number": 2
+ },
+ "list": [
+  {
+   "kind": "product name",
+   "text": "PeakFuel Omega-3",
+   "count": 1
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2025",
+   "count": 2
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 7,
+   "end": 23,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 7,
+   "end": 15,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 107,
+   "end": 111,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0001",
+   "start": 133,
+   "end": 137,
+   "text": "2025",
+   "kind": "number"
+  }
+ ]
+}

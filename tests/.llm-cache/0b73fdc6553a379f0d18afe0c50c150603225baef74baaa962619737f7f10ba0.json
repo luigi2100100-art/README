@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may support power",
+    "why": "The hedge 'may' is repeated in the headline and body and reads to consumers as a benefit claim rather than a signal of weak evidence.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "support power across all of them",
+    "why": "The claim that creatine supports power in every kind of workout goes beyond the compliant example, which is limited to heavy, high-intensity exercise, and no substantiation is shown.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

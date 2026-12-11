@@ -1,0 +1,28 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S5"
+    ],
+    "evidence_quote": "That may also mean less soreness and a faster recovery between training sessions.",
+    "why": "Hedged benefit language ('may also mean') is combined with a study citation that does not measure soreness or recovery, so the hedge reads as a promise of recovery benefits.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "Kreider et al. (2017) describes how lower daily intakes can gradually increase intramuscular creatine stores over time.",
+    "why": "The cited study is used to back soreness and recovery benefits that its description of intramuscular creatine stores does not establish.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

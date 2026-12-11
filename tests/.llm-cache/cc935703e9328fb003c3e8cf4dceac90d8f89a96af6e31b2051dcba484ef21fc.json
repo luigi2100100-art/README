@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Could your daily omega-3 be linked to a sharp mind when the calendar fills up, though the evidence has limits?",
+    "what_changed": "Replaced the bare 'help keep' with 'be linked to' and added a plain statement that the evidence has limits."
+   },
+   {
+    "text": "Does your daily omega-3 keep your mind sharp when the calendar fills up, or is the evidence still limited?",
+    "what_changed": "Removed the hedge 'help' and openly raised that the evidence is still limited."
+   },
+   {
+    "text": "Could your daily omega-3 matter for a sharp mind when the calendar fills up, given that the evidence is limited?",
+    "what_changed": "Dropped 'help keep' and stated the limit of the evidence clearly."
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "creatine may support muscle power and training volume during heavy, high-intensity (anaerobic) exercise",
+    "claim_type": "structure_function",
+    "id": "O1"
+   },
+   {
+    "quote": "For adults 19+",
+    "claim_type": "population",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "creatine plays a role in phosphocreatine stores and ATP resynthesis during heavy, high-intensity (anaerobic) exercise",
+    "claim_type": "structure_function",
+    "same_as": "O1",
+    "relation": "different_outcome"
+   },
+   {
+    "quote": "For adults 19+",
+    "claim_type": "population",
+    "same_as": "O2",
+    "relation": "same"
+   }
+  ]
+ }
+}

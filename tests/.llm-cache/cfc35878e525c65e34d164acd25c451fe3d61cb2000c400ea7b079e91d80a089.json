@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "Check the front panel for 480 mg EPA and 320 mg DHA per 2-softgel serving",
+  "why": "The flagged sentence is a question, not a firm outcome promise, and the fine print (label amounts) does not take it back, so there is no headline-versus-fine-print gap.",
+  "confidence": 0.8
+ }
+}

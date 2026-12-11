@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help keep your mind sharp",
+    "why": "The question implies an objective cognitive health benefit from omega-3 without competent and reliable scientific evidence cited for this product.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "more focused daily routine",
+    "why": "The phrase implies a mental focus benefit from the product that is not supported by any cited evidence in the ad.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

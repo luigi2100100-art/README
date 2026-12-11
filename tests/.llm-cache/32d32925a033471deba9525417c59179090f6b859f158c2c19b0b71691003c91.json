@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "These statements have not been evaluated by the Food and Drug Administration.",
+  "why": "The statement describes a normal body-store effect with no disease claim, is backed by a cited position stand (Kreider et al., 2017), and carries the FDA disclaimer, so nothing in the text shows a breach of the rule's conditions.",
+  "confidence": 0.6
+ }
+}

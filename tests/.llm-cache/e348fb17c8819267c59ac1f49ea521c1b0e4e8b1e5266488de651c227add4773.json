@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "PeakFuel Omega-3 may fit into your routine between meals.",
+    "what_changed": "Removed the unsupported steady energy claim and kept the product name and the between-meals timing; no health benefit is asserted."
+   },
+   {
+    "text": "You may take PeakFuel Omega-3 between meals.",
+    "what_changed": "Removed the energy benefit claim entirely and turned the sentence into a plain usage statement, with you as the person and the product name kept."
+   },
+   {
+    "text": "PeakFuel Omega-3 may be part of your routine between meals.",
+    "what_changed": "Dropped the steady energy claim and kept the product name and between-meals timing, drawing on the routine wording in the page text."
+   }
+  ]
+ }
+}

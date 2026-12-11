@@ -1,0 +1,138 @@
+{
+ "sample": {
+  "sentences": 10,
+  "words": 132,
+  "left_out_with_findings": 1,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 13.2,
+  "median": 13,
+  "max": 23
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 0,
+   "you": 2,
+   "third": 8
+  }
+ },
+ "contractions": {
+  "count": 1,
+  "per_100_sentences": 10,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 12.2,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "semicolon": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "question",
+  "semicolon",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "anaerobic",
+   "count": 4
+  },
+  {
+   "term": "creatine",
+   "count": 4
+  },
+  {
+   "term": "exercise",
+   "count": 4
+  },
+  {
+   "term": "heavy",
+   "count": 4
+  },
+  {
+   "term": "support",
+   "count": 4
+  },
+  {
+   "term": "high-intensity",
+   "count": 3
+  },
+  {
+   "term": "ingredient",
+   "count": 3
+  },
+  {
+   "term": "muscle",
+   "count": 3
+  },
+  {
+   "term": "power",
+   "count": 3
+  },
+  {
+   "term": "training",
+   "count": 3
+  },
+  {
+   "term": "volume",
+   "count": 3
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "anaerobic exercise",
+   "count": 4
+  },
+  {
+   "term": "heavy high-intensity",
+   "count": 3
+  },
+  {
+   "term": "high-intensity anaerobic",
+   "count": 3
+  },
+  {
+   "term": "muscle power",
+   "count": 3
+  },
+  {
+   "term": "support muscle",
+   "count": 3
+  },
+  {
+   "term": "training volume",
+   "count": 3
+  }
+ ],
+ "headings": {
+  "style": "Title Case",
+  "headings": 4,
+  "tally": {
+   "Title Case": 4
+  }
+ }
+}

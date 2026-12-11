@@ -1,0 +1,38 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F003"
+  ],
+  "edit_id": "E1",
+  "location": "End of the document",
+  "internal_location": "whole document",
+  "edit_type": "I1",
+  "before": "",
+  "after": "This statement has not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "rule_or_precedent": "FDA-DISC-01",
+  "reason": "Added the required FDA statement, word for word, as the last paragraph. Not re-checked yet.",
+  "state": "Fixed",
+  "who_decided": "tool (automatic fix)",
+  "at": "2026-12-11T20:06:20Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Heading",
+  "internal_location": "Body heading, paragraph 1",
+  "edit_type": null,
+  "before": "May Help Protect Your Heart",
+  "after": "",
+  "rule_or_precedent": "FTC-QUAL-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T20:06:20Z"
+ }
+]

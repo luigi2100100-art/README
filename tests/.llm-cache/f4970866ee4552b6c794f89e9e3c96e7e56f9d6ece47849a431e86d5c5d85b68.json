@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "reduce next-day muscle soreness and speed up recovery",
+    "why": "The sentence makes objective claims about reducing soreness and speeding recovery without citing competent and reliable scientific evidence.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may help",
+    "why": "The hedge 'may help' does not signal weak evidence and reads to consumers as a positive promise.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

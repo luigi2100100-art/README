@@ -1,0 +1,91 @@
+{
+ "total": 9,
+ "by_kind": {
+  "product name": 4,
+  "brand name": 4,
+  "product fact": 1
+ },
+ "list": [
+  {
+   "kind": "product name",
+   "text": "PeakFuel Omega-3",
+   "count": 4
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 4
+  },
+  {
+   "kind": "product fact",
+   "text": "2 softgels",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0002",
+   "start": 43,
+   "end": 59,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 43,
+   "end": 51,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 74,
+   "end": 90,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 74,
+   "end": 82,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 32,
+   "end": 42,
+   "text": "2 softgels",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0006",
+   "start": 61,
+   "end": 77,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0006",
+   "start": 61,
+   "end": 69,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0008",
+   "start": 7,
+   "end": 23,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0008",
+   "start": 7,
+   "end": 15,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  }
+ ]
+}

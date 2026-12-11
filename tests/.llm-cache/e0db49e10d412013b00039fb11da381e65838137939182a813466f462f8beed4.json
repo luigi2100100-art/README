@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "May Help Protect Your Heart",
+    "why": "The hedged phrase 'May Help Protect' implies preventing heart disease, which the rule treats as a drug claim even when softened.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

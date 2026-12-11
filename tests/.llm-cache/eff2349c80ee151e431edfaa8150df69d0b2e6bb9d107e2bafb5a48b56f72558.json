@@ -1,0 +1,28 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3"
+    ],
+    "evidence_quote": "Taking PeakFuel with breakfast may help your body absorb more EPA and DHA from each serving.",
+    "why": "The hedged word 'may help' is a vague qualifier that consumers read as a positive absorption benefit without evidence of how strong it is.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "discuss taking omega-3 with a meal, so moving your softgels to breakfast could improve the amount your body takes in",
+    "why": "The cited sources discuss taking omega-3 with a meal generally, while the copy turns that into a claimed absorption improvement for this specific product at a stated dose and directions.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

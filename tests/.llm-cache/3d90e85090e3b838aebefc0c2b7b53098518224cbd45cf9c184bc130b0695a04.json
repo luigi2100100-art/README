@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "May Help Protect Your Heart",
+  "why": "The heading makes a hedged heart-protection claim backed only by dose and label details with no study cited, so the problem is that 'may help' is a vague qualifier that does not signal weak evidence, which fits FTC-QUAL-01 better than a flat unsubstantiated claim.",
+  "confidence": 0.55
+ }
+}

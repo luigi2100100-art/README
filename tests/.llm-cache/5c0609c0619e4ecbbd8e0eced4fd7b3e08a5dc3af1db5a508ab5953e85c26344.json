@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S6",
+     "S7"
+    ],
+    "evidence_quote": "Understanding the relationship between phosphocreatine and ATP helps explain the mechanism being studied.",
+    "why": "Repeated hedged wording ('helps explain') across the page reads as a benefit promise without showing evidence that the product achieves it.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

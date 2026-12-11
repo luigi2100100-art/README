@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "The NIH Office of Dietary Supplements and Alijani et al. (2025) discuss taking omega-3 with a meal",
+  "why": "The claim about taking omega-3 with a meal is narrow and tied to cited sources (NIH ODS, Alijani et al. 2025), so it does not read as an unsupported health claim under this rule.",
+  "confidence": 0.7
+ }
+}

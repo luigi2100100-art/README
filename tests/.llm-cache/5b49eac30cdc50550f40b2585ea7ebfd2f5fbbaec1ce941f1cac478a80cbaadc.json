@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S5",
+     "S9",
+     "S14"
+    ],
+    "evidence_quote": "Creatine may support muscle power and training volume during heavy, high-intensity (anaerobic) exercise.",
+    "why": "The same hedged benefit is repeated four times across one short page, so it reads as a promise despite the 'may' wording.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

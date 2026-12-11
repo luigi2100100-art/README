@@ -1,0 +1,495 @@
+{
+ "meta": {
+  "document": "fresh:fresh-omega-05 (fresh-omega-05.docx)",
+  "document_sha256": "5a3d500854507e1ba0e07c5dba91e5a54a3099b0a5e75fb8ae607ed095ee41bd",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5",
+   "verify": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T195855-anthropic-a4ee7c",
+  "generated_at": "2026-12-11T20:06:20Z",
+  "generated_readable": "11 December 2026, 20:06 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "3 issues: 1 fixed automatically, 2 need your decision (1 card), 0 left untouched.",
+ "counts": {
+  "fixed": 1,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 2,
+  "worth_a_look": 0,
+  "set_aside": 3,
+  "words": 79,
+  "decisions_per_1000_words": 12.7,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Hedged claim repeated as fact",
+   "category": "repeated_hedged_claim",
+   "grouped": false,
+   "group_reason": "The same claim appears on 2 lines; one decision covers them all.",
+   "severity": "medium",
+   "primary_rule": "FTC-QUAL-01",
+   "also_applies": [
+    {
+     "rule_id": "PAT-08",
+     "label": "Hedged claim repeated as fact",
+     "why": "Each use says 'may' or 'helps', but the same benefit appears so often that the page reads as a promise."
+    }
+   ],
+   "issue_ids": [
+    "I002",
+    "I003"
+   ],
+   "rule_ids": [
+    "FTC-QUAL-01",
+    "PAT-08"
+   ],
+   "lines": [
+    {
+     "issue_id": "I002",
+     "quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+     "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+     "mark": [
+      0,
+      61
+     ],
+     "heading": "A simpler daily routine",
+     "where": "Under “A simpler daily routine”",
+     "internal_location": "Body paragraph 2"
+    },
+    {
+     "issue_id": "I003",
+     "quote": "may improve tolerability",
+     "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+     "mark": [
+      36,
+      60
+     ],
+     "heading": "How to take it",
+     "where": "Under “How to take it”",
+     "internal_location": "Body paragraph 4"
+    }
+   ],
+   "keep_once": {
+    "stays": {
+     "issue_id": "I002",
+     "where": "Under “A simpler daily routine”",
+     "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability."
+    },
+    "removed": [
+     {
+      "issue_id": "I003",
+      "where": "Under “How to take it”",
+      "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability."
+     }
+    ],
+    "why": "it is the first time the claim appears"
+   },
+   "contradicting_lines": [],
+   "why": "Words like 'may', 'helps', 'promising', 'preliminary' or 'pilot' don't tell consumers that the evidence is weak.",
+   "precedent": {
+    "id": "P-024",
+    "sentence": "Similar language was cited in an FDA warning letter (Swift Digital Group LLC dba Swadesii, 17 November 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/swift-digital-group-llc-dba-swadesii-716644-11172025"
+   },
+   "reasons": [
+    "The problem is inside your product name (“PeakFuel Omega-3”), which is never changed automatically.",
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Group the repeats into one decision; keep the claim once, with clear limits",
+     "recommended": true,
+     "risk": "Changes the page layout or wording; review the result.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep the claim once, with clear limits: keep the line under “A simpler daily routine” and remove the other 1",
+     "keep_once": true,
+     "recommended": false,
+     "risk": "Removes 1 repeat of the claim; the kept line still needs wording your evidence supports.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (medium severity).",
+     "remember_default": true
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.6
+  }
+ ],
+ "fixed": [
+  {
+   "issue_id": "I001",
+   "edit_id": "E1",
+   "edit_type": "I1",
+   "label": "Missing FDA statement",
+   "rule_ids": [
+    "FDA-DISC-01"
+   ],
+   "quote": "",
+   "sentence": null,
+   "mark": null,
+   "heading": null,
+   "where": "End of the document",
+   "internal_location": "whole document",
+   "before": "",
+   "after": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "what": "Added the required FDA statement, word for word, as the last paragraph.",
+   "why": "Any structure/function statement needs the FDA disclaimer, word for word: singular when there is one statement, plural when there are several.",
+   "status": "Not re-checked yet",
+   "reaudit": "pending: needs model calls (SPEC Stage 7, check 6)"
+  }
+ ],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [],
+ "set_aside": [
+  {
+   "finding_id": "F003",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "FTC-QUAL-01",
+   "severity": "medium",
+   "quote": "may improve tolerability",
+   "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "mark": [
+    36,
+    60
+   ],
+   "heading": "Made for everyday use",
+   "where": "Under “Made for everyday use”",
+   "internal_location": "Body paragraph 6",
+   "second_check": {
+    "verdict": "reject",
+    "why": "This is practical usage guidance about taking the product with food, not a hedged efficacy claim that suggests weak evidence is a benefit, so the vague-qualifier rule does not fit even though the sentence repeats.",
+    "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability."
+   }
+  },
+  {
+   "finding_id": "F004",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "FTC-QUAL-01",
+   "severity": "medium",
+   "quote": "may improve tolerability",
+   "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "mark": [
+    36,
+    60
+   ],
+   "heading": "Your daily serving",
+   "where": "Under “Your daily serving”",
+   "internal_location": "Body paragraph 8",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The sentence is a practical usage tip about taking the product with a meal, not a hedged health-benefit claim that relies on weak studies, and it appears only twice rather than being repeated across the page as a promise.",
+    "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability."
+   }
+  },
+  {
+   "finding_id": "F001",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "FTC-QUAL-01",
+   "severity": "medium",
+   "quote": "may improve tolerability",
+   "sentence": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "mark": [
+    36,
+    60
+   ],
+   "heading": "A simpler daily routine",
+   "where": "Under “A simpler daily routine”",
+   "internal_location": "Body paragraph 2",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The 'may' sentence is a practical dosing tip about taking the product with a meal, not a vague hedge on a health-benefit claim whose weak evidence is being obscured, and it is repeated only twice, not as a page-wide promise.",
+    "evidence_quote": "take 2 softgels once daily with a meal"
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F006",
+   "quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "location": "Body paragraph 2",
+   "severity": "medium",
+   "verdict": "confirm",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-08",
+   "rule_id": "PAT-08",
+   "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "why": "The same hedged 'may improve tolerability' sentence appears verbatim in four sections of the page, repeating the hedged claim until it reads as a promise.",
+   "confidence": 0.72,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F002",
+   "quote": "may improve tolerability",
+   "location": "Body paragraph 4",
+   "severity": "medium",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FTC-QUAL-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "why": "The hedged 'may improve tolerability' claim is repeated three times on the page with no stated evidence or limits, so the hedge reads as a promise.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F003",
+   "quote": "may improve tolerability",
+   "location": "Body paragraph 6",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "shown",
+   "from_rule": "FTC-QUAL-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "why": "This is practical usage guidance about taking the product with food, not a hedged efficacy claim that suggests weak evidence is a benefit, so the vague-qualifier rule does not fit even though the sentence repeats.",
+   "confidence": 0.6,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F004",
+   "quote": "may improve tolerability",
+   "location": "Body paragraph 8",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "shown",
+   "from_rule": "FTC-QUAL-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "why": "The sentence is a practical usage tip about taking the product with a meal, not a hedged health-benefit claim that relies on weak studies, and it appears only twice rather than being repeated across the page as a promise.",
+   "confidence": 0.6,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  },
+  {
+   "finding_id": "F001",
+   "quote": "may improve tolerability",
+   "location": "Body paragraph 2",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "shown",
+   "from_rule": "FTC-QUAL-01",
+   "rule_id": "FTC-QUAL-01",
+   "evidence_quote": "take 2 softgels once daily with a meal",
+   "why": "The 'may' sentence is a practical dosing tip about taking the product with a meal, not a vague hedge on a health-benefit claim whose weak evidence is being obscured, and it is repeated only twice, not as a page-wide promise.",
+   "confidence": 0.55,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Automatic fixes are not re-checked yet: the edited text was not read again for new problems, and no check was run that the meaning stayed the same.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 3,
+    "words": 27,
+    "left_out_with_findings": 4,
+    "low_sample": true
+   },
+   "sentence_length": {
+    "average": 9,
+    "median": 9,
+    "max": 11
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 0,
+     "you": 1,
+     "third": 2
+    }
+   },
+   "contractions": {
+    "count": 0,
+    "per_100_sentences": 0,
+    "habit": "avoids"
+   },
+   "reading_level": {
+    "grade": 4.1,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "semicolon": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "question",
+    "semicolon",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "daily",
+     "count": 2
+    },
+    {
+     "term": "meal",
+     "count": 2
+    },
+    {
+     "term": "routine",
+     "count": 2
+    }
+   ],
+   "top_phrases": [],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 4,
+    "tally": {
+     "Sentence case": 4
+    }
+   }
+  },
+  "protected": {
+   "total": 9,
+   "by_kind": {
+    "product name": 4,
+    "brand name": 4,
+    "product fact": 1
+   },
+   "list": [
+    {
+     "kind": "product name",
+     "text": "PeakFuel Omega-3",
+     "count": 4
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "2 softgels",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "edited document (tracked changes in Word)",
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F005"
+   ],
+   "edit_id": "E1",
+   "location": "End of the document",
+   "internal_location": "whole document",
+   "edit_type": "I1",
+   "before": "",
+   "after": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "rule_or_precedent": "FDA-DISC-01",
+   "reason": "Added the required FDA statement, word for word, as the last paragraph. Not re-checked yet.",
+   "state": "Fixed",
+   "who_decided": "tool (automatic fix)",
+   "at": "2026-12-11T20:06:20Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "I002",
+   "finding_ids": [
+    "F006"
+   ],
+   "edit_id": null,
+   "location": "Under “A simpler daily routine”",
+   "internal_location": "Body paragraph 2",
+   "edit_type": null,
+   "before": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+   "after": "",
+   "rule_or_precedent": "PAT-08",
+   "reason": "The problem is inside your product name (“PeakFuel Omega-3”), which is never changed automatically.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T20:06:20Z"
+  },
+  {
+   "id": "A003",
+   "issue_id": "I003",
+   "finding_ids": [
+    "F002"
+   ],
+   "edit_id": null,
+   "location": "Under “How to take it”",
+   "internal_location": "Body paragraph 4",
+   "edit_type": null,
+   "before": "may improve tolerability",
+   "after": "",
+   "rule_or_precedent": "FTC-QUAL-01",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T20:06:20Z"
+  }
+ ]
+}

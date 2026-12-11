@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "take 2 softgels once daily with a meal",
+  "why": "The 'may' sentence is a practical dosing tip about taking the product with a meal, not a vague hedge on a health-benefit claim whose weak evidence is being obscured, and it is repeated only twice, not as a page-wide promise.",
+  "confidence": 0.55
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "discuss taking omega-3 with a meal",
+  "why": "The sources are described only as discussing taking omega-3 with a meal, and the label directions (2 softgels once daily with a meal) match that advice, so no mismatch in population, dose, form or outcome is shown.",
+  "confidence": 0.7
+ }
+}

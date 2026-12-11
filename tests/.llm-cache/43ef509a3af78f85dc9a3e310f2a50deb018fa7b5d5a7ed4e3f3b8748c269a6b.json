@@ -1,0 +1,9 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "noticeable": false,
+  "why": "The edited sentence keeps the same plain, measured marketing register and rhythm; swapping 'could make it easier' for 'isn't known to make it easier' is a meaning change but the wording style remains consistent with the surrounding copy, so a reader would not notice a different author from style alone."
+ }
+}

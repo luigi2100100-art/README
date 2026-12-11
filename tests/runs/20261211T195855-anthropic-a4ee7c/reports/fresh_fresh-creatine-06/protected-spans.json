@@ -1,0 +1,55 @@
+{
+ "total": 4,
+ "by_kind": {
+  "number": 1,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "number",
+   "text": "2017",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0003",
+   "start": 16,
+   "end": 20,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0005",
+   "start": 101,
+   "end": 179,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0005",
+   "start": 23,
+   "end": 100,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0005",
+   "start": 101,
+   "end": 179,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

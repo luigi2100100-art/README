@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+  "why": "No study is cited, and creatine evidence centers on high-intensity resistance training, so extending it to aerobic endurance stretches the outcome and population beyond what the evidence covers.",
+  "confidence": 0.6
+ }
+}

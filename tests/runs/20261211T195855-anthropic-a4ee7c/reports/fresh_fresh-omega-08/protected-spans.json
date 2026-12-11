@@ -1,0 +1,99 @@
+{
+ "total": 8,
+ "by_kind": {
+  "brand name": 1,
+  "ingredient name": 4,
+  "product fact": 3
+ },
+ "list": [
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 2
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 2
+  },
+  {
+   "kind": "product fact",
+   "text": "2",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "320 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "480 mg",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 79,
+   "end": 87,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 95,
+   "end": 98,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 215,
+   "end": 218,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 103,
+   "end": 106,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 230,
+   "end": 233,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 208,
+   "end": 214,
+   "text": "480 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0001",
+   "start": 223,
+   "end": 229,
+   "text": "320 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0001",
+   "start": 238,
+   "end": 239,
+   "text": "2",
+   "kind": "product fact"
+  }
+ ]
+}

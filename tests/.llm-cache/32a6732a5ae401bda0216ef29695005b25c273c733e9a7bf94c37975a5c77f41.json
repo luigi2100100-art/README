@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S1",
+     "S2",
+     "S3",
+     "S4",
+     "S5"
+    ],
+    "evidence_quote": "May Help Protect Your Heart",
+    "why": "The hedged heart-protection heading is repeated as the section context for every sentence, so the page can read as a promise of cardiovascular benefit even though the body copy only lists label facts.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

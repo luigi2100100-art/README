@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,E1,End of the document,,"This statement has not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",FDA-DISC-01,"Added the required FDA statement, word for word, as the last paragraph. Not re-checked yet.",Fixed,tool (automatic fix),2026-12-11T20:06:20Z
+A002,I002,,Heading,May Help Protect Your Heart,,FTC-QUAL-01,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 1),2026-12-11T20:06:20Z

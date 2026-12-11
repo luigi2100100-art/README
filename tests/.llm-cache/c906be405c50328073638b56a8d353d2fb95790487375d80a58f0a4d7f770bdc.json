@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "The NIH Office of Dietary Supplements and Alijani et al. (2025) discuss taking omega-3 with a meal",
+  "why": "The 'may help' claim appears once, is tied to cited sources and label directions rather than relying on a vague qualifier to imply weak evidence, and is not repeated across the page.",
+  "confidence": 0.7
+ }
+}

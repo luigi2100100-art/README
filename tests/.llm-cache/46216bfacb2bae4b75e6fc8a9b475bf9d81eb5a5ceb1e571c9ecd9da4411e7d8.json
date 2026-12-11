@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+  "why": "The hedged 'may improve tolerability' claim is repeated three times on the page with no stated evidence or limits, so the hedge reads as a promise.",
+  "confidence": 0.7
+ }
+}

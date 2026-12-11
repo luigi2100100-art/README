@@ -1,0 +1,183 @@
+{
+ "total": 16,
+ "by_kind": {
+  "product name": 1,
+  "brand name": 1,
+  "ingredient name": 6,
+  "product fact": 3,
+  "number": 2,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "product name",
+   "text": "PeakFuel Omega-3",
+   "count": 1
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 3
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 3
+  },
+  {
+   "kind": "product fact",
+   "text": "2",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "320 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "480 mg",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2012",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2018",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 0,
+   "end": 16,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 33,
+   "end": 36,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 48,
+   "end": 51,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 26,
+   "end": 32,
+   "text": "480 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0001",
+   "start": 41,
+   "end": 47,
+   "text": "320 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0001",
+   "start": 56,
+   "end": 57,
+   "text": "2",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0002",
+   "start": 0,
+   "end": 3,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 131,
+   "end": 134,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 8,
+   "end": 11,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 139,
+   "end": 142,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 98,
+   "end": 102,
+   "text": "2018",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0002",
+   "start": 124,
+   "end": 128,
+   "text": "2012",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0004",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0004",
+   "start": 0,
+   "end": 77,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0004",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

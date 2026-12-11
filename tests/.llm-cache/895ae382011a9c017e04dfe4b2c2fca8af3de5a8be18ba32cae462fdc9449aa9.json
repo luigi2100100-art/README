@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+    "why": "The hedged word 'may help' is a vague qualifier that does not tell consumers the evidence for energy benefits is weak.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

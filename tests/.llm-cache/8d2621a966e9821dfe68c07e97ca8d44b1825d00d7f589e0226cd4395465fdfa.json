@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "maintain their strength as the years go by",
+    "why": "The phrase implies a long-term, lasting strength benefit for older adults, which the cited studies (Candow et al.) may not show over the years.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

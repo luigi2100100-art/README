@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "Creatine may help you maintain energy and endurance through longer aerobic workouts.",
+  "why": "PAT-08 needs the same hedged benefit repeated across the page, but the endurance claim appears only once in these lines, so the repetition pattern is not shown.",
+  "confidence": 0.8
+ }
+}

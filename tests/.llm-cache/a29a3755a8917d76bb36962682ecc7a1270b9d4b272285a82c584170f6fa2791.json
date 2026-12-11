@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "That may also mean less soreness and a faster recovery between training sessions.",
+  "why": "The sentence makes an objective recovery and soreness benefit claim with no supporting trial evidence, since the Kreider citation only covers creatine stores, and the hedge 'may' does not supply the missing substantiation.",
+  "confidence": 0.8
+ }
+}

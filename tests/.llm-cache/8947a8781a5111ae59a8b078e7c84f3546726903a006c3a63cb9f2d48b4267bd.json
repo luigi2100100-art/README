@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "see how a clear label can fit into a more focused daily routine",
+  "why": "The flagged sentence points to label amounts and a clear label fitting a routine, not asserting that the product delivers a health benefit, so no objective health claim needing substantiation is made.",
+  "confidence": 0.8
+ }
+}

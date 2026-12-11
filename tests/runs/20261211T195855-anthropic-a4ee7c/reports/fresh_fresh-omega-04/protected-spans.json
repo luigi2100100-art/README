@@ -1,0 +1,36 @@
+{
+ "total": 2,
+ "by_kind": {
+  "product name": 1,
+  "brand name": 1
+ },
+ "list": [
+  {
+   "kind": "product name",
+   "text": "PeakFuel Omega-3",
+   "count": 1
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 71,
+   "end": 87,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 71,
+   "end": 79,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  }
+ ]
+}

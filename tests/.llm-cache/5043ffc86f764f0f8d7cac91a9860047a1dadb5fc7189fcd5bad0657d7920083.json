@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "PeakFuel Omega-3 may help maintain steady energy between meals.",
+    "claim_type": "structure_function",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "PeakFuel Omega-3 may fit into your routine between meals.",
+    "claim_type": "other",
+    "same_as": "O1",
+    "relation": "different_outcome"
+   }
+  ]
+ }
+}

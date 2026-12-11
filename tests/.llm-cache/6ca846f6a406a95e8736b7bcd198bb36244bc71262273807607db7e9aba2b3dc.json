@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "that could make it easier to return to the gym without feeling as worn out",
+  "why": "The sentence builds on the hedged 'may help reduce next-day muscle soreness' claim with another 'could' qualifier, which does not tell readers the evidence is weak and reads as a promise of less soreness.",
+  "confidence": 0.6
+ }
+}

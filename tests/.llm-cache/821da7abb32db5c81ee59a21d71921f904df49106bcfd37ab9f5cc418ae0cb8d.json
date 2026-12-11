@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "rewrite",
+ "data": {
+  "candidates": [
+   {
+    "text": "Taking PeakFuel Omega-3 with a meal has not been confirmed to improve tolerability.",
+    "what_changed": "Replaced the bare 'may' with a plain statement that the effect has not been confirmed."
+   },
+   {
+    "text": "No study on this page shows that taking PeakFuel Omega-3 with a meal improves tolerability.",
+    "what_changed": "Replaced the hedged 'may' with a clear limit: no study on the page supports the claim."
+   },
+   {
+    "text": "Taking PeakFuel Omega-3 with a meal is not shown to improve tolerability.",
+    "what_changed": "Removed 'may' and stated the limit of the evidence: the benefit is not shown."
+   }
+  ]
+ }
+}

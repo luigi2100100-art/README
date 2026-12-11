@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+  "why": "The sentence is a practical usage tip about taking the product with a meal, not a hedged health-benefit claim that relies on weak studies, and it appears only twice rather than being repeated across the page as a promise.",
+  "confidence": 0.6
+ }
+}

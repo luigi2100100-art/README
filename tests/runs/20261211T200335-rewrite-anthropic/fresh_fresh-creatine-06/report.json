@@ -1,0 +1,917 @@
+{
+ "meta": {
+  "document": "fresh:fresh-creatine-06 (fresh-creatine-06.docx)",
+  "document_sha256": "88714366ebeda880685dafb2205cbe0d90be3ccaa53321ce173447d73849a12f",
+  "format": "docx",
+  "channel": "email",
+  "channel_name": "email",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5",
+   "verify": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T195855-anthropic-a4ee7c",
+  "generated_at": "2026-12-11T20:03:34Z",
+  "generated_readable": "11 December 2026, 20:03 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "1 issue: 0 fixed automatically, 1 needs your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 1,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 1,
+  "worth_a_look": 1,
+  "set_aside": 1,
+  "words": 130,
+  "decisions_per_1000_words": 7.7,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Claim without proof",
+   "category": "unsupported_claim",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "medium",
+   "primary_rule": "FTC-SUB-01",
+   "also_applies": [],
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FTC-SUB-01"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "less soreness and a faster recovery",
+     "sentence": "That may also mean less soreness and a faster recovery between training sessions.",
+     "mark": [
+      19,
+      54
+     ],
+     "heading": null,
+     "where": "Before the first heading, in an FAQ answer",
+     "internal_location": "Body paragraph 3"
+    }
+   ],
+   "keep_once": null,
+   "contradicting_lines": [],
+   "why": "Any objective claim about a health benefit or safety needs competent and reliable scientific evidence before the ad runs, which generally means well-designed randomized controlled human trials.",
+   "precedent": {
+    "id": "P-002",
+    "sentence": "Similar language was cited in an FDA warning letter (Hydroxie, LLC, 25 June 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hydroxie-llc-709661-06252025"
+   },
+   "reasons": [
+    "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Narrow the claim to what the company's evidence shows",
+     "recommended": true,
+     "risk": "Needs proof on file; if it cannot be shown, the line has to go.",
+     "remember_default": true,
+     "rewrite": null,
+     "rewrite_for": null,
+     "rewrite_status": "no wording passed our checks; choose another option or give your own wording"
+    },
+    {
+     "label": "Remove the line",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is, and add a source that covers it",
+     "recommended": false,
+     "add_source": true,
+     "risk": "The claim stays as written until a source that covers it is on the page; without one, the problem stays.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (medium severity).",
+     "remember_default": true
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.6,
+   "source_coverage": {
+    "covered": false,
+    "missing": [
+     "less",
+     "soreness",
+     "faster",
+     "recovery"
+    ],
+    "note": "The cited sentences on this page do not mention “less”, “soreness”, “faster”, “recovery”, which your original claim promises. Narrower wording keeps only what they cover; to keep the original claim, add a source that covers it."
+   },
+   "rewrite": {
+    "kind": "narrow",
+    "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+    "source_on_page": true
+   }
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F003",
+   "label": "Study does not match the claim",
+   "rule_id": "PAT-05",
+   "quote": "Kreider et al. (2017) describes how lower daily intakes can gradually increase intramuscular creatine stores over time.",
+   "sentence": "Kreider et al. (2017) describes how lower daily intakes can gradually increase intramuscular creatine stores over time.",
+   "mark": [
+    0,
+    119
+   ],
+   "heading": null,
+   "where": "Before the first heading, in an FAQ answer",
+   "internal_location": "Body paragraph 3",
+   "confidence": 0.35,
+   "second_check": {
+    "verdict": "reject",
+    "why": "The flagged sentence only reports a study finding on creatine stores, with no stated mismatch in population, dose, form or outcome; the soreness and recovery extension is a separate sentence and is not the one flagged."
+   }
+  }
+ ],
+ "set_aside": [
+  {
+   "finding_id": "F002",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "PAT-08",
+   "severity": "medium",
+   "quote": "That may also mean less soreness and a faster recovery between training sessions.",
+   "sentence": "That may also mean less soreness and a faster recovery between training sessions.",
+   "mark": [
+    0,
+    81
+   ],
+   "heading": null,
+   "where": "Before the first heading, in an FAQ answer",
+   "internal_location": "Body paragraph 3",
+   "second_check": {
+    "verdict": "reject",
+    "why": "The hedged benefit appears only once in the shown copy, so there is no repetition that makes it read as a promise, which is what PAT-08 requires.",
+    "evidence_quote": "That may also mean less soreness and a faster recovery between training sessions."
+   }
+  }
+ ],
+ "second_check_log": [
+  {
+   "finding_id": "F001",
+   "quote": "less soreness and a faster recovery",
+   "location": "Body paragraph 3",
+   "severity": "medium",
+   "verdict": "confirm",
+   "from_state": "shown",
+   "from_rule": "FTC-SUB-01",
+   "rule_id": "FTC-SUB-01",
+   "evidence_quote": "That may also mean less soreness and a faster recovery between training sessions.",
+   "why": "The sentence makes an objective recovery and soreness benefit claim with no supporting trial evidence, since the Kreider citation only covers creatine stores, and the hedge 'may' does not supply the missing substantiation.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "shown"
+  },
+  {
+   "finding_id": "F003",
+   "quote": "Kreider et al. (2017) describes how lower daily intakes can gradually increase intramuscular creatine stores over time.",
+   "location": "Body paragraph 3",
+   "severity": "high",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-05",
+   "rule_id": "PAT-05",
+   "evidence_quote": "describes how lower daily intakes can gradually increase intramuscular creatine stores over time",
+   "why": "The flagged sentence only reports a study finding on creatine stores, with no stated mismatch in population, dose, form or outcome; the soreness and recovery extension is a separate sentence and is not the one flagged.",
+   "confidence": 0.7,
+   "model": "claude-sonnet-5-5",
+   "state_after": "worth_a_look"
+  },
+  {
+   "finding_id": "F002",
+   "quote": "That may also mean less soreness and a faster recovery between training sessions.",
+   "location": "Body paragraph 3",
+   "severity": "medium",
+   "verdict": "reject",
+   "from_state": "worth_a_look",
+   "from_rule": "PAT-08",
+   "rule_id": "PAT-08",
+   "evidence_quote": "That may also mean less soreness and a faster recovery between training sessions.",
+   "why": "The hedged benefit appears only once in the shown copy, so there is no repetition that makes it read as a promise, which is what PAT-08 requires.",
+   "confidence": 0.8,
+   "model": "claude-sonnet-5-5",
+   "state_after": "set_aside"
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Wording for softened and narrowed options is written by a model and checked by code (numbers, names, protected text, length, person, new claims) and by a re-check of the rule passes. Cards without wording had no candidate that passed; check any wording against your evidence before you use it."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 6,
+    "words": 87,
+    "left_out_with_findings": 2,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 14.5,
+    "median": 14,
+    "max": 26
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 0,
+     "you": 1,
+     "third": 5
+    }
+   },
+   "contractions": {
+    "count": 0,
+    "per_100_sentences": 0,
+    "habit": "avoids"
+   },
+   "reading_level": {
+    "grade": 11,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 1,
+     "per_100_sentences": 16.7
+    },
+    "semicolon": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "semicolon",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 3
+    },
+    {
+     "term": "daily",
+     "count": 2
+    },
+    {
+     "term": "discussed",
+     "count": 2
+    },
+    {
+     "term": "ingredient",
+     "count": 2
+    },
+    {
+     "term": "research",
+     "count": 2
+    },
+    {
+     "term": "training",
+     "count": 2
+    },
+    {
+     "term": "use",
+     "count": 2
+    }
+   ],
+   "top_phrases": [],
+   "headings": {
+    "style": "no headings",
+    "headings": 0
+   }
+  },
+  "protected": {
+   "total": 4,
+   "by_kind": {
+    "number": 1,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001"
+   ],
+   "edit_id": null,
+   "location": "Before the first heading, in an FAQ answer",
+   "internal_location": "Body paragraph 3",
+   "edit_type": null,
+   "before": "less soreness and a faster recovery",
+   "after": "",
+   "rule_or_precedent": "FTC-SUB-01",
+   "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T20:03:34Z"
+  }
+ ],
+ "rewrites": [
+  {
+   "card": "D1",
+   "number": 1,
+   "primary_rule": "FTC-SUB-01",
+   "severity": "medium",
+   "kind": "narrow",
+   "where": "Before the first heading, in an FAQ answer",
+   "element": "body",
+   "channel": "email",
+   "original": "That may also mean less soreness and a faster recovery between training sessions.",
+   "marker": "",
+   "source": "Kreider et al. (2017) describes how lower daily intakes can gradually increase intramuscular creatine stores over time.",
+   "source_on_page": true,
+   "candidates": [
+    {
+     "n": 1,
+     "text": "That may also mean you can increase intramuscular creatine stores between training sessions.",
+     "shown": "That may also mean you can increase intramuscular creatine stores between training sessions.",
+     "what_changed": "Replaced the unsupported soreness and recovery claims with the source's own outcome, increased intramuscular creatine stores.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 13 words (at most 26, 2x because every added word is from the source)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"that\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "uses words from the source",
+       "ok": true,
+       "said": "adds from the source: \"increase\", \"intramuscular\", \"creatine\", \"stores\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"you can increase intramuscular creatine stores between training sessions\": different outcome",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "you can increase intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"you can increase intramuscular creatine stores between training sessions\": different outcome",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "you can increase intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "different_outcome"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"you can increase intramuscular creatine stores between training sessions\": different outcome"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"That may also mean you can increase intramuscular creatine stores between training sessions.\": different outcome",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "That may also mean less soreness and a faster recovery between training sessions.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "That may also mean you can increase intramuscular creatine stores between training sessions.",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_outcome"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "text": "That may also mean lower daily intakes can gradually increase intramuscular creatine stores between training sessions.",
+     "shown": "That may also mean lower daily intakes can gradually increase intramuscular creatine stores between training sessions.",
+     "what_changed": "Removed the soreness and faster recovery claims and used the source's finding about lower daily intakes and creatine stores.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 16 words (at most 26, 2x because every added word is from the source)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"that\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "uses words from the source",
+       "ok": true,
+       "said": "adds from the source: \"lower\", \"daily\", \"intakes\", \"gradually\", \"increase\", \"intramuscular\", \"creatine\", \"stores\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"lower daily intakes can gradually increase intramuscular creatine stores between training sessions\": different outcome; new claim: \"lower daily intakes\" (dose); new claim: \"gradually increase\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "lower daily intakes can gradually increase intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "different_outcome"
+          },
+          {
+           "quote": "lower daily intakes",
+           "claim_type": "dose",
+           "same_as": null,
+           "relation": "new"
+          },
+          {
+           "quote": "gradually increase",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "\"lower daily intakes can gradually increase intramuscular creatine stores between training sessions\": different outcome; new claim: \"lower daily intakes\" (dose); new claim: \"gradually increase\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "lower daily intakes can gradually increase intramuscular creatine stores between training sessions",
+           "claim_type": "structure_function",
+           "same_as": "O2",
+           "relation": "different_outcome"
+          },
+          {
+           "quote": "lower daily intakes",
+           "claim_type": "dose",
+           "same_as": null,
+           "relation": "new"
+          },
+          {
+           "quote": "gradually increase",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "\"lower daily intakes can gradually increase intramuscular creatine stores between training sessions\": different outcome; new claim: \"lower daily intakes\" (dose); new claim: \"gradually increase\" (structure_function)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "new claim: \"lower daily intakes can gradually increase intramuscular creatine stores between training sessions\" (dose)",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "That may also mean less soreness and a faster recovery between training sessions.",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "lower daily intakes can gradually increase intramuscular creatine stores between training sessions",
+         "claim_type": "dose",
+         "same_as": null,
+         "relation": "new"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 3,
+     "text": "That may also mean intramuscular creatine stores can gradually increase over time between training sessions.",
+     "shown": "That may also mean intramuscular creatine stores can gradually increase over time between training sessions.",
+     "what_changed": "Dropped the soreness and recovery benefits and kept only the creatine stores outcome from the source.",
+     "code_checks": [
+      {
+       "check": "one changed sentence",
+       "ok": true,
+       "said": "one sentence, changed"
+      },
+      {
+       "check": "not too long",
+       "ok": true,
+       "said": "13 to 15 words (at most 26, 2x because every added word is from the source)"
+      },
+      {
+       "check": "at least 3 words, product and subject kept",
+       "ok": true,
+       "said": "keeps the subject \"that\""
+      },
+      {
+       "check": "same person",
+       "ok": true,
+       "said": "same person"
+      },
+      {
+       "check": "contractions and punctuation as the document",
+       "ok": true,
+       "said": "as the document"
+      },
+      {
+       "check": "no new numbers; product-fact and protected numbers kept",
+       "ok": true,
+       "said": "no numbers"
+      },
+      {
+       "check": "protected text unchanged",
+       "ok": true,
+       "said": "no protected text in the sentence"
+      },
+      {
+       "check": "uses words from the source",
+       "ok": true,
+       "said": "adds from the source: \"intramuscular\", \"creatine\", \"stores\", \"gradually\", \"increase\", \"over\", \"time\""
+      },
+      {
+       "check": "call to action kept",
+       "ok": null,
+       "said": "not applicable: no call to action in the sentence"
+      },
+      {
+       "check": "no new disease or condition words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "no dramatic words",
+       "ok": true,
+       "said": "none"
+      },
+      {
+       "check": "source wording copied exactly",
+       "ok": null,
+       "said": "not applicable: no citation added"
+      },
+      {
+       "check": "no forbidden words",
+       "ok": true,
+       "said": "none"
+      }
+     ],
+     "code_ok": true,
+     "claim_check": {
+      "ok": false,
+      "verified": true,
+      "agree": true,
+      "runs": [
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"intramuscular creatine stores can gradually increase over time between training sessions\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "intramuscular creatine stores can gradually increase over time between training sessions",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       },
+       {
+        "ok": false,
+        "verified": true,
+        "said": "new claim: \"intramuscular creatine stores can gradually increase over time between training sessions\" (structure_function)",
+        "model": "claude-sonnet-5-5",
+        "data": {
+         "original_claims": [
+          {
+           "quote": "That may also mean less soreness",
+           "claim_type": "structure_function",
+           "id": "O1"
+          },
+          {
+           "quote": "a faster recovery between training sessions",
+           "claim_type": "structure_function",
+           "id": "O2"
+          }
+         ],
+         "candidate_claims": [
+          {
+           "quote": "intramuscular creatine stores can gradually increase over time between training sessions",
+           "claim_type": "structure_function",
+           "same_as": null,
+           "relation": "new"
+          }
+         ]
+        }
+       }
+      ],
+      "model": "claude-sonnet-5-5",
+      "said": "new claim: \"intramuscular creatine stores can gradually increase over time between training sessions\" (structure_function)"
+     },
+     "claim_check_compare": {
+      "ok": false,
+      "verified": true,
+      "said": "\"intramuscular creatine stores can gradually increase over time between training sessions\": different outcome",
+      "model": "claude-haiku-5-5",
+      "data": {
+       "original_claims": [
+        {
+         "quote": "less soreness and a faster recovery between training sessions",
+         "claim_type": "structure_function",
+         "id": "O1"
+        }
+       ],
+       "candidate_claims": [
+        {
+         "quote": "intramuscular creatine stores can gradually increase over time between training sessions",
+         "claim_type": "structure_function",
+         "same_as": "O1",
+         "relation": "different_outcome"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "chosen": null,
+   "status": "no candidate passed every check: no wording; the card stays a decision with its options",
+   "source_covers_benefit": false,
+   "rewrite_model": "claude-sonnet-5-5"
+  }
+ ]
+}

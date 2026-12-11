@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "reduce next-day muscle soreness and speed up recovery between workouts",
+    "why": "This is an objective health benefit claim about reduced soreness and faster recovery, and the sentence gives no competent and reliable scientific evidence for it.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may help",
+    "why": "The hedge 'may help' does not signal weak evidence to consumers and reads as a positive promise of benefit.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

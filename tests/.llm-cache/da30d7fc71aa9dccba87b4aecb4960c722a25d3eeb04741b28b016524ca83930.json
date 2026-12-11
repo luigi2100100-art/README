@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Creatine may support power across all of them",
+  "why": "The hedge 'may support' is repeated in the heading and body and offers no evidence limits, and 'across all of them' broadens the claim to every workout type, so it reads as a promise.",
+  "confidence": 0.7
+ }
+}

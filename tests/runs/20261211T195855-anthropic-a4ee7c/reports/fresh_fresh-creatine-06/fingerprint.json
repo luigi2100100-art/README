@@ -1,0 +1,93 @@
+{
+ "sample": {
+  "sentences": 6,
+  "words": 87,
+  "left_out_with_findings": 2,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 14.5,
+  "median": 14,
+  "max": 26
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 0,
+   "you": 1,
+   "third": 5
+  }
+ },
+ "contractions": {
+  "count": 0,
+  "per_100_sentences": 0,
+  "habit": "avoids"
+ },
+ "reading_level": {
+  "grade": 11,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 1,
+   "per_100_sentences": 16.7
+  },
+  "semicolon": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "semicolon",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "creatine",
+   "count": 3
+  },
+  {
+   "term": "daily",
+   "count": 2
+  },
+  {
+   "term": "discussed",
+   "count": 2
+  },
+  {
+   "term": "ingredient",
+   "count": 2
+  },
+  {
+   "term": "research",
+   "count": 2
+  },
+  {
+   "term": "training",
+   "count": 2
+  },
+  {
+   "term": "use",
+   "count": 2
+  }
+ ],
+ "top_phrases": [],
+ "headings": {
+  "style": "no headings",
+  "headings": 0
+ }
+}

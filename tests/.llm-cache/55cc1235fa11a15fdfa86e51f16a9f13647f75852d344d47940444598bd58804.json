@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "The hedge 'may' is repeated across the page in the same claim, which reads to consumers as a promise rather than a weak, unconfirmed benefit.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "The same hedged tolerability claim is repeated again, reinforcing it as a promise across the page.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "The identical hedged claim recurs, so the repetition adds up to an implied promise of benefit.",
+    "confidence": 0.6
+   },
+   {
+    "sentence": "S6",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may improve tolerability",
+    "why": "The fourth repetition of the same hedged claim on one page reads as a firm promise to consumers.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

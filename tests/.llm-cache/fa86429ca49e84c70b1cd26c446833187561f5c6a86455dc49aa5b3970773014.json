@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+  "why": "This is practical usage guidance about taking the product with food, not a hedged efficacy claim that suggests weak evidence is a benefit, so the vague-qualifier rule does not fit even though the sentence repeats.",
+  "confidence": 0.6
+ }
+}

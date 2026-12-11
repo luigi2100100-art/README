@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S2",
+     "S3"
+    ],
+    "evidence_quote": "that hasn't been shown to make it easier to return to the gym without feeling as worn out",
+    "why": "S2 claims creatine speeds up recovery between workouts, while S3 says that benefit hasn't been shown, so the qualifier appears to take back part of the claim and the copy is unclear about what the evidence supports.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Creatine may help reduce next-day muscle soreness",
+    "claim_type": "structure_function",
+    "id": "O1"
+   },
+   {
+    "quote": "speed up recovery between workouts",
+    "claim_type": "structure_function",
+    "id": "O2"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Creatine may help support muscle power between workouts.",
+    "claim_type": "structure_function",
+    "same_as": "O2",
+    "relation": "different_outcome"
+   }
+  ]
+ }
+}

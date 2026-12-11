@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "Choose a label that puts its numbers where you can read them.",
+  "why": "The hedged claim appears once as a heading, and the surrounding lines give factual label details rather than repeating the benefit, so there is no repetition that makes it read as a promise.",
+  "confidence": 0.8
+ }
+}

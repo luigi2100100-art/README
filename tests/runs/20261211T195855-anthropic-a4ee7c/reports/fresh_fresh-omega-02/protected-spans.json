@@ -1,0 +1,85 @@
+{
+ "total": 6,
+ "by_kind": {
+  "brand name": 1,
+  "ingredient name": 2,
+  "number": 3
+ },
+ "list": [
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "1988",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2010",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2025",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 370,
+   "end": 378,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 262,
+   "end": 265,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 270,
+   "end": 273,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 156,
+   "end": 160,
+   "text": "2010",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0001",
+   "start": 182,
+   "end": 186,
+   "text": "1988",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0001",
+   "start": 223,
+   "end": 227,
+   "text": "2025",
+   "kind": "number"
+  }
+ ]
+}

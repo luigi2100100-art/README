@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "according to Candow et al. (2019) and Candow et al. (2022)",
+  "why": "The 'may' claim appears once and is tied to specific cited studies rather than relying on a vague qualifier repeated across the page, so it is not the repeated hedged-promise pattern the rule describes.",
+  "confidence": 0.6
+ }
+}

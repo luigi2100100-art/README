@@ -1,0 +1,157 @@
+{
+ "total": 13,
+ "by_kind": {
+  "product name": 1,
+  "brand name": 1,
+  "ingredient name": 2,
+  "product fact": 3,
+  "number": 3,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "product name",
+   "text": "PeakFuel Creatine Monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "creatine monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Creatine Monohydrate",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "5 g",
+   "count": 3
+  },
+  {
+   "kind": "number",
+   "text": "0.1 g",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2017",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "3",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0002",
+   "start": 0,
+   "end": 29,
+   "text": "PeakFuel Creatine Monohydrate",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 9,
+   "end": 29,
+   "text": "Creatine Monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 62,
+   "end": 82,
+   "text": "creatine monohydrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0002",
+   "start": 55,
+   "end": 58,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0002",
+   "start": 166,
+   "end": 169,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0003",
+   "start": 16,
+   "end": 20,
+   "text": "2017",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0003",
+   "start": 63,
+   "end": 64,
+   "text": "3",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0003",
+   "start": 65,
+   "end": 68,
+   "text": "5 g",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0003",
+   "start": 76,
+   "end": 81,
+   "text": "0.1 g",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0005",
+   "start": 101,
+   "end": 179,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0005",
+   "start": 23,
+   "end": 100,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0005",
+   "start": 101,
+   "end": 179,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

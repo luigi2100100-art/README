@@ -1,0 +1,65 @@
+{
+ "sample": {
+  "sentences": 3,
+  "words": 39,
+  "left_out_with_findings": 2,
+  "low_sample": true
+ },
+ "sentence_length": {
+  "average": 13,
+  "median": 14,
+  "max": 15
+ },
+ "person": {
+  "main": "we",
+  "sentences": {
+   "we": 1,
+   "you": 0,
+   "third": 2
+  }
+ },
+ "contractions": {
+  "count": 0,
+  "per_100_sentences": 0,
+  "habit": "avoids"
+ },
+ "reading_level": {
+  "grade": 11.9,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "semicolon": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "question",
+  "semicolon",
+  "ellipsis"
+ ],
+ "top_words": [],
+ "top_phrases": [],
+ "headings": {
+  "style": "no headings",
+  "headings": 0
+ }
+}

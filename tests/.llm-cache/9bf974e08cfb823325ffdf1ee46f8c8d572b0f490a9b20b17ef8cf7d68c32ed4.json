@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Creatine may support power across all of them",
+  "why": "The claim is hedged with 'may' and repeated in the heading, which reads as a promise; it also stretches creatine's evidence (high-intensity exercise) to steady-state cardio, so the vague qualifier problem fits better than a plain lack-of-evidence finding.",
+  "confidence": 0.55
+ }
+}

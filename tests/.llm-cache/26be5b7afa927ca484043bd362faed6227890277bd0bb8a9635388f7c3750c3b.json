@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may help maintain steady energy",
+    "why": "The hedge 'may help' is a vague qualifier that consumers read as a positive and does not show the evidence is weak.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help maintain steady energy between meals",
+    "why": "This objective benefit claim needs competent and reliable scientific evidence, and none is cited in the copy.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

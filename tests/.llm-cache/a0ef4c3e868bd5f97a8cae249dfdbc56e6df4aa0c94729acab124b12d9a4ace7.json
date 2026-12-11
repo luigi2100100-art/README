@@ -1,0 +1,22 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "verify",
+ "data": {
+  "original_claims": [
+   {
+    "quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+    "claim_type": "other",
+    "id": "O1"
+   }
+  ],
+  "candidate_claims": [
+   {
+    "quote": "Taking PeakFuel Omega-3 with a meal is not shown to improve tolerability.",
+    "claim_type": "other",
+    "same_as": "O1",
+    "relation": "different_outcome"
+   }
+  ]
+ }
+}

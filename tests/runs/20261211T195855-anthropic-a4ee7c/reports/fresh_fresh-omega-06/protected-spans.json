@@ -1,0 +1,81 @@
+{
+ "total": 6,
+ "by_kind": {
+  "brand name": 2,
+  "ingredient name": 2,
+  "number": 1,
+  "product fact": 1
+ },
+ "list": [
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 2
+  },
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "2 softgels",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2025",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0003",
+   "start": 7,
+   "end": 15,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0003",
+   "start": 62,
+   "end": 65,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0003",
+   "start": 70,
+   "end": 73,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0003",
+   "start": 151,
+   "end": 155,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0004",
+   "start": 25,
+   "end": 35,
+   "text": "2 softgels",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0005",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  }
+ ]
+}

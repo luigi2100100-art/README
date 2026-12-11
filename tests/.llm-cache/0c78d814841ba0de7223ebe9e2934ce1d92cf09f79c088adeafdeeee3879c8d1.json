@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S2",
+     "S4"
+    ],
+    "evidence_quote": "Creatine may support muscle mass and strength in older adults",
+    "why": "Hedged wording ('may support') is repeated in the body copy and then reinforced by 'the research gives older adults a reason', so it reads as a stronger benefit promise than the hedge conveys.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

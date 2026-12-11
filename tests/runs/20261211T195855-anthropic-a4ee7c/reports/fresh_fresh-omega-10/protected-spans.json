@@ -1,0 +1,76 @@
+{
+ "total": 7,
+ "by_kind": {
+  "ingredient name": 6,
+  "number": 1
+ },
+ "list": [
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 3
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 3
+  },
+  {
+   "kind": "number",
+   "text": "2025",
+   "count": 1
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 108,
+   "end": 111,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 200,
+   "end": 203,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 385,
+   "end": 388,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 117,
+   "end": 120,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 208,
+   "end": 211,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 393,
+   "end": 396,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 169,
+   "end": 173,
+   "text": "2025",
+   "kind": "number"
+  }
+ ]
+}

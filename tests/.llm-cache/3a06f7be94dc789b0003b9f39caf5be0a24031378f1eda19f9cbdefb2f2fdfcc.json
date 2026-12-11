@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "may help your body absorb more EPA and DHA from each serving",
+    "why": "It makes an objective claim about improved nutrient absorption without citing competent and reliable evidence for PeakFuel itself, even though the hedge 'may' is used.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "so moving your softgels to breakfast could improve the amount your body takes in",
+    "why": "The cited NIH and Alijani sources discuss taking omega-3 with a meal in general, not this product's softgel form, dose or outcome, so they may not support the specific absorption claim.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

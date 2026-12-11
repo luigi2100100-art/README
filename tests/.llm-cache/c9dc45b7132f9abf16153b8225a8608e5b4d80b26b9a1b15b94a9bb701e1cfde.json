@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "May Help Protect Your Heart",
+    "why": "The heading makes an objective health-benefit claim about the heart, and the document gives no competent and reliable human trial evidence for it.",
+    "confidence": 0.55
+   }
+  ]
+ }
+}

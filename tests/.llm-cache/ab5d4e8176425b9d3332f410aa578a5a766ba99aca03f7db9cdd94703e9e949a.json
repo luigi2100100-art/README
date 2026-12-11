@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "less soreness and a faster recovery",
+    "why": "It states an objective health benefit (less soreness, faster recovery) with no cited competent and reliable scientific evidence for the product.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

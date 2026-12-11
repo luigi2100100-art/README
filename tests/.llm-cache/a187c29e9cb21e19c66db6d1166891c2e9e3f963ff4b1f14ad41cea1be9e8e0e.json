@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S61",
+     "S98"
+    ],
+    "evidence_quote": "Omega-3 softgels are a popular natural treatment for insomnia.",
+    "why": "The copy calls the product a treatment for insomnia, which contradicts the disclaimer that it is not intended to treat any disease.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S61",
+     "S73"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The FAQ says no health-outcome claims are made, but the page says omega-3 softgels are a natural treatment for insomnia.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

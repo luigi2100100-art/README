@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,Under “Start with the line that sounds like you”,reverses sarcopenia,,FDA-DIS-06 FDA-DIS-01 FTC-SUB-01 PAT-01,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 1),2026-12-11T11:14:04Z
+A002,I002,,Under “Who should speak with a professional before starting”,"This product is not intended to diagnose, treat, cure, or prevent any disease.",,PAT-10 FTC-DISC-01,This is your required FDA statement. It is never changed and is not counted as an issue.,Left untouched,tool (left untouched),2026-12-11T11:14:04Z

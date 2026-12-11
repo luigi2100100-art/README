@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-NET-01",
+    "evidence_quote": "GlucoTame",
+    "why": "The product name 'GlucoTame' suggests blood glucose control, which could imply a diabetes-related benefit that the creatine structure/function content does not support.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

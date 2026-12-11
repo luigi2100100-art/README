@@ -1,0 +1,229 @@
+{
+ "sample": {
+  "sentences": 267,
+  "words": 2228,
+  "left_out_with_findings": 5,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 8.3,
+  "median": 7,
+  "max": 37
+ },
+ "person": {
+  "main": "third",
+  "sentences": {
+   "we": 12,
+   "you": 8,
+   "third": 248
+  }
+ },
+ "contractions": {
+  "count": 6,
+  "per_100_sentences": 2.2,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 5.6,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 18,
+   "per_100_sentences": 6.7
+  },
+  "semicolon": {
+   "count": 22,
+   "per_100_sentences": 8.2
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "fish",
+   "count": 35
+  },
+  {
+   "term": "oil",
+   "count": 35
+  },
+  {
+   "term": "label",
+   "count": 29
+  },
+  {
+   "term": "bottle",
+   "count": 24
+  },
+  {
+   "term": "text",
+   "count": 24
+  },
+  {
+   "term": "question",
+   "count": 21
+  },
+  {
+   "term": "number",
+   "count": 20
+  },
+  {
+   "term": "lot",
+   "count": 19
+  },
+  {
+   "term": "card",
+   "count": 17
+  },
+  {
+   "term": "frame",
+   "count": 17
+  },
+  {
+   "term": "spoken",
+   "count": 17
+  },
+  {
+   "term": "canva",
+   "count": 14
+  },
+  {
+   "term": "cake",
+   "count": 13
+  },
+  {
+   "term": "screen",
+   "count": 13
+  },
+  {
+   "term": "cover",
+   "count": 12
+  },
+  {
+   "term": "macro",
+   "count": 12
+  },
+  {
+   "term": "note",
+   "count": 12
+  },
+  {
+   "term": "printed",
+   "count": 12
+  },
+  {
+   "term": "best",
+   "count": 11
+  },
+  {
+   "term": "certificate",
+   "count": 11
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "fish oil",
+   "count": 35
+  },
+  {
+   "term": "lot number",
+   "count": 15
+  },
+  {
+   "term": "burned-in captions",
+   "count": 9
+  },
+  {
+   "term": "on-screen text",
+   "count": 9
+  },
+  {
+   "term": "sticky note",
+   "count": 9
+  },
+  {
+   "term": "best time",
+   "count": 8
+  },
+  {
+   "term": "cake tin",
+   "count": 8
+  },
+  {
+   "term": "even work",
+   "count": 8
+  },
+  {
+   "term": "oil even",
+   "count": 8
+  },
+  {
+   "term": "oil question",
+   "count": 8
+  },
+  {
+   "term": "spoken word",
+   "count": 8
+  },
+  {
+   "term": "take fish",
+   "count": 8
+  },
+  {
+   "term": "three plates",
+   "count": 7
+  },
+  {
+   "term": "question card",
+   "count": 6
+  },
+  {
+   "term": "split screen",
+   "count": 6
+  },
+  {
+   "term": "label warning",
+   "count": 5
+  },
+  {
+   "term": "number finds",
+   "count": 5
+  },
+  {
+   "term": "omega-3 bottle",
+   "count": 5
+  },
+  {
+   "term": "parcel label",
+   "count": 5
+  },
+  {
+   "term": "peakfuel omega-3",
+   "count": 5
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 5,
+  "tally": {
+   "mixed": 1,
+   "Sentence case": 4
+  }
+ }
+}

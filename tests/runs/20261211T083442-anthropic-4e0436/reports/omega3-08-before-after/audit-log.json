@@ -1,0 +1,39 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F003"
+  ],
+  "edit_id": null,
+  "location": "Under “For adults who want the EPA and DHA figures in writing”",
+  "internal_location": "Body paragraph 47",
+  "edit_type": null,
+  "before": "Before PeakFuel: stiff knees every morning",
+  "after": "",
+  "rule_or_precedent": "FTC-BA-01 PAT-07",
+  "reason": "The problem is inside your brand name (“PeakFuel”), which is never changed automatically.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Under “For adults who want the EPA and DHA figures in writing”",
+  "internal_location": "Body paragraph 47",
+  "edit_type": null,
+  "before": "After 30 days: up early, out for a run",
+  "after": "",
+  "rule_or_precedent": "FTC-BA-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

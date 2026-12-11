@@ -1,0 +1,818 @@
+{
+ "total": 93,
+ "by_kind": {
+  "product name": 7,
+  "brand name": 11,
+  "ingredient name": 44,
+  "number": 16,
+  "attributed quotation": 2,
+  "product fact": 10,
+  "required statement": 3
+ },
+ "list": [
+  {
+   "kind": "required statement",
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "count": 1
+  },
+  {
+   "kind": "required statement",
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "count": 2
+  },
+  {
+   "kind": "product name",
+   "text": "PeakFuel Omega-3",
+   "count": 7
+  },
+  {
+   "kind": "brand name",
+   "text": "PeakFuel",
+   "count": 11
+  },
+  {
+   "kind": "ingredient name",
+   "text": "DHA",
+   "count": 18
+  },
+  {
+   "kind": "ingredient name",
+   "text": "EPA",
+   "count": 18
+  },
+  {
+   "kind": "ingredient name",
+   "text": "fish oil concentrate",
+   "count": 2
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Fish oil concentrate",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "gelatin",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Gelatin",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Mixed tocopherols",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Rosemary extract",
+   "count": 1
+  },
+  {
+   "kind": "ingredient name",
+   "text": "Total omega-3 fatty acids",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "1,200 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "18",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "2 softgels",
+   "count": 3
+  },
+  {
+   "kind": "product fact",
+   "text": "30",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "320 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "480 mg",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "60 softgels",
+   "count": 1
+  },
+  {
+   "kind": "product fact",
+   "text": "900 mg",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "“Contains fish.”",
+   "count": 1
+  },
+  {
+   "kind": "attributed quotation",
+   "text": "“Contains: fish (anchovy, sardine).”",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "1 g",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "10",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "1988",
+   "count": 1
+  },
+  {
+   "kind": "number",
+   "text": "2012",
+   "count": 2
+  },
+  {
+   "kind": "number",
+   "text": "2018",
+   "count": 2
+  },
+  {
+   "kind": "number",
+   "text": "2024",
+   "count": 3
+  },
+  {
+   "kind": "number",
+   "text": "2025",
+   "count": 6
+  }
+ ],
+ "client_added": [],
+ "spans": [
+  {
+   "blockId": "B0001",
+   "start": 130,
+   "end": 146,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 130,
+   "end": 138,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 59,
+   "end": 62,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0001",
+   "start": 67,
+   "end": 70,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 196,
+   "end": 212,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 196,
+   "end": 204,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 70,
+   "end": 73,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0004",
+   "start": 78,
+   "end": 81,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0006",
+   "start": 3,
+   "end": 19,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0006",
+   "start": 3,
+   "end": 11,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0008",
+   "start": 176,
+   "end": 179,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0008",
+   "start": 180,
+   "end": 183,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0008",
+   "start": 109,
+   "end": 113,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0009",
+   "start": 86,
+   "end": 94,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0009",
+   "start": 60,
+   "end": 63,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0009",
+   "start": 68,
+   "end": 71,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0011",
+   "start": 8,
+   "end": 12,
+   "text": "2018",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0011",
+   "start": 34,
+   "end": 38,
+   "text": "2012",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0012",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0012",
+   "start": 97,
+   "end": 133,
+   "text": "“Contains: fish (anchovy, sardine).”",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0013",
+   "start": 197,
+   "end": 213,
+   "text": "“Contains fish.”",
+   "kind": "attributed quotation"
+  },
+  {
+   "blockId": "B0014",
+   "start": 4,
+   "end": 24,
+   "text": "fish oil concentrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0015",
+   "start": 30,
+   "end": 50,
+   "text": "fish oil concentrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0015",
+   "start": 140,
+   "end": 143,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0015",
+   "start": 148,
+   "end": 151,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0016",
+   "start": 9,
+   "end": 12,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0016",
+   "start": 17,
+   "end": 20,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0017",
+   "start": 13,
+   "end": 16,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0017",
+   "start": 21,
+   "end": 24,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0018",
+   "start": 26,
+   "end": 34,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0019",
+   "start": 8,
+   "end": 11,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0019",
+   "start": 16,
+   "end": 19,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0020",
+   "start": 16,
+   "end": 19,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0020",
+   "start": 109,
+   "end": 112,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0020",
+   "start": 21,
+   "end": 24,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0020",
+   "start": 117,
+   "end": 120,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0021",
+   "start": 66,
+   "end": 70,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0025",
+   "start": 101,
+   "end": 117,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0025",
+   "start": 101,
+   "end": 109,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0025",
+   "start": 140,
+   "end": 142,
+   "text": "18",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0026",
+   "start": 14,
+   "end": 24,
+   "text": "2 softgels",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0027",
+   "start": 24,
+   "end": 26,
+   "text": "30",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0028",
+   "start": 0,
+   "end": 20,
+   "text": "Fish oil concentrate",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0028",
+   "start": 22,
+   "end": 30,
+   "text": "1,200 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0029",
+   "start": 35,
+   "end": 38,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0029",
+   "start": 40,
+   "end": 43,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0029",
+   "start": 0,
+   "end": 25,
+   "text": "Total omega-3 fatty acids",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0029",
+   "start": 76,
+   "end": 82,
+   "text": "900 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0030",
+   "start": 0,
+   "end": 3,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0030",
+   "start": 29,
+   "end": 35,
+   "text": "480 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0031",
+   "start": 0,
+   "end": 3,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0031",
+   "start": 28,
+   "end": 34,
+   "text": "320 mg",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0032",
+   "start": 24,
+   "end": 26,
+   "text": "10",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0032",
+   "start": 40,
+   "end": 43,
+   "text": "1 g",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0034",
+   "start": 48,
+   "end": 58,
+   "text": "2 softgels",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0034",
+   "start": 90,
+   "end": 101,
+   "text": "60 softgels",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0035",
+   "start": 0,
+   "end": 16,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0035",
+   "start": 0,
+   "end": 8,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0035",
+   "start": 26,
+   "end": 29,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0035",
+   "start": 34,
+   "end": 37,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0035",
+   "start": 79,
+   "end": 83,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0035",
+   "start": 93,
+   "end": 97,
+   "text": "2018",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0035",
+   "start": 115,
+   "end": 119,
+   "text": "2012",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0037",
+   "start": 0,
+   "end": 3,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0037",
+   "start": 8,
+   "end": 11,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0041",
+   "start": 0,
+   "end": 7,
+   "text": "Gelatin",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0044",
+   "start": 0,
+   "end": 17,
+   "text": "Mixed tocopherols",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0045",
+   "start": 0,
+   "end": 16,
+   "text": "Rosemary extract",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0046",
+   "start": 96,
+   "end": 103,
+   "text": "gelatin",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0047",
+   "start": 123,
+   "end": 127,
+   "text": "2024",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0048",
+   "start": 196,
+   "end": 200,
+   "text": "2024",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0050",
+   "start": 26,
+   "end": 36,
+   "text": "2 softgels",
+   "kind": "product fact"
+  },
+  {
+   "blockId": "B0051",
+   "start": 56,
+   "end": 60,
+   "text": "1988",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0051",
+   "start": 78,
+   "end": 82,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0053",
+   "start": 100,
+   "end": 103,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0053",
+   "start": 108,
+   "end": 111,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0054",
+   "start": 45,
+   "end": 61,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0054",
+   "start": 45,
+   "end": 53,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0056",
+   "start": 67,
+   "end": 83,
+   "text": "PeakFuel Omega-3",
+   "kind": "product name"
+  },
+  {
+   "blockId": "B0056",
+   "start": 67,
+   "end": 75,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0056",
+   "start": 137,
+   "end": 140,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0056",
+   "start": 145,
+   "end": 148,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0057",
+   "start": 127,
+   "end": 135,
+   "text": "PeakFuel",
+   "kind": "brand name"
+  },
+  {
+   "blockId": "B0057",
+   "start": 15,
+   "end": 18,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0057",
+   "start": 98,
+   "end": 101,
+   "text": "EPA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0057",
+   "start": 23,
+   "end": 26,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0057",
+   "start": 106,
+   "end": 109,
+   "text": "DHA",
+   "kind": "ingredient name"
+  },
+  {
+   "blockId": "B0057",
+   "start": 120,
+   "end": 124,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0058",
+   "start": 194,
+   "end": 198,
+   "text": "2025",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0058",
+   "start": 215,
+   "end": 219,
+   "text": "2024",
+   "kind": "number"
+  },
+  {
+   "blockId": "B0059",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0059",
+   "start": 0,
+   "end": 77,
+   "text": "These statements have not been evaluated by the Food and Drug Administration.",
+   "kind": "required statement"
+  },
+  {
+   "blockId": "B0059",
+   "start": 78,
+   "end": 156,
+   "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "kind": "required statement"
+  }
+ ]
+}

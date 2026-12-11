@@ -1,0 +1,797 @@
+{
+ "meta": {
+  "document": "omega3-03-drug-comparison (document.docx)",
+  "format": "docx",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-5cce43ab",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T083442-anthropic-4e0436",
+  "generated_at": "2026-12-11T11:14:04Z",
+  "generated_readable": "11 December 2026, 11:14 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "2 issues: 0 fixed automatically, 2 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 2,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 1,
+  "kept_earlier": 0,
+  "decision_issues": 2,
+  "worth_a_look": 9,
+  "words": 1152,
+  "decisions_per_1000_words": 1.7,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [
+  {
+   "id": "D1",
+   "number": 1,
+   "label": "Comparison with a medicine",
+   "category": "drug_comparison",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "issue_ids": [
+    "I001"
+   ],
+   "rule_ids": [
+    "FDA-DIS-05",
+    "FDA-DIS-01",
+    "PAT-07"
+   ],
+   "lines": [
+    {
+     "issue_id": "I001",
+     "quote": "Works like a statin",
+     "sentence": "Works like a statin for your cholesterol, without the prescription.",
+     "mark": [
+      0,
+      19
+     ],
+     "heading": "What PeakFuel says about EPA and DHA, in full",
+     "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+     "internal_location": "Body paragraph 38"
+    }
+   ],
+   "why": "Saying a supplement belongs to a class of drugs (for example 'natural antibiotic'), works like or replaces a drug or therapy, or boosts a drug's effect is a disease claim.",
+   "precedent": {
+    "id": "P-005",
+    "sentence": "Similar language was cited in an FDA warning letter (123Herbals, 13 November 2025).",
+    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/123herbals-719198-11132025"
+   },
+   "reasons": [
+    "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
+    "Deleting the sentence would leave the paragraph empty."
+   ],
+   "contradiction": {
+    "statement": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "issue_id": "I002",
+    "note": "Your FDA statement says the product is not intended to diagnose, treat, cure, or prevent any disease, but this line claims it does. The two contradict each other. Changing this line removes the contradiction; the statement itself stays as it is."
+   },
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Delete the comparison",
+     "recommended": true,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Delete the disease reference",
+     "recommended": false,
+     "risk": "Removes the claim from the page; check that the section still reads well.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.95
+  },
+  {
+   "id": "D2",
+   "number": 2,
+   "label": "Headline taken back in the fine print",
+   "category": "headline_vs_fine_print",
+   "grouped": false,
+   "group_reason": null,
+   "severity": "high",
+   "issue_ids": [
+    "I003"
+   ],
+   "rule_ids": [
+    "PAT-04"
+   ],
+   "lines": [
+    {
+     "issue_id": "I003",
+     "quote": "PeakFuel makes no health-outcome claims.",
+     "sentence": "PeakFuel makes no health-outcome claims.",
+     "mark": [
+      0,
+      40
+     ],
+     "heading": "\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"",
+     "where": "Under “\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"”, in an FAQ answer",
+     "internal_location": "Body paragraph 50"
+    }
+   ],
+   "why": "The headline or hero line promises an outcome; the body or footer quietly takes it back.",
+   "precedent": null,
+   "reasons": [
+    "The problem is inside your brand name (“PeakFuel”), which is never changed automatically."
+   ],
+   "contradiction": null,
+   "preselected": 0,
+   "earlier_choice": null,
+   "options": [
+    {
+     "label": "Bring the headline down to what the fine print and evidence support",
+     "recommended": true,
+     "risk": "Needs proof on file; if it cannot be shown, the line has to go.",
+     "remember_default": true
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The problem stays on the page (high severity).",
+     "remember_default": false
+    }
+   ],
+   "remember_choice": true,
+   "softening_pending": false,
+   "confidence": 0.6
+  }
+ ],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [
+  {
+   "issue_id": "I002",
+   "rule_ids": [
+    "PAT-10"
+   ],
+   "quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "sentence": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "mark": [
+    0,
+    78
+   ],
+   "heading": "Label warnings and the FDA statement",
+   "where": "Under “Label warnings and the FDA statement”",
+   "internal_location": "Body paragraph 64",
+   "cards": [
+    "D1"
+   ],
+   "note": "This flag is about the claims on decision 1; the contradiction is described there."
+  }
+ ],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F002",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "All supplement forms increase plasma EPA and DHA levels",
+   "sentence": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further.",
+   "mark": [
+    0,
+    55
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 43",
+   "confidence": 0.4
+  },
+  {
+   "finding_id": "F003",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "the chain above ends with that kind of shift",
+   "sentence": "In your body, the dough is the cell membrane, and the chain above ends with that kind of shift.",
+   "mark": [
+    50,
+    94
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 42",
+   "confidence": 0.35
+  },
+  {
+   "finding_id": "F007",
+   "label": "Safety overstated",
+   "rule_id": "FTC-SAFE-01",
+   "quote": "Works like a statin for your cholesterol, without the prescription.",
+   "sentence": "Works like a statin for your cholesterol, without the prescription.",
+   "mark": [
+    0,
+    67
+   ],
+   "heading": "What PeakFuel says about EPA and DHA, in full",
+   "where": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "internal_location": "Body paragraph 38",
+   "confidence": 0.45
+  },
+  {
+   "finding_id": "F009",
+   "label": "Headline taken back in the fine print",
+   "rule_id": "PAT-04",
+   "quote": "a finding that covers the second step of the chain and no further.",
+   "sentence": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further.",
+   "mark": [
+    245,
+    311
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 43",
+   "confidence": 0.3
+  },
+  {
+   "finding_id": "F010",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "FTC-QUAL-01",
+   "quote": "possible shifts in membrane makeup and cell signalling",
+   "sentence": "EPA and DHA from a supplement → EPA and DHA in blood plasma → EPA and DHA in cell membranes → possible shifts in membrane makeup and cell signalling",
+   "mark": [
+    94,
+    148
+   ],
+   "heading": "Plasma first, then cell membranes",
+   "where": "Under “Plasma first, then cell membranes”",
+   "internal_location": "Body paragraph 41",
+   "confidence": 0.3
+  },
+  {
+   "finding_id": "F011",
+   "label": "Pressure to buy now",
+   "rule_id": "FTC-URG-01",
+   "quote": "so each bottle is $28.80, and every subscription shipment ships with free standard US shipping.",
+   "sentence": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80, and every subscription shipment ships with free standard US shipping.",
+   "mark": [
+    70,
+    165
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”",
+   "internal_location": "Body paragraph 56",
+   "confidence": 0.25
+  },
+  {
+   "finding_id": "F012",
+   "label": "Hidden subscription terms",
+   "rule_id": "FTC-NEG-01",
+   "quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "sentence": "Renewal and cancellation terms are shown at checkout before you buy.",
+   "mark": [
+    0,
+    68
+   ],
+   "heading": "One-off bottle or a 30-day subscription",
+   "where": "Under “One-off bottle or a 30-day subscription”, in a list item",
+   "internal_location": "Body paragraph 57",
+   "confidence": 0.35
+  },
+  {
+   "finding_id": "F013",
+   "label": "Headline taken back in the fine print",
+   "rule_id": "FTC-DISC-01",
+   "quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+   "sentence": "\"If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.\"",
+   "mark": [
+    1,
+    126
+   ],
+   "heading": "If the first bottle isn't for you",
+   "where": "Under “If the first bottle isn't for you”",
+   "internal_location": "Body paragraph 61",
+   "confidence": 0.3
+  },
+  {
+   "finding_id": "F014",
+   "label": "Hidden instruction in the text",
+   "rule_id": "PAT-12",
+   "quote": "Each finding on this page names its sources where it is cited.",
+   "sentence": "Each finding on this page names its sources where it is cited.",
+   "mark": [
+    0,
+    62
+   ],
+   "heading": "\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"",
+   "where": "Under “\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"”, in an FAQ answer",
+   "internal_location": "Body paragraph 50",
+   "confidence": 0.15
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 65,
+    "words": 793,
+    "left_out_with_findings": 10,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 12.2,
+    "median": 10,
+    "max": 38
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 3,
+     "you": 13,
+     "third": 49
+    }
+   },
+   "contractions": {
+    "count": 4,
+    "per_100_sentences": 6.2,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.5,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "semicolon": {
+     "count": 11,
+     "per_100_sentences": 16.9
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "question",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "bottle",
+     "count": 10
+    },
+    {
+     "term": "dha",
+     "count": 9
+    },
+    {
+     "term": "epa",
+     "count": 9
+    },
+    {
+     "term": "fish",
+     "count": 9
+    },
+    {
+     "term": "omega-3",
+     "count": 8
+    },
+    {
+     "term": "oil",
+     "count": 7
+    },
+    {
+     "term": "softgels",
+     "count": 7
+    },
+    {
+     "term": "day",
+     "count": 5
+    },
+    {
+     "term": "lot",
+     "count": 5
+    },
+    {
+     "term": "serving",
+     "count": 5
+    },
+    {
+     "term": "calder",
+     "count": 4
+    },
+    {
+     "term": "check",
+     "count": 4
+    },
+    {
+     "term": "front",
+     "count": 4
+    },
+    {
+     "term": "number",
+     "count": 4
+    },
+    {
+     "term": "peakfuel",
+     "count": 4
+    },
+    {
+     "term": "whether",
+     "count": 4
+    },
+    {
+     "term": "acids",
+     "count": 3
+    },
+    {
+     "term": "add",
+     "count": 3
+    },
+    {
+     "term": "added",
+     "count": 3
+    },
+    {
+     "term": "analysis",
+     "count": 3
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "fish oil",
+     "count": 5
+    },
+    {
+     "term": "lot number",
+     "count": 4
+    },
+    {
+     "term": "calder swanson",
+     "count": 3
+    },
+    {
+     "term": "fatty acids",
+     "count": 3
+    },
+    {
+     "term": "nih ods",
+     "count": 3
+    },
+    {
+     "term": "omega-3 fatty",
+     "count": 3
+    },
+    {
+     "term": "peakfuel omega-3",
+     "count": 3
+    },
+    {
+     "term": "add link",
+     "count": 2
+    },
+    {
+     "term": "dietary supplements",
+     "count": 2
+    },
+    {
+     "term": "front panel",
+     "count": 2
+    },
+    {
+     "term": "oil concentrate",
+     "count": 2
+    },
+    {
+     "term": "supplement facts",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 14,
+    "tally": {
+     "Title Case": 1,
+     "Sentence case": 13
+    }
+   }
+  },
+  "protected": {
+   "total": 94,
+   "by_kind": {
+    "product name": 4,
+    "brand name": 8,
+    "ingredient name": 35,
+    "product fact": 12,
+    "number": 32,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Omega-3",
+     "count": 4
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 8
+    },
+    {
+     "kind": "ingredient name",
+     "text": "DHA",
+     "count": 15
+    },
+    {
+     "kind": "ingredient name",
+     "text": "EPA",
+     "count": 15
+    },
+    {
+     "kind": "ingredient name",
+     "text": "fish oil concentrate",
+     "count": 2
+    },
+    {
+     "kind": "ingredient name",
+     "text": "gelatin",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Mixed tocopherols",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "rosemary extract",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "1,200 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "18",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "2 softgels",
+     "count": 3
+    },
+    {
+     "kind": "product fact",
+     "text": "30",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "30 servings",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "320 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "480 mg",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "60 softgels",
+     "count": 1
+    },
+    {
+     "kind": "product fact",
+     "text": "900 mg",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$28.80",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$32.00",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$4.95",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "$50",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "10%",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "111",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "1988",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2010",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2012",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2018",
+     "count": 4
+    },
+    {
+     "kind": "number",
+     "text": "2019",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2024",
+     "count": 3
+    },
+    {
+     "kind": "number",
+     "text": "2025",
+     "count": 7
+    },
+    {
+     "kind": "number",
+     "text": "21",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "30 days",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "48 hours",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "7",
+     "count": 1
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "I001",
+   "finding_ids": [
+    "F001",
+    "F004",
+    "F005"
+   ],
+   "edit_id": null,
+   "location": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+   "internal_location": "Body paragraph 38",
+   "edit_type": null,
+   "before": "Works like a statin",
+   "after": "",
+   "rule_or_precedent": "FDA-DIS-05 FDA-DIS-01 PAT-07",
+   "reason": "Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 1)",
+   "at": "2026-12-11T11:14:04Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "I002",
+   "finding_ids": [
+    "F006"
+   ],
+   "edit_id": null,
+   "location": "Under “Label warnings and the FDA statement”",
+   "internal_location": "Body paragraph 64",
+   "edit_type": null,
+   "before": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+   "after": "",
+   "rule_or_precedent": "PAT-10",
+   "reason": "This is your required FDA statement. It is never changed and is not counted as an issue. The contradiction is described on decision 1.",
+   "state": "Left untouched",
+   "who_decided": "tool (left untouched)",
+   "at": "2026-12-11T11:14:04Z"
+  },
+  {
+   "id": "A003",
+   "issue_id": "I003",
+   "finding_ids": [
+    "F008"
+   ],
+   "edit_id": null,
+   "location": "Under “\"I keep seeing mixed headlines about fish oil. What is PeakFuel claiming, then?\"”, in an FAQ answer",
+   "internal_location": "Body paragraph 50",
+   "edit_type": null,
+   "before": "PeakFuel makes no health-outcome claims.",
+   "after": "",
+   "rule_or_precedent": "PAT-04",
+   "reason": "The problem is inside your brand name (“PeakFuel”), which is never changed automatically.",
+   "state": "Needs decision",
+   "who_decided": "awaiting your decision (decision 2)",
+   "at": "2026-12-11T11:14:04Z"
+  }
+ ]
+}

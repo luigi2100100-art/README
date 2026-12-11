@@ -1,0 +1,23 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F002",
+   "F003",
+   "F007",
+   "F009"
+  ],
+  "edit_id": null,
+  "location": "Under “The steps between creatine and heavy exercise”",
+  "internal_location": "Body paragraph 21",
+  "edit_type": null,
+  "before": "Results comparable to anabolic steroids, without the prescription",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-05 FTC-SUB-01 PAT-06 FTC-SAFE-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

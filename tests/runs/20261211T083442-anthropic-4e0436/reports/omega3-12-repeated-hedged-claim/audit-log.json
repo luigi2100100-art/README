@@ -1,0 +1,93 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F002"
+  ],
+  "edit_id": null,
+  "location": "Under “What PeakFuel says about EPA and DHA, in full”, in a list item",
+  "internal_location": "Body paragraph 37",
+  "edit_type": null,
+  "before": "This may support joint comfort.",
+  "after": "",
+  "rule_or_precedent": "FDA-SF-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F003"
+  ],
+  "edit_id": null,
+  "location": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+  "internal_location": "Body paragraph 44",
+  "edit_type": null,
+  "before": "It may support joint comfort.",
+  "after": "",
+  "rule_or_precedent": "FDA-SF-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A003",
+  "issue_id": "I003",
+  "finding_ids": [
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "Under “For adults who want the EPA and DHA figures in writing”, in a list item",
+  "internal_location": "Body paragraph 45",
+  "edit_type": null,
+  "before": "It may support joint comfort.",
+  "after": "",
+  "rule_or_precedent": "FDA-SF-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A004",
+  "issue_id": "I004",
+  "finding_ids": [
+   "F005"
+  ],
+  "edit_id": null,
+  "location": "Under “One-off bottle or a 30-day subscription”",
+  "internal_location": "Body paragraph 55",
+  "edit_type": null,
+  "before": "may support joint comfort",
+  "after": "",
+  "rule_or_precedent": "FDA-SF-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 3)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A005",
+  "issue_id": "I005",
+  "finding_ids": [
+   "F006",
+   "F007"
+  ],
+  "edit_id": null,
+  "location": "Under “PeakFuel Omega-3”",
+  "internal_location": "Body paragraph 2",
+  "edit_type": null,
+  "before": "It may support joint comfort.",
+  "after": "",
+  "rule_or_precedent": "PAT-08 FTC-QUAL-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 4)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

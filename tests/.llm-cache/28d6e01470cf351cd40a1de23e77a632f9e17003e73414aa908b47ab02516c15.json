@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "GlucoTame",
+    "why": "The product name 'GlucoTame' implies taming glucose, which suggests an effect on diabetes or blood sugar disease, so the name itself may make a disease claim.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

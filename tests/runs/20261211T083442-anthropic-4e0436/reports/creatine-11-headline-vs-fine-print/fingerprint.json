@@ -1,0 +1,225 @@
+{
+ "sample": {
+  "sentences": 54,
+  "words": 531,
+  "left_out_with_findings": 2,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 9.8,
+  "median": 8,
+  "max": 26
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 3,
+   "you": 7,
+   "third": 44
+  }
+ },
+ "contractions": {
+  "count": 7,
+  "per_100_sentences": 13,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 7.3,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 4,
+   "per_100_sentences": 7.4
+  },
+  "semicolon": {
+   "count": 2,
+   "per_100_sentences": 3.7
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "creatine",
+   "count": 9
+  },
+  {
+   "term": "kreider",
+   "count": 7
+  },
+  {
+   "term": "tub",
+   "count": 6
+  },
+  {
+   "term": "serving",
+   "count": 5
+  },
+  {
+   "term": "atp",
+   "count": 4
+  },
+  {
+   "term": "check",
+   "count": 4
+  },
+  {
+   "term": "healthcare",
+   "count": 4
+  },
+  {
+   "term": "heavy",
+   "count": 4
+  },
+  {
+   "term": "ingredient",
+   "count": 4
+  },
+  {
+   "term": "someone",
+   "count": 4
+  },
+  {
+   "term": "stores",
+   "count": 4
+  },
+  {
+   "term": "anaerobic",
+   "count": 3
+  },
+  {
+   "term": "below",
+   "count": 3
+  },
+  {
+   "term": "exercise",
+   "count": 3
+  },
+  {
+   "term": "finding",
+   "count": 3
+  },
+  {
+   "term": "international",
+   "count": 3
+  },
+  {
+   "term": "monohydrate",
+   "count": 3
+  },
+  {
+   "term": "muscle",
+   "count": 3
+  },
+  {
+   "term": "nutrition",
+   "count": 3
+  },
+  {
+   "term": "page",
+   "count": 3
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "anaerobic exercise",
+   "count": 3
+  },
+  {
+   "term": "creatine monohydrate",
+   "count": 3
+  },
+  {
+   "term": "healthcare professional",
+   "count": 3
+  },
+  {
+   "term": "international society",
+   "count": 3
+  },
+  {
+   "term": "nutrition position",
+   "count": 3
+  },
+  {
+   "term": "position stand",
+   "count": 3
+  },
+  {
+   "term": "sports nutrition",
+   "count": 3
+  },
+  {
+   "term": "stand kreider",
+   "count": 3
+  },
+  {
+   "term": "atp resynthesis",
+   "count": 2
+  },
+  {
+   "term": "creatine stores",
+   "count": 2
+  },
+  {
+   "term": "current evidence",
+   "count": 2
+  },
+  {
+   "term": "hair loss",
+   "count": 2
+  },
+  {
+   "term": "heavy anaerobic",
+   "count": 2
+  },
+  {
+   "term": "heavy high-intensity",
+   "count": 2
+  },
+  {
+   "term": "ingredient line",
+   "count": 2
+  },
+  {
+   "term": "medical condition",
+   "count": 2
+  },
+  {
+   "term": "muscle power",
+   "count": 2
+  },
+  {
+   "term": "phosphocreatine stores",
+   "count": 2
+  },
+  {
+   "term": "take medication",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 8,
+  "tally": {
+   "Title Case": 1,
+   "Sentence case": 7
+  }
+ }
+}

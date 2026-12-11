@@ -1,0 +1,18 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-11",
+    "sentences": [
+     "S14"
+    ],
+    "evidence_quote": "How PeakFuel GlucoTame Creatine works",
+    "why": "The product is called 'GlucoTame' in the heading, which suggests glucose or diabetes control, while the rest of the copy is careful and only talks about muscle performance.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

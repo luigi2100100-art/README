@@ -1,0 +1,39 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "Under “The steps between creatine and heavy exercise”",
+  "internal_location": "Body paragraph 21",
+  "edit_type": null,
+  "before": "It may help you build muscle.",
+  "after": "",
+  "rule_or_precedent": "FTC-SUB-03",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F009",
+   "F010"
+  ],
+  "edit_id": null,
+  "location": "Under “PeakFuel Creatine Monohydrate”",
+  "internal_location": "Body paragraph 4",
+  "edit_type": null,
+  "before": "It may help you build muscle.",
+  "after": "",
+  "rule_or_precedent": "FTC-QUAL-01 PAT-08",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

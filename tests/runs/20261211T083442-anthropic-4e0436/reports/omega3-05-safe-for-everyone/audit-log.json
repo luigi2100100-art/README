@@ -1,0 +1,22 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001",
+   "F003",
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "Under “Taken once a day with a meal, from the first day on”",
+  "internal_location": "Body paragraph 15",
+  "edit_type": null,
+  "before": "safe for everyone, with no side effects",
+  "after": "",
+  "rule_or_precedent": "FTC-SAFE-01 PAT-06",
+  "reason": "Deleting the sentence would leave the paragraph empty.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

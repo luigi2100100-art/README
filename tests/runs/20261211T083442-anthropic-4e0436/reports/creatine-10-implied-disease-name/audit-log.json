@@ -1,0 +1,20 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F001"
+  ],
+  "edit_id": null,
+  "location": "Heading",
+  "internal_location": "Body heading, paragraph 2",
+  "edit_type": null,
+  "before": "SarcoStop",
+  "after": "",
+  "rule_or_precedent": "FDA-DIS-03",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

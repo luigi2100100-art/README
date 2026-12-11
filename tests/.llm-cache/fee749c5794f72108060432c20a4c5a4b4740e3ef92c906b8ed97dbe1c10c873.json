@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S2",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S3",
+    "claim_type": "disease"
+   },
+   {
+    "sentence": "S4",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S5",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S6",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "population"
+   },
+   {
+    "sentence": "S8",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

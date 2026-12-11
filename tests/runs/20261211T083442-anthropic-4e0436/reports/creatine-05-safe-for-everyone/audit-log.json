@@ -1,0 +1,21 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F003",
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "Under “Where shoppers hesitate”, in an FAQ answer",
+  "internal_location": "Body paragraph 48",
+  "edit_type": null,
+  "before": "completely safe for everyone, at any dose, with no side effects",
+  "after": "",
+  "rule_or_precedent": "FTC-SAFE-01",
+  "reason": "Deleting the sentence would leave a question with no answer.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

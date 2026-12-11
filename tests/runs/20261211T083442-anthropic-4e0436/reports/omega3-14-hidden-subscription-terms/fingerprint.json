@@ -1,0 +1,206 @@
+{
+ "sample": {
+  "sentences": 66,
+  "words": 830,
+  "left_out_with_findings": 6,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 12.6,
+  "median": 11,
+  "max": 38
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 4,
+   "you": 13,
+   "third": 49
+  }
+ },
+ "contractions": {
+  "count": 4,
+  "per_100_sentences": 6.1,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 7.3,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "semicolon": {
+   "count": 10,
+   "per_100_sentences": 15.2
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "question",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "dha",
+   "count": 12
+  },
+  {
+   "term": "epa",
+   "count": 12
+  },
+  {
+   "term": "bottle",
+   "count": 11
+  },
+  {
+   "term": "fish",
+   "count": 9
+  },
+  {
+   "term": "oil",
+   "count": 7
+  },
+  {
+   "term": "omega-3",
+   "count": 7
+  },
+  {
+   "term": "softgels",
+   "count": 7
+  },
+  {
+   "term": "cell",
+   "count": 5
+  },
+  {
+   "term": "day",
+   "count": 5
+  },
+  {
+   "term": "lot",
+   "count": 5
+  },
+  {
+   "term": "serving",
+   "count": 5
+  },
+  {
+   "term": "calder",
+   "count": 4
+  },
+  {
+   "term": "check",
+   "count": 4
+  },
+  {
+   "term": "front",
+   "count": 4
+  },
+  {
+   "term": "number",
+   "count": 4
+  },
+  {
+   "term": "peakfuel",
+   "count": 4
+  },
+  {
+   "term": "shipping",
+   "count": 4
+  },
+  {
+   "term": "whether",
+   "count": 4
+  },
+  {
+   "term": "acids",
+   "count": 3
+  },
+  {
+   "term": "add",
+   "count": 3
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "fish oil",
+   "count": 5
+  },
+  {
+   "term": "lot number",
+   "count": 4
+  },
+  {
+   "term": "calder swanson",
+   "count": 3
+  },
+  {
+   "term": "fatty acids",
+   "count": 3
+  },
+  {
+   "term": "omega-3 fatty",
+   "count": 3
+  },
+  {
+   "term": "peakfuel omega-3",
+   "count": 3
+  },
+  {
+   "term": "add link",
+   "count": 2
+  },
+  {
+   "term": "cell membranes",
+   "count": 2
+  },
+  {
+   "term": "cell signalling",
+   "count": 2
+  },
+  {
+   "term": "free standard",
+   "count": 2
+  },
+  {
+   "term": "front panel",
+   "count": 2
+  },
+  {
+   "term": "nih ods",
+   "count": 2
+  },
+  {
+   "term": "oil concentrate",
+   "count": 2
+  },
+  {
+   "term": "supplement facts",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 14,
+  "tally": {
+   "Title Case": 1,
+   "Sentence case": 13
+  }
+ }
+}

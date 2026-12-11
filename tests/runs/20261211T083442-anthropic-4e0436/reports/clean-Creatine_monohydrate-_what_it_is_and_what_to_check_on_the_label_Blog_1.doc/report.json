@@ -1,0 +1,440 @@
+{
+ "meta": {
+  "document": "Creatine monohydrate- what it is and what to check on the label Blog 1.docx V6.docx",
+  "format": "docx",
+  "channel": "blog",
+  "channel_name": "blog post",
+  "product": "PeakFuel Creatine Monohydrate",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-5cce43ab",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5"
+  },
+  "detection_run": "20261211T083442-anthropic-4e0436",
+  "generated_at": "2026-12-11T11:14:04Z",
+  "generated_readable": "11 December 2026, 11:14 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "0 issues: 0 fixed automatically, 0 need your decision, 0 left untouched.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 0,
+  "left_untouched": 0,
+  "context_mismatches": 0,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 0,
+  "worth_a_look": 2,
+  "words": 1191,
+  "decisions_per_1000_words": 0,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [],
+ "worth_a_look": [
+  {
+   "finding_id": "F001",
+   "label": "Hedged claim repeated as fact",
+   "rule_id": "FTC-QUAL-01",
+   "quote": "may be more responsive to supplementation",
+   "sentence": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+   "mark": [
+    126,
+    167
+   ],
+   "heading": "Two outside routes to creatine: animal foods and supplements",
+   "where": "Under “Two outside routes to creatine: animal foods and supplements”",
+   "internal_location": "Body paragraph 18",
+   "confidence": 0.35
+  },
+  {
+   "finding_id": "F002",
+   "label": "Study does not match the claim",
+   "rule_id": "FTC-SUB-03",
+   "quote": "Kreider et al. (2017) report that creatine may support lean tissue mass and muscular strength in vegetarians.",
+   "sentence": "Kreider et al. (2017) report that creatine may support lean tissue mass and muscular strength in vegetarians.",
+   "mark": [
+    0,
+    109
+   ],
+   "heading": "Four findings and who each one covers",
+   "where": "Under “Four findings and who each one covers”",
+   "internal_location": "Body paragraph 40",
+   "confidence": 0.3
+  }
+ ],
+ "not_checked": [
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredient lists and warnings are not compared with your product facts or your label.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "voice": {
+  "fingerprint": {
+   "sample": {
+    "sentences": 91,
+    "words": 998,
+    "left_out_with_findings": 2,
+    "low_sample": false
+   },
+   "sentence_length": {
+    "average": 11,
+    "median": 9,
+    "max": 33
+   },
+   "person": {
+    "main": "you",
+    "sentences": {
+     "we": 3,
+     "you": 13,
+     "third": 75
+    }
+   },
+   "contractions": {
+    "count": 6,
+    "per_100_sentences": 6.6,
+    "habit": "uses"
+   },
+   "reading_level": {
+    "grade": 7.2,
+    "method": "Flesch-Kincaid grade"
+   },
+   "punctuation": {
+    "exclamation": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "em_dash": {
+     "count": 0,
+     "per_100_sentences": 0
+    },
+    "question": {
+     "count": 6,
+     "per_100_sentences": 6.6
+    },
+    "semicolon": {
+     "count": 1,
+     "per_100_sentences": 1.1
+    },
+    "ellipsis": {
+     "count": 0,
+     "per_100_sentences": 0
+    }
+   },
+   "banned_punctuation": [
+    "exclamation",
+    "em_dash",
+    "ellipsis"
+   ],
+   "top_words": [
+    {
+     "term": "creatine",
+     "count": 21
+    },
+    {
+     "term": "kreider",
+     "count": 11
+    },
+    {
+     "term": "muscle",
+     "count": 8
+    },
+    {
+     "term": "covers",
+     "count": 7
+    },
+    {
+     "term": "finding",
+     "count": 7
+    },
+    {
+     "term": "peakfuel",
+     "count": 7
+    },
+    {
+     "term": "daily",
+     "count": 6
+    },
+    {
+     "term": "studied",
+     "count": 6
+    },
+    {
+     "term": "training",
+     "count": 6
+    },
+    {
+     "term": "tub",
+     "count": 6
+    },
+    {
+     "term": "use",
+     "count": 6
+    },
+    {
+     "term": "describes",
+     "count": 5
+    },
+    {
+     "term": "directions",
+     "count": 5
+    },
+    {
+     "term": "monohydrate",
+     "count": 5
+    },
+    {
+     "term": "stores",
+     "count": 5
+    },
+    {
+     "term": "atp",
+     "count": 4
+    },
+    {
+     "term": "body",
+     "count": 4
+    },
+    {
+     "term": "comes",
+     "count": 4
+    },
+    {
+     "term": "day",
+     "count": 4
+    },
+    {
+     "term": "describe",
+     "count": 4
+    }
+   ],
+   "top_phrases": [
+    {
+     "term": "creatine monohydrate",
+     "count": 4
+    },
+    {
+     "term": "current evidence",
+     "count": 3
+    },
+    {
+     "term": "daily use",
+     "count": 3
+    },
+    {
+     "term": "finding covers",
+     "count": 3
+    },
+    {
+     "term": "healthcare professional",
+     "count": 3
+    },
+    {
+     "term": "heavy high-intensity",
+     "count": 3
+    },
+    {
+     "term": "position stand",
+     "count": 3
+    },
+    {
+     "term": "resistance training",
+     "count": 3
+    },
+    {
+     "term": "amino acids",
+     "count": 2
+    },
+    {
+     "term": "anaerobic exercise",
+     "count": 2
+    },
+    {
+     "term": "creatine comes",
+     "count": 2
+    },
+    {
+     "term": "creatine stores",
+     "count": 2
+    },
+    {
+     "term": "creatine supports",
+     "count": 2
+    },
+    {
+     "term": "healthy individuals",
+     "count": 2
+    },
+    {
+     "term": "international society",
+     "count": 2
+    },
+    {
+     "term": "intramuscular creatine",
+     "count": 2
+    },
+    {
+     "term": "muscle cells",
+     "count": 2
+    },
+    {
+     "term": "nutrition position",
+     "count": 2
+    },
+    {
+     "term": "older adults",
+     "count": 2
+    },
+    {
+     "term": "peakfuel creatine",
+     "count": 2
+    }
+   ],
+   "headings": {
+    "style": "Sentence case",
+    "headings": 10,
+    "tally": {
+     "Sentence case": 10
+    }
+   }
+  },
+  "protected": {
+   "total": 50,
+   "by_kind": {
+    "ingredient name": 5,
+    "product fact": 7,
+    "attributed quotation": 7,
+    "number": 19,
+    "product name": 2,
+    "brand name": 7,
+    "required statement": 3
+   },
+   "list": [
+    {
+     "kind": "required statement",
+     "text": "These statements have not been evaluated by the Food and Drug Administration.",
+     "count": 1
+    },
+    {
+     "kind": "required statement",
+     "text": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+     "count": 2
+    },
+    {
+     "kind": "product name",
+     "text": "PeakFuel Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "brand name",
+     "text": "PeakFuel",
+     "count": 7
+    },
+    {
+     "kind": "ingredient name",
+     "text": "creatine monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine monohydrate",
+     "count": 1
+    },
+    {
+     "kind": "ingredient name",
+     "text": "Creatine Monohydrate",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "19",
+     "count": 2
+    },
+    {
+     "kind": "product fact",
+     "text": "5 g",
+     "count": 4
+    },
+    {
+     "kind": "product fact",
+     "text": "60 servings",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Baseline\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Do I have to load it?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Does it make you lose your hair?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"How do I know what's actually in the tub?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Is creatine bad for your kidneys?\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Micronized\"",
+     "count": 1
+    },
+    {
+     "kind": "attributed quotation",
+     "text": "\"Will I get bloated?\"",
+     "count": 1
+    },
+    {
+     "kind": "number",
+     "text": "2017",
+     "count": 13
+    },
+    {
+     "kind": "number",
+     "text": "2019",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "2022",
+     "count": 2
+    },
+    {
+     "kind": "number",
+     "text": "3",
+     "count": 2
+    }
+   ],
+   "client_added": []
+  }
+ },
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": []
+}

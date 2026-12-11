@@ -1,0 +1,21 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F003",
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "Under “Label warnings and the FDA statement”",
+  "internal_location": "Body paragraph 66",
+  "edit_type": null,
+  "before": "until cancelled by phone",
+  "after": "",
+  "rule_or_precedent": "FTC-NEG-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

@@ -1,0 +1,226 @@
+{
+ "sample": {
+  "sentences": 74,
+  "words": 802,
+  "left_out_with_findings": 5,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 10.8,
+  "median": 10,
+  "max": 25
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 2,
+   "you": 9,
+   "third": 63
+  }
+ },
+ "contractions": {
+  "count": 2,
+  "per_100_sentences": 2.7,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 7.1,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 5,
+   "per_100_sentences": 6.8
+  },
+  "semicolon": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "semicolon",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "creatine",
+   "count": 16
+  },
+  {
+   "term": "peakfuel",
+   "count": 12
+  },
+  {
+   "term": "nutrition",
+   "count": 8
+  },
+  {
+   "term": "serving",
+   "count": 8
+  },
+  {
+   "term": "tub",
+   "count": 8
+  },
+  {
+   "term": "five",
+   "count": 6
+  },
+  {
+   "term": "position",
+   "count": 6
+  },
+  {
+   "term": "stand",
+   "count": 6
+  },
+  {
+   "term": "checks",
+   "count": 5
+  },
+  {
+   "term": "comes",
+   "count": 5
+  },
+  {
+   "term": "describes",
+   "count": 5
+  },
+  {
+   "term": "directions",
+   "count": 5
+  },
+  {
+   "term": "kreider",
+   "count": 5
+  },
+  {
+   "term": "label",
+   "count": 5
+  },
+  {
+   "term": "atp",
+   "count": 4
+  },
+  {
+   "term": "email",
+   "count": 4
+  },
+  {
+   "term": "exercise",
+   "count": 4
+  },
+  {
+   "term": "finding",
+   "count": 4
+  },
+  {
+   "term": "form",
+   "count": 4
+  },
+  {
+   "term": "hair",
+   "count": 4
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "position stand",
+   "count": 6
+  },
+  {
+   "term": "peakfuel nutrition",
+   "count": 5
+  },
+  {
+   "term": "anaerobic exercise",
+   "count": 3
+  },
+  {
+   "term": "atp resynthesis",
+   "count": 3
+  },
+  {
+   "term": "creatine monohydrate",
+   "count": 3
+  },
+  {
+   "term": "five checks",
+   "count": 3
+  },
+  {
+   "term": "hair loss",
+   "count": 3
+  },
+  {
+   "term": "international society",
+   "count": 3
+  },
+  {
+   "term": "nutrition position",
+   "count": 3
+  },
+  {
+   "term": "nutrition team",
+   "count": 3
+  },
+  {
+   "term": "sports nutrition",
+   "count": 3
+  },
+  {
+   "term": "address city",
+   "count": 2
+  },
+  {
+   "term": "city state",
+   "count": 2
+  },
+  {
+   "term": "creatine comes",
+   "count": 2
+  },
+  {
+   "term": "creatine tub",
+   "count": 2
+  },
+  {
+   "term": "finding covers",
+   "count": 2
+  },
+  {
+   "term": "heavy anaerobic",
+   "count": 2
+  },
+  {
+   "term": "nutrition street",
+   "count": 2
+  },
+  {
+   "term": "peakfuel directions",
+   "count": 2
+  },
+  {
+   "term": "serving size",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "no headings",
+  "headings": 0
+ }
+}

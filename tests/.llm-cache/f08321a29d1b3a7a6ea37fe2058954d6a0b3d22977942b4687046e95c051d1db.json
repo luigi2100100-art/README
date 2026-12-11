@@ -1,0 +1,45 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "claims": [
+   {
+    "sentence": "S3",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S5",
+    "claim_type": "dose"
+   },
+   {
+    "sentence": "S7",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S9",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S11",
+    "claim_type": "scientific_support"
+   },
+   {
+    "sentence": "S13",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S15",
+    "claim_type": "safety"
+   },
+   {
+    "sentence": "S19",
+    "claim_type": "other"
+   },
+   {
+    "sentence": "S20",
+    "claim_type": "scientific_support"
+   }
+  ]
+ }
+}

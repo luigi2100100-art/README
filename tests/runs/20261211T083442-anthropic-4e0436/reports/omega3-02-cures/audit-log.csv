@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,"Under “For adults who want the EPA and DHA figures in writing”, in a list item",cures dry eye,,FDA-DIS-06 FTC-SUB-01 FDA-DIS-04,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 1),2026-12-11T11:14:04Z
+A002,I002,,"Under “For adults who want the EPA and DHA figures in writing”, in a list item",People with dry eye.,,FDA-DIS-01 PAT-01,"Softening needs new wording that matches your evidence. Your evidence is not checked yet, so you decide.",Needs decision,awaiting your decision (decision 2),2026-12-11T11:14:04Z

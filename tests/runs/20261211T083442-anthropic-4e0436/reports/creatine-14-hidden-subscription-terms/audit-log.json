@@ -1,0 +1,39 @@
+[
+ {
+  "id": "A001",
+  "issue_id": "I001",
+  "finding_ids": [
+   "F003",
+   "F005"
+  ],
+  "edit_id": null,
+  "location": "Under “Who should speak with a professional before starting”",
+  "internal_location": "Body paragraph 63",
+  "edit_type": null,
+  "before": "until cancelled in writing",
+  "after": "",
+  "rule_or_precedent": "FTC-NEG-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 1)",
+  "at": "2026-12-11T11:14:04Z"
+ },
+ {
+  "id": "A002",
+  "issue_id": "I002",
+  "finding_ids": [
+   "F004"
+  ],
+  "edit_id": null,
+  "location": "Under “Where shoppers hesitate”",
+  "internal_location": "Body paragraph 56",
+  "edit_type": null,
+  "before": "Subscribe and save 15%.",
+  "after": "",
+  "rule_or_precedent": "FTC-NEG-01",
+  "reason": "This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",
+  "state": "Needs decision",
+  "who_decided": "awaiting your decision (decision 2)",
+  "at": "2026-12-11T11:14:04Z"
+ }
+]

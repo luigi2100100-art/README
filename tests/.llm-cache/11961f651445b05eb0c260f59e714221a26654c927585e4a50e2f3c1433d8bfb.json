@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "popular natural treatment for insomnia",
+    "why": "Describes omega-3 softgels as a treatment for insomnia, a disease-treatment claim that makes the product an unapproved drug.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

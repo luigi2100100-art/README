@@ -1,0 +1,229 @@
+{
+ "sample": {
+  "sentences": 92,
+  "words": 1086,
+  "left_out_with_findings": 0,
+  "low_sample": false
+ },
+ "sentence_length": {
+  "average": 11.8,
+  "median": 11,
+  "max": 24
+ },
+ "person": {
+  "main": "you",
+  "sentences": {
+   "we": 8,
+   "you": 10,
+   "third": 76
+  }
+ },
+ "contractions": {
+  "count": 12,
+  "per_100_sentences": 13,
+  "habit": "uses"
+ },
+ "reading_level": {
+  "grade": 6.7,
+  "method": "Flesch-Kincaid grade"
+ },
+ "punctuation": {
+  "exclamation": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "em_dash": {
+   "count": 0,
+   "per_100_sentences": 0
+  },
+  "question": {
+   "count": 5,
+   "per_100_sentences": 5.4
+  },
+  "semicolon": {
+   "count": 5,
+   "per_100_sentences": 5.4
+  },
+  "ellipsis": {
+   "count": 0,
+   "per_100_sentences": 0
+  }
+ },
+ "banned_punctuation": [
+  "exclamation",
+  "em_dash",
+  "ellipsis"
+ ],
+ "top_words": [
+  {
+   "term": "fish",
+   "count": 23
+  },
+  {
+   "term": "oil",
+   "count": 23
+  },
+  {
+   "term": "omega-3",
+   "count": 20
+  },
+  {
+   "term": "dha",
+   "count": 16
+  },
+  {
+   "term": "epa",
+   "count": 16
+  },
+  {
+   "term": "serving",
+   "count": 15
+  },
+  {
+   "term": "label",
+   "count": 13
+  },
+  {
+   "term": "panel",
+   "count": 11
+  },
+  {
+   "term": "peakfuel",
+   "count": 11
+  },
+  {
+   "term": "total",
+   "count": 8
+  },
+  {
+   "term": "weight",
+   "count": 8
+  },
+  {
+   "term": "amounts",
+   "count": 7
+  },
+  {
+   "term": "lines",
+   "count": 7
+  },
+  {
+   "term": "softgels",
+   "count": 7
+  },
+  {
+   "term": "line",
+   "count": 6
+  },
+  {
+   "term": "read",
+   "count": 6
+  },
+  {
+   "term": "acids",
+   "count": 5
+  },
+  {
+   "term": "daily",
+   "count": 5
+  },
+  {
+   "term": "facts",
+   "count": 5
+  },
+  {
+   "term": "fatty",
+   "count": 5
+  }
+ ],
+ "top_phrases": [
+  {
+   "term": "fish oil",
+   "count": 15
+  },
+  {
+   "term": "peakfuel omega-3",
+   "count": 7
+  },
+  {
+   "term": "fatty acids",
+   "count": 5
+  },
+  {
+   "term": "supplement facts",
+   "count": 5
+  },
+  {
+   "term": "omega-3 fatty",
+   "count": 4
+  },
+  {
+   "term": "total omega-3",
+   "count": 4
+  },
+  {
+   "term": "contains fish",
+   "count": 3
+  },
+  {
+   "term": "dha amounts",
+   "count": 3
+  },
+  {
+   "term": "dietary supplements",
+   "count": 3
+  },
+  {
+   "term": "epa dha",
+   "count": 3
+  },
+  {
+   "term": "facts panel",
+   "count": 3
+  },
+  {
+   "term": "nih ods",
+   "count": 3
+  },
+  {
+   "term": "oil weight",
+   "count": 3
+  },
+  {
+   "term": "serving size",
+   "count": 3
+  },
+  {
+   "term": "amounts sit",
+   "count": 2
+  },
+  {
+   "term": "daily value",
+   "count": 2
+  },
+  {
+   "term": "dha content",
+   "count": 2
+  },
+  {
+   "term": "fish anchovy",
+   "count": 2
+  },
+  {
+   "term": "health office",
+   "count": 2
+  },
+  {
+   "term": "help preserve",
+   "count": 2
+  }
+ ],
+ "headings": {
+  "style": "Sentence case",
+  "headings": 11,
+  "tally": {
+   "Title Case": 1,
+   "Sentence case": 10
+  }
+ }
+}

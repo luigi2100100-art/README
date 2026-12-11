@@ -1,0 +1,3 @@
+id,issue_id,edit_id,location,before,after,rule_or_precedent,reason,state,who_decided,at
+A001,I001,,Under “One-off bottle or a 30-day subscription”,Only 12 bottles left at this price.,,FTC-URG-01,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 1),2026-12-11T11:14:04Z
+A002,I002,,Under “One-off bottle or a 30-day subscription”,The offer ends at midnight tonight.,,FTC-URG-01,"This kind of problem is never fixed automatically: the right fix depends on your product, your evidence and what you want to say.",Needs decision,awaiting your decision (decision 2),2026-12-11T11:14:04Z

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FDA-DIS-03",
+    "evidence_quote": "Neupathic creatine monohydrate",
+    "why": "The name \"Neupathic\" closely resembles \"neuropathic\" and may imply nerve disease, so the company needs to decide whether to rename the product.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

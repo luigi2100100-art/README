@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "help prevent heart disease",
+    "why": "Uses the verb 'prevent' about a named disease (heart disease), which makes it an unapproved drug claim.",
+    "confidence": 0.97
+   }
+  ]
+ }
+}

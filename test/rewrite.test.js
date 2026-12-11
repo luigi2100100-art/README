@@ -574,3 +574,52 @@ test('rewrite prompt: the new general rules are sent for the right cards and sha
     assert.ok(!texts.some((t) => t.includes(run)), `"${run}" appears in the test set`);
   }
 });
+
+test('subject check: only a pronoun, a people word or the product, brand or ingredient name opens as a subject; command words are not subjects', async () => {
+  const { subjectOf } = await import('../src/rewrite/checks.js');
+  const omega = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/products/omega3.json'), 'utf8'));
+  assert.equal(subjectOf('Double your strength.', product), null);
+  assert.equal(subjectOf('Get well soon.', product), null);
+  assert.equal(subjectOf('Supports joint comfort.', product), null);
+  assert.equal(subjectOf('It may help.', product), 'it');
+  assert.equal(subjectOf('People with tired legs.', product), 'people');
+  assert.equal(subjectOf('Everyone loves it.', product), 'everyone');
+  assert.equal(subjectOf('PeakFuel Creatine supports muscle.', product), 'peakfuel');
+  assert.equal(subjectOf('Creatine supports muscle.', product), 'creatine', 'ingredient name');
+  assert.equal(subjectOf('EPA and DHA support the heart.', omega), 'epa');
+  const { voice } = setup();
+  const unit = doc.units.find((u) => u.text.includes('depression'));
+  const k = 'at least 3 words, product and subject kept';
+  const r = candidateChecks({ kind: 'narrow', ruleId: 'FTC-SUB-01', original: 'Double your strength fast.', candidate: 'Build your strength with training.', doc, unit, spans: [], fp: voice.fingerprint, product }).find((x) => x.check === k);
+  assert.equal(r.ok, true, r.said); assert.match(r.said, /no subject check/);
+});
+
+test('list markers are never part of a rewrite: stripped before the prompt and checks, re-attached exactly when shown', async () => {
+  const md = `# PeakFuel Creatine\n\n## Benefits\n\n- It eases symptoms of depression.\n- Take one scoop with food.\n`;
+  const d = parseDocument(intake({ name: 'list.md', bytes: Buffer.from(md) }));
+  const quote = 'It eases symptoms of depression.';
+  const off = d.canonicalText.indexOf(quote);
+  const u = d.units.find((x) => off >= x.offset && off < x.offset + x.text.length);
+  const fnd = { id: 'F1', citation_id: 'FDA-DIS-01', category: rb.ruleById['FDA-DIS-01'].category, severity: 'high', state: 'shown', confidence: 0.9, offset: off, length: quote.length, unit_ids: [u.id], location: u.location, evidence_quote: quote, why: 'test', document_level: false };
+  const detection = { findings: [fnd], claims: [] };
+  const fix = fixDocument(d, detection, { rb, product, date: AT });
+  const rep = buildReport({ doc: d, detection, fix, rb, product, channel: 'landing_page', documentName: 'list.md', requiredTexts, at: AT, run: { run_id: 'test' } });
+  const voice = voiceProfile(d, detection, { product, requiredTexts });
+  const { llm, sent } = standIn({ rewrites: [cands('- It supports a positive mood.', 'It supports a calm mood.', 'It supports a good mood.')] });
+  const log = await addRewrites({ rep, doc: d, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm }, cardIds: [rep.decisions[0].id] });
+  const e = log[0];
+  // Whether the parser keeps the marker in the sentence or not, the prompt and the checks never see it.
+  const rewritePrompt = sent.find((r) => r.system === REWRITE_SYSTEM).user;
+  assert.match(rewritePrompt, /<sentence>\nIt eases symptoms of depression\.\n<\/sentence>/);
+  assert.equal(e.original, 'It eases symptoms of depression.');
+  assert.equal(e.candidates[0].text, 'It supports a positive mood.', 'a marker the model adds is dropped');
+  assert.ok(sent.filter((r) => r.system === CLAIM_CHECK_SYSTEM).every((r) => !/<(original|candidate)>\n- /.test(r.user)));
+  // Shown (and applied) with the line's own marker, exactly.
+  const opt = rep.decisions[0].options.find((o) => o.rewrite);
+  assert.equal(opt.rewrite, `${e.marker}It supports a positive mood.`);
+  // A sentence with a marker in its own text: the helper strips and re-attaches it exactly.
+  const { splitMarker } = await import('../src/rewrite/checks.js');
+  for (const [t, m] of [['- Eases symptoms.', '- '], ['• Eases symptoms.', '• '], ['1. Eases symptoms.', '1. '], ['12) Eases symptoms.', '12) '], ['Eases symptoms.', ''], ['-5 g daily.', '']]) {
+    const x = splitMarker(t); assert.equal(x.marker, m, t); assert.equal(x.marker + x.body, t);
+  }
+});

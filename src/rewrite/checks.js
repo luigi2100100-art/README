@@ -112,14 +112,14 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
     add('not too long', cw <= max, `${ow} to ${cw} words (at most ${max}${allFromSource ? ', 2x because every added word is from the source' : ''})`);
   }
   // At least 3 words, and the subject kept (body lines).
-  const subject = subjectOf(o);
+  const subject = subjectOf(o, product);
   const subjectKept = !subject || norm(c).split(/\s+/).some((w) => w.replace(/[^a-z0-9'’-]/g, '') === subject);
   const names = [product?.product_name, product?.brand].filter(Boolean).filter((n) => norm(o).includes(norm(n)));
   const namesLost = names.filter((n) => !norm(c).includes(norm(n)));
   const floor = short || words(c) >= 3;
   add('at least 3 words, product and subject kept', floor && subjectKept && !namesLost.length,
     !floor ? `${words(c)} words` : namesLost.length ? `drops the product name "${namesLost.join('", "')}"` : !subjectKept ? `drops the subject "${subject}"`
-      : `${names.length ? `keeps "${names.join('", "')}"; ` : ''}${subject ? `keeps the subject "${subject}"` : 'the subject is implied (the line starts with its verb)'}`);
+      : `${names.length ? `keeps "${names.join('", "')}"; ` : ''}${subject ? `keeps the subject "${subject}"` : 'no subject check: the line does not open with a pronoun, a people word or a product name'}`);
   const person = style.filter((p) => /person/.test(p));
   add('same person', !person.length, person[0] || 'same person');
   const rest = style.filter((p) => !/^length|person/.test(p));
@@ -175,12 +175,31 @@ export function candidateChecks({ kind, ruleId = '', original, candidate, doc, u
   return out;
 }
 
-/** The subject a line starts with ("It", "People", "PeakFuel"), or null when it starts with its verb (a bullet or a heading like "Ends joint pain"). */
-export function subjectOf(text) {
-  const first = (String(text).replace(/^[\s\-–—•*"“]+/, '').match(/^[A-Za-z][\w'’-]*/) || [''])[0].toLowerCase();
-  if (!first) return null;
-  if (['may', 'might', 'can', 'could', 'help', 'helps', 'support', 'supports', 'promote', 'promotes'].includes(first) || TREATMENT.test(first) || /^[a-z]+s$/.test(first) && !['this', 'its', 'peoples'].includes(first) && !/ss$/.test(first)) return null;
-  return first;
+// Words that can open a sentence as its subject: pronouns and people-type words.
+const SUBJECT_WORDS = new Set(['it', 'this', 'these', 'that', 'those', 'they', 'we', 'you', 'i', 'he', 'she', 'our', 'your', 'its', 'their',
+  'people', 'everyone', 'everybody', 'anyone', 'anybody', 'someone', 'adults', 'men', 'women', 'kids', 'children', 'athletes', 'seniors', 'customers', 'users']);
+/** A leading list marker ("- ", "• ", "1. ", "2) "): never part of a rewrite. */
+export const LIST_MARKER = /^\s*(?:[-–—•*▪◦]|\(?\d{1,3}[.)])\s+/;
+export function splitMarker(text) {
+  const m = String(text).match(LIST_MARKER);
+  return m ? { marker: m[0], body: String(text).slice(m[0].length) } : { marker: '', body: String(text) };
+}
+/**
+ * The subject a line opens with, or null when the subject check does not apply. A subject is a pronoun or people-type word
+ * (it, this, they, we, you, people, everyone…) or the product, brand or ingredient name. Any other opening word, such as a
+ * command ("Double…", "Get…") or a verb ("Supports…"), is not a subject.
+ */
+export function subjectOf(text, product = null) {
+  const t = splitMarker(String(text).trim()).body.replace(/^["“'‘]+/, '');
+  const lower = t.toLowerCase();
+  const names = [product?.product_name, product?.brand, String(product?.product_name || '').split(/\s+/)[0],
+    ...(product?.ingredients || []).flatMap((x) => { const n = String(x.name || '').replace(/\s*\(.*\)$/, ''); const w = n.split(/\s+/)[0]; return w.length > 3 ? [n, w] : [n]; })].filter((n) => n && n.length > 1);
+  for (const n of names.sort((a, b) => b.length - a.length)) {
+    const nl = n.toLowerCase();
+    if (lower.startsWith(nl) && !/[a-z0-9]/.test(lower[nl.length] || ' ')) return nl.split(/\s+/)[0];
+  }
+  const first = (lower.match(/^[a-z][\w'’-]*/) || [''])[0];
+  return SUBJECT_WORDS.has(first) ? first : null;
 }
 
 export const passes = (checks) => checks.every((x) => x.ok !== false);

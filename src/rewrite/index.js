@@ -8,7 +8,7 @@ import { norm, elementOf, detectDocument } from '../detect/detect.js';
 import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
 import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, claimExamples, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
-import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource } from './checks.js';
+import { candidateChecks, passes, benefitWords, citationsIn, addedWords, fromSource, splitMarker } from './checks.js';
 import { claimCore } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
@@ -193,10 +193,12 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     const sourceOnPage = t.sourceNear;
     const rule = rb.ruleById[card.primary_rule] || rb.patterns.find((p) => p.id === card.primary_rule);
     const ruleRec = rule.rule_summary ? rule : { id: rule.id, title: rule.name, rule_summary: rule.description, compliant_examples: [], fix_patterns: [rule.usual_fix] };
-    const original = sentenceText(unit);
+    // A leading list marker ("- ", "1. ") is never part of the rewrite: it is stripped before the prompt and the checks
+    // and re-attached exactly when the wording is shown or applied.
+    const { marker, body: original } = splitMarker(sentenceText(unit));
     const quote = t.line.quote || original;
     const spansIn = voice.spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
-    const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, element: elementOf(doc, unit), channel, original, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
+    const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, element: elementOf(doc, unit), channel, original, marker, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
     log.push(entry);
     const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });
     // Substantiation card with source sentences: does the source mention the original benefit? If not, the card says so.
@@ -206,8 +208,9 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     entry.rewrite_model = r.model || null;
     if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage, coverage, Boolean(source)); continue; }
     for (const [k, c] of r.data.candidates.entries()) {
-      const checks = candidateChecks({ kind, ruleId: card.primary_rule, source, original, candidate: c.text, doc, unit, spans: voice.spans, fp, product, channel, element: elementOf(doc, unit), benefit });
-      entry.candidates.push({ n: k + 1, text: c.text, what_changed: c.what_changed, code_checks: checks, code_ok: passes(checks) });
+      const text = splitMarker(c.text.trim()).body; // a marker the model adds is dropped too
+      const checks = candidateChecks({ kind, ruleId: card.primary_rule, source, original, candidate: text, doc, unit, spans: voice.spans, fp, product, channel, element: elementOf(doc, unit), benefit });
+      entry.candidates.push({ n: k + 1, text, shown: marker + text, what_changed: c.what_changed, code_checks: checks, code_ok: passes(checks) });
     }
     // New-claim check on every candidate that passed the code checks (deciding model, plus the comparison model on the same candidates).
     for (const cand of entry.candidates.filter((x) => x.code_ok)) {
@@ -217,9 +220,9 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     }
     // The first candidate, in order, that passes the code checks, the new-claim check and the re-audit.
     for (const cand of entry.candidates.filter((x) => x.code_ok && x.claim_check?.ok)) {
-      cand.reaudit = await reaudit(llm, { doc, unit, text: cand.text, rb, channel, product, primaryRule: card.primary_rule });
+      cand.reaudit = await reaudit(llm, { doc, unit, text: cand.shown, rb, channel, product, primaryRule: card.primary_rule });
       if (!cand.reaudit.ok) continue;
-      cand.voice = await voiceCheckModel(llm, { doc, unit, text: cand.text });
+      cand.voice = await voiceCheckModel(llm, { doc, unit, text: cand.shown });
       entry.chosen = cand.n;
       break;
     }
@@ -246,7 +249,7 @@ function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, source
     opt = { label: kind === 'soften' ? 'Use the softened wording' : 'Use the narrowed wording', recommended: false, risk: 'Keeps the point in narrower wording; the wording must match your evidence.', remember_default: true };
     opts.splice(opts.length - 1, 0, opt);
   }
-  opt.rewrite = chosen ? chosen.text : null;
+  opt.rewrite = chosen ? (chosen.shown ?? chosen.text) : null;
   opt.rewrite_status = chosen ? 'written and checked' : 'no wording passed our checks; choose another option or give your own wording';
   if (chosen && kind !== 'soften') opt.note = kind === 'narrow' && sourceText ? SOURCE_NARROW_NOTE : NARROW_NOTE;
   if (coverage && !coverage.covered) {
@@ -257,7 +260,7 @@ function attach(card, kind, chosen, entry, sourceOnPage, coverage = null, source
         risk: 'The claim stays as written until a source that covers it is on the page; without one, the problem stays.', remember_default: true });
     }
   }
-  if (chosen?.voice?.noticeable) opt.side_by_side = { before: entry.original, after: chosen.text, note: 'This line may read as edited. Compare it with the original before you choose it.' };
+  if (chosen?.voice?.noticeable) opt.side_by_side = { before: (entry.marker || '') + entry.original, after: chosen.shown ?? chosen.text, note: 'This line may read as edited. Compare it with the original before you choose it.' };
   delete opt.examples;
   // Evidence first: a claim with a source on the page is narrowed (or given its source), never deleted, by recommendation.
   if (sourceOnPage && kind !== 'soften') {

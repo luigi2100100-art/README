@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-REV-01",
+    "evidence_quote": "Join the 120,000 followers we bought",
+    "why": "Purchased follower counts used to misrepresent influence or importance are a prohibited fake indicator of social media influence.",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

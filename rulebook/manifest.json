@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.04-5cce43ab",
+  "version": "2026.12.04-e25d2e62",
   "last_reviewed": "2026-11-27",
   "counts": {
     "rules": 38,
@@ -23,6 +23,6 @@
     "rulebook/rules/meta.json",
     "rulebook/rules/tiktok.json"
   ],
-  "content_sha256": "5cce43ab6025bf42484d21e184fd299b58913e448164c640afe9f087410d98ff",
+  "content_sha256": "e25d2e629866f9e26f00ccdcafc5e14e273749a419dea5a1ef3bd4c48b0051bc",
   "staleness_days": 90
 }

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Smell or taste cannot reliably measure quality (Hands et al., 2024)",
+  "why": "The sentence names a specific source for a statement about testing quality and makes no 'clinically proven' or 'studies show' style level-of-proof promise about the product.",
+  "confidence": 0.93
+ }
+}

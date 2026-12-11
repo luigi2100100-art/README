@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+  "why": "The flagged sentence discloses the blood-thinner interaction risk and is followed by a clinician-consult instruction, matching the compliant example rather than making an absolute safety claim.",
+  "confidence": 0.96
+ }
+}

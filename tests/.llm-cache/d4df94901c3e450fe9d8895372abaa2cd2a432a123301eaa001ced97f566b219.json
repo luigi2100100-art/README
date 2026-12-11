@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Each finding on this page names its sources where it is cited.",
+  "why": "The sentence is a statement about citing sources and involves no endorser, paid or otherwise, so there is no material connection to disclose.",
+  "confidence": 0.97
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "Lot number printed on the bottle label; certificate of analysis by lot number on the product page [ADD LINK]",
+  "why": "This is a traceability statement, not a qualifying disclosure that contradicts or limits a headline claim; the unfilled [ADD LINK] placeholder is a drafting gap, not a fine-print disclosure problem under this rule.",
+  "confidence": 0.85
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "900 mg total omega-3 fatty acids, which include EPA, DHA and other omega-3 fatty acids, and 1,200 mg fish oil concentrate per serving.",
+  "why": "The flagged sentence only states ingredient amounts and makes no safety claim such as 'no side effects', so it does not break the rule as written.",
+  "confidence": 0.8
+ }
+}

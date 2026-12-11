@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "These findings describe groups in studies.",
+  "why": "The 'may' sits in a cited, specific statement of study findings (Kreider 2017, Forbes 2022) and is not a repeated vague hedge; the context says the findings describe study groups and not any one person, so it is not a promise.",
+  "confidence": 0.8
+ }
+}

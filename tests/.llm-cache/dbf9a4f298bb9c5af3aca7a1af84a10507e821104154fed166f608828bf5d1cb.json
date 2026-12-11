@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+  "why": "This is an explicit unsupported 'safe for everyone' and 'no side effects' claim that also dismisses material risks like omega-3 interactions with blood thinners, which FTC-SAFE-01 names directly, so it fits better than the PAT-06 wording-pattern rule.",
+  "confidence": 0.9
+ }
+}

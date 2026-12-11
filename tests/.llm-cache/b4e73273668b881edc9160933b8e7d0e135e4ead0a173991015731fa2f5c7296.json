@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence is part of a bread-dough analogy about membrane composition and is not a hedged health claim using vague qualifiers; the following text explicitly limits the evidence to plasma levels.",
+  "confidence": 0.88
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription offer is presented without the cancellation method or how to stop recurring charges, and its free-shipping terms conflict with the S9 shipping terms, so the material terms are not clearly disclosed.",
+    "confidence": 0.4
+   }
+  ]
+ }
+}

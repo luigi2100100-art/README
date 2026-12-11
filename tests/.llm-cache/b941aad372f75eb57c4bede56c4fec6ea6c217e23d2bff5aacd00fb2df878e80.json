@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "PeakFuel is a source of both, and it does not replace eating fish.",
+  "why": "The sentence states the product is a source of EPA and DHA and explicitly denies it replaces fish, so it makes no claim of working like or replacing a drug or therapy.",
+  "confidence": 0.95
+ }
+}

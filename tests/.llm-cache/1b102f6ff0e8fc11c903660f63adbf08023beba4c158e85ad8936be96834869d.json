@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscription: ships every 30 days.",
+  "why": "Price, frequency and an easy online cancellation method (account page, skip/pause) are stated next to the offer, and the flagged line adds that terms also appear at checkout, so it does not hide terms or limit cancellation.",
+  "confidence": 0.8
+ }
+}

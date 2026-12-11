@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "Only 12 bottles left at this price.",
+  "why": "This is a specific scarcity claim with no sign in the copy that the company has confirmed it is accurate, and it matches the rule's violating example almost word for word.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "This finding covers vegetarians only.",
+  "why": "The sentence names the population the evidence covers (vegetarians) and the surrounding text limits the claim to that group, which matches the rule's fix pattern rather than stretching the evidence.",
+  "confidence": 0.8
+ }
+}

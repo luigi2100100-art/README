@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "Membrane findings: see last week’s carousel.",
+  "why": "\"Well supported.\" is a bare table cell that doesn't use a listed level-of-proof phrase such as 'clinically proven' or 'studies show', and the nearby cells point to other material for findings, so there's too little here to show a false proof-level claim.",
+  "confidence": 0.55
+ }
+}

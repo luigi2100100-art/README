@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout.",
+    "why": "The copy does not state the shipment frequency for the subscription, and the renewal terms are deferred to checkout rather than shown next to the offer, so material terms may not be disclosed before billing details are taken.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Skip, pause or cancel up to 48 hours before the next shipment date.",
+    "why": "The cancellation window is stated, but the cancellation method is not specified, so a simple way to stop recurring charges is not clearly described.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

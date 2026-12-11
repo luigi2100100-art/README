@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "check the combination with a healthcare provider before adding this one",
+  "why": "The sentence is a precautionary warning about supplements and medications, not an absolute safety claim, so it does not break the rule.",
+  "confidence": 0.93
+ }
+}

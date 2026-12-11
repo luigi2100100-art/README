@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "The omega-3 that sharpens memory and focus from the very first softgel.",
+  "why": "The rule covers a qualifying statement that contradicts or fails to cure a claim, and the surrounding lines contain no disclaimer, fine print, or qualifier that conflicts with the headline, so a disclosure violation is not shown here (the claim may have other problems, but no other rule is listed).",
+  "confidence": 0.6
+ }
+}

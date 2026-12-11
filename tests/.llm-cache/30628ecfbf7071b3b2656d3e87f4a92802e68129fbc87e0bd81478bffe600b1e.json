@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The hedged joint-comfort claim appears only once in the lines shown, so there is no repetition that makes it read as a promise.",
+  "confidence": 0.88
+ }
+}

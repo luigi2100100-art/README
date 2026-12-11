@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "If you are not satisfied with your first bottle, contact us within 30 days of delivery and we will refund the purchase price.",
+  "why": "The sentence is a refund policy, not a health or structure/function claim, so disclaimer placement and asterisk linking do not apply to it.",
+  "confidence": 0.96
+ }
+}

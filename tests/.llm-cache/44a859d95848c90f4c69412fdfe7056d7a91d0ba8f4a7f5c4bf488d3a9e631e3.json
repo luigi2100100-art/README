@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "It may support joint comfort.",
+  "why": "The claim relies on the vague qualifier 'may' with no stated evidence or limits, so it does not tell consumers the evidence is weak and the hedge does not fix the claim.",
+  "confidence": 0.6
+ }
+}

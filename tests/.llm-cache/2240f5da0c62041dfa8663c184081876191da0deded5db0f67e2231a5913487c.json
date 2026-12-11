@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Our answer’s under this note.",
+  "why": "The line is a script transition pointing to a note and says nothing about an endorser, a payment, or any material connection, so the endorsement disclosure rule does not apply.",
+  "confidence": 0.9
+ }
+}

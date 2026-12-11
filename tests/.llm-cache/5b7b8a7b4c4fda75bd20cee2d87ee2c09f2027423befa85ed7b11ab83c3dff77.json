@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The sentence claims only that supplement forms raise plasma EPA and DHA, cites sources for that, and explicitly limits the finding to that step, so it does not stretch the study to a different population, dose or outcome.",
+  "confidence": 0.72
+ }
+}

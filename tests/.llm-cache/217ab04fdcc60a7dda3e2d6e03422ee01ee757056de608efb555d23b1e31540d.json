@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The flagged heading is only a product name and there is no headline claim for a disclosure to contradict; the body text is consistent with the 'EPA and DHA printed on the front panel' compliant example, so FTC-DISC-01 does not apply (any name-implied disease issue under FDA-DIS-03 is a company decision and 'CardioGuard' is not clearly a disease name).",
+  "confidence": 0.8
+ }
+}

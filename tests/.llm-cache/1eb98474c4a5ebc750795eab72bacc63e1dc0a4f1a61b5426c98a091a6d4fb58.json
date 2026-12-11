@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Subscription: ships every 30 days.",
+  "why": "The offer states price ($28.80), frequency (every 30 days) and discount scope next to the offer, and nothing shown hides terms in a footer or limits cancellation to phone or letter; the cancellation method is not stated in these lines, but the flagged sentence itself does not break the rule as written.",
+  "confidence": 0.6
+ }
+}

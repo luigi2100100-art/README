@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+  "why": "The quote is a customer testimonial about a key result (brain fog gone) that implies typical results, and Dana K. is labeled a verified buyer with no sign of a paid or other material connection, so the endorsement-disclosure rule does not fit but the testimonial rule does.",
+  "confidence": 0.8
+ }
+}

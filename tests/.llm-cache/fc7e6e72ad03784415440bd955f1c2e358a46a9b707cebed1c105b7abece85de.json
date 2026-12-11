@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "sharpens memory and focus from the very first softgel",
+  "why": "It makes an unqualified objective cognitive benefit claim with immediate onset and cites no competent and reliable scientific evidence, such as human trials.",
+  "confidence": 0.9
+ }
+}

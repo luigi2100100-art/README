@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "Swap part of the flour in a bread dough for a different kind and you still have dough.",
+  "why": "The flagged sentence is a bread-dough analogy about cell membrane composition changing, and it makes no claim about being natural, gentle, safe, or detoxifying.",
+  "confidence": 0.95
+ }
+}

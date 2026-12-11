@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S15",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 30 days: up early, out for a run, no second coffee.",
+    "why": "The 'Before PeakFuel' and 'After 30 days' pairing is a before-and-after framing that implies dramatic results the company must substantiate as typical.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S14",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before PeakFuel: stiff knees every morning and three coffees to get going.",
+    "why": "This is the 'before' half of a before-and-after story, and the stiff-knee framing can also imply a joint-disease benefit.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

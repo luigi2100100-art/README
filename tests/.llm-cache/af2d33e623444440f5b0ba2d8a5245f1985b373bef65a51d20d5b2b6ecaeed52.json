@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "Product page, subscriptions: link in bio.",
+  "why": "The line only points to a product page via a bio link and makes no offer, billing request or cancellation statement, so it does not itself break the subscription terms rule.",
+  "confidence": 0.7
+ }
+}

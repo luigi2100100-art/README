@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "Two more findings come from the same position stand.",
+  "why": "The sentence reports a general finding that creatine supports intramuscular creatine stores and openly notes it names no group, so it does not imply a narrower population or a different dose, form or outcome than the study covers.",
+  "confidence": 0.8
+ }
+}

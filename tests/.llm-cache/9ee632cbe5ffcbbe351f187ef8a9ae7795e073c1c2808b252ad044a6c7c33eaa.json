@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "subscriptions: link in bio",
+    "why": "The subscription offer is pointed to a link rather than stating its material terms, price, frequency and cancellation method next to the offer, which the rule treats as a red flag.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

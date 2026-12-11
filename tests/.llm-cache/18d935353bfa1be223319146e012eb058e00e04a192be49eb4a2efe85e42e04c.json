@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "day one is the same 2 softgels as every other day",
+  "why": "The sentence is dosing direction saying no loading phase exists; it presents no before/after story, results, or implied transformation.",
+  "confidence": 0.96
+ }
+}

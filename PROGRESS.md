@@ -124,13 +124,21 @@ Build order: SPEC_v2.md section 13.
 - Anthropic accepts minItems of 0 or 1 only: the schema sent to it now carries 1, and our own check still requires 3 candidates.
 - First paid run, 12 cards: $0.1085, 41 calls. 1 card got wording (creatine-01, "Supports a healthy mood."). 11 had none: most candidates failed the 20% length or "fits" checks on short lines, or the benefit check; 3 failed the new-claim check; 1 failed the re-audit. Sonnet and Haiku disagreed on the new-claim check for 2 of 6 candidates. 194/194 tests pass.
 
+## 2026-12-11 (late night): rewrite check changes after the first run (owner decisions, no paid calls)
+- Length: body lines may change by 20% of their words or 3 words, whichever is larger. Headings, buttons, captions and ad fields use a fixed character limit from `config/layout_limits.json` (Google Ads 30/90 verified on Google's help page; Meta and TikTok figures and the element limits are defaults for the owner to confirm).
+- Disease-claim cards (FDA-DIS-*): no benefit check. Instead, no disease or condition named (word list plus medical word endings such as -itis, -osis, -penia, "syndrome", "disorder"), and the product name and subject kept. Substantiation and hedge cards keep the benefit check.
+- No rewrite for FTC-TEST-01, FTC-BA-01, FDA-DIS-04: no model call and no wording box. Options: remove the line (recommended), a disclosure where the rule offers one, keep as is.
+- New-claim check unchanged (Sonnet decides, Haiku compared). Voice check: our validation accepts a long explanation (the copy sent to Claude never had a limit); the report shows its first 300 characters.
+- Source text: up to 3 whole cited sentences (sentences sharing a word with the claim first, then the nearest within three paragraphs), never cut, so the group and conditions reach the model; bare citations are left out. The evidence-first recommendation still uses a citation within two paragraphs.
+- `rewrite --same-as <log>` (regression) and `--new-after <log>` (new documents). 198/198 tests pass.
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Owner's judgment on the first paid rewrite run (`tests/results/rewrite-first-run-2026-12-11.md`): 1 of 12 cards got wording. Nothing else is run until then.
+- Go for the two paid rewrite runs: regression (8 cards, about $0.20, at most $0.31) and 12 new cards (about $0.30, at most $0.47). Confirm the layout and channel limits in `config/layout_limits.json`.
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 

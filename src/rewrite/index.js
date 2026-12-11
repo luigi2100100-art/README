@@ -9,17 +9,18 @@ import { adjudicateDocument } from '../detect/adjudicate.js';
 import { SOURCE_SIGNS } from '../detect/severity.js';
 import { REWRITE_SYSTEM, rewriteUser, rewriteSchema, CLAIM_CHECK_SYSTEM, claimCheckUser, claimCheckSchema, VOICE_SYSTEM, voiceUser, voiceSchema } from './prompts.js';
 import { candidateChecks, passes, benefitWords } from './checks.js';
-import { TESTIMONIAL_RULES, CUSTOMER_WORDING_LABEL } from '../report/build.js';
+import { claimCore } from '../report/build.js';
 
 /** Which wording a card gets, by its primary rule. Other rules get no rewrite (their options stay as they are). */
 export const KIND_BY_RULE = {
-  soften: ['FDA-DIS-01', 'FDA-DIS-02', 'FDA-DIS-04', 'FDA-DIS-06', 'FDA-INT-01', 'TT-HC-01', 'META-HW-02', 'PAT-01'],
-  narrow: ['FTC-SUB-01', 'FTC-SUB-02', 'FTC-SUB-03', 'FTC-NET-01', 'FTC-DISC-01', 'PAT-04', 'PAT-05', 'FTC-BA-01', 'PAT-03', 'FTC-TEST-01', 'TT-WM-01'],
+  soften: ['FDA-DIS-01', 'FDA-DIS-02', 'FDA-DIS-06', 'FDA-INT-01', 'TT-HC-01', 'META-HW-02', 'PAT-01'],
+  narrow: ['FTC-SUB-01', 'FTC-SUB-02', 'FTC-SUB-03', 'FTC-NET-01', 'FTC-DISC-01', 'PAT-04', 'PAT-05', 'PAT-03', 'TT-WM-01'],
   limits: ['FTC-QUAL-01', 'PAT-08'],
 };
-export const kindOf = (ruleId) => Object.keys(KIND_BY_RULE).find((k) => KIND_BY_RULE[k].includes(ruleId)) || null;
+/** Testimonial and before/after cards get no rewrite at all (owner decision 2026-12-11): a customer's words are removed or disclosed, never rewritten. */
+export const NO_REWRITE = new Set(['FTC-TEST-01', 'FTC-BA-01', 'FDA-DIS-04']);
+export const kindOf = (ruleId) => NO_REWRITE.has(ruleId) ? null : Object.keys(KIND_BY_RULE).find((k) => KIND_BY_RULE[k].includes(ruleId)) || null;
 export const NARROW_NOTE = 'Check that your source covers this wording';
-export const CUSTOMER_NOTE = 'These are your customer\'s words: send this wording to the customer and use it only if they confirm it describes their own experience.';
 const RETRIES = 2;
 
 /** The document line a card's wording is written for: the line that stays (keep it once), else the first line. */
@@ -31,14 +32,30 @@ function targetOf(card, doc) {
   return unit ? { line, unit } : null;
 }
 
-/** A source for the claim: the paragraph with a citation in it, or one within two paragraphs of the claim. */
-export function sourceNear(doc, unit) {
-  const i = doc.blocks.findIndex((b) => b.id === unit.blockId);
-  for (const d of [0, -1, 1, -2, 2]) {
-    const b = doc.blocks[i + d];
-    if (b && SOURCE_SIGNS.some((s) => s.re.test(b.text))) return b.text.trim().slice(0, 700);
-  }
-  return null;
+// A citation inside a sentence: a parenthesis with a year, "Author et al. (year)", or a named position stand.
+const CITATION_TEXT = /\([^()]*\b(?:19|20)\d\d[a-z]?\s*\)|\b[A-Z][\w-]+(?: and [A-Z][\w-]+)? et al\.?(?: \((?:19|20)\d\d\))?|\b(?:the )?(?:[A-Z][\w-]+ )+position stand\b/g;
+const blockIndex = (doc, u) => doc.blocks.findIndex((b) => b.id === u.blockId);
+const cited = (t) => SOURCE_SIGNS.some((s) => s.re.test(t));
+
+/**
+ * A source for the claim (Part 6). `near`: a cited paragraph within two paragraphs of the claim (this decides the
+ * evidence-first recommendation, as before). `text`: up to 3 whole cited sentences for the rewrite prompt, never cut,
+ * so the group and conditions they name (population words) reach the model: sentences that share a word with the claim
+ * first, then the nearest ones within three paragraphs. A bare citation without a statement is not a source sentence.
+ */
+export function sourceNear(doc, unit, claim = unit.text) {
+  const i = blockIndex(doc, unit);
+  let near = false;
+  for (const d of [0, -1, 1, -2, 2]) { const b = doc.blocks[i + d]; if (b && cited(b.text)) near = true; }
+  const claimWords = (claimCore(claim) || norm(claim)).split(' ').filter((w) => w.length > 3).map((w) => w.slice(0, Math.max(4, Math.min(6, w.length - 1))));
+  const found = doc.units.filter((u) => u.id !== unit.id && cited(u.text))
+    .map((u) => ({ u, dist: Math.abs(blockIndex(doc, u) - i), overlap: claimWords.filter((w) => norm(u.text).includes(w)).length,
+      statement: (u.text.replace(CITATION_TEXT, ' ').match(/[A-Za-z]{2,}/g) || []).length >= 4 }))
+    .filter((x) => x.statement && (x.overlap > 0 || x.dist <= 3))
+    .sort((a, b) => (b.overlap > 0) - (a.overlap > 0) || a.dist - b.dist || b.overlap - a.overlap)
+    .slice(0, 3)
+    .sort((a, b) => a.u.offset - b.u.offset);
+  return { near, text: found.length ? found.map((x) => x.u.text.trim()).join('\n') : null, sentences: found.map((x) => x.u.id) };
 }
 
 /** Cards that get wording, with what is needed to write it. */
@@ -49,7 +66,8 @@ export function rewriteTargets(rep, doc) {
     if (!kind || card.grouped) continue;
     const t = targetOf(card, doc);
     if (!t) continue;
-    out.push({ card, kind, ...t, source: kind === 'soften' ? null : sourceNear(doc, t.unit) });
+    const src = kind === 'soften' ? null : sourceNear(doc, t.unit, t.line.quote || t.unit.text);
+    out.push({ card, kind, ...t, source: src?.text || null, sourceNear: Boolean(src?.near) });
   }
   return out;
 }
@@ -129,7 +147,9 @@ export async function voiceCheckModel(llm, { doc, unit, text }) {
   const after = editedBlock(doc, unit, replacement(unit, text)).trim();
   const r = await llm.call('check', { system: VOICE_SYSTEM, user: voiceUser(before, after), schema: voiceSchema() });
   if (!r.ok) return { ok: null, noticeable: null, said: `model output failed validation: ${r.reason}` };
-  return { ok: true, noticeable: r.data.noticeable, said: r.data.noticeable ? `reads as edited: ${r.data.why}` : `reads like the rest: ${r.data.why}`, model: r.model };
+  // Our validation accepts a long explanation; the report shows its first 300 characters, the log keeps it whole.
+  const why = r.data.why.length > 300 ? `${r.data.why.slice(0, 297).trimEnd()}...` : r.data.why;
+  return { ok: true, noticeable: r.data.noticeable, said: r.data.noticeable ? `reads as edited: ${why}` : `reads like the rest: ${why}`, why_full: r.data.why, model: r.model };
 }
 
 /**
@@ -146,19 +166,20 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
   const log = [];
   for (const t of rewriteTargets(rep, doc).filter((x) => !cardIds || cardIds.includes(x.card.id))) {
     const { card, kind, unit, source } = t;
+    const sourceOnPage = t.sourceNear;
     const rule = rb.ruleById[card.primary_rule] || rb.patterns.find((p) => p.id === card.primary_rule);
     const ruleRec = rule.rule_summary ? rule : { id: rule.id, title: rule.name, rule_summary: rule.description, compliant_examples: [], fix_patterns: [rule.usual_fix] };
     const original = sentenceText(unit);
     const quote = t.line.quote || original;
     const spansIn = voice.spans.filter((s) => s.kind !== 'number' && s.blockId === unit.blockId && s.start >= unit.start && s.end <= unit.end);
-    const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, original, source: source || null, candidates: [], chosen: null, status: null };
+    const entry = { card: card.id, number: card.number, primary_rule: card.primary_rule, severity: card.severity, kind, where: t.line.where, element: elementOf(doc, unit), channel, original, source: source || null, source_on_page: sourceOnPage, candidates: [], chosen: null, status: null };
     log.push(entry);
     const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: rewriteUser({ kind, rule: ruleRec, sentence: original, paragraph: blockOf(doc, unit).text.trim(), heading: headingOf(doc, unit), source, protectedTexts: [...new Set(spansIn.map((s) => s.text))], style }), schema: rewriteSchema() });
     entry.rewrite_model = r.model || null;
-    if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, source); continue; }
+    if (!r.ok) { entry.status = `no wording: the rewrite answer failed validation (${r.reason})`; attach(card, kind, null, entry, sourceOnPage); continue; }
     const benefit = benefitWords(quote, { exclude: [product?.product_name, product?.brand, product?.name].filter(Boolean) });
     for (const [k, c] of r.data.candidates.entries()) {
-      const checks = candidateChecks({ kind, original, candidate: c.text, doc, unit, spans: voice.spans, fp, product, channel, element: elementOf(doc, unit), benefit });
+      const checks = candidateChecks({ kind, ruleId: card.primary_rule, original, candidate: c.text, doc, unit, spans: voice.spans, fp, product, channel, element: elementOf(doc, unit), benefit });
       entry.candidates.push({ n: k + 1, text: c.text, what_changed: c.what_changed, code_checks: checks, code_ok: passes(checks) });
     }
     // New-claim check on every candidate that passed the code checks (deciding model, plus the comparison model on the same candidates).
@@ -176,26 +197,13 @@ export async function addRewrites({ rep, doc, rb, product = null, channel, voice
     }
     const chosen = entry.candidates.find((x) => x.n === entry.chosen) || null;
     entry.status = chosen ? `candidate ${chosen.n} passed every check` : 'no candidate passed every check: no wording; the card stays a decision with its options';
-    attach(card, kind, chosen, entry, source);
+    attach(card, kind, chosen, entry, sourceOnPage);
   }
   return log;
 }
 
 /** Put the wording (or its absence) on the card's option, and apply the evidence-first recommendation (Part 6). */
-function attach(card, kind, chosen, entry, source) {
-  // A testimonial or before/after line is a customer's own words: wording is never an option (never a drop-in edit).
-  // It is shown separately, as wording to send the customer for approval; the options and recommendation stay as built.
-  if (TESTIMONIAL_RULES.has(card.primary_rule)) {
-    card.customer_wording = {
-      label: CUSTOMER_WORDING_LABEL, text: chosen ? chosen.text : null,
-      status: chosen ? 'written and checked' : 'no wording passed our checks',
-      notes: chosen ? [CUSTOMER_NOTE, ...(kind !== 'soften' && source ? [NARROW_NOTE] : [])] : [],
-      side_by_side: chosen?.voice?.noticeable ? { before: entry.original, after: chosen.text, note: 'This line may read as edited. Compare it with the original before you send it.' } : null,
-    };
-    card.softening_pending = false;
-    card.rewrite = { kind, status: entry.status, source_on_page: Boolean(source), customer_wording: true };
-    return;
-  }
+function attach(card, kind, chosen, entry, sourceOnPage) {
   const opts = card.options;
   let opt = kind === 'soften' ? opts.find((o) => /structure\/function|^Replace|^Soften/i.test(o.label))
     : kind === 'limits' ? opts.find((o) => o.keep_once) || opts.find((o) => /clear limits|once/i.test(o.label))
@@ -210,7 +218,7 @@ function attach(card, kind, chosen, entry, source) {
   if (chosen?.voice?.noticeable) opt.side_by_side = { before: entry.original, after: chosen.text, note: 'This line may read as edited. Compare it with the original before you choose it.' };
   delete opt.examples;
   // Evidence first: a claim with a source on the page is narrowed (or given its source), never deleted, by recommendation.
-  if (source && kind !== 'soften') {
+  if (sourceOnPage && kind !== 'soften') {
     const isDelete = (o) => /^(Delete|Remove|Drop)/i.test(o.label);
     const target = chosen ? opt : opts.find((o) => o.recommended && !isDelete(o)) || opts.find((o) => !isDelete(o) && o.label !== 'Keep as is');
     if (target) { for (const o of opts) o.recommended = false; target.recommended = true; }
@@ -218,5 +226,5 @@ function attach(card, kind, chosen, entry, source) {
   card.preselected = card.earlier_choice ? card.preselected : opts.findIndex((o) => o.recommended);
   card.remember_choice = opts.find((o) => o.recommended)?.remember_default ?? card.remember_choice;
   card.softening_pending = false;
-  card.rewrite = { kind, status: entry.status, source_on_page: Boolean(source) };
+  card.rewrite = { kind, status: entry.status, source_on_page: Boolean(sourceOnPage) };
 }

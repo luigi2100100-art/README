@@ -79,7 +79,7 @@ export const VOICE_SYSTEM = [
 export const voiceUser = (before, after) => `<before>\n${before}\n</before>\n\n<after>\n${after}\n</after>`;
 export function voiceSchema() {
   return { type: 'object', additionalProperties: false, required: ['noticeable', 'why'], properties: {
-    noticeable: { type: 'boolean' }, why: { type: 'string', minLength: 3, maxLength: 300 } } };
+    noticeable: { type: 'boolean' }, why: { type: 'string', minLength: 3, maxLength: 4000 } } };
 }
 
 export const REWRITE_PROMPT_VERSION = crypto.createHash('sha256')

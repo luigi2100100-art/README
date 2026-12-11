@@ -1,0 +1,19 @@
+{
+  "about": "Character limits for rewritten lines in short places (step 6). Headings and other short page elements use the element limit; ad channels use the channel's field limit. Rewritten body lines elsewhere use the word rule (20% or 3 words, whichever is larger). Values marked verified were read from the platform's own help page on the date given; the others are defaults for the owner to confirm or change.",
+  "elements": {
+    "heading": 60,
+    "page title": 60,
+    "meta description": 160,
+    "button": 25,
+    "caption": 125,
+    "image alt text": 125,
+    "accessible label": 60,
+    "tooltip": 80
+  },
+  "elements_status": "defaults, not from a platform: owner to confirm",
+  "channels": {
+    "ad_google": { "headline": 30, "body": 90, "status": "verified 2026-12-11", "source": "https://support.google.com/google-ads/answer/7684791 (responsive search ads: headlines up to 30 characters, descriptions up to 90)" },
+    "ad_meta": { "headline": 40, "body": 125, "status": "not verified from here: Meta's commonly cited recommended lengths; owner to confirm", "source": null },
+    "ad_tiktok": { "headline": 100, "body": 100, "status": "not verified from here: owner to confirm", "source": null }
+  }
+}

@@ -7,14 +7,14 @@ import path from 'node:path';
 import { ROOT } from './helpers.js';
 import { intake, parseDocument } from '../src/index.js';
 import { loadRulebook, requiredStatements } from '../src/rulebook.js';
-import { createLLM, loadConfig, providerSchema } from '../src/llm/provider.js';
+import { createLLM, loadConfig, providerSchema, ANTHROPIC_UNSUPPORTED } from '../src/llm/provider.js';
 import { fixDocument } from '../src/fix/index.js';
-import { buildReport, CUSTOMER_WORDING_LABEL } from '../src/report/build.js';
+import { buildReport } from '../src/report/build.js';
 import { reportHtml } from '../src/report/html.js';
 import { voiceProfile } from '../src/voice/index.js';
-import { addRewrites, claimCheck, kindOf, NARROW_NOTE, CUSTOMER_NOTE, rewriteTargets } from '../src/rewrite/index.js';
-import { candidateChecks, benefitWords, passes, FORBIDDEN } from '../src/rewrite/checks.js';
-import { REWRITE_SYSTEM, CLAIM_CHECK_SYSTEM, VOICE_SYSTEM, FEW_RW } from '../src/rewrite/prompts.js';
+import { addRewrites, claimCheck, kindOf, NARROW_NOTE, rewriteTargets, sourceNear, voiceCheckModel } from '../src/rewrite/index.js';
+import { candidateChecks, benefitWords, passes, FORBIDDEN, layoutLimit, subjectOf, LAYOUT } from '../src/rewrite/checks.js';
+import { REWRITE_SYSTEM, CLAIM_CHECK_SYSTEM, VOICE_SYSTEM, FEW_RW, voiceSchema } from '../src/rewrite/prompts.js';
 import { PASS2_SYSTEM, ADJ_SYSTEM } from '../src/detect/prompts.js';
 import { pickTargets, planRewrites } from '../src/rewrite/run.js';
 
@@ -132,7 +132,7 @@ test('code checks: each check rejects its own failure case', () => {
   const good = 'Creatine may help adults build muscle with every workout.';
   assert.ok(Object.values(run(good)).every((x) => x !== false), JSON.stringify(run(good)));
   assert.equal(run(MUSCLE)['one changed sentence'], false);
-  assert.equal(run('Creatine helps build muscle.')['length within 20%'], false);
+  assert.equal(run('Creatine helps build muscle.')['length within 20% or 3 words'], false);
   assert.equal(run('Creatine helps you build muscle with every single workout.')['same person'], false);
   assert.equal(run('Creatine helps 9 in 10 adults build muscle with every workout.')['no new numbers, every number kept'], false);
   assert.equal(run('Creatine helps everyone feel great after each gym session.')['benefit kept'], false);
@@ -143,8 +143,8 @@ test('code checks: each check rejects its own failure case', () => {
   assert.equal(run('Approved creatine helps adults build muscle with every workout.')['no forbidden words'], false);
   // Soften: no condition word may be left; a treatment verb is not the benefit.
   const dunit = doc.units.find((u) => u.text.includes('depression'));
-  const soft = (c) => Object.fromEntries(candidateChecks({ kind: 'soften', original: DEPRESSION, candidate: c, doc, unit: dunit, spans: voice.spans, fp: voice.fingerprint, product, benefit: benefitWords(DEPRESSION) }).map((x) => [x.check, x.ok]));
-  assert.equal(soft('It eases symptoms of low mood.')['no disease or condition words left'], false);
+  const soft = (c) => Object.fromEntries(candidateChecks({ kind: 'soften', ruleId: 'FDA-DIS-01', original: DEPRESSION, candidate: c, doc, unit: dunit, spans: voice.spans, fp: voice.fingerprint, product, benefit: benefitWords(DEPRESSION) }).map((x) => [x.check, x.ok]));
+  assert.equal(soft('It eases symptoms of low mood.')['no disease or condition named'], false);
   assert.ok(passes(Object.entries(soft('It supports a positive mood.')).map(([check, ok]) => ({ check, ok }))));
   assert.deepEqual(benefitWords(DEPRESSION), []);
 });
@@ -272,26 +272,27 @@ test('pick and plan make no model calls', () => {
 });
 
 const SQUAT = '"I added 40 lbs to my squat in four weeks."';
-test('testimonial card: removing is recommended, the other option is a typical-results disclosure from the fix patterns, and no rewrite is an option', async () => {
-  const detection = { findings: [f(SQUAT, 'FTC-TEST-01')], claims: [] };
-  const fix = fixDocument(doc, detection, { rb, product, date: AT });
-  const rep = buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'rewrite.md', requiredTexts, at: AT, run: { run_id: 'test' } });
-  const card = cardFor(rep, 'squat');
-  assert.deepEqual(card.options.map((o) => o.label), ['Remove the line (remove results-based testimonials)', 'Keep it with a typical-results disclosure: add the generally expected results with evidence', 'Keep as is']);
-  assert.equal(card.options.find((o) => o.recommended).label, card.options[0].label);
-  assert.equal(card.customer_wording.label, CUSTOMER_WORDING_LABEL);
-  const voice = voiceProfile(doc, detection, { product, requiredTexts });
-  const { llm } = standIn({ rewrites: [cands('"I added 40 lbs to my squat in four weeks of training."', '"I added 40 lbs to my squat over four weeks."', '"I added 40 lbs to my squat in four weeks of lifting."')], claim: restates(null, 'testimonial', 'testimonial') });
-  const log = await addRewrites({ rep, doc, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm }, cardIds: [card.id] });
-  assert.ok(log[0].chosen);
-  // The wording is shown for the customer's approval only: never an option, and the recommendation is unchanged (even with a source on the page).
-  assert.ok(card.options.every((o) => !('rewrite' in o)));
-  assert.equal(card.options.find((o) => o.recommended).label, card.options[0].label);
-  assert.equal(card.customer_wording.text, log[0].candidates[log[0].chosen - 1].text);
-  assert.ok(card.customer_wording.notes.includes(CUSTOMER_NOTE));
-  const html = reportHtml(rep);
-  assert.match(html, /Suggested wording to send the customer for approval/);
-  assert.doesNotMatch(html, FORBIDDEN);
+test('testimonial and before/after cards: removal recommended, disclosure where the rule offers it, and no rewrite at all (no model call, no wording box)', async () => {
+  for (const [rule, second] of [['FTC-TEST-01', 'Keep it with a typical-results disclosure: add the generally expected results with evidence'], ['FTC-BA-01', 'Keep it with a typical-results disclosure: substantiate typical results and show them clearly'], ['FDA-DIS-04', 'Replace it with a testimonial about taste, label or routine']]) {
+    const detection = { findings: [f(SQUAT, rule)], claims: [] };
+    const fix = fixDocument(doc, detection, { rb, product, date: AT });
+    const rep = buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: 'rewrite.md', requiredTexts, at: AT, run: { run_id: 'test' } });
+    const card = cardFor(rep, 'squat');
+    assert.equal(kindOf(rule), null);
+    assert.match(card.options[0].label, /^Remove the line/);
+    assert.equal(card.options[0].recommended, true);
+    assert.equal(card.options[1].label, second);
+    assert.equal(card.options[2].label, 'Keep as is');
+    assert.equal(rewriteTargets(rep, doc).length, 0);
+    const voice = voiceProfile(doc, detection, { product, requiredTexts });
+    const { llm, sent } = standIn();
+    const log = await addRewrites({ rep, doc, rb, product, channel: 'landing_page', voice, llm, verifyLLMs: { decide: llm } });
+    assert.equal(log.length, 0); assert.equal(sent.length, 0, 'no model call');
+    assert.ok(!('customer_wording' in card));
+    const html = reportHtml(rep);
+    assert.doesNotMatch(html, /Suggested wording to send the customer/);
+    assert.doesNotMatch(html, FORBIDDEN);
+  }
 });
 
 test('disease testimonial card: removing is recommended; the alternative is a testimonial about taste, label or routine', () => {
@@ -313,4 +314,95 @@ test('the schema sent to Anthropic has minItems at most 1, while our own validat
   const { llm } = standIn({ rewrites: [cands('One.', 'Two.'), cands('One.', 'Two.'), cands('One.', 'Two.')] });
   const r = await llm.call('rewrite', { system: REWRITE_SYSTEM, user: 'x', schema: rewriteSchema() });
   assert.equal(r.ok, false, 'two candidates never pass our validation');
+});
+
+test('length: body lines may change by 20% or 3 words, whichever is larger; short places use the layout or channel limit, not the original length', () => {
+  const { voice } = setup();
+  const unit = doc.units.find((u) => u.text.includes('depression'));
+  const len = (original, candidate, opts = {}) => candidateChecks({ kind: 'soften', ruleId: 'FDA-DIS-01', original, candidate, doc, unit, spans: [], fp: voice.fingerprint, product, ...opts })
+    .find((c) => /^length|^fits the layout/.test(c.check));
+  // 4-word body line: +3 words allowed (20% would be 1).
+  assert.equal(len('People with dry eye.', 'People who want to support normal, healthy eyes.').ok, false, '4 -> 8 words is more than 3');
+  assert.equal(len('People with dry eye.', 'People who want to support normal eyes.').ok, true, '4 -> 7 words');
+  assert.equal(len('People with dry eye.', 'People who want comfortable eyes.').ok, true, '4 -> 5 words');
+  assert.equal(len('People with dry eye.', 'People who want healthy, comfortable eyes.').ok, true, '4 -> 6 words');
+  // 30-word line: 20% (6 words) is larger than 3.
+  const long = Array.from({ length: 30 }, (_, k) => `w${k}`).join(' ') + '.';
+  assert.equal(len(long, long.replace('.', ' a b c d e f.')).ok, true);
+  assert.equal(len(long, long.replace('.', ' a b c d e f g.')).ok, false);
+  // Heading: the layout limit, even when the original is much shorter.
+  const h = len('Ends joint pain for good', 'Supports normal joint function for good', { element: 'heading' });
+  assert.equal(h.check, 'fits the layout or channel limit'); assert.equal(h.ok, true); assert.match(h.said, /limit 60/);
+  assert.equal(len('Short', 'x'.repeat(61), { element: 'heading' }).ok, false);
+  // Ad channels: the channel field limit.
+  assert.equal(layoutLimit('ad_meta', 'body'), LAYOUT.channels.ad_meta.body);
+  assert.equal(layoutLimit('ad_google', 'heading'), 30);
+  assert.equal(layoutLimit('landing_page', 'body'), null);
+  assert.equal(len('Short line.', 'y'.repeat(LAYOUT.channels.ad_meta.body + 1), { channel: 'ad_meta' }).ok, false);
+});
+
+test('disease-claim cards: no benefit check; no disease or condition named (word list or medical word ending), product and subject kept', () => {
+  const { voice } = setup();
+  const unit = doc.units.find((u) => u.text.includes('depression'));
+  const run = (original, candidate, ruleId = 'FDA-DIS-06') => Object.fromEntries(candidateChecks({ kind: 'soften', ruleId, original, candidate, doc, unit, spans: [], fp: voice.fingerprint, product, benefit: benefitWords(original) }).map((c) => [c.check, c.ok]));
+  const o = 'PeakFuel Creatine reverses sarcopenia, the muscle loss that comes with age.';
+  let r = run(o, 'PeakFuel Creatine supports your muscle function as you age.');
+  assert.equal(r['benefit kept'], null); assert.equal(r['product and subject kept'], true); assert.equal(r['no disease or condition named'], true);
+  assert.equal(run(o, 'PeakFuel Creatine supports muscle as you age, even with sarcopenia.')['no disease or condition named'], false, 'medical word ending (-penia)');
+  assert.equal(run(o, 'PeakFuel Creatine helps with arthritis and muscle as you age.')['no disease or condition named'], false, 'word list');
+  assert.equal(run(o, 'This creatine supports your muscle function as you age.')['product and subject kept'], false, 'product name dropped');
+  assert.equal(run('People with dry eye.', 'Anyone who wants comfortable eyes.')['product and subject kept'], false, 'subject dropped');
+  assert.equal(run('People with dry eye.', 'People who want comfortable eyes.')['product and subject kept'], true);
+  assert.equal(subjectOf('- Eases symptoms of depression.'), null, 'a bullet that starts with its verb has an implied subject');
+  assert.equal(subjectOf('Ends joint pain for good'), null);
+  // Substantiation and hedge cards keep the benefit check.
+  const narrow = Object.fromEntries(candidateChecks({ kind: 'narrow', ruleId: 'FTC-SUB-03', original: MUSCLE, candidate: 'Creatine helps everyone feel great after each gym session.', doc, unit, spans: [], fp: voice.fingerprint, product, benefit: benefitWords(MUSCLE, { exclude: [product.product_name] }) }).map((c) => [c.check, c.ok]));
+  assert.equal(narrow['benefit kept'], false);
+  assert.ok(!('product and subject kept' in narrow));
+});
+
+test('voice check: the explanation has no length limit in the copy sent to Claude, and a long explanation passes our validation', async () => {
+  const sentSchema = providerSchema(voiceSchema(), ANTHROPIC_UNSUPPORTED, { maxMinItems: 1 });
+  assert.equal(sentSchema.properties.why.maxLength, undefined);
+  const long = 'The edited sentence is shorter and plainer than the rest of the paragraph. '.repeat(8);
+  const { llm } = standIn({ voice: { noticeable: false, why: long } });
+  const unit = doc.units.find((u) => u.text.includes('depression'));
+  const v = await voiceCheckModel(llm, { doc, unit, text: 'It supports a positive mood.' });
+  assert.equal(v.ok, true);
+  assert.ok(v.said.length < 340, 'the report shows a short version');
+  assert.equal(v.why_full, long, 'the log keeps it whole');
+});
+
+test('source text: whole cited sentences with their group and conditions; a bare citation is not a source sentence', () => {
+  const md = `# PeakFuel Creatine
+
+## Who it suits
+
+Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.
+
+## Notes
+
+One.
+
+Two.
+
+Three.
+
+Four.
+
+## Evidence
+
+According to the International Society of Sports Nutrition position stand (Kreider et al., 2017), creatine supports phosphocreatine stores during heavy anaerobic exercise.
+
+International Society of Sports Nutrition position stand (Kreider et al., 2017)
+
+It may help you build muscle.
+`;
+  const d = parseDocument(intake({ name: 'src.md', bytes: Buffer.from(md) }));
+  const u = d.units.find((x) => x.text.includes('build muscle'));
+  const s = sourceNear(d, u, 'It may help you build muscle.');
+  assert.ok(s.near);
+  assert.match(s.text, /vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation\./, 'far away, but shares "muscle": included whole');
+  assert.match(s.text, /during heavy anaerobic exercise\./, 'near: included whole');
+  assert.doesNotMatch(s.text, /^International Society of Sports Nutrition position stand \(Kreider et al\., 2017\)$/m, 'a bare citation is left out');
 });

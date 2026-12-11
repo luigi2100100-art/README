@@ -184,7 +184,7 @@ if (cmd === 'detect') {
   process.exit(process.exitCode || 0);
 }
 if (cmd === 'rewrite') {
-  // node src/cli.js rewrite <run folder> [--pick 12] [--card <doc id>:<card id> ...] [--plan] [--no-compare]
+  // node src/cli.js rewrite <run folder>[,<run folder>...] [--pick 12] [--card <doc id>:<card id> ...] [--same-as <log>] [--new-after <log>] [--plan] [--no-compare]
   //   step 6 wording for decision cards of a saved run: Sonnet rewrite, code checks, new-claim check
   //   (deciding model = config "verify"; Haiku compared on the same candidates), re-audit, voice check.
   const args = rest;
@@ -195,13 +195,25 @@ if (cmd === 'rewrite') {
     // Several saved runs may be given, separated by commas (for example the original set and the holdout sets).
     const rows = file.split(',').flatMap((d) => rw.loadReports(path.resolve(d)));
     const wanted = args.flatMap((a, i) => (a === '--card' ? [args[i + 1]] : []));
-    let picked = rw.pickTargets(rows, Number(opt('--pick') || 12));
+    // --same-as <rewrite-log.json>: the same cards as an earlier run (regression check).
+    // --new-after <rewrite-log.json>: only documents that earlier run did not use, rules it did not try first.
+    const readLog = (f) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
+    let picked;
+    if (opt('--same-as')) {
+      const r = rw.sameAs(rows, readLog(opt('--same-as')));
+      picked = r.picked;
+      for (const e of r.dropped) console.log(`  no rewrite now: ${e.document} ${e.card} ${e.primary_rule}: "${e.original.slice(0, 80)}" (options only, no model call)`);
+    } else if (opt('--new-after')) {
+      const prev = readLog(opt('--new-after'));
+      const usedDocs = new Set(prev.entries.map((e) => e.document));
+      picked = rw.pickTargets(rows.filter((r) => !usedDocs.has(r.id)), Number(opt('--pick') || 12), { avoidRules: new Set(prev.entries.map((e) => e.primary_rule)) });
+    } else picked = rw.pickTargets(rows, Number(opt('--pick') || 12));
     if (wanted.length) picked = rows.flatMap((row) => (rw.pickTargets([row], 99))).filter((x) => wanted.includes(`${x.row.id}:${x.t.card.id}`));
     const compare = !args.includes('--no-compare');
     const llm0 = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
     console.log(llm0.notice);
     console.log(`${picked.length} cards:`);
-    for (const { row, t } of picked) console.log(`  ${row.id} ${t.card.id} ${t.card.primary_rule} (${t.card.severity}, ${t.kind}${t.source ? ', source on the page' : ''}): "${t.unit.text.trim().slice(0, 90)}"`);
+    for (const { row, t } of picked) console.log(`  ${row.id} ${t.card.id} ${t.card.primary_rule} (${t.card.severity}, ${t.kind}${t.sourceNear ? ', source on the page' : t.source ? ', cited sentences elsewhere on the page' : ''}): "${t.unit.text.trim().slice(0, 90)}"`);
     const p = rw.planRewrites(picked, { compare });
     console.log(`Plan (${llm0.label}): about $${p.typical_usd.toFixed(3)} if the first passing candidate also passes the re-check (${p.calls_typical} calls); at most $${p.worst_usd.toFixed(3)} (${p.calls_worst} calls) if every candidate is re-checked. Per-run caps: ${p.cap_calls} calls, $${p.cap_usd}.`);
     if (args.includes('--plan')) process.exit(0);

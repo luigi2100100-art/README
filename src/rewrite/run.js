@@ -9,6 +9,7 @@ import { voiceProfile } from '../voice/index.js';
 import { requiredStatements } from '../rulebook.js';
 import { loadConfig } from '../llm/provider.js';
 import { addRewrites, rewriteTargets } from './index.js';
+import { norm } from '../detect/detect.js';
 import { REWRITE_SYSTEM, rewriteUser, CLAIM_CHECK_SYSTEM, claimCheckUser, REWRITE_PROMPT_VERSION } from './prompts.js';
 
 /** Reports (with the current code) for every document of a saved run. */
@@ -25,8 +26,10 @@ export function loadReports(runDir) {
 }
 
 /** Pick about n cards across rule types: one per primary rule first (different documents where possible), then fill. */
-export function pickTargets(rows, n) {
-  const all = rows.flatMap((row) => rewriteTargets(row.report, row.doc).map((t) => ({ row, t })));
+export function pickTargets(rows, n, { avoidRules = new Set() } = {}) {
+  // Rules not yet tried come first, so the pick covers rules the earlier run did not.
+  const all = rows.flatMap((row) => rewriteTargets(row.report, row.doc).map((t) => ({ row, t })))
+    .sort((a, b) => avoidRules.has(a.t.card.primary_rule) - avoidRules.has(b.t.card.primary_rule));
   const picked = [];
   const usedRules = new Set();
   const usedDocs = new Set();
@@ -42,6 +45,18 @@ export function pickTargets(rows, n) {
     take(next);
   }
   return picked;
+}
+
+/**
+ * The same cards as an earlier rewrite log (matched by document and sentence, since card numbers can move), and the
+ * earlier entries that no longer get a rewrite (for example testimonial cards).
+ */
+export function sameAs(rows, log) {
+  const key = (doc, text) => `${doc}|${norm(String(text).trim())}`;
+  const targets = new Map(rows.flatMap((row) => rewriteTargets(row.report, row.doc).map((t) => [key(row.id, t.unit.text), { row, t }])));
+  const picked = [], dropped = [];
+  for (const e of log.entries) { const x = targets.get(key(e.document, e.original)); if (x) picked.push(x); else dropped.push(e); }
+  return { picked, dropped };
 }
 
 const tok = (s) => Math.ceil(String(s).length / 4);

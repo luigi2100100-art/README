@@ -51,14 +51,13 @@ function riskOf(label, issue) {
 
 /** Testimonial and before/after rules: the line is a customer's own words (owner decision 2026-12-11). */
 export const TESTIMONIAL_RULES = new Set(['FTC-TEST-01', 'FTC-BA-01', 'FDA-DIS-04', 'PAT-02']);
-export const CUSTOMER_WORDING_LABEL = 'Suggested wording to send the customer for approval';
 const TYPICAL_RESULTS_RULES = new Set(['FTC-TEST-01', 'FTC-BA-01']);
 
 /**
  * Options for a card whose primary rule is about a testimonial or before/after line. Removing the line is recommended;
  * the second option comes from the rule's own fix patterns: keep it with a typical-results disclosure (results rules),
- * or replace it with a testimonial about taste, label or routine (disease testimonials). Rewritten wording is never an
- * option here: it is shown separately, as wording to send the customer for approval.
+ * or replace it with a testimonial about taste, label or routine (disease testimonials). No rewrite is written for these
+ * cards: a customer's words are removed or disclosed, never rewritten.
  */
 function testimonialOptions(issue, rb) {
   const primary = issue.citation_ids[0];
@@ -338,7 +337,6 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       earlier_choice: prior ? { choice_id: prior.id || null, decision: prior.decision, option_label: prior.option_label || null, approved_wording: prior.approved_wording || null, date: prior.date, who: prior.who || null,
         note: `You chose “${options[preselected].label.replace(/^Use your approved wording: .*/, 'your approved wording')}” for this line on ${readableDate(String(prior.date).slice(0, 10))}${prior.who ? ` (${prior.who})` : ''}. It is pre-selected; nothing in your document changes until you confirm it.` } : null,
       options, remember_choice: options.find((o) => o.recommended).remember_default,
-      customer_wording: TESTIMONIAL_RULES.has(ruleIds[0]) ? { label: CUSTOMER_WORDING_LABEL, text: null, status: 'not written yet' } : null,
       softening_pending: options.some((o) => o.recommended && o.rewrite === null),
       confidence: Math.max(...members.map((m) => m.confidence || 0)),
     };

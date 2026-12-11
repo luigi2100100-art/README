@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "If not knowing what was in the softgels was part of the reason, the Traceability row in the table above shows where the record for your lot is kept.",
+  "why": "The flagged line is an audience descriptor (who the product is for) with no before/after contrast, images, or implied results, so it is not before-and-after framing.",
+  "confidence": 0.88
+ }
+}

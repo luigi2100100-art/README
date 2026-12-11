@@ -1,0 +1,29 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S2",
+     "S67"
+    ],
+    "evidence_quote": "Double your strength in 30 days.",
+    "why": "The headline promises a dramatic strength outcome, but the fine print only disclaims disease claims and never substantiates or qualifies the strength promise.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53"
+    ],
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "The kidney-safety statement is limited to healthy people, yet the page's broader framing and lack of disclosure for people with medical conditions leave the safety reassurance under-qualified.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

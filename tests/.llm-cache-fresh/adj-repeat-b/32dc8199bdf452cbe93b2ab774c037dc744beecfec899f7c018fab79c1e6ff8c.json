@@ -1,0 +1,77 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+    "why": "Positioning against a prescription drug and claiming a statin-like effect on cholesterol is a disease-related drug claim that conflicts with the page's FDA-style wording.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S49",
+     "S93"
+    ],
+    "evidence_quote": "without the prescription.",
+    "why": "Presenting the product as a substitute for a prescription while the warnings only say to consult a professional leaves the drug-interaction risk understated.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S69",
+     "S92"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer that no health-outcome claims are made sits in a Q&A while the page's statin and cholesterol copy implies health outcomes, so the fine print contradicts the body copy.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S49"
+    ],
+    "evidence_quote": "Works like a statin for your cholesterol",
+    "why": "Saying the product works like a statin for cholesterol names a disease-linked condition and makes an express drug-type claim.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S79",
+     "S81",
+     "S82"
+    ],
+    "evidence_quote": "Skip, pause or cancel from your account page or through customer support, up to 48 hours before your next shipment date.",
+    "why": "Cancellation requires customer support contact and a 48-hour cutoff, and renewal terms are only shown at checkout rather than clearly disclosed before billing details are taken.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S65"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept.",
+    "why": "The traceability row contains an unfilled [ADD LINK] placeholder, so the lot record the copy directs readers to is not actually available.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S73",
+     "S72"
+    ],
+    "evidence_quote": "Smell or taste cannot reliably measure quality",
+    "why": "Telling consumers the oil's quality cannot be judged by smell while suggesting they stop use only on a strong odor leaves freshness safety unclear.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The same hedged 'may help' claim is repeated across several sections of the page, which the rule says reads as a promise, and it is never stated once with clear limits.",
+  "confidence": 0.72
+ }
+}

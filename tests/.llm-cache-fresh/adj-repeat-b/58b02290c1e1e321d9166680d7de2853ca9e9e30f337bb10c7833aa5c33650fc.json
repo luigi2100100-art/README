@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Double your strength in 30 days.",
+  "why": "The headline makes an objective strength-gain claim with no supporting evidence shown, and the footer is only a generic disease disclaimer that does not take back the promise, so PAT-04's headline-versus-fine-print mismatch does not fit as well as a lack of substantiation.",
+  "confidence": 0.7
+ }
+}

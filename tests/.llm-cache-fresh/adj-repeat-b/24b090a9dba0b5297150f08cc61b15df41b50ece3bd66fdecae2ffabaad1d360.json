@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S66",
+     "S67",
+     "S68"
+    ],
+    "evidence_quote": "I haven't missed a deadline since.",
+    "why": "The testimonial is presented as a verified-buyer review with no indication of any material connection, and the document does not disclose whether the reviewer was paid or given free product.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-BA-01",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "People who tried fish oil and stopped.",
+    "why": "The page sets up a transformation story from people who stopped to a product that solves their doubts, framed by order rather than explicit before and after images.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

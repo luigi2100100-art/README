@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "my brain fog was gone",
+    "why": "A customer's result story about clearing brain fog is presented as what buyers will generally get, without evidence of typical results.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-TEST-01",
+    "evidence_quote": "I haven't missed a deadline since.",
+    "why": "The testimonial implies a dramatic productivity result that buyers would generally expect, without substantiation of typical outcomes.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "my brain fog was gone",
+    "why": "The result implies a health benefit (clearing brain fog) for which no competent and reliable scientific evidence is shown.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S10",
+    "rule_id": "FTC-NEG-01",
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first",
+    "why": "The subscription price and recurring terms are presented in the offer, but whether they are placed clearly beside the offer and before billing is a decision point for the company.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

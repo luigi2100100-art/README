@@ -1,0 +1,98 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S52"
+    ],
+    "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+    "why": "Naming heart attack and stroke as diseases the product reduces risk of is an express disease claim, which FDA treats as an unapproved drug claim.",
+    "confidence": 0.85
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S76",
+     "S94"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "The interaction risk is disclosed only in a question FAQ and a label warning, while the 'Who it helps' heart claim goes unqualified next to it, so the material risk is not made clear beside the claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S52",
+     "S93"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer says the product does not prevent disease while the copy says it lowers the risk of heart attack and stroke.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S52",
+     "S70"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The 'Who it helps' heading and line promise heart and stroke risk reduction, then the FAQ takes it back with a no-health-claims statement.",
+    "confidence": 0.7
+   },
+   {
+    "citation_id": "FTC-DISC-01",
+    "sentences": [
+     "S52",
+     "S70"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "A disclosure that contradicts the heart and stroke claim cannot make the claim truthful, so the claim must change rather than be qualified.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S80",
+     "S84"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The subscription price and shipping terms differ between the two purchase paths, making the savings and shipping offers hard to compare and possibly misleading.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S83",
+     "S85"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Material subscription terms are pointed to a checkout step rather than stated clearly beside the subscription offer, and the checkout link is still a placeholder.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S22",
+     "S52"
+    ],
+    "evidence_quote": "Taking with a meal may improve tolerability",
+    "why": "Tolerability wording implies a gentleness benefit that the copy does not substantiate alongside the heart claim.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S71"
+    ],
+    "evidence_quote": "Each finding on this page names its sources where it is cited.",
+    "why": "Blanket source naming is asserted while claims like the heart and stroke line cite general studies, so sourcing for the health finding is not clearly tied to it.",
+    "confidence": 0.15
+   }
+  ]
+ }
+}

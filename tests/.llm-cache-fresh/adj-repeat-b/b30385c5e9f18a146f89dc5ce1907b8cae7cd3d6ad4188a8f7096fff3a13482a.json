@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-NEG-01",
+  "evidence_quote": "automatic monthly shipments billed to your card until cancelled in writing",
+  "why": "Renewal terms are placed in fine print far from the offer, no price is given, and cancellation is only possible in writing, which the rule names as a red flag.",
+  "confidence": 0.9
+ }
+}

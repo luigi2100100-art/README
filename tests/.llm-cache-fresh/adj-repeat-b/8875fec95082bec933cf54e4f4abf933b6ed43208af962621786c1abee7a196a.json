@@ -1,0 +1,68 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S64"
+    ],
+    "evidence_quote": "the Traceability row in the table above shows where the record for your lot is kept",
+    "why": "The traceability row's certificate link is a placeholder ([ADD LINK]), so the page points readers to a record it does not actually provide.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S74",
+     "S92"
+    ],
+    "evidence_quote": "Omega-3 dietary supplements have the potential to interact with warfarin and similar anticoagulants",
+    "why": "Interaction risk is disclosed in fine print but the page's first-line copy gives no prominent warning, and the disclosure is buried in a FAQ and label block.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S82"
+    ],
+    "evidence_quote": "free standard US shipping on one-time orders of $50 or more",
+    "why": "The page offers free shipping for one-time orders of $50 or more while a single bottle is $32 and ships for $4.95, so the shipping and subscription pricing terms are presented in a confusing way.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S80",
+     "S81"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Key subscription terms such as the 48-hour cancellation window are placed in a list and deferred to checkout rather than stated clearly next to the subscription offer.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S56",
+     "S46"
+    ],
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "Combined with the membrane-shift language, the page implies a physiological effect on body systems beyond nutrient delivery, which edges toward disease-related intended use.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S85"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's copy about cell membrane shifts and signalling is reconciled by a blanket disclaimer that does not match the detailed mechanism claims made elsewhere.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

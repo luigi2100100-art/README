@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S5",
+     "S6",
+     "S7"
+    ],
+    "evidence_quote": "Start with the line that sounds like you",
+    "why": "Not a clear fit; omitted.",
+    "confidence": 0
+   }
+  ]
+ }
+}

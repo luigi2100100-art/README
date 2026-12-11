@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The standard disclaimer sits in the same document as 'PeakFuel Omega-3 cures dry eye in as little as two weeks,' which does exactly what the disclaimer disclaims, so the disclaimer cannot fix the claim.",
+  "confidence": 0.82
+ }
+}

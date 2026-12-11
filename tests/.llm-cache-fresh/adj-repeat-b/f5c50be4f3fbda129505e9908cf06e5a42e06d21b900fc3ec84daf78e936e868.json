@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-BA-01",
+  "evidence_quote": "Before: 145 lbs and stuck on the same bench press for a year.",
+  "why": "The Before/After 8 weeks on PeakFuel sequence presents a dramatic result story (145 to 162 lbs and a personal best) with no substantiation that it is typical, which is the before-and-after framing the rule covers.",
+  "confidence": 0.9
+ }
+}

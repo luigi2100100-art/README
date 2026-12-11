@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "helps lower the risk of heart attack and stroke",
+  "why": "The sentence is an express disease-prevention claim, and FDA-DIS-06 names 'reduces the risk of' as a hedged form of prevent/mitigate, so it fits better than the general disease-claim rule.",
+  "confidence": 0.6
+ }
+}

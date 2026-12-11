@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "Two weeks on PeakFuel and my brain fog was gone.",
+  "why": "A customer testimonial states a specific quick result (brain fog gone in two weeks) with no evidence or generally expected results shown, so readers will take it as typical.",
+  "confidence": 0.86
+ }
+}

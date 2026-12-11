@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The claim is a general muscle-building statement addressed to anyone, while the cited position stand is paired only with heavy, high-intensity exercise and training volume, so the population and outcome are stretched beyond what the evidence supports.",
+  "confidence": 0.6
+ }
+}

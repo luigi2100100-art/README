@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "a finding that covers the second step of the chain and no further",
+  "why": "The flagged sentence is an analogy that says membrane makeup can shift, with no health benefit or safety claim, and the copy itself limits the cited evidence to the plasma step.",
+  "confidence": 0.7
+ }
+}

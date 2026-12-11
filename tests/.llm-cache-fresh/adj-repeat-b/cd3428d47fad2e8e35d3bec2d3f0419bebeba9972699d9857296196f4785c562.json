@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DIS-01",
+    "sentences": [
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 cures dry eye in as little as two weeks.",
+    "why": "The audience heading 'People with dry eye' sits right above a product claim that the product cures a named disease, which is an express disease claim.",
+    "confidence": 0.95
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S64",
+     "S93"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disease disclaimer in the label warnings is contradicted by the copy claiming the product cures dry eye.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S70",
+     "S64"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The FAQ says no health-outcome claims are made, while another list item promises a curing outcome in two weeks.",
+    "confidence": 0.85
+   }
+  ]
+ }
+}

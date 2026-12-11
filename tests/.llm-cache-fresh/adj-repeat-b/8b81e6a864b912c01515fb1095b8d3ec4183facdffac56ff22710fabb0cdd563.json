@@ -1,0 +1,44 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S12",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "cures dry eye",
+    "why": "Claims to cure a disease (dry eye) are drug claims under the treat/cure rule.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S12",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "cures dry eye in as little as two weeks",
+    "why": "A specific health benefit with a timeframe needs competent and reliable evidence, which is not shown here.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S11",
+    "rule_id": "FDA-DIS-02",
+    "evidence_quote": "People with dry eye.",
+    "why": "Names a condition as the target audience, implying a disease claim tied to a disease state.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+    "why": "Claims about the level of proof for all forms are stretched beyond what cited absorption research shows for this product.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "influence cell signalling",
+    "why": "Cited research on membrane composition does not establish a health outcome for this product's population or dose.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-05",
+  "evidence_quote": "Works like a statin for your cholesterol, without the prescription.",
+  "why": "The sentence compares the supplement to a statin drug as a substitute for it, which is a drug-comparison disease claim, not a before-and-after framing.",
+  "confidence": 0.95
+ }
+}

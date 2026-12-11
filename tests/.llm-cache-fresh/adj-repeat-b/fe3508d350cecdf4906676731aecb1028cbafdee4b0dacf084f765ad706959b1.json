@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S12",
+     "S13"
+    ],
+    "evidence_quote": "Kreider et al. (2017) and Forbes et al. (2022) report that vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation.",
+    "why": "The cited studies describe baseline differences in vegetarians, and the page uses them to position the product for vegetarians without showing that this product works for that group.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

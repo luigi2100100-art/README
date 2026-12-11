@@ -1,0 +1,28 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-02",
+    "sentences": [
+     "S13"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Vegetarian targeting is paired with cited research, which reads as a population-specific benefit claim not supported by the product's own evidence.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S7",
+     "S61"
+    ],
+    "evidence_quote": "Every ingredient and serving detail is in the table below",
+    "why": "The page is a sales funnel with an unfinished link placeholder, so no sponsor or connection disclosure is evident; this is a weak signal only.",
+    "confidence": 0.1
+   }
+  ]
+ }
+}

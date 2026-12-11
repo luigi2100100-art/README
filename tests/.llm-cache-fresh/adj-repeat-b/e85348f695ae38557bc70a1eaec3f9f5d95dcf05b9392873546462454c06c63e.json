@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "The hedged word 'may' is used to present a benefit claim about supplementation responsiveness without conveying that the evidence is weak.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

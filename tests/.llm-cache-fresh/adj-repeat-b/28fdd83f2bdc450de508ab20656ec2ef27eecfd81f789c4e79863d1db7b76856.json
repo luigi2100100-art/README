@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The sentence is a specific, citation-backed statement about creatine stores (ISSN position stand, Kreider et al., 2017) and is not a hedged 'may/promising/preliminary' claim repeated to imply a promise.",
+  "confidence": 0.8
+ }
+}

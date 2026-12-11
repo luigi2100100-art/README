@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S4",
+    "rule_id": "FDA-DIS-05",
+    "evidence_quote": "Works like a statin",
+    "why": "Saying the supplement works like a drug class is a disease claim comparing it to a prescription therapy.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels, according to the National Institutes of Health",
+    "why": "Attributing a claim to NIH and cited studies for all forms, beyond what the sources support, overstates the level of proof for the product.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The cited absorption studies are a narrow evidence base and the claim generalizes it to all forms and products without matching dose or form.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

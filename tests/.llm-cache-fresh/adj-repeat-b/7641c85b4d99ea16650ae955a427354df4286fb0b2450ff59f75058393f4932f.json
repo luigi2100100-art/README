@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-05",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The claim is explicitly limited to heavy, high-intensity (anaerobic) exercise and cites a position stand on creatine in that context, so the copy does not overstate the population or outcome the source covers.",
+  "confidence": 0.7
+ }
+}

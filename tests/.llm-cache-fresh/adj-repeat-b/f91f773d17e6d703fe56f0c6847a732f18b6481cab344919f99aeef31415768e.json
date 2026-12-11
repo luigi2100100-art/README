@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-02",
+  "evidence_quote": "according to the National Institutes of Health, Office of Dietary Supplements (2025) and absorption research by Dyerberg et al. (2010), Lawson and Hughes (1988) and Alijani et al. (2025), a finding that covers the second step of the chain and no further",
+  "why": "The sentence names the actual sources and limits the finding to plasma levels rather than using a vague level-of-proof phrase like 'clinically proven', matching the compliant pattern of naming the source and what it found.",
+  "confidence": 0.8
+ }
+}

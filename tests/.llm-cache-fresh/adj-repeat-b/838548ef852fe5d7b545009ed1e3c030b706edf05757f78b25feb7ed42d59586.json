@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-10",
+  "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  "why": "The disclaimer sits beside only a structure/function-style claim ('It may help you build muscle') that names no disease, so the copy does not do what the disclaimer disclaims.",
+  "confidence": 0.9
+ }
+}

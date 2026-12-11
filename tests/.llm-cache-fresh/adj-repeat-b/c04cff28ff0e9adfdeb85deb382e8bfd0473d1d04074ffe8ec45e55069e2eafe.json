@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "Helps prevent Alzheimer's disease",
+    "why": "Using 'prevent' about a named disease is a disease claim under the drug-claim rule.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "Alzheimer's disease",
+    "why": "Naming a specific disease in a supplement claim makes it a disease claim.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Helps prevent Alzheimer's disease by fueling the brain",
+    "why": "Disease-prevention benefit is stated as fact with no competent scientific evidence cited.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S3",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "Supports muscle power and training volume",
+    "why": "Objective performance benefit is stated without a cited trial, although the ISSN-supported compliant example covers muscle power in heavy exercise.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

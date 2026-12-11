@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "I haven't missed a deadline since.",
+  "why": "The testimonial, together with its opening claim that brain fog was gone in two weeks, presents a key result as what buyers can expect, with no evidence of typical results shown.",
+  "confidence": 0.8
+ }
+}

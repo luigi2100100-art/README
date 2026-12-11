@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-SF-01",
+  "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "It is a structure/function claim about the body's creatine stores, and nothing in the shown lines includes the FDA disclaimer or an asterisk linking to one, so the rule's conditions are not shown to be met; a citation alone does not supply them.",
+  "confidence": 0.6
+ }
+}

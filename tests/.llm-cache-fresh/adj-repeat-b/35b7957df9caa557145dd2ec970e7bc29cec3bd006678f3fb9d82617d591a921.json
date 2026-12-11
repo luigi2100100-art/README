@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-03",
+  "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+  "why": "The sentence only scopes a finding to a specific population and training type; it sets up no before/after sequence, dates, or numbers suggesting a transformation.",
+  "confidence": 0.95
+ }
+}

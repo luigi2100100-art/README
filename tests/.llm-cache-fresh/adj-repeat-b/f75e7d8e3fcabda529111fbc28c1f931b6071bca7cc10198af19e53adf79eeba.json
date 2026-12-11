@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "Order the 60-serving tub of PeakFuel Creatine Monohydrate.",
+  "why": "The sentence is a plain call to action from the seller with no endorser, testimonial or third-party connection, so the endorsement disclosure rule does not apply.",
+  "confidence": 0.93
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "PeakFuel provides EPA and DHA, which are omega-3 fatty acids",
+  "why": "The flagged sentence is a plain statement that no health-outcome claims are made, and the cited line only describes ingredients; there is no outcome-promising headline that the fine print takes back.",
+  "confidence": 0.88
+ }
+}

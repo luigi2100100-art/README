@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SUB-01",
+  "evidence_quote": "Creatine may help you build muscle with every workout.",
+  "why": "An objective muscle-building benefit claim 'with every workout' is stated without any cited evidence, unlike the cited-source claims nearby, and the 'may' hedge does not supply substantiation.",
+  "confidence": 0.72
+ }
+}

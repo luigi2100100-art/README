@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-03",
+  "evidence_quote": "PeakFuel SarcoStop Creatine Monohydrate",
+  "why": "\"SarcoStop\" in the product name implies stopping sarcopenia (a disease condition), and the rest of the copy does not qualify the name, so it is a name-based disease implication for the company to decide on.",
+  "confidence": 0.6
+ }
+}

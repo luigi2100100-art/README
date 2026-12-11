@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "5 g of creatine monohydrate per serving. No other ingredients.",
+  "why": "The flagged line is just a product name heading with no endorser, influencer, or testimonial, so there is no material connection to disclose.",
+  "confidence": 0.96
+ }
+}

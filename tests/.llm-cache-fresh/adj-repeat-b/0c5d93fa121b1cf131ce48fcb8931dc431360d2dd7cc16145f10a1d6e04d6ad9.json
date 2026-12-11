@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DIS-01",
+  "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+  "why": "The sentence describes a nutrient's plasma levels and names no disease or class of diseases, so it is not an express disease claim.",
+  "confidence": 0.95
+ }
+}

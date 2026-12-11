@@ -1,0 +1,39 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S62",
+     "S63"
+    ],
+    "evidence_quote": "Only 9 tubs left.",
+    "why": "Scarcity and deadline claims like 'only 9 left' and midnight price end are factual statements that must be accurate, and no evidence of truth is shown.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53"
+    ],
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Safety reassurance on kidneys is paired only with a generic consult line, without disclosing the material risk to people with kidney conditions or on medication.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S18"
+    ],
+    "evidence_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+    "why": "The cited finding is specific to heavy high-intensity training in adults 19+, but the product copy generalises the claim beyond that population.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

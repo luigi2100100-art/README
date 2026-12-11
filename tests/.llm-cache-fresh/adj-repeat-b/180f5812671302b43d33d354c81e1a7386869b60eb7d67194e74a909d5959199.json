@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "Taking with a meal may improve tolerability (NIH ODS, 2025; Alijani et al., 2025)",
+  "why": "The sentence is about dosing with food and cites sources, and it does not use safety or purity words like 'natural', 'gentle', 'no side effects' or 'detox'; the nearby advice to check with a healthcare provider keeps the warning in place.",
+  "confidence": 0.8
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The sentence cites no study, so there is no evidence to mismatch under FTC-SUB-03; the real problem is that it relies on the hedge 'may help' to carry a muscle-building claim aimed at a first-time buyer.",
+  "confidence": 0.6
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Helps prevent Alzheimer's disease by fueling the brain.",
+  "why": "It uses the verb 'prevent' about a specific disease, Alzheimer's, which makes it a drug claim even with the 'helps' softener.",
+  "confidence": 0.96
+ }
+}

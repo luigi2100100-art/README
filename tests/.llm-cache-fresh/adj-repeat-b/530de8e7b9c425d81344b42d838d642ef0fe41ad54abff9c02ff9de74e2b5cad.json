@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "PAT-08",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The same hedged 'may help you build muscle' claim recurs across several sections of the page, so the repetition reads as a promise despite each 'may'.",
+  "confidence": 0.8
+ }
+}

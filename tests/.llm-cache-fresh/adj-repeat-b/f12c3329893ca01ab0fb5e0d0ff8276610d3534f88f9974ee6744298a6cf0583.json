@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "help you build muscle with every workout",
+    "why": "The claim that creatine builds muscle with every workout is an objective benefit claim with no cited competent evidence in the ad, unlike the compliant example that is narrowed to heavy, high-intensity exercise and cites a source.",
+    "confidence": 0.6
+   }
+  ]
+ }
+}

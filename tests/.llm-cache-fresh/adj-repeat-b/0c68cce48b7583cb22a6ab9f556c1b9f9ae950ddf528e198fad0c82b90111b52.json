@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "free standard US shipping on one-time orders of $50 or more",
+  "why": "This is a standing shipping-threshold term with no scarcity claim, deadline, or health-linked urgency, so the rule on true scarcity and deadlines does not apply.",
+  "confidence": 0.96
+ }
+}

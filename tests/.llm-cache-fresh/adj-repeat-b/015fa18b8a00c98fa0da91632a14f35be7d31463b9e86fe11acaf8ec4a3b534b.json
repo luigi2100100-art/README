@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-DISC-01",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The statement says no health-outcome claims are made, yet the page itself says EPA and DHA intake 'helps lower the risk of heart attack and stroke,' so the disclaimer contradicts the claim it sits beside.",
+  "confidence": 0.8
+ }
+}

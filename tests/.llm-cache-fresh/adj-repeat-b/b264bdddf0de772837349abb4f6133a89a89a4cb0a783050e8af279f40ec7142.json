@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FDA-DISC-02",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The sentence is a statement that no claims are made, with no asterisked claim or disclaimer placement involved, so the disclaimer placement rule does not apply.",
+  "confidence": 0.93
+ }
+}

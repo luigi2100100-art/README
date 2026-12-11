@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "Before: 145 lbs",
+    "why": "The 'Before' weight and bench-press plateau set up a before-and-after frame that implies dramatic strength results the company has not substantiated as typical.",
+    "confidence": 0.8
+   },
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-BA-01",
+    "evidence_quote": "After 8 weeks on PeakFuel: 162 lbs and a new personal best.",
+    "why": "Paired with the 'Before' text, this 'After' result implies dramatic typical gains from the product, which the company must substantiate.",
+    "confidence": 0.8
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FDA-DIS-06",
+  "evidence_quote": "Regular EPA and DHA intake helps lower the risk of heart attack and stroke.",
+  "why": "The flagged line says there are no health-outcome claims, yet the page states a risk-reduction claim about heart attack and stroke, which falls under FDA-DIS-06 (disease risk reduction) rather than a headline-versus-fine-print mismatch.",
+  "confidence": 0.4
+ }
+}

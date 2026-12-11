@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-SUB-02",
+    "evidence_quote": "All supplement forms increase plasma EPA and DHA levels",
+    "why": "The sentence uses a broad 'all forms' claim supported by citations, which does not match the product-level evidence the company has shown for this specific product.",
+    "confidence": 0.4
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "the chain above ends with that kind of shift",
+    "why": "It implies the supplement produces a membrane shift and cell-signalling effect in the body, an objective health-related effect without trial evidence cited.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling",
+    "why": "The cited studies are general reviews about omega-3s, not evidence matched to this product's dose, form, or population for a signalling outcome.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

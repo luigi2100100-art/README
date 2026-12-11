@@ -1,0 +1,91 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23"
+    ],
+    "evidence_quote": "PeakFuel Omega-3 is safe for everyone, with no side effects, so there's nothing to check before you start.",
+    "why": "Blanket safety claim with no side effects and conflicts with the blood-thinner warnings in S74 and S92, so it removes a material risk disclosure.",
+    "confidence": 0.9
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S23",
+     "S92"
+    ],
+    "evidence_quote": "so there's nothing to check before you start.",
+    "why": "Telling buyers nothing needs checking contradicts the label's advice to consult a professional if taking blood thinners or other medication.",
+    "confidence": 0.8
+   },
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S78",
+     "S80",
+     "S81",
+     "S83"
+    ],
+    "evidence_quote": "Renewal and cancellation terms are shown at checkout before you buy.",
+    "why": "Subscription terms are only pointed to at checkout, and cancellation is tied to account page or customer support rather than a clearly stated simple method, with the 48-hour window buried in a list item.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S68",
+     "S69"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The page's own copy makes claims about what the oil does in the body (S50, S52, S55) while this disclaimer sits far from those claims, so it does not track the claims it purports to disclaim.",
+    "confidence": 0.5
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S68",
+     "S50",
+     "S55"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The disclaimer says there are no health-outcome claims while the copy says EPA and DHA can influence cell signalling and that membrane shifts are possible, which is the disclaimer contradicted by the copy.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "PAT-04",
+    "sentences": [
+     "S68",
+     "S46"
+    ],
+    "evidence_quote": "PeakFuel makes no health-outcome claims.",
+    "why": "The body presents EPA and DHA facts and mechanistic claims that the footer-style disclaimer takes back.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-URG-01",
+    "sentences": [
+     "S78",
+     "S77"
+    ],
+    "evidence_quote": "Subscribe-and-save takes 10% off every shipment, including the first, so each bottle is $28.80",
+    "why": "The discount is presented in a way that may conflict with the stated one-off price, and the savings math should be checked for accuracy.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S75",
+     "S74"
+    ],
+    "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+    "why": "Pairs the product with anticoagulant use, a medical-care context, while the interaction warning is weakly presented.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

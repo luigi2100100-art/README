@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SAFE-01",
+    "evidence_quote": "completely safe for everyone, at any dose, with no side effects",
+    "why": "Absolute safety claim ('safe for everyone', 'no side effects') is made without supporting evidence.",
+    "confidence": 0.95
+   },
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "completely safe for everyone, at any dose",
+    "why": "An objective safety claim at any dose requires competent and reliable scientific evidence, which is not shown.",
+    "confidence": 0.7
+   },
+   {
+    "sentence": "S2",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "current evidence does not indicate that creatine causes hair loss",
+    "why": "Citing a single study's null finding as a safety assurance may stretch what the cited evidence (Kreider et al. 2017) actually covers.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

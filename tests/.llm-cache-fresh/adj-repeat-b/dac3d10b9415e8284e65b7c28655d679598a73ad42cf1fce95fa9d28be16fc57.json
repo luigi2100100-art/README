@@ -1,0 +1,64 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FTC-NEG-01",
+    "sentences": [
+     "S60",
+     "S61",
+     "S68"
+    ],
+    "evidence_quote": "By ordering you agree to automatic monthly shipments billed to your card until cancelled in writing.",
+    "why": "Auto-renewal terms sit in the closing fine print and require cancellation in writing, not a simple online way to stop recurring charges, and the subscribe link is still a placeholder.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S11",
+     "S18",
+     "S13"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The muscle power claim is tied to heavy, high-intensity anaerobic training for adults 19 and over, but the product is marketed broadly, so the study population and outcome may not match what shoppers take away.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S18",
+     "S20",
+     "S17"
+    ],
+    "evidence_quote": "Supports intramuscular creatine stores with daily use.",
+    "why": "Repeated 'supports' wording alongside a cited stand describes benefits as settled promises rather than hedged findings across the page.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-06",
+    "sentences": [
+     "S42",
+     "S43",
+     "S33"
+    ],
+    "evidence_quote": "No fillers and no proprietary blends.",
+    "why": "Purity-style framing across the table is not a safety claim by itself, so this finding is low confidence and mainly reflects the risk of implied purity.",
+    "confidence": 0.15
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S53",
+     "S63",
+     "S64"
+    ],
+    "evidence_quote": "If you take medication or have a medical condition, consult a healthcare professional before use.",
+    "why": "The page spreads its risk and interaction guidance across several sections and does not clearly state the kidney and medication concerns next to the product claims.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

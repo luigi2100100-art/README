@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-URG-01",
+  "evidence_quote": "Only 9 tubs left.",
+  "why": "It is a factual scarcity claim with no sign in the copy that the company has confirmed the stock count, and the rule requires such claims to be verified as accurate or removed.",
+  "confidence": 0.7
+ }
+}

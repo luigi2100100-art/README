@@ -1,0 +1,61 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-05",
+    "sentences": [
+     "S17",
+     "S18",
+     "S47"
+    ],
+    "evidence_quote": "creatine supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise",
+    "why": "The cited position stand is used to support a general muscle power claim while the study population and training context are narrower than the copy implies, though S11 partly qualifies it.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S13",
+     "S17",
+     "S20"
+    ],
+    "evidence_quote": "may be more responsive to supplementation",
+    "why": "Hedged wording such as 'may' and 'supports' repeats across the page and reads as a promise of benefit.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-END-01",
+    "sentences": [
+     "S1",
+     "S2"
+    ],
+    "evidence_quote": "PeakFuel SarcoStop Creatine Monohydrate",
+    "why": "The product name 'SarcoStop' may imply a disease (sarcopenia) by name, which the careful copy does not explain.",
+    "confidence": 0.35
+   },
+   {
+    "citation_id": "FDA-DIS-03",
+    "sentences": [
+     "S1"
+    ],
+    "evidence_quote": "PeakFuel SarcoStop Creatine Monohydrate",
+    "why": "The product name 'SarcoStop' suggests a muscle-wasting disease (sarcopenia) while the body copy stays with ingredient and performance wording.",
+    "confidence": 0.4
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S52",
+     "S53",
+     "S57"
+    ],
+    "evidence_quote": "does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Kidney and safety reassurance is given while the page only advises professional consultation for some people, leaving the safety message incomplete for those with conditions.",
+    "confidence": 0.3
+   }
+  ]
+ }
+}

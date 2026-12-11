@@ -1,0 +1,77 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-03",
+    "sentences": [
+     "S13",
+     "S14",
+     "S21"
+    ],
+    "evidence_quote": "The finding on muscle power below is stated for that kind of training specifically.",
+    "why": "The copy narrows the population to heavy high-intensity training 19+, yet the claim \"Supports muscle power and training volume\" is presented broadly for a general product audience, a mismatch between study population and claim.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "FTC-QUAL-01",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The hedged phrase \"may help you build muscle\" is repeated five times across the page, so it reads as a promise of muscle building.",
+    "confidence": 0.6
+   },
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S3",
+     "S6",
+     "S12",
+     "S24",
+     "S63"
+    ],
+    "evidence_quote": "It may help you build muscle.",
+    "why": "The same hedged muscle-building benefit recurs across the page until it reads as a firm promise.",
+    "confidence": 0.55
+   },
+   {
+    "citation_id": "PAT-07",
+    "sentences": [
+     "S16"
+    ],
+    "evidence_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+    "why": "Targeting vegetarians with a claim about responsiveness to supplementation is a population-specific implication not supported by the cited study scope.",
+    "confidence": 0.2
+   },
+   {
+    "citation_id": "FTC-SAFE-01",
+    "sentences": [
+     "S55",
+     "S56",
+     "S67"
+    ],
+    "evidence_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+    "why": "Kidney safety is reassured using a healthy-population citation while the page does not clearly disclose the risk for people with medical conditions or medications beyond a brief referral.",
+    "confidence": 0.3
+   },
+   {
+    "citation_id": "PAT-10",
+    "sentences": [
+     "S70",
+     "S71",
+     "S3"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer sits far from the muscle-building claims and the disclaimer is not linked by a symbol to those claims.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

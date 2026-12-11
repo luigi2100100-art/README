@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "It may help you build muscle.",
+  "why": "The sentence cites no study and makes no evidence claim about population, dose or outcome, so there is nothing for FTC-SUB-03 to compare against; any hedging concern would fall under FTC-QUAL-01, which the checker did not propose.",
+  "confidence": 0.72
+ }
+}

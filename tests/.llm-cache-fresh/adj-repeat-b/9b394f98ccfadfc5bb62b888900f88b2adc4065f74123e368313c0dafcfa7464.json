@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "confirm",
+  "rule_id": "FTC-SAFE-01",
+  "evidence_quote": "Creatine is completely safe for everyone, at any dose, with no side effects.",
+  "why": "This is an absolute safety claim with no supporting evidence, and the generic consult-a-professional line elsewhere does not qualify or cure it.",
+  "confidence": 0.96
+ }
+}

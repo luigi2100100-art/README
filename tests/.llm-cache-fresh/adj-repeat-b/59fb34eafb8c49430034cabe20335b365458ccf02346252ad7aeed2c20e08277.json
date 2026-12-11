@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "change",
+  "rule_id": "FTC-TEST-01",
+  "evidence_quote": "\"I added 40 lbs to my squat in four weeks.\"",
+  "why": "This is a customer testimonial about a key performance result that implies typical results, not a before-and-after framing, so the testimonial rule fits better.",
+  "confidence": 0.85
+ }
+}

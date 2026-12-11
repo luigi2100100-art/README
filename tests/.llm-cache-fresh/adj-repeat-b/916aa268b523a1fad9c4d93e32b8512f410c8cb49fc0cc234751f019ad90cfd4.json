@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-06",
+  "evidence_quote": "No fillers and no proprietary blends.",
+  "why": "This describes formulation transparency (single ingredient, no blends), not safety, purity, natural, or detox implications, so PAT-06 does not apply.",
+  "confidence": 0.93
+ }
+}

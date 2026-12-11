@@ -1,0 +1,30 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S1",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "build muscle",
+    "why": "The claim that creatine may help build muscle goes beyond the cited evidence, which covers muscle power and training volume in heavy resistance training rather than general muscle building.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S4",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "build muscle",
+    "why": "The repeated claim that creatine may help build muscle is not limited to the population and outcome the cited evidence covers.",
+    "confidence": 0.5
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "build muscle",
+    "why": "The claim that creatine may help build muscle is stated without the population and outcome limits the cited evidence supports.",
+    "confidence": 0.5
+   }
+  ]
+ }
+}

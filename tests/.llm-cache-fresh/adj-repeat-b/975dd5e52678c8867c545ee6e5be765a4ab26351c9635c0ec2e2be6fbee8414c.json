@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-04",
+  "evidence_quote": "PeakFuel makes no health-outcome claims.",
+  "why": "The statement is consistent with the cited line, which only says the product provides EPA and DHA and amounts per serving, so no headline outcome promise is being taken back by fine print.",
+  "confidence": 0.88
+ }
+}

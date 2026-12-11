@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-SUB-03",
+  "evidence_quote": "EPA and DHA can alter membrane composition and influence cell signalling (Calder, 2018; Swanson et al., 2012).",
+  "why": "The sentence makes a modest, hedged mechanistic claim ('can alter', 'possible shifts') tied to cited reviews and does not claim a health outcome, population-wide effect or permanence that exceeds the evidence.",
+  "confidence": 0.8
+ }
+}

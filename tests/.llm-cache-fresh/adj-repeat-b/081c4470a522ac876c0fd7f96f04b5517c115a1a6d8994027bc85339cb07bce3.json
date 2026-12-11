@@ -1,0 +1,37 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-SUB-01",
+    "evidence_quote": "helps lower the risk of heart attack and stroke",
+    "why": "This is an objective disease-risk health claim with no cited randomized controlled trial evidence for the product.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-01",
+    "evidence_quote": "lower the risk of heart attack and stroke",
+    "why": "It names specific diseases (heart attack and stroke) as the target of the supplement's effect.",
+    "confidence": 0.9
+   },
+   {
+    "sentence": "S5",
+    "rule_id": "FDA-DIS-06",
+    "evidence_quote": "helps lower the risk of heart attack and stroke",
+    "why": "Hedged disease-prevention wording ('reduces the risk of') is still a drug claim under FDA's view.",
+    "confidence": 0.85
+   },
+   {
+    "sentence": "S9",
+    "rule_id": "FTC-SUB-03",
+    "evidence_quote": "a finding that covers the second step of the chain and no further",
+    "why": "The cited absorption studies support plasma levels only, so the broader membrane and signalling implications are not covered, though the copy itself limits the claim.",
+    "confidence": 0.2
+   }
+  ]
+ }
+}

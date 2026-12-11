@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-END-01",
+  "evidence_quote": "PeakFuel SarcoStop Creatine Monohydrate",
+  "why": "The flagged line is just a product-name heading with no endorser, testimonial, or claim about a paid or connected person, so the endorsement disclosure rule does not apply.",
+  "confidence": 0.96
+ }
+}

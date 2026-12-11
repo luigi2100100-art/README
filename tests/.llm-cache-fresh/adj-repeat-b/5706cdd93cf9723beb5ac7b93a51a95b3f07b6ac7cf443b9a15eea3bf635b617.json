@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "Ask the clinician who manages your anticoagulant whether to add an omega-3.",
+  "why": "The sentence sends readers to their clinician and warns of a drug interaction, so it does not set the product up as an alternative to medicine or medical care.",
+  "confidence": 0.96
+ }
+}

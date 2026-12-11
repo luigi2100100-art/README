@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-07",
+  "evidence_quote": "Every ingredient and serving detail is in the table below, so you can check each one against the tub.",
+  "why": "The heading only introduces reader personas and label details; it does not set the product up as an alternative to drugs, doctors or prescriptions.",
+  "confidence": 0.97
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S8",
+    "rule_id": "FTC-TPL-01",
+    "evidence_quote": "lower daily doses of 3 to 5 g per day are effective for gradually increasing intramuscular creatine stores over time",
+    "why": "The sentence quotes a cited study's effectiveness finding about creatine stores, which makes the company responsible for that implied product benefit, and the ad does not show the product itself was tested for it.",
+    "confidence": 0.45
+   }
+  ]
+ }
+}

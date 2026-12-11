@@ -1,0 +1,19 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "PAT-08",
+    "sentences": [
+     "S13",
+     "S69"
+    ],
+    "evidence_quote": "creatine may support muscle mass and strength in older adults who also do resistance training",
+    "why": "Hedged 'may support' benefit claims are repeated across the page in several sections, so they read as a promise of benefit rather than as tentative findings.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

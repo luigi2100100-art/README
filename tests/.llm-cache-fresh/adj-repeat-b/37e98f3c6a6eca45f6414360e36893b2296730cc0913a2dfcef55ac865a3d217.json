@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-TPL-01",
+  "evidence_quote": "Kreider et al. (2017) describe short-term loading as one studied approach and report that lower daily doses of 3 to 5 g per day are effective",
+  "why": "The sentence cites a position stand for background on dosing, and the surrounding lines make no product efficacy claim and imply no owned 'independent' site, so the third-party reference rule is not broken.",
+  "confidence": 0.8
+ }
+}

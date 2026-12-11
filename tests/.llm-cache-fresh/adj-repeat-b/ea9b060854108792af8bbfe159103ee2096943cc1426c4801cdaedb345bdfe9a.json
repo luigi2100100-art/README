@@ -1,0 +1,23 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "sentence": "S5",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may support muscle mass and strength",
+    "why": "The hedge 'may' is a vague qualifier that consumers often read as a positive, and the sentence does not state how limited the evidence is.",
+    "confidence": 0.35
+   },
+   {
+    "sentence": "S7",
+    "rule_id": "FTC-QUAL-01",
+    "evidence_quote": "may support lean tissue mass and muscular strength",
+    "why": "The hedge 'may' is a vague qualifier that consumers often read as a positive, and the sentence does not state how limited the evidence is.",
+    "confidence": 0.35
+   }
+  ]
+ }
+}

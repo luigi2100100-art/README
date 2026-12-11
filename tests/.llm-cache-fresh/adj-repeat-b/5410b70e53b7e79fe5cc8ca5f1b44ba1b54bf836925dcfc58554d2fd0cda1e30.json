@@ -1,0 +1,20 @@
+{
+ "provider": "anthropic",
+ "model": "claude-haiku-5-5",
+ "task": "check",
+ "data": {
+  "findings": [
+   {
+    "citation_id": "FDA-DISC-02",
+    "sentences": [
+     "S35",
+     "S107",
+     "S108"
+    ],
+    "evidence_quote": "This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "why": "The disclaimer appears only in the closing block, far from the structure/function-style findings and without a linked symbol, so it may not sit next to the claims it qualifies.",
+    "confidence": 0.25
+   }
+  ]
+ }
+}

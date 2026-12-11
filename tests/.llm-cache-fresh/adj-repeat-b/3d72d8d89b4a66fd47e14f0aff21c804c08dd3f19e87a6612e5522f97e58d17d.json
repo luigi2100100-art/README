@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "PAT-08",
+  "evidence_quote": "creatine may support muscle mass and strength in older adults who also do resistance training",
+  "why": "The hedged claim appears once for older adults, is cited to Candow et al., and is scoped to a specific group and condition, and the vegetarian line is a different population finding, so it does not read as a repeated promise.",
+  "confidence": 0.8
+ }
+}

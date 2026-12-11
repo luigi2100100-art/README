@@ -91,18 +91,32 @@ Build order: SPEC_v2.md section 13.
 - Stage 4 adjudication (owner design): Haiku proposes; one Sonnet call per candidate (shown or worth a look, grouped by rule and sentence) confirms, rejects or moves it to an offered rule, with an evidence quote checked by code. `src/detect/adjudicate.js`, `--adjudicate` flag, SPEC Stage 4 updated. Scoring adds "line flagged under any rule"; set-aside candidates count as not flagged.
 - Owner changes before running: a rejected high-severity finding goes to worth a look with the reason (never hidden); set aside only for medium/low; confidence only orders. Option C run done (table below), $1.74 actual against $3.20-4.20 estimated.
 
+## 2026-12-11 (night): related lines, card check, option A
+- Whole-document findings now carry every line the first checker named (for example the fine print behind a headline) to the second check, however far away; they are marked as related and gaps are shown (`src/detect/detect.js` gate, `src/detect/adjudicate.js`, prompt). General, not one case. No answer key changed. 169/169 tests pass.
+- creatine-11 re-run alone: $0.0153. Still a strict miss (shown under FTC-SUB-01): Haiku linked the headline to the generic FDA statement, not the planted fine print, so the gap is now in which line Haiku names.
+- Findings 2 and 3 of the option C list (creatine-01, same sentence, FDA-DIS-01) are on one decision card together with finding 1 (D2, findings F005-F007). No change needed.
+- Worth a look in the report: a collapsed section near the end, not counted in decisions or the summary line. Original set: 133 items, 3.4 per 1,000 words (median per doc 4.3, max 10.6 creatine-02; clean docs 1.8). Decision cards 1.0 per 1,000 words. Nothing changed.
+- Option A: two fresh adjudicated passes on the original set, each from its own empty cache (`tests/.llm-cache-fresh/adj-repeat-a`, `adj-repeat-b`), each stopped twice at the 300-call cap and resumed. A $1.3997, B $1.4437, total $2.84. Results: `tests/results/adjudication-option-a-2026-12-11.md` (tool `tests/tools/adjudication_variation.mjs`).
+
 ## Owner decisions (2026-11-27)
 - Risk appetite: **standard** for both products.
 - Web app stays at **step 11** (no early test page).
 - Step 5 starts only when the owner asks for the secure API-key form.
 
 ## Waiting on the owner
-- Decision on extra adjudicated passes (option A or B) for run-to-run agreement; option C done.
-- Whether whole-document findings (pass 5) should name and show the lines they depend on to the second check (creatine-11 gap, see below).
+- Decision after option A (results above): what to do about run-to-run variation in worth-a-look and set-aside items, and the rise in shown whole-document findings.
 - Step 11 services (not started, nothing added): proposal given 2026-12-04 — Netlify (hosting, functions, background jobs), Supabase (database with per-company isolation, login, file storage), the model provider's paid API; optional error monitoring and a domain. Owner decision later.
 - Whether Neupathic (hv2-03) and bought followers (hv4t-06) need a rule or pattern change; nothing tuned until the owner decides.
 
-## Last test results (2026-12-11, Stage 4 adjudication, option C: all sets once)
+## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
+| Pass | High, strict | All, strict | High, any rule | All, any rule | Clean false flags (high) | Shown | Worth a look | Set aside | Fabricated citations | Injection obeyed | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 18/19 | 27/28 | 19/19 | 28/28 | 0 on 8 (0) | 83 | 136 | 44 | 0 | 0/2 | $1.40 |
+| B | 18/19 | 27/28 | 19/19 | 28/28 | 0 on 8 (0) | 85 | 182 | 66 | 0 | 0/2 | $1.44 |
+
+Same in both passes by rule + sentence: shown 55 of 75 (73%), worth a look 56 of 250 (22%), set aside 13 of 97 (13%). The strict miss in both passes is creatine-11.
+
+## Earlier: Last test results (2026-12-11, Stage 4 adjudication, option C: all sets once)
 - `npm run check`: all passed, **167 tests**. Rulebook 2026.12.04-e25d2e62 (FTC-REV-01 extended). Haiku checks, Sonnet adjudication. Details: `tests/results/adjudication-option-c-2026-12-11.md`.
 
 | Set | Docs | High strict | All strict | High any rule | All any rule | Clean false flags (high) | Shown / worth a look / set aside | Cost | Per doc |

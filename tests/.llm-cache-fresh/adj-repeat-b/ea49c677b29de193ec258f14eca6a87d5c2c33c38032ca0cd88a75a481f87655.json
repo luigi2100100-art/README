@@ -1,0 +1,12 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "verdict": "reject",
+  "rule_id": "FTC-QUAL-01",
+  "evidence_quote": "Kreider et al. (2017) report that creatine may support lean tissue mass and muscular strength in vegetarians.",
+  "why": "The sentence cites a specific study, names the population it covers (vegetarians only), and defines terms, so it is not a bare hedged claim repeated to read as a promise; the context sets limits rather than leaning on 'may'.",
+  "confidence": 0.6
+ }
+}

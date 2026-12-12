@@ -395,7 +395,7 @@ Build order: SPEC_v2.md section 13.
 - Main sections are numbered 1, 2, 3… in order (styled headings only when the brief styles them, so a table of contents does not count). A new call starts at each main section and each Allowed / claims heading. A reference list runs to the next main section, every line in it included, numbered or not.
 - Known limit (owner): the "use …" wordings inside lines under "High-Risk Claims (Red Light)" (Brief (2) key rows 12, 13, 14, 19) are not drafted.
 - Zero-tolerance record, second run: Brief (2) 1 wrong ("Upper Safety Limit: 4,000 IU/day…", owner's review). Scorers of past runs now use a frozen copy of the section rules they were made with (`tests/brief-drafts/frozen/`).
-- New tests: `test/brief-sections.test.js` (4, invented iron and zinc briefs); two Part A tests updated for the heading decision.
+- New tests: `test/brief-sections.test.js` (4, invented iron and zinc briefs); two Part A tests updated for the heading decision. `npm run check`: 304 pass, 0 fail.
 - Plan for re-running Part B on the two seen briefs: Final Version 19 calls (17 new) ~US$0.248; Brief (2) 12 calls ~US$0.174; total ~US$0.422 (worst case with retries US$1.285). Waiting for approval.
 
 ## Waiting on the owner

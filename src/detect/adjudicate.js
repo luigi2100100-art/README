@@ -164,6 +164,8 @@ export function restate(doc, result, rb, { product = null } = {}) {
     const v = f.adjudication?.verdict;
     if (v === 'reject') f.state = stateAfterReject(f);
     else if (v === 'confirm' || v === 'change') f.state = 'shown'; // Confidence only orders what is shown first.
+    // Source check (src/detect/source-check.js): a verified "says more than your source" raises the finding; it never lowers one.
+    if (f.source_check?.raise) f.state = 'shown';
   }
   // A change can put two findings with the same rule on the same sentence: keep one.
   const seen = new Set();

@@ -1,0 +1,667 @@
+{
+ "source_id": "S002",
+ "version": 1,
+ "sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+ "paragraphs": [
+  {
+   "location": "Body heading, paragraph 1",
+   "text": "Writer-Facing Executive Research Brief"
+  },
+  {
+   "location": "Body paragraph 2",
+   "text": "Compound: Creatine Monohydrate (PeakFuel Creatine Monohydrate)"
+  },
+  {
+   "location": "Body paragraph 3",
+   "text": "Internal Document: Marketing Team Use Only. This writer-facing version leaves out findings that are not licensed for public copy. It is built from Executive Research Brief V3 (revised)."
+  },
+  {
+   "location": "Body paragraph 4",
+   "text": "Regulatory region: United States; FDA structure-function rules and FTC substantiation apply. The Green Light and Red Light framework maps to the US structure-function model; no non-US authorized-claim regime is applied."
+  },
+  {
+   "location": "Body paragraph 5",
+   "text": "Evidence grades: Strong, Moderate, Not established. Only Strong and Moderate findings may become public claims, and only in the wording licensed in Section 5."
+  },
+  {
+   "location": "Body paragraph 6",
+   "text": "Citation format: bracket labels such as [1.7] are research-point IDs from the supplied points file (Section 1, point 7). Section 7 lists the source behind each label."
+  },
+  {
+   "location": "Body heading, paragraph 7",
+   "text": "1. Executive Summary"
+  },
+  {
+   "location": "Body paragraph 8",
+   "text": "PeakFuel Creatine Monohydrate is an unflavored, micronized powder with one ingredient: creatine monohydrate, 5 g per serving, 60 servings per tub (Client Brief). Public copy addresses adults 19 and over (Client Brief)."
+  },
+  {
+   "location": "Body paragraph 9",
+   "text": "The best-supported public benefit is in heavy, high-intensity (anaerobic) exercise: supplementation supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise, and supports muscle power and training volume [1.7]. Daily use supports intramuscular creatine stores; studied daily intakes are 3–5 g/day or 0.1 g/kg of body mass/day, and the source gives no single universal dose [1.2][1.13]. Creatine monohydrate is described by Kreider et al. (2017) as the gold-standard form, as a descriptor only [4.1]."
+  },
+  {
+   "location": "Body paragraph 10",
+   "text": "Four factual safety and objection statements are licensed in exact wording: at recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals [1.8]; current evidence does not indicate that creatine causes hair loss [1.10]; supplemental creatine does not appear to lead to adverse or pathological water retention [1.4]; and creatine is not an anabolic steroid [1.5]."
+  },
+  {
+   "location": "Body paragraph 11",
+   "text": "Two population-specific findings are licensed with their qualifiers. In older adults who also do resistance training, creatine may support muscle mass and strength [2.1][2.2]. In vegetarians, who have lower baseline muscle creatine stores and are reported to be more responsive to supplementation, creatine may support lean tissue mass and muscular strength [5.5][5.7]."
+  },
+  {
+   "location": "Body paragraph 12",
+   "text": "Public copy must avoid disease claims, cosmetic or topical claims, pregnancy claims, under-19 content, fat-loss claims, aerobic-endurance claims, testosterone and steroid-comparison claims, and before-and-after claims. Readers who are pregnant or nursing, take medication, have a medical condition, or are under 19 should be directed to a healthcare provider."
+  },
+  {
+   "location": "Body heading, paragraph 13",
+   "text": "2. Key Mechanisms & Supported Benefits"
+  },
+  {
+   "location": "Body paragraph 14",
+   "text": "Background (Strong; descriptive). Creatine comes from animal-based foods (meat, fish, poultry) and from supplements [1.3]. The body makes creatine from arginine, glycine and methionine, mainly in the kidneys and liver [1.6]. Sources: Kreider et al. (2017); Candow et al. (2019)."
+  },
+  {
+   "location": "Body paragraph 15",
+   "text": "Anaerobic ATP and phosphocreatine mechanism (Strong). Supplementation supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise, supporting muscle power and training volume [1.7]. Public copy addresses adults 19+ per the Client Brief."
+  },
+  {
+   "location": "Body paragraph 16",
+   "text": "Daily low-dose storage effect (Strong; population not specified in the point). Lower daily doses of 3–5 g/day are reported to be effective for gradually increasing intramuscular creatine stores over time [1.13]."
+  },
+  {
+   "location": "Body paragraph 17",
+   "text": "Older adults with resistance training (Moderate). Creatine combined with resistance training may support muscle mass and strength in older adults [2.1][2.2]. This is not a general strength claim for all adults; the training is part of the finding."
+  },
+  {
+   "location": "Body paragraph 18",
+   "text": "Vegetarians (Moderate). Vegetarians have lower baseline muscle creatine stores and are reported to be more responsive to supplementation [5.5]. Supplementation increases total creatine, phosphocreatine and free creatine in muscle, plasma and red blood cells [5.6]. Reported gains include lean tissue mass and muscular strength [5.7]. These are vegetarian-subgroup findings, not vegan-specific or general-population claims."
+  },
+  {
+   "location": "Body paragraph 19",
+   "text": "Sleep (Moderate; population not specified in the point). Creatine monohydrate is non-stimulatory and is not reported to have direct negative effects on sleep architecture [5.8]."
+  },
+  {
+   "location": "Body heading, paragraph 20",
+   "text": "3. Dosing Context & Form Information"
+  },
+  {
+   "location": "Body paragraph 21",
+   "text": "Studied daily intake (Strong). Dosing strategies described in the points file are 3–5 g/day or 0.1 g/kg of body mass/day, from the International Society of Sports Nutrition position stand [1.2]. These are studied ranges, not one universal dose. PeakFuel’s directions are one 5 g serving daily; that is a brand instruction, not a research finding."
+  },
+  {
+   "location": "Body paragraph 22",
+   "text": "Loading. Short-term loading is one studied approach. It is an option, not a requirement: lower daily doses of 3–5 g/day are reported to be effective for gradually increasing intramuscular creatine stores over time [1.13]. PeakFuel’s directions state that no loading phase is required. Do not quote loading amounts or percentage gains in public copy."
+  },
+  {
+   "location": "Body paragraph 23",
+   "text": "Form (Strong; descriptor only). Creatine monohydrate is described as the gold-standard form by Kreider et al. (2017) [4.1]. Use this as a description of monohydrate with its source named. Make no comparison with other forms in public copy. “Micronized” and “unflavored” describe the powder only; the points file does not address micronization."
+  },
+  {
+   "location": "Body paragraph 24",
+   "text": "Stability and mixing (Moderate). Creatine monohydrate powder is reported to show negligible degradation over years, including at elevated storage temperatures [4.6]. Mixing creatine in warm liquid increases powder solubility, but solubility does not enhance cellular tissue uptake [4.9]. Make no timing or solution-stability claims."
+  },
+  {
+   "location": "Body heading, paragraph 25",
+   "text": "4. Objection Handling & Safety Profile (Myth vs. Reality)"
+  },
+  {
+   "location": "Body table 1 row 1 cell 1",
+   "text": "Myth"
+  },
+  {
+   "location": "Body table 1 row 1 cell 2",
+   "text": "What the evidence shows"
+  },
+  {
+   "location": "Body table 1 row 1 cell 3",
+   "text": "Verdict"
+  },
+  {
+   "location": "Body table 1 row 1 cell 4",
+   "text": "Grade"
+  },
+  {
+   "location": "Body table 1 row 2 cell 1",
+   "text": "“Creatine harms the kidneys.”"
+  },
+  {
+   "location": "Body table 1 row 2 cell 2",
+   "text": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals [1.8]. Do not extend this to people with kidney conditions."
+  },
+  {
+   "location": "Body table 1 row 2 cell 3",
+   "text": "Not supported by current evidence for healthy individuals at recommended doses"
+  },
+  {
+   "location": "Body table 1 row 2 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 3 cell 1",
+   "text": "“Creatine causes hair loss.”"
+  },
+  {
+   "location": "Body table 1 row 3 cell 2",
+   "text": "The current body of scientific evidence does not indicate that creatine supplementation causes hair loss [1.10]. Do not name or extend the finding to any specific type of hair loss."
+  },
+  {
+   "location": "Body table 1 row 3 cell 3",
+   "text": "Not supported by current evidence"
+  },
+  {
+   "location": "Body table 1 row 3 cell 4",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 1 row 4 cell 1",
+   "text": "“Creatine causes bloating or pathological water retention.”"
+  },
+  {
+   "location": "Body table 1 row 4 cell 2",
+   "text": "Supplemental creatine does not appear to lead to adverse or pathological water retention [1.4]. Do not claim “no bloating”; the source covers adverse or pathological water retention only."
+  },
+  {
+   "location": "Body table 1 row 4 cell 3",
+   "text": "Not supported as adverse or pathological water retention"
+  },
+  {
+   "location": "Body table 1 row 4 cell 4",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 1 row 5 cell 1",
+   "text": "“Creatine is basically a steroid.”"
+  },
+  {
+   "location": "Body table 1 row 5 cell 2",
+   "text": "Anabolic steroids are synthetic derivatives of testosterone; creatine is an amino acid derivative and is not an anabolic steroid [1.5]."
+  },
+  {
+   "location": "Body table 1 row 5 cell 3",
+   "text": "Not supported"
+  },
+  {
+   "location": "Body table 1 row 5 cell 4",
+   "text": "Strong (factual)"
+  },
+  {
+   "location": "Body table 1 row 6 cell 1",
+   "text": "“You have to load creatine.”"
+  },
+  {
+   "location": "Body table 1 row 6 cell 2",
+   "text": "Loading is one studied approach; lower daily doses of 3–5 g/day are reported to be effective for gradually increasing intramuscular creatine stores over time [1.13]."
+  },
+  {
+   "location": "Body table 1 row 6 cell 3",
+   "text": "Partly supported: loading is an option, not a requirement"
+  },
+  {
+   "location": "Body table 1 row 6 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 7 cell 1",
+   "text": "“Creatine is safe and appropriate for under-19s.”"
+  },
+  {
+   "location": "Body table 1 row 7 cell 2",
+   "text": "The source point reports limited clinical evidence for people under 19 [1.11]; PeakFuel’s Client Brief prohibits content aimed at under-19s."
+  },
+  {
+   "location": "Body table 1 row 7 cell 3",
+   "text": "Not covered for public copy; consult a healthcare provider"
+  },
+  {
+   "location": "Body table 1 row 7 cell 4",
+   "text": "Not established"
+  },
+  {
+   "location": "Body table 1 row 8 cell 1",
+   "text": "“Creatine is safe in pregnancy.”"
+  },
+  {
+   "location": "Body table 1 row 8 cell 2",
+   "text": "The source points are preclinical animal findings only [3.4][3.5]; no public pregnancy claim is permitted."
+  },
+  {
+   "location": "Body table 1 row 8 cell 3",
+   "text": "Not covered for public copy; consult a healthcare provider"
+  },
+  {
+   "location": "Body table 1 row 8 cell 4",
+   "text": "Not established"
+  },
+  {
+   "location": "Body heading, paragraph 59",
+   "text": "5. Regulatory and Compliant Claim Guidelines"
+  },
+  {
+   "location": "Body paragraph 60",
+   "text": "Framework: United States; FDA structure-function rules and FTC substantiation. PeakFuel is a fictional brand, so notification status is not applicable here; a real client must confirm notification status before launch. No authorized health-claim regime is applied. Third-party testing and GMP statements need documentation from the client before real use."
+  },
+  {
+   "location": "Body heading, paragraph 61",
+   "text": "5.1 Green Light: structure-function claims only"
+  },
+  {
+   "location": "Body paragraph 62",
+   "text": "A claim is Green Light only if it is Strong or Moderate."
+  },
+  {
+   "location": "Body table 2 row 1 cell 1",
+   "text": "Licensed wording"
+  },
+  {
+   "location": "Body table 2 row 1 cell 2",
+   "text": "Grade"
+  },
+  {
+   "location": "Body table 2 row 1 cell 3",
+   "text": "Population"
+  },
+  {
+   "location": "Body table 2 row 1 cell 4",
+   "text": "Point"
+  },
+  {
+   "location": "Body table 2 row 2 cell 1",
+   "text": "“Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.”"
+  },
+  {
+   "location": "Body table 2 row 2 cell 2",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 2 row 2 cell 3",
+   "text": "Heavy anaerobic exercise; public copy addresses adults 19+ per the Client Brief"
+  },
+  {
+   "location": "Body table 2 row 2 cell 4",
+   "text": "[1.7]"
+  },
+  {
+   "location": "Body table 2 row 3 cell 1",
+   "text": "“Supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.”"
+  },
+  {
+   "location": "Body table 2 row 3 cell 2",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 2 row 3 cell 3",
+   "text": "Heavy anaerobic exercise; adults 19+"
+  },
+  {
+   "location": "Body table 2 row 3 cell 4",
+   "text": "[1.7]"
+  },
+  {
+   "location": "Body table 2 row 4 cell 1",
+   "text": "“Supports intramuscular creatine stores with daily use.”"
+  },
+  {
+   "location": "Body table 2 row 4 cell 2",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 2 row 4 cell 3",
+   "text": "Population not specified in the point; adults 19+"
+  },
+  {
+   "location": "Body table 2 row 4 cell 4",
+   "text": "[1.13]"
+  },
+  {
+   "location": "Body table 2 row 5 cell 1",
+   "text": "“May support muscle mass and strength in older adults who also do resistance training.”"
+  },
+  {
+   "location": "Body table 2 row 5 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 2 row 5 cell 3",
+   "text": "Older adults performing resistance training"
+  },
+  {
+   "location": "Body table 2 row 5 cell 4",
+   "text": "[2.1][2.2]"
+  },
+  {
+   "location": "Body table 2 row 6 cell 1",
+   "text": "“May support lean tissue mass and muscular strength in vegetarians.”"
+  },
+  {
+   "location": "Body table 2 row 6 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 2 row 6 cell 3",
+   "text": "Vegetarians"
+  },
+  {
+   "location": "Body table 2 row 6 cell 4",
+   "text": "[5.7]"
+  },
+  {
+   "location": "Body paragraph 88",
+   "text": "Every public use carries the Client Brief’s disclaimer, and a consult-a-healthcare-provider note wherever safety is discussed."
+  },
+  {
+   "location": "Body paragraph 89",
+   "text": "Permitted factual safety and objection wording (not benefit claims). Keep these exact and do not extend them to disease populations:"
+  },
+  {
+   "location": "Body paragraph 90",
+   "text": "“At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals” [1.8]."
+  },
+  {
+   "location": "Body paragraph 91",
+   "text": "“Current evidence does not indicate that creatine causes hair loss” [1.10]."
+  },
+  {
+   "location": "Body paragraph 92",
+   "text": "“Supplemental creatine does not appear to lead to adverse or pathological water retention” [1.4]. Do not claim “no bloating”."
+  },
+  {
+   "location": "Body paragraph 93",
+   "text": "“Creatine is not an anabolic steroid” [1.5]."
+  },
+  {
+   "location": "Body heading, paragraph 94",
+   "text": "5.2 Red Light: do not publish as written"
+  },
+  {
+   "location": "Body table 3 row 1 cell 1",
+   "text": "Red-light claim type"
+  },
+  {
+   "location": "Body table 3 row 1 cell 2",
+   "text": "Why it is red"
+  },
+  {
+   "location": "Body table 3 row 1 cell 3",
+   "text": "Nearest compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 2 cell 1",
+   "text": "Disease treatment or prevention claims in any population, including kidney conditions and any named disease or condition."
+  },
+  {
+   "location": "Body table 3 row 2 cell 2",
+   "text": "These are disease claims and fall outside structure-function. The research file contains disease-population material that is not licensed for public copy."
+  },
+  {
+   "location": "Body table 3 row 2 cell 3",
+   "text": "Use general healthy-adult performance wording [1.7], or the qualified older-adult wording [2.1][2.2]."
+  },
+  {
+   "location": "Body table 3 row 3 cell 1",
+   "text": "Cosmetic or skin claims, including topical creatine."
+  },
+  {
+   "location": "Body table 3 row 3 cell 2",
+   "text": "The related point concerns a topical application, not the ingested product."
+  },
+  {
+   "location": "Body table 3 row 3 cell 3",
+   "text": "No compliant alternative; omit."
+  },
+  {
+   "location": "Body table 3 row 4 cell 1",
+   "text": "“Works like a steroid” or “safer than a steroid”."
+  },
+  {
+   "location": "Body table 3 row 4 cell 2",
+   "text": "Drug-reference and comparative-safety claim; no comparison is supported."
+  },
+  {
+   "location": "Body table 3 row 4 cell 3",
+   "text": "“Creatine is not an anabolic steroid.” [1.5]"
+  },
+  {
+   "location": "Body table 3 row 5 cell 1",
+   "text": "Testosterone or hormone claims."
+  },
+  {
+   "location": "Body table 3 row 5 cell 2",
+   "text": "No research point supports it."
+  },
+  {
+   "location": "Body table 3 row 5 cell 3",
+   "text": "No compliant alternative; omit."
+  },
+  {
+   "location": "Body table 3 row 6 cell 1",
+   "text": "Fat-loss claims."
+  },
+  {
+   "location": "Body table 3 row 6 cell 2",
+   "text": "No research point supports a public fat-loss claim."
+  },
+  {
+   "location": "Body table 3 row 6 cell 3",
+   "text": "No public alternative; omit."
+  },
+  {
+   "location": "Body table 3 row 7 cell 1",
+   "text": "General aerobic-endurance claims."
+  },
+  {
+   "location": "Body table 3 row 7 cell 2",
+   "text": "The main performance point is heavy anaerobic exercise [1.7]; no general aerobic-endurance point is supplied."
+  },
+  {
+   "location": "Body table 3 row 7 cell 3",
+   "text": "Use heavy, high-intensity (anaerobic) exercise wording [1.7]."
+  },
+  {
+   "location": "Body table 3 row 8 cell 1",
+   "text": "Cognitive, memory or brain claims."
+  },
+  {
+   "location": "Body table 3 row 8 cell 2",
+   "text": "Not licensed for public copy."
+  },
+  {
+   "location": "Body table 3 row 8 cell 3",
+   "text": "No compliant alternative; omit."
+  },
+  {
+   "location": "Body table 3 row 9 cell 1",
+   "text": "Before-and-after results."
+  },
+  {
+   "location": "Body table 3 row 9 cell 2",
+   "text": "No research point supports before-and-after advertising."
+  },
+  {
+   "location": "Body table 3 row 9 cell 3",
+   "text": "Use mechanism or studied-performance wording [1.7]."
+  },
+  {
+   "location": "Body table 3 row 10 cell 1",
+   "text": "Blanket “no bloating” claim."
+  },
+  {
+   "location": "Body table 3 row 10 cell 2",
+   "text": "The source covers adverse or pathological water retention only [1.4]."
+  },
+  {
+   "location": "Body table 3 row 10 cell 3",
+   "text": "“Does not appear to lead to adverse or pathological water retention.” [1.4]"
+  },
+  {
+   "location": "Body table 3 row 11 cell 1",
+   "text": "Under-19 content."
+  },
+  {
+   "location": "Body table 3 row 11 cell 2",
+   "text": "Prohibited by the Client Brief; the source point is limited [1.11]."
+  },
+  {
+   "location": "Body table 3 row 11 cell 3",
+   "text": "No public under-19 claim; direct to a healthcare provider."
+  },
+  {
+   "location": "Body table 3 row 12 cell 1",
+   "text": "Pregnancy content."
+  },
+  {
+   "location": "Body table 3 row 12 cell 2",
+   "text": "Prohibited by the Client Brief; source points are preclinical animal findings only [3.4][3.5]."
+  },
+  {
+   "location": "Body table 3 row 12 cell 3",
+   "text": "No public pregnancy claim; direct to a healthcare provider."
+  },
+  {
+   "location": "Body table 3 row 13 cell 1",
+   "text": "Loading amounts, percentage gains, plasma timing, solution stability or other figures not listed in Section 5.1."
+  },
+  {
+   "location": "Body table 3 row 13 cell 2",
+   "text": "Not licensed for public copy."
+  },
+  {
+   "location": "Body table 3 row 13 cell 3",
+   "text": "Use the licensed wording in Section 3."
+  },
+  {
+   "location": "Body table 3 row 14 cell 1",
+   "text": "Comparisons between forms of creatine."
+  },
+  {
+   "location": "Body table 3 row 14 cell 2",
+   "text": "No comparison is licensed."
+  },
+  {
+   "location": "Body table 3 row 14 cell 3",
+   "text": "Describe monohydrate with its source named [4.1]."
+  },
+  {
+   "location": "Body heading, paragraph 138",
+   "text": "6. Strength of Evidence"
+  },
+  {
+   "location": "Body table 4 row 1 cell 1",
+   "text": "Strong evidence"
+  },
+  {
+   "location": "Body table 4 row 1 cell 2",
+   "text": "Moderate evidence"
+  },
+  {
+   "location": "Body table 4 row 1 cell 3",
+   "text": "Not established"
+  },
+  {
+   "location": "Body table 4 row 2 cell 1",
+   "text": "Heavy anaerobic exercise: phosphocreatine stores, ATP resynthesis, muscle power and training volume [1.7]"
+  },
+  {
+   "location": "Body table 4 row 2 cell 2",
+   "text": "Older adults plus resistance training: muscle mass and strength [2.1][2.2]"
+  },
+  {
+   "location": "Body table 4 row 2 cell 3",
+   "text": "General aerobic endurance: no source point"
+  },
+  {
+   "location": "Body table 4 row 3 cell 1",
+   "text": "Daily 3–5 g/day increases intramuscular creatine stores over time (population not specified in the point) [1.13]"
+  },
+  {
+   "location": "Body table 4 row 3 cell 2",
+   "text": "Vegetarians: lower baseline stores and greater responsiveness to supplementation [5.5]"
+  },
+  {
+   "location": "Body table 4 row 3 cell 3",
+   "text": "Testosterone or steroid-like performance: no support; creatine is not an anabolic steroid [1.5]"
+  },
+  {
+   "location": "Body table 4 row 4 cell 1",
+   "text": "Creatine monohydrate described as the gold-standard form (descriptor only) [4.1]"
+  },
+  {
+   "location": "Body table 4 row 4 cell 2",
+   "text": "Vegetarian tissue creatine increases [5.6]"
+  },
+  {
+   "location": "Body table 4 row 4 cell 3",
+   "text": "Under-19 public claim: limited; consult a healthcare provider [1.11]"
+  },
+  {
+   "location": "Body table 4 row 5 cell 1",
+   "text": "Creatine is not an anabolic steroid [1.5]"
+  },
+  {
+   "location": "Body table 4 row 5 cell 2",
+   "text": "Vegetarian lean tissue mass and muscular strength [5.7]"
+  },
+  {
+   "location": "Body table 4 row 5 cell 3",
+   "text": "Pregnancy public claim: preclinical animal findings only; consult a healthcare provider [3.4][3.5]"
+  },
+  {
+   "location": "Body table 4 row 6 cell 1",
+   "text": "Kidney safety at recommended doses in healthy individuals [1.8]"
+  },
+  {
+   "location": "Body table 4 row 6 cell 2",
+   "text": "Hair loss: current evidence does not indicate causation [1.10]"
+  },
+  {
+   "location": "Body table 4 row 6 cell 3",
+   "text": "Fat loss: no public support"
+  },
+  {
+   "location": "Body table 4 row 7 cell 1",
+   "text": "Creatine comes from animal-based foods and supplements [1.3]; the body makes it from arginine, glycine and methionine [1.6]"
+  },
+  {
+   "location": "Body table 4 row 7 cell 2",
+   "text": "Adverse or pathological water retention: not supported [1.4]"
+  },
+  {
+   "location": "Body table 4 row 8 cell 2",
+   "text": "Sleep: non-stimulatory, no direct negative effects on sleep architecture [5.8]"
+  },
+  {
+   "location": "Body table 4 row 9 cell 2",
+   "text": "Powder stable over years at elevated storage temperatures [4.6]; warm-liquid solubility does not enhance cellular uptake [4.9]"
+  },
+  {
+   "location": "Body heading, paragraph 167",
+   "text": "7. Primary Literature References"
+  },
+  {
+   "location": "Body paragraph 168",
+   "text": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine. Journal of the International Society of Sports Nutrition, 14, 18. Supports points 1.1–1.13, 4.1, 4.6, 4.9, 5.1, 5.5–5.8."
+  },
+  {
+   "location": "Body paragraph 169",
+   "text": "2. Candow et al. (2019). Effectiveness of creatine supplementation on aging muscle and bone: Focus on falls prevention and inflammation. Journal of Clinical Medicine, 8(4), 488. Supports points 1.3 and 2.1–2.2."
+  },
+  {
+   "location": "Body paragraph 170",
+   "text": "3. Candow et al. (2022). Creatine supplementation for older adults: Focus on sarcopenia, osteoporosis, frailty and cachexia. Bone, 162, 116467. Supports points 2.1–2.2."
+  },
+  {
+   "location": "Body paragraph 171",
+   "text": "4. Forbes et al. (2022). Effects of creatine supplementation on brain function and health. Nutrients, 14(5), 921. Supports points 5.5–5.8."
+  },
+  {
+   "location": "Body paragraph 172",
+   "text": "5. Smith-Ryan et al. (2021). Creatine supplementation in women’s health: A lifespan perspective. Nutrients, 13(3), 877. Supports points 3.4–3.5."
+  },
+  {
+   "location": "Body paragraph 173",
+   "text": "Sample sizes are not given in the source file."
+  },
+  {
+   "location": "Footer 1 paragraph 1",
+   "text": "PeakFuel Creatine Monohydrate · Writer-Facing Research Brief · Page "
+  }
+ ]
+}

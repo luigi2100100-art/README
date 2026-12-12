@@ -164,7 +164,7 @@ if (cmd === 'sources' || cmd === 'ledger') {
   // node src/cli.js sources add <file> --company <name> --who <name> [--product <name>] [--kind research_brief|label|faq|client_brief|approved_copy|other]
   // node src/cli.js sources list --company <name>
   // node src/cli.js ledger add --company <name> --who <name> --source <id> --claim "..." --quote "..." [--version n]
-  // node src/cli.js ledger list|check --company <name>;  ledger template [out.xlsx];  ledger import <sheet.xlsx> --company <name> --who <name>
+  // node src/cli.js ledger list|check --company <name>;  ledger template [out.xlsx] [--company <name>];  ledger sheet-check <sheet.xlsx> --company <name>;  ledger import <sheet.xlsx> --company <name> --who <name>
   const S = await import('./sources/store.js');
   const L = await import('./sources/ledger.js');
   const { runTimestamp } = await import('./fix/index.js');
@@ -193,14 +193,23 @@ if (cmd === 'sources' || cmd === 'ledger') {
       const m = L.recordMatch(root, company, { claim: one('--claim'), entry_id: one('--entry'), decision: one('--answer') }, { who: one('--who'), at });
       console.log(`Recorded ${m.id}: ${m.decision} ${m.entry_id} for "${m.claim}" (${m.who}, ${m.at}).`);
     } else if (cmd === 'ledger' && file === 'template') {
-      const out = rest[0] || 'claim-sheet.xlsx';
-      fs.writeFileSync(out, L.claimSheetXlsx());
-      console.log(`Wrote ${out}`);
+      // With --company, the help row lists that company's stored file names.
+      const out = rest[0] && !rest[0].startsWith('--') ? rest[0] : 'claim-sheet.xlsx';
+      const files = company ? S.listSources(root, company, { product: one('--product') }).map((x) => x.name) : [];
+      fs.writeFileSync(out, L.claimSheetXlsx({ files }));
+      console.log(`Wrote ${out}${files.length ? ` (stored files listed: ${files.join('; ')})` : ''}`);
+    } else if (cmd === 'ledger' && file === 'sheet-check') {
+      // node src/cli.js ledger sheet-check <sheet.xlsx> --company <name> [--root <dir>]: checks every row, adds nothing.
+      const { rows } = L.checkClaimSheet(root, company, fs.readFileSync(rest[0]), { product: one('--product') });
+      const ok = rows.filter((r) => r.accepted);
+      console.log(`Claim Sheet check for "${company}": ${rows.length} row(s); ${ok.length} would be accepted, ${rows.length - ok.length} rejected. Nothing was added.`);
+      for (const r of rows) console.log(`Row ${r.row} ${r.accepted ? 'ACCEPTED' : 'REJECTED'}: "${r.claim || '(no claim)'}" (${r.reason})`);
+      if (ok.length) console.log(`To add the accepted rows: node src/cli.js ledger import ${rest[0]} --company "${company}" --who <your name>${one('--root') ? ` --root ${one('--root')}` : ''}`);
     } else if (cmd === 'ledger' && file === 'import') {
       const r = L.importClaimSheet(root, company, fs.readFileSync(rest[0]), { who: one('--who'), at, product: one('--product') });
       for (const e of r.added) console.log(`Added ${e.id}: "${e.claim_text}"`);
       for (const x of r.rejected) console.log(`Row ${x.row} not added: ${x.reason}`);
-    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|import ... (see src/cli.js)'); process.exit(1); }
+    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|sheet-check|import ... (see src/cli.js)'); process.exit(1); }
   } catch (e) { if (e instanceof S.SourceError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }
@@ -261,7 +270,7 @@ if (cmd === 'rescore') {
   process.exit(0);
 }
 if (cmd === 'detect') {
-  // node src/cli.js detect [all|seeded|clean|...] [--case <id>]... [--plan] [--check-model rewrite] [--fresh-cache <name>] [--adjudicate]
+  // node src/cli.js detect [all|seeded|clean|...] [--case <id>]... [--plan] [--check-model rewrite] [--fresh-cache <name>] [--adjudicate] [--sources-company <name> --sources-root <dir>]
   const args = process.argv.slice(3);
   const set = ['all', 'seeded', 'clean', 'original', 'holdout', 'holdout-v2', 'holdout-v3', 'holdout-v4', 'cases', 'fresh'].includes(args[0]) ? args[0] : 'all';
   // --case <id> may be repeated. --check-model rewrite: run the checks on the model configured
@@ -279,13 +288,26 @@ if (cmd === 'detect') {
   const { createLLM } = await import('./llm/provider.js');
   const run = await import('./detect/run.js');
   try {
-    if (args.includes('--plan')) {
+    // --sources-company <name> [--sources-root <dir>]: the source check (step 8) with that company's stored sources.
+    const sources = opt('--sources-company') ? { company: opt('--sources-company'), root: opt('--sources-root') || 'data/sources' } : null;
+    if (args.includes('--plan') && sources) {
+      const llm = createLLM({ ...llmOpts, send: async () => { throw new Error('plan mode makes no calls'); } });
+      console.log(llm.notice);
+      const p = await run.planSourceCheck({ set, caseId, llm, sources });
+      const usd = (x) => (x == null ? 'unknown' : `US$${x.toFixed(3)}`);
+      console.log(`Source-check plan (${p.model}), ${p.documents} documents, company "${sources.company}":`);
+      if (p.detection_not_cached) console.log(`  Warning: ${p.detection_not_cached} detection or second-check answers are not cached; those sentences are not counted.`);
+      console.log(`  Sentences with passages: ${p.sentences}; without any passage (no call): ${p.no_passage}.`);
+      console.log(`  New calls: ${p.needed} (${p.cached} already cached), about ${usd(p.cost_usd)}. Worst case with 2 retries each: ${p.worst_case_calls} calls, ${usd(p.worst_case_cost_usd)}.`);
+      console.log(`  Per-run caps: ${p.cap} calls, US$${p.cap_usd.toFixed(2)}.`);
+      for (const d of p.perDocument.filter((x) => x.calls)) console.log(`    ${d.id}: ${d.calls}`);
+    } else if (args.includes('--plan')) {
       const llm = createLLM({ ...llmOpts, send: async () => { throw new Error('plan mode makes no calls'); } });
       console.log(llm.notice);
       const p = await run.planTestSet({ set, caseId, llm });
       console.log(`Plan (${llm.label}): at most ${p.needed} new model calls, ${p.cached} already cached; per-run cap ${p.cap}.`);
     } else {
-      const { run: r, dir } = await run.runTestSet({ set, caseId, llm: createLLM(llmOpts), adjudicate: args.includes('--adjudicate') });
+      const { run: r, dir } = await run.runTestSet({ set, caseId, llm: createLLM(llmOpts), adjudicate: args.includes('--adjudicate'), sources });
       console.log(`Report: ${path.relative(process.cwd(), path.join(dir, 'report.md'))}`);
       if (r.stopped) process.exitCode = 3;
     }

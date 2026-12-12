@@ -10,6 +10,11 @@ import { isDiseaseOrDrug, SOURCE_SIGNS } from '../detect/severity.js';
 import { claimCore, wordsOf } from '../detect/repetition.js';
 
 export const NOT_LEGAL_ADVICE = 'This report is an automated risk screen. It is not legal advice.';
+export const SOURCE_RESULT = {
+  says_more: 'This sentence says more than your source',
+  no_change: 'No difference found by this check. This does not say your source is enough evidence',
+  unverified: 'Not checked: the answer could not be verified against your source (Needs decision)',
+};
 export const SOURCES_BANNER = 'Claims compared with your claim ledger by wording only. A match does not say your source is enough evidence.';
 export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against your sources. Upload your research brief to add this.';
 const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
@@ -404,6 +409,16 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       second_check: f.adjudication ? { verdict: 'reject', why: f.adjudication.why, evidence_quote: f.adjudication.evidence_quote } : { verdict: 'none', why: f.why || '' } });
   }
   // Every candidate the second check saw, whatever the outcome (audit record).
+  // Step 8 source check: what the company's own source says next to each sentence that was checked (record only;
+  // it can only have raised a finding). Wording only: never a statement that the source is enough evidence.
+  const sourceCheckLog = detection.findings.filter((f) => f.source_check).map((f) => {
+    const u = doc.units.find((x) => (f.unit_ids || [])[0] === x.id);
+    const s = f.source_check;
+    return { finding_id: f.id, rule_id: f.citation_id, state_after: f.state, ...contextOf(doc, u, f.evidence_quote || '', f.offset), verdict: s.verdict,
+      result: s.verdict === 'says_more' ? SOURCE_RESULT.says_more : s.verdict === 'no_change' ? SOURCE_RESULT.no_change : SOURCE_RESULT.unverified,
+      relation: s.relation || null, page_quote: s.page_quote || null, source_quote: s.source_quote || null, why: s.why || s.reason || null,
+      passage: s.passage || null, passages: s.passages || [] };
+  });
   const secondCheckLog = detection.findings.filter((f) => f.adjudication).map((f) => ({ finding_id: f.id, quote: f.evidence_quote, location: f.location, severity: f.severity, ...f.adjudication, state_after: f.state }));
   // Context mismatches (step 8, consistency pass): code compared the page with the product facts. Never auto-fixed.
   // Same report gate: the quote must be in the document and the rule (FTC-FACT-01) in the rulebook.
@@ -442,7 +457,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     },
     summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${cm ? `, ${cm} fact${cm === 1 ? '' : 's'} that do${cm === 1 ? 'es' : ''} not match your product` : ''}${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
     counts: { ...counts, earlier_choice_cards: cards.filter((c) => c.earlier_choice).length, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, set_aside: setAside.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
-    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook, set_aside: setAside, second_check_log: secondCheckLog,
+    decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook, set_aside: setAside, second_check_log: secondCheckLog, source_check_log: sourceCheckLog,
     claims_and_sources: claimsAndSources,
     not_checked: notChecked({ fixedCount: fixed.length, factsGiven: mismatches !== null && Boolean(product), sourcesUsed }),
     voice: voice ? { fingerprint: voice.fingerprint, protected: voice.protected } : null,

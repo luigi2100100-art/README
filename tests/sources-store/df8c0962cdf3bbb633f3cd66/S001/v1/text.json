@@ -1,0 +1,1359 @@
+{
+ "source_id": "S001",
+ "version": 1,
+ "sha256": "610e930fe29b7ea35a1a315b543fa720c16320c021ed4f997d957c1a9689120a",
+ "paragraphs": [
+  {
+   "location": "Body heading, paragraph 1",
+   "text": "EXECUTIVE RESEARCH BRIEF"
+  },
+  {
+   "location": "Body heading, paragraph 2",
+   "text": "PeakFuel Omega-3 (Fish Oil Concentrate, rTG Form) — V5.1, citation-audited"
+  },
+  {
+   "location": "Body paragraph 3",
+   "text": "Internal Document — Marketing Team Use Only"
+  },
+  {
+   "location": "Body paragraph 4",
+   "text": "Regulatory Region: United States (FDA structure-function rules; FTC substantiation and advertising standards)"
+  },
+  {
+   "location": "Body paragraph 5",
+   "text": "Document Purpose: Internal research synthesis to guide compliant marketing copy. Not for public distribution."
+  },
+  {
+   "location": "Body paragraph 6",
+   "text": "Evidence Grading Framework: Strong / Moderate / Emerging / Insufficient-No Effect, an internal scheme applied alongside US structure-function and FTC substantiation standards. Emerging, Insufficient, and No Effect claims are never approved for marketing use."
+  },
+  {
+   "location": "Body paragraph 7",
+   "text": "Citation format: Each citation reads [Point ID: reference numbers]. The Point ID is the fixed ID in the Verified Research Points file; the numbers resolve to Section 7, which is numbered in order of first citation. “(Client Brief)” marks product facts that come from the Client Brief, not the research file."
+  },
+  {
+   "location": "Body heading, paragraph 8",
+   "text": "1. Executive Summary"
+  },
+  {
+   "location": "Body paragraph 9",
+   "text": "PeakFuel Omega-3 is a fish oil concentrate in re-esterified triglyceride (rTG) form, providing per 2-softgel serving: 1,200 mg fish oil concentrate, 900 mg total omega-3 fatty acids, 480 mg EPA, and 320 mg DHA (Client Brief). The product is positioned for adults 18+ who are label-readers, skeptical of hype, and seeking clarity on omega-3 labeling and quality (Client Brief)."
+  },
+  {
+   "location": "Body paragraph 10",
+   "text": "The strongest evidence supports omega-3 fatty acids as structural components of cell membranes, and membrane content can change within days of increased intake, with a time course that differs by tissue and study [P7: 1, 2][P8: 1, 2]. EPA and DHA can influence cell signalling [P11: 1, 2]. These are mechanism-level findings, not disease-treatment claims."
+  },
+  {
+   "location": "Body paragraph 11",
+   "text": "Cardiovascular, cognitive, eye, joint, mood, pregnancy and children-related findings are in the Internal Appendix and are not approved for marketing."
+  },
+  {
+   "location": "Body paragraph 12",
+   "text": "Safety considerations include usually mild side effects such as unpleasant taste, heartburn, nausea and gastrointestinal discomfort [P62: 3] (pair with label warnings; not a reassurance); potential interaction with warfarin and similar anticoagulants [P63: 3, 15]; and a dose-related increased atrial fibrillation risk associated with high-dose omega-3 in cardiovascular outcome trials [P20: 3, 15, 16][P81: 16] (no comparison to PeakFuel’s serving is made)."
+  },
+  {
+   "location": "Body paragraph 13",
+   "text": "Label transparency is what the product prints and makes checkable: EPA and DHA amounts on the front panel, stated rTG form, no added flavoring, lot number on bottle, and independent batch testing with certificate of analysis by lot number (Client Brief). These are verifiable product features, not claims about superiority over other products."
+  },
+  {
+   "location": "Body paragraph 14",
+   "text": "Key marketing implication: The strongest, most defensible claims are structural/mechanistic (omega-3s are incorporated into cell membranes) and educational (how to read a label, what EPA and DHA are). Cardiovascular language is omitted from approved marketing. Cognitive and eye health claims must be avoided. No disease-treatment, prevention, or risk-reduction claims are permitted."
+  },
+  {
+   "location": "Body heading, paragraph 15",
+   "text": "2. Key Mechanisms & Graded Findings"
+  },
+  {
+   "location": "Body heading, paragraph 16",
+   "text": "2.1 Structural and Cellular Mechanisms"
+  },
+  {
+   "location": "Body paragraph 17",
+   "text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body, and membrane content can change within days of increased intake, with a time course that differs by tissue and study [P7: 1, 2]."
+  },
+  {
+   "location": "Body paragraph 18",
+   "text": "Evidence grade: Strong (for the general population; mechanism-level finding)"
+  },
+  {
+   "location": "Body paragraph 19",
+   "text": "EPA and DHA can alter membrane composition and influence cell signalling [P11: 1, 2]."
+  },
+  {
+   "location": "Body paragraph 20",
+   "text": "Evidence grade: Strong (for the general population; mechanism-level finding)"
+  },
+  {
+   "location": "Body paragraph 21",
+   "text": "Population note: These mechanism findings describe biological processes, not clinical outcomes."
+  },
+  {
+   "location": "Body heading, paragraph 22",
+   "text": "2.2 Sources and Bioavailability Context"
+  },
+  {
+   "location": "Body paragraph 23",
+   "text": "Marine algae and phytoplankton, along with fish such as salmon, mackerel, sardines, herring, and tuna, are the main natural sources of long-chain omega-3 polyunsaturated fatty acids [P21: 1, 2]. The total “fish oil” weight is not the same as its EPA+DHA content [P5: 3]."
+  },
+  {
+   "location": "Body paragraph 24",
+   "text": "Evidence grade: Strong (for the general population; factual/compositional finding)"
+  },
+  {
+   "location": "Body paragraph 25",
+   "text": "Consumption of all supplement forms (natural triglycerides, free fatty acids, ethyl esters, re-esterified triglycerides, phospholipids) increases plasma EPA and DHA levels [P40: 3, 17, 18, 19]."
+  },
+  {
+   "location": "Body paragraph 26",
+   "text": "Evidence grade: Strong (for the finding that all forms increase plasma EPA and DHA)"
+  },
+  {
+   "location": "Body paragraph 27",
+   "text": "Human absorption studies suggest formulation may affect EPA/DHA bioavailability, but the studies cited do not prove that rTG or phospholipid forms are universally superior in all circumstances [P75: 17, 18, 19]; phospholipid-bound forms have been proposed to absorb differently, though human evidence is not uniform [P75a: 19], and a 2026 randomized trial found no significant between-group difference on its main outcomes [P75c: 20] (P75c graded Insufficient-No Effect, see 3.3; hypertriglyceridemia population)."
+  },
+  {
+   "location": "Body paragraph 28",
+   "text": "Evidence grade: Moderate (for formulation possibly affecting bioavailability); universal superiority of any form is not established"
+  },
+  {
+   "location": "Body paragraph 29",
+   "text": "Population note: The distinction is between “all forms increase plasma EPA/DHA” (Strong) and “any specific form is universally superior” (not established). No form-versus-form superiority claim is approved."
+  },
+  {
+   "location": "Body heading, paragraph 30",
+   "text": "2.9 Safety-Relevant Findings"
+  },
+  {
+   "location": "Body paragraph 31",
+   "text": "Commonly reported side effects of omega-3 supplements are usually mild and include unpleasant taste, bad breath, heartburn, nausea, gastrointestinal discomfort, diarrhea, headache, and odoriferous sweat [P62: 3] (pair with label warnings; not a reassurance)."
+  },
+  {
+   "location": "Body paragraph 32",
+   "text": "Evidence grade: Strong (for the general population; safety profile finding)"
+  },
+  {
+   "location": "Body paragraph 33",
+   "text": "Omega-3 dietary supplements have the potential to interact with medications such as warfarin and similar anticoagulants; people taking these medications regularly should discuss possible interactions with their health care providers [P63: 3, 15]. People taking anticoagulant or antiplatelet medicines, those with bleeding disorders, and people with significant fish/seafood allergy should consult a qualified clinician or pharmacist [P81: 3, 15, 16] (label wording: ‘a fish allergy’)."
+  },
+  {
+   "location": "Body paragraph 34",
+   "text": "Evidence grade: Strong (for people taking anticoagulant medications, people with bleeding disorders, and people with fish/seafood allergy; safety warning)"
+  },
+  {
+   "location": "Body heading, paragraph 35",
+   "text": "3. Intake Context & Form Information"
+  },
+  {
+   "location": "Body heading, paragraph 36",
+   "text": "3.3 Forms: What the Research Shows"
+  },
+  {
+   "location": "Body paragraph 37",
+   "text": "Dietary supplements can contain several different forms of omega-3s: natural triglycerides, free fatty acids, ethyl esters, re-esterified triglycerides, and phospholipids [P40: 3, 17, 18, 19][P74: 3, 17, 18, 19]. Natural triglycerides are the form that occur naturally in fish oil; ethyl esters are synthesized from natural triglycerides by replacement of the glycerol molecule with ethanol; re-esterified triglycerides are formed by converting ethyl esters back to triglycerides [P40: 3, 17, 18, 19]."
+  },
+  {
+   "location": "Body paragraph 38",
+   "text": "Consumption of all forms increases plasma EPA and DHA levels [P40: 3, 17, 18, 19]."
+  },
+  {
+   "location": "Body paragraph 39",
+   "text": "Evidence grade: Strong (for the finding that all forms increase plasma levels)"
+  },
+  {
+   "location": "Body paragraph 40",
+   "text": "Human absorption studies suggest that formulation may affect EPA/DHA bioavailability [P75: 17, 18, 19]."
+  },
+  {
+   "location": "Body paragraph 41",
+   "text": "Evidence grade: Moderate (for formulation possibly affecting bioavailability; the evidence does not support universal superiority claims)"
+  },
+  {
+   "location": "Body paragraph 42",
+   "text": "Product application: PeakFuel Omega-3 is in rTG form, stated on the label (Client Brief). The research supports stating the form and acknowledging that all forms increase plasma EPA/DHA [P40: 3, 17, 18, 19]; it does not support claiming rTG is “better absorbed” or “superior” to other forms [P75: 17, 18, 19]."
+  },
+  {
+   "location": "Body heading, paragraph 43",
+   "text": "3.4 Timing and Administration"
+  },
+  {
+   "location": "Body paragraph 44",
+   "text": "No particular time of day is established as best for all omega-3 products. (INTERNAL) Food can affect absorption, particularly for ethyl-ester formulations, depending on the formulation and meal [P88: 18, 19]."
+  },
+  {
+   "location": "Body paragraph 45",
+   "text": "Taking an omega-3 product with a meal may improve tolerability; an ordinary meal is generally sufficient without requiring specific listed “healthy fat” foods [P89: 3, 19] (INTERNAL: do not state any absorption benefit)."
+  },
+  {
+   "location": "Body paragraph 46",
+   "text": "Evidence grade: Moderate (for taking with a meal; the evidence supports possible improved tolerability, with formulation-dependent absorption effects) (INTERNAL: do not state any absorption benefit)"
+  },
+  {
+   "location": "Body paragraph 47",
+   "text": "Product application: PeakFuel directions state “Take 2 softgels once daily with a meal” (Client Brief). This aligns with the research on tolerability [P89: 3, 19]."
+  },
+  {
+   "location": "Body heading, paragraph 48",
+   "text": "3.5 Storage and Oxidation"
+  },
+  {
+   "location": "Body paragraph 49",
+   "text": "Omega-3 fatty acids are polyunsaturated and can oxidize when exposed to oxygen, heat, and light [P76a: 31][P91: 31]. Oxidation markers have been measured in commercial omega-3 products; measuring them does not by itself show a health effect [P76a: 31]."
+  },
+  {
+   "location": "Body paragraph 50",
+   "text": "Evidence grade: Strong (for the mechanism of oxidation; the clinical consequence is not established)"
+  },
+  {
+   "location": "Body paragraph 51",
+   "text": "Added antioxidants (such as tocopherols) help preserve stability, though they do not eliminate the need for proper packaging, storage, and quality control [P87: 31]."
+  },
+  {
+   "location": "Body paragraph 52",
+   "text": "Evidence grade: Strong (for the limited role of antioxidants) (single source: [31])"
+  },
+  {
+   "location": "Body paragraph 53",
+   "text": "Sensory checks (smell, taste, capsule colour, or stickiness) cannot reliably quantify peroxide value or TOTOX; clearly abnormal or foul-smelling products should not be used, but sensory inspection is not a substitute for independent batch testing [P91b: 31]."
+  },
+  {
+   "location": "Body paragraph 54",
+   "text": "Evidence grade: Strong (for the limitations of sensory inspection) (single source: [31])"
+  },
+  {
+   "location": "Body paragraph 55",
+   "text": "Product application: PeakFuel contains mixed tocopherols (added to help preserve stability) and rosemary extract; it uses an opaque light-blocking bottle and nitrogen-flushes the bottle before sealing (Client Brief). The opaque bottle, nitrogen flush and rosemary extract are described only as product features, never as the reason the oil stays fresh."
+  },
+  {
+   "location": "Body heading, paragraph 56",
+   "text": "4. Objection Handling & Safety Profile"
+  },
+  {
+   "location": "Body paragraph 57",
+   "text": "Myth vs. Reality Table"
+  },
+  {
+   "location": "Body paragraph 58",
+   "text": "INTERNAL: objection-handling logic only; myth wording and disease-trial detail must not be published as-is."
+  },
+  {
+   "location": "Body table 1 row 1 cell 1",
+   "text": "Myth"
+  },
+  {
+   "location": "Body table 1 row 1 cell 2",
+   "text": "What the Evidence Shows"
+  },
+  {
+   "location": "Body table 1 row 1 cell 3",
+   "text": "Verdict"
+  },
+  {
+   "location": "Body table 1 row 1 cell 4",
+   "text": "Grade"
+  },
+  {
+   "location": "Body table 1 row 2 cell 1",
+   "text": "“Fish oil is fish oil; the label numbers don’t matter.”"
+  },
+  {
+   "location": "Body table 1 row 2 cell 2",
+   "text": "The total “fish oil” weight is not the same as its EPA+DHA content [P5: 3]. Prioritize EPA and DHA metrics on the Supplement Facts panel rather than relying only on total “Fish Oil” or “Omega-3” weight [P72: 3]."
+  },
+  {
+   "location": "Body table 1 row 2 cell 3",
+   "text": "Not supported by current evidence"
+  },
+  {
+   "location": "Body table 1 row 2 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 3 cell 1",
+   "text": "“If it smells fishy, it’s rancid.”"
+  },
+  {
+   "location": "Body table 1 row 3 cell 2",
+   "text": "Sensory checks (smell, taste, capsule colour, or stickiness) cannot reliably quantify peroxide value or TOTOX; clearly abnormal or foul-smelling products should not be used, but sensory inspection is not a substitute for independent batch testing [P91b: 31]."
+  },
+  {
+   "location": "Body table 1 row 3 cell 3",
+   "text": "Partly supported (abnormal smell is a reason to stop use; sensory checks cannot confirm quality)"
+  },
+  {
+   "location": "Body table 1 row 3 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 4 cell 1",
+   "text": "“Does fish oil even work?”"
+  },
+  {
+   "location": "Body table 1 row 4 cell 2",
+   "text": "This brief licenses no health-outcome claim. The public answer is that PeakFuel makes no health-outcome claims and points to what is printed and checkable: label amounts, the stated form and the certificate of analysis by lot number. Name no disease, trial, drug or dose."
+  },
+  {
+   "location": "Body table 1 row 4 cell 3",
+   "text": "No claim made"
+  },
+  {
+   "location": "Body table 1 row 4 cell 4",
+   "text": "n/a"
+  },
+  {
+   "location": "Body table 1 row 5 cell 1",
+   "text": "“Fish oil is dangerous if you take blood thinners.”"
+  },
+  {
+   "location": "Body table 1 row 5 cell 2",
+   "text": "Omega-3 supplements have the potential to interact with medications such as warfarin and similar anticoagulants; people taking these medications regularly should discuss possible interactions with their health care providers [P63: 3, 15]. People taking anticoagulant or antiplatelet medicines should consult a qualified clinician or pharmacist [P81: 3, 15, 16]."
+  },
+  {
+   "location": "Body table 1 row 5 cell 3",
+   "text": "Interaction potential exists; consult a clinician [P63: 3, 15][P81: 3, 15, 16]"
+  },
+  {
+   "location": "Body table 1 row 5 cell 4",
+   "text": "Strong (interaction/consultation)"
+  },
+  {
+   "location": "Body table 1 row 6 cell 1",
+   "text": "“High-dose fish oil is always safe.”"
+  },
+  {
+   "location": "Body table 1 row 6 cell 2",
+   "text": "Existing evidence from cardiovascular outcome trials indicates that high-dose omega-3 PUFA intake is associated with a dose-related increased risk of atrial fibrillation and gastrointestinal symptoms [P20: 3, 15, 16][P81: 16] (no comparison to PeakFuel’s serving is made)."
+  },
+  {
+   "location": "Body table 1 row 6 cell 3",
+   "text": "Not supported by current evidence"
+  },
+  {
+   "location": "Body table 1 row 6 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 7 cell 1",
+   "text": "“Fish oil causes burping and fishy aftertaste for everyone.”"
+  },
+  {
+   "location": "Body table 1 row 7 cell 2",
+   "text": "Commonly reported side effects include unpleasant taste, bad breath, heartburn, nausea, gastrointestinal discomfort, diarrhea, headache, and odoriferous sweat [P62: 3]. Fishy aftertaste, reflux, and gastrointestinal discomfort are reported with some omega-3 supplements [P76: 3]."
+  },
+  {
+   "location": "Body table 1 row 7 cell 3",
+   "text": "Not supported (reported with some supplements)"
+  },
+  {
+   "location": "Body table 1 row 7 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 8 cell 1",
+   "text": "“You need to take fish oil at a specific time of day for best absorption.”"
+  },
+  {
+   "location": "Body table 1 row 8 cell 2",
+   "text": "No particular time of day is established as best for all omega-3 products. Food can affect absorption, depending on the formulation and meal [P88: 18, 19]."
+  },
+  {
+   "location": "Body table 1 row 8 cell 3",
+   "text": "Not supported by current evidence"
+  },
+  {
+   "location": "Body table 1 row 8 cell 4",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 1 row 9 cell 1",
+   "text": "“rTG form is always better absorbed than other forms.”"
+  },
+  {
+   "location": "Body table 1 row 9 cell 2",
+   "text": "This brief licenses no form-versus-form claim. The public answer is to state the form printed on the label (rTG) and make no comparison to other forms or products."
+  },
+  {
+   "location": "Body table 1 row 9 cell 3",
+   "text": "No claim made"
+  },
+  {
+   "location": "Body table 1 row 9 cell 4",
+   "text": "n/a"
+  },
+  {
+   "location": "Body table 1 row 10 cell 1",
+   "text": "“Fish oil is ‘pure’ or ‘mercury-free.’”"
+  },
+  {
+   "location": "Body table 1 row 10 cell 2",
+   "text": "No research point supports a “pure,” “mercury-free,” or “contaminant-free” claim. Independent third-party testing, checked against the certifier’s current database for the specific product/batch, may provide additional information about contaminants, though a logo alone does not automatically guarantee every quality attribute [P73: 3, 31] (educational only; PeakFuel offers a certificate of analysis by lot number, not a certification program)."
+  },
+  {
+   "location": "Body table 1 row 10 cell 3",
+   "text": "Not supported by current evidence"
+  },
+  {
+   "location": "Body table 1 row 10 cell 4",
+   "text": "Insufficient-No Effect (for the claim of guaranteed purity)"
+  },
+  {
+   "location": "Body paragraph 99",
+   "text": "Population note: The safety profile distinctions matter. Atrial fibrillation risk is dose-related in high-dose cardiovascular outcome trials (Strong) [P20: 3, 15, 16][P81: 16]; commonly reported side effects are usually mild (Strong) [P62: 3]. These distinctions inform internal review only; the public safety answer is P63 and P81."
+  },
+  {
+   "location": "Body heading, paragraph 100",
+   "text": "5. Regulatory and Compliant Claim Guidelines"
+  },
+  {
+   "location": "Body heading, paragraph 101",
+   "text": "5.1 Green Light Claims (Structure-Function, Permitted)"
+  },
+  {
+   "location": "Body paragraph 102",
+   "text": "Green Light claims must be either Strong (confident wording) or Moderate (qualified “may” wording). Emerging, Insufficient, and No Effect claims are never Green Light."
+  },
+  {
+   "location": "Body table 2 row 1 cell 1",
+   "text": "Claim"
+  },
+  {
+   "location": "Body table 2 row 1 cell 2",
+   "text": "Licensed Wording"
+  },
+  {
+   "location": "Body table 2 row 1 cell 3",
+   "text": "Grade"
+  },
+  {
+   "location": "Body table 2 row 1 cell 4",
+   "text": "Population"
+  },
+  {
+   "location": "Body table 2 row 1 cell 5",
+   "text": "Evidence"
+  },
+  {
+   "location": "Body table 2 row 2 cell 1",
+   "text": "Cell membrane incorporation"
+  },
+  {
+   "location": "Body table 2 row 2 cell 2",
+   "text": "“Omega-3 fatty acids are incorporated into cell membranes throughout the body.”"
+  },
+  {
+   "location": "Body table 2 row 2 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 2 row 2 cell 4",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 2 row 2 cell 5",
+   "text": "[P7: 1, 2]"
+  },
+  {
+   "location": "Body table 2 row 3 cell 1",
+   "text": "Membrane composition and cell signalling"
+  },
+  {
+   "location": "Body table 2 row 3 cell 2",
+   "text": "“EPA and DHA can alter membrane composition and influence cell signalling.”"
+  },
+  {
+   "location": "Body table 2 row 3 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 2 row 3 cell 4",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 2 row 3 cell 5",
+   "text": "[P11: 1, 2]"
+  },
+  {
+   "location": "Body table 2 row 4 cell 1",
+   "text": "Nutritional source"
+  },
+  {
+   "location": "Body table 2 row 4 cell 2",
+   "text": "“Provides EPA and DHA, which are omega-3 fatty acids.”"
+  },
+  {
+   "location": "Body table 2 row 4 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 2 row 4 cell 4",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 2 row 4 cell 5",
+   "text": "[P14: 1, 2, 3]; amounts (Client Brief)"
+  },
+  {
+   "location": "Body table 2 row 5 cell 1",
+   "text": "Meal timing"
+  },
+  {
+   "location": "Body table 2 row 5 cell 2",
+   "text": "“Taking with a meal may improve tolerability.”"
+  },
+  {
+   "location": "Body table 2 row 5 cell 3",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 2 row 5 cell 4",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 2 row 5 cell 5",
+   "text": "[P89: 3, 19]"
+  },
+  {
+   "location": "Body paragraph 128",
+   "text": "Disclaimer wording and placement come from the Client Brief."
+  },
+  {
+   "location": "Body paragraph 129",
+   "text": "Note on Green Light scope: The only permitted structure-function claims for PeakFuel Omega-3 are:"
+  },
+  {
+   "location": "Body paragraph 130",
+   "text": "Omega-3 fatty acids are incorporated into cell membranes (Strong)"
+  },
+  {
+   "location": "Body paragraph 131",
+   "text": "EPA and DHA can alter membrane composition and influence cell signalling (Strong)"
+  },
+  {
+   "location": "Body paragraph 132",
+   "text": "The product provides EPA and DHA, which are omega-3 fatty acids (Strong)"
+  },
+  {
+   "location": "Body paragraph 133",
+   "text": "Taking with a meal may improve tolerability (Moderate)"
+  },
+  {
+   "location": "Body paragraph 134",
+   "text": "No cardiovascular, cognitive, eye, joint, mood, pregnancy, or children-related claims are Green Light."
+  },
+  {
+   "location": "Body heading, paragraph 135",
+   "text": "5.2 Red Light Claims (Explicitly Prohibited)"
+  },
+  {
+   "location": "Body table 3 row 1 cell 1",
+   "text": "Prohibited Claim"
+  },
+  {
+   "location": "Body table 3 row 1 cell 2",
+   "text": "Reason"
+  },
+  {
+   "location": "Body table 3 row 1 cell 3",
+   "text": "Nearest Compliant Alternative"
+  },
+  {
+   "location": "Body table 3 row 2 cell 1",
+   "text": "Treats, cures, prevents, or reduces risk of heart disease, heart attack, or stroke"
+  },
+  {
+   "location": "Body table 3 row 2 cell 2",
+   "text": "Disease claim; FDA structure-function rules prohibit; trial evidence does not support [P45: 3, 6, 7, 8][P68: 6, 7, 8][P77a: 7, 8]"
+  },
+  {
+   "location": "Body table 3 row 2 cell 3",
+   "text": "No compliant alternative. The 5.1 mechanism claim may be used on its own, never alongside heart-health language."
+  },
+  {
+   "location": "Body table 3 row 3 cell 1",
+   "text": "Lowers triglycerides (as a consumer claim)"
+  },
+  {
+   "location": "Body table 3 row 3 cell 2",
+   "text": "Biomarker claim tied to a condition (high triglycerides); requires medical context; do not reframe as ‘supports healthy levels’. [P66: 3, 4, 5, 7, 8][P80: 3, 7, 21, 24, 25, 27]"
+  },
+  {
+   "location": "Body table 3 row 3 cell 3",
+   "text": "No compliant alternative for consumer marketing"
+  },
+  {
+   "location": "Body table 3 row 4 cell 1",
+   "text": "Prevents or treats high blood pressure"
+  },
+  {
+   "location": "Body table 3 row 4 cell 2",
+   "text": "Disease claim; effects on blood pressure are smaller, more variable, and formulation-dependent [P66: 3, 4, 5, 7, 8]"
+  },
+  {
+   "location": "Body table 3 row 4 cell 3",
+   "text": "No compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 5 cell 1",
+   "text": "Prevents or treats atrial fibrillation"
+  },
+  {
+   "location": "Body table 3 row 5 cell 2",
+   "text": "Disease claim; evidence shows increased risk with high-dose [P20: 3, 15, 16][P81: 16]"
+  },
+  {
+   "location": "Body table 3 row 5 cell 3",
+   "text": "No compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 6 cell 1",
+   "text": "Improves or prevents dementia, Alzheimer’s disease, or cognitive decline"
+  },
+  {
+   "location": "Body table 3 row 6 cell 2",
+   "text": "Disease claim; trials show no effect in healthy older adults or established Alzheimer’s disease, and prevention is not established [P25: 3, 9, 23, 32][P58: 3, 9, 10][P79a: 3, 9, 10, 11, 12]"
+  },
+  {
+   "location": "Body table 3 row 6 cell 3",
+   "text": "No compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 7 cell 1",
+   "text": "Treats depression, anxiety, or ADHD"
+  },
+  {
+   "location": "Body table 3 row 7 cell 2",
+   "text": "Disease claim; evidence mixed/emerging at best [P64: 26, 27][P78a: 26, 27][P78c: 33, 34]"
+  },
+  {
+   "location": "Body table 3 row 7 cell 3",
+   "text": "No compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 8 cell 1",
+   "text": "Prevents or treats dry eye disease or AMD"
+  },
+  {
+   "location": "Body table 3 row 8 cell 2",
+   "text": "Disease claim; evidence shows no effect [P59: 13][P60: 3, 14]"
+  },
+  {
+   "location": "Body table 3 row 8 cell 3",
+   "text": "No compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 9 cell 1",
+   "text": "Treats arthritis or joint pain"
+  },
+  {
+   "location": "Body table 3 row 9 cell 2",
+   "text": "Disease claim; evidence mixed [P61: 3, 24, 25]"
+  },
+  {
+   "location": "Body table 3 row 9 cell 3",
+   "text": "No compliant alternative"
+  },
+  {
+   "location": "Body table 3 row 10 cell 1",
+   "text": "Treats or prevents asthma"
+  },
+  {
+   "location": "Body table 3 row 10 cell 2",
+   "text": "Disease claim; Client Brief prohibition"
+  },
+  {
+   "location": "Body table 3 row 10 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 11 cell 1",
+   "text": "Treats or prevents cancer"
+  },
+  {
+   "location": "Body table 3 row 11 cell 2",
+   "text": "Disease claim; Client Brief prohibition"
+  },
+  {
+   "location": "Body table 3 row 11 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 12 cell 1",
+   "text": "Claims about inflammatory conditions"
+  },
+  {
+   "location": "Body table 3 row 12 cell 2",
+   "text": "Disease claim; Client Brief prohibition"
+  },
+  {
+   "location": "Body table 3 row 12 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 13 cell 1",
+   "text": "Muscle recovery or performance"
+  },
+  {
+   "location": "Body table 3 row 13 cell 2",
+   "text": "Client Brief prohibition"
+  },
+  {
+   "location": "Body table 3 row 13 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 14 cell 1",
+   "text": "“Better absorbed” or “superior bioavailability”"
+  },
+  {
+   "location": "Body table 3 row 14 cell 2",
+   "text": "Form-versus-form comparison; not established as universal [P75: 17, 18, 19][P75c: 20]"
+  },
+  {
+   "location": "Body table 3 row 14 cell 3",
+   "text": "“Stated form: rTG” (factual label statement only)"
+  },
+  {
+   "location": "Body table 3 row 15 cell 1",
+   "text": "“Pure,” “fresher,” “never rancid,” “mercury-free,” “contaminant-free”"
+  },
+  {
+   "location": "Body table 3 row 15 cell 2",
+   "text": "Absolute quality/safety claims; not supported; a certification logo alone does not guarantee every quality attribute [P73: 3, 31]"
+  },
+  {
+   "location": "Body table 3 row 15 cell 3",
+   "text": "“Batch tested. Certificate of analysis by lot number.” (Client Brief)"
+  },
+  {
+   "location": "Body table 3 row 16 cell 1",
+   "text": "Smell or taste check as proof of quality"
+  },
+  {
+   "location": "Body table 3 row 16 cell 2",
+   "text": "Not supported by research [P91b: 31]"
+  },
+  {
+   "location": "Body table 3 row 16 cell 3",
+   "text": "“Certificate of analysis by lot number” (Client Brief)"
+  },
+  {
+   "location": "Body table 3 row 17 cell 1",
+   "text": "Nutrient synergy claims (D3/K2, curcumin, CoQ10)"
+  },
+  {
+   "location": "Body table 3 row 17 cell 2",
+   "text": "Not in product; no verified citation exists (claim guard G1 in the research file)"
+  },
+  {
+   "location": "Body table 3 row 17 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 18 cell 1",
+   "text": "Sustainability or “wild-caught” claims"
+  },
+  {
+   "location": "Body table 3 row 18 cell 2",
+   "text": "Prohibited by Client Brief; no source point."
+  },
+  {
+   "location": "Body table 3 row 18 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 19 cell 1",
+   "text": "Comparison with prescription omega-3 products"
+  },
+  {
+   "location": "Body table 3 row 19 cell 2",
+   "text": "Not permitted per Client Brief; prescription evidence cannot be generalized to ordinary fish oil [P47: 3, 4, 5, 7, 8][P68: 6, 7, 8]"
+  },
+  {
+   "location": "Body table 3 row 19 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 20 cell 1",
+   "text": "Dose, serving, or trial dose presented as a recommendation or target"
+  },
+  {
+   "location": "Body table 3 row 20 cell 2",
+   "text": "No universal RDA for EPA and DHA; trial doses are not dosing advice [P82: 3, 7, 8]"
+  },
+  {
+   "location": "Body table 3 row 20 cell 3",
+   "text": "“Directions: Take 2 softgels once daily with a meal.” (Client Brief)"
+  },
+  {
+   "location": "Body table 3 row 21 cell 1",
+   "text": "Product replaces eating fish"
+  },
+  {
+   "location": "Body table 3 row 21 cell 2",
+   "text": "Not supported; seafood guidance is food-based, not a supplement recommendation [P67: 35]"
+  },
+  {
+   "location": "Body table 3 row 21 cell 3",
+   "text": "“A source of EPA and DHA”"
+  },
+  {
+   "location": "Body table 3 row 22 cell 1",
+   "text": "Any claim aimed at under-18s"
+  },
+  {
+   "location": "Body table 3 row 22 cell 2",
+   "text": "Client Brief restriction"
+  },
+  {
+   "location": "Body table 3 row 22 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 23 cell 1",
+   "text": "Pregnancy, infants, children, or child development claims"
+  },
+  {
+   "location": "Body table 3 row 23 cell 2",
+   "text": "Client Brief restriction"
+  },
+  {
+   "location": "Body table 3 row 23 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body table 3 row 24 cell 1",
+   "text": "Results, reviews, ratings, or customer numbers"
+  },
+  {
+   "location": "Body table 3 row 24 cell 2",
+   "text": "Fictional brand; none exist (Client Brief)"
+  },
+  {
+   "location": "Body table 3 row 24 cell 3",
+   "text": "No alternative"
+  },
+  {
+   "location": "Body paragraph 208",
+   "text": "Citations for Red Light claims: the following research points support the null, mixed or risk findings, or the lack of evidence:"
+  },
+  {
+   "location": "Body paragraph 209",
+   "text": "Cognitive function: [P25: 3, 9, 23, 32][P56: 3, 9][P57: 10][P58: 3, 9, 10][P79a: 3, 9, 10, 11, 12]"
+  },
+  {
+   "location": "Body paragraph 210",
+   "text": "Eye health: [P59: 13][P60: 3, 14]"
+  },
+  {
+   "location": "Body paragraph 211",
+   "text": "Cardiovascular (ordinary supplements): [P45: 3, 6, 7, 8][P68: 6, 7, 8][P77a: 7, 8]"
+  },
+  {
+   "location": "Body paragraph 212",
+   "text": "Blood pressure and triglycerides: [P66: 3, 4, 5, 7, 8]"
+  },
+  {
+   "location": "Body paragraph 213",
+   "text": "Atrial fibrillation risk: [P20: 3, 15, 16][P81: 16]"
+  },
+  {
+   "location": "Body paragraph 214",
+   "text": "Joint pain: [P61: 3, 24, 25]"
+  },
+  {
+   "location": "Body paragraph 215",
+   "text": "Mood and ADHD: [P64: 26, 27][P78a: 26, 27][P78c: 33, 34]"
+  },
+  {
+   "location": "Body paragraph 216",
+   "text": "Form superiority: [P75: 17, 18, 19][P75c: 20]"
+  },
+  {
+   "location": "Body paragraph 217",
+   "text": "Purity/contaminants: [P73: 3, 31]"
+  },
+  {
+   "location": "Body paragraph 218",
+   "text": "Dosing: [P82: 3, 7, 8]"
+  },
+  {
+   "location": "Body heading, paragraph 219",
+   "text": "5.3 Regulatory Context"
+  },
+  {
+   "location": "Body paragraph 220",
+   "text": "United States (FDA/FTC): This brief applies the US structure-function claim framework. Structure-function claims describe the role of a nutrient in normal body function and must be truthful, not misleading, and substantiated. Disease claims (treating, preventing, or reducing risk of a disease) are drug claims and are not permitted for dietary supplements (absent an FDA-authorized or qualified health claim). [No source point: regulatory framework, not part of the research file.] No disease claim is permitted for PeakFuel Omega-3, regardless of evidence grade."
+  },
+  {
+   "location": "Body paragraph 221",
+   "text": "Structure-function notification: For a real client, confirm notification status before launch. Fictional brand: not applicable."
+  },
+  {
+   "location": "Body paragraph 222",
+   "text": "No qualified health claims: None are used in any PeakFuel Omega-3 content."
+  },
+  {
+   "location": "Body paragraph 223",
+   "text": "FTC substantiation: All claims must be substantiated by competent and reliable scientific evidence. [No source point: regulatory standard, not part of the research file.] The evidence grades in this brief reflect the strength of the research points provided; marketing copy must not exceed these grades."
+  },
+  {
+   "location": "Body heading, paragraph 224",
+   "text": "5.4 Educational Facts (Not Product Claims)"
+  },
+  {
+   "location": "Body paragraph 225",
+   "text": "These facts may be used to educate readers. They must not be converted into product claims or implied product benefits."
+  },
+  {
+   "location": "Body table 4 row 1 cell 1",
+   "text": "Educational Fact"
+  },
+  {
+   "location": "Body table 4 row 1 cell 2",
+   "text": "Citation"
+  },
+  {
+   "location": "Body table 4 row 2 cell 1",
+   "text": "Total “fish oil” weight is not the same as EPA+DHA content."
+  },
+  {
+   "location": "Body table 4 row 2 cell 2",
+   "text": "[P5: 3]"
+  },
+  {
+   "location": "Body table 4 row 3 cell 1",
+   "text": "Check the exact EPA and DHA amounts per serving on the Supplement Facts panel rather than relying only on total “Fish Oil” or “Omega-3” weight."
+  },
+  {
+   "location": "Body table 4 row 3 cell 2",
+   "text": "[P72: 3][P84: 3]"
+  },
+  {
+   "location": "Body table 4 row 4 cell 1",
+   "text": "If the label does not specify the form, the form cannot be assumed."
+  },
+  {
+   "location": "Body table 4 row 4 cell 2",
+   "text": "[P85: 3]"
+  },
+  {
+   "location": "Body table 4 row 5 cell 1",
+   "text": "Independent third-party testing or certification, checked against the certifier’s current database for the specific product/batch, may provide additional information about ingredient identity, contaminants, and oxidation, though a logo alone does not automatically guarantee every quality attribute. (educational only; PeakFuel offers a certificate of analysis by lot number, not a certification program)"
+  },
+  {
+   "location": "Body table 4 row 5 cell 2",
+   "text": "[P73: 3, 31][P86: 31]"
+  },
+  {
+   "location": "Body table 4 row 6 cell 1",
+   "text": "The five main chemical forms of omega-3 supplements are natural triglycerides, ethyl esters, re-esterified triglycerides, phospholipids, and free fatty acids."
+  },
+  {
+   "location": "Body table 4 row 6 cell 2",
+   "text": "[P74: 3, 17, 18, 19]"
+  },
+  {
+   "location": "Body table 4 row 7 cell 1",
+   "text": "Consumption of all forms increases plasma EPA and DHA levels."
+  },
+  {
+   "location": "Body table 4 row 7 cell 2",
+   "text": "[P40: 3, 17, 18, 19]"
+  },
+  {
+   "location": "Body table 4 row 8 cell 1",
+   "text": "Omega-3 oils can oxidize when exposed to oxygen, heat, light, and humidity; follow product-specific label and manufacturer storage directions."
+  },
+  {
+   "location": "Body table 4 row 8 cell 2",
+   "text": "[P91: 31]"
+  },
+  {
+   "location": "Body table 4 row 9 cell 1",
+   "text": "Oxidation markers have been measured in commercial omega-3 products; measuring them does not by itself show a health effect."
+  },
+  {
+   "location": "Body table 4 row 9 cell 2",
+   "text": "[P76a: 31]"
+  },
+  {
+   "location": "Body table 4 row 10 cell 1",
+   "text": "Added antioxidants such as tocopherols help preserve stability, though they do not eliminate the need for proper packaging, storage, and quality control."
+  },
+  {
+   "location": "Body table 4 row 10 cell 2",
+   "text": "[P87: 31]"
+  },
+  {
+   "location": "Body table 4 row 11 cell 1",
+   "text": "Sensory checks such as smell, taste, capsule colour, or stickiness cannot reliably quantify peroxide value or TOTOX; sensory inspection is not a substitute for independent batch testing."
+  },
+  {
+   "location": "Body table 4 row 11 cell 2",
+   "text": "[P91b: 31]"
+  },
+  {
+   "location": "Body table 4 row 12 cell 1",
+   "text": "No particular time of day is established as best for all omega-3 products; food can affect absorption, depending on the formulation and meal."
+  },
+  {
+   "location": "Body table 4 row 12 cell 2",
+   "text": "[P88: 18, 19]"
+  },
+  {
+   "location": "Body table 4 row 13 cell 1",
+   "text": "No “loading phase” is established or required by the cited studies."
+  },
+  {
+   "location": "Body table 4 row 13 cell 2",
+   "text": "[P82a: 1, 30]"
+  },
+  {
+   "location": "Body table 4 row 14 cell 1",
+   "text": "Commonly reported side effects include unpleasant taste, bad breath, heartburn, nausea, gastrointestinal discomfort, diarrhea, headache, and odoriferous sweat."
+  },
+  {
+   "location": "Body table 4 row 14 cell 2",
+   "text": "[P62: 3]"
+  },
+  {
+   "location": "Body table 4 row 15 cell 1",
+   "text": "Omega-3 dietary supplements have the potential to interact with medications such as warfarin and similar anticoagulants; people taking these medications regularly should discuss possible interactions with their health care providers."
+  },
+  {
+   "location": "Body table 4 row 15 cell 2",
+   "text": "[P63: 3, 15]"
+  },
+  {
+   "location": "Body table 4 row 16 cell 1",
+   "text": "People taking anticoagulant or antiplatelet medicines, those with bleeding disorders, and people with a fish allergy should consult a qualified clinician or pharmacist."
+  },
+  {
+   "location": "Body table 4 row 16 cell 2",
+   "text": "[P81: 3, 15, 16]"
+  },
+  {
+   "location": "Body heading, paragraph 258",
+   "text": "6. Strength of Evidence"
+  },
+  {
+   "location": "Body paragraph 259",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 5 row 1 cell 1",
+   "text": "Claim"
+  },
+  {
+   "location": "Body table 5 row 1 cell 2",
+   "text": "Population"
+  },
+  {
+   "location": "Body table 5 row 1 cell 3",
+   "text": "Evidence"
+  },
+  {
+   "location": "Body table 5 row 2 cell 1",
+   "text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body"
+  },
+  {
+   "location": "Body table 5 row 2 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 2 cell 3",
+   "text": "[P7: 1, 2]"
+  },
+  {
+   "location": "Body table 5 row 3 cell 1",
+   "text": "EPA and DHA can influence cell signalling"
+  },
+  {
+   "location": "Body table 5 row 3 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 3 cell 3",
+   "text": "[P11: 1, 2]"
+  },
+  {
+   "location": "Body table 5 row 4 cell 1",
+   "text": "Provides EPA and DHA, which are omega-3 fatty acids"
+  },
+  {
+   "location": "Body table 5 row 4 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 4 cell 3",
+   "text": "[P14: 1, 2, 3]"
+  },
+  {
+   "location": "Body table 5 row 5 cell 1",
+   "text": "Total fish oil weight ≠ EPA+DHA content"
+  },
+  {
+   "location": "Body table 5 row 5 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 5 cell 3",
+   "text": "[P5: 3]"
+  },
+  {
+   "location": "Body table 5 row 6 cell 1",
+   "text": "All supplement forms increase plasma EPA and DHA levels"
+  },
+  {
+   "location": "Body table 5 row 6 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 6 cell 3",
+   "text": "[P40: 3, 17, 18, 19]"
+  },
+  {
+   "location": "Body table 5 row 7 cell 1",
+   "text": "Commonly reported side effects are usually mild (unpleasant taste, bad breath, heartburn, nausea, GI discomfort, diarrhea, headache, odoriferous sweat) (pair with label warnings; not a reassurance)"
+  },
+  {
+   "location": "Body table 5 row 7 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 7 cell 3",
+   "text": "[P62: 3]"
+  },
+  {
+   "location": "Body table 5 row 8 cell 1",
+   "text": "Omega-3 supplements have potential to interact with warfarin and similar anticoagulants"
+  },
+  {
+   "location": "Body table 5 row 8 cell 2",
+   "text": "People taking anticoagulant medications"
+  },
+  {
+   "location": "Body table 5 row 8 cell 3",
+   "text": "[P63: 3, 15]"
+  },
+  {
+   "location": "Body table 5 row 9 cell 1",
+   "text": "Omega-3 fatty acids can oxidize when exposed to oxygen, heat, and light"
+  },
+  {
+   "location": "Body table 5 row 9 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 9 cell 3",
+   "text": "[P76a: 31][P91: 31]"
+  },
+  {
+   "location": "Body table 5 row 10 cell 1",
+   "text": "Added antioxidants help preserve stability but do not eliminate need for proper packaging, storage, and quality control"
+  },
+  {
+   "location": "Body table 5 row 10 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 10 cell 3",
+   "text": "[P87: 31] (single source: [31])"
+  },
+  {
+   "location": "Body table 5 row 11 cell 1",
+   "text": "Sensory checks cannot reliably quantify peroxide value or TOTOX"
+  },
+  {
+   "location": "Body table 5 row 11 cell 2",
+   "text": "General adult population"
+  },
+  {
+   "location": "Body table 5 row 11 cell 3",
+   "text": "[P91b: 31] (single source: [31])"
+  },
+  {
+   "location": "Body table 5 row 12 cell 1",
+   "text": "High-dose omega-3 has been associated with higher atrial-fibrillation risk in cardiovascular trials"
+  },
+  {
+   "location": "Body table 5 row 12 cell 2",
+   "text": "People taking high-dose omega-3 in cardiovascular outcome trials"
+  },
+  {
+   "location": "Body table 5 row 12 cell 3",
+   "text": "[P20: 3, 15, 16][P81: 16] (no comparison to PeakFuel’s serving is made)"
+  },
+  {
+   "location": "Body paragraph 296",
+   "text": "Boundary statements (not claims)"
+  },
+  {
+   "location": "Body table 6 row 1 cell 1",
+   "text": "Statement"
+  },
+  {
+   "location": "Body table 6 row 1 cell 2",
+   "text": "Citation"
+  },
+  {
+   "location": "Body table 6 row 2 cell 1",
+   "text": "No established RDA for EPA and DHA; the ALA Adequate Intake table is not an EPA/DHA dosing guide."
+  },
+  {
+   "location": "Body table 6 row 2 cell 2",
+   "text": "[P82: 3, 7, 8]"
+  },
+  {
+   "location": "Body table 6 row 3 cell 1",
+   "text": "No “loading phase” is established or required; no fixed 4-6 week whole-body saturation rule is established."
+  },
+  {
+   "location": "Body table 6 row 3 cell 2",
+   "text": "[P82a: 1, 30]"
+  },
+  {
+   "location": "Body table 6 row 4 cell 1",
+   "text": "No particular time of day is established as best for all omega-3 products"
+  },
+  {
+   "location": "Body table 6 row 4 cell 2",
+   "text": "[P88: 18, 19]"
+  },
+  {
+   "location": "Body heading, paragraph 305",
+   "text": "7. Primary Literature References"
+  },
+  {
+   "location": "Body paragraph 306",
+   "text": "References are numbered in order of first citation in Sections 1-6. Each entry is copied from the Verified Research Points file; nothing has been added. References in the file that this brief does not cite are not listed."
+  },
+  {
+   "location": "Body paragraph 307",
+   "text": "[1] Calder PC. Very long-chain n-3 fatty acids and human health: fact, fiction and the future. Proceedings of the Nutrition Society. 2018;77(1):52-72. doi:10.1017/S0029665117003950. PMID: 29039280. https://pubmed.ncbi.nlm.nih.gov/29039280/ (file ID R2)"
+  },
+  {
+   "location": "Body paragraph 308",
+   "text": "[2] Swanson D, Block R, Mousa SA. Omega-3 fatty acids EPA and DHA: health benefits throughout life. Advances in Nutrition. 2012;3(1):1-7. doi:10.3945/an.111.000893. PMID: 22332096. PMCID: PMC3262608. https://pmc.ncbi.nlm.nih.gov/articles/PMC3262608/ (file ID R3)"
+  },
+  {
+   "location": "Body paragraph 309",
+   "text": "[3] National Institutes of Health, Office of Dietary Supplements. Omega-3 Fatty Acids: Fact Sheet for Health Professionals. Updated August 22, 2025. https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/ (file ID R1)"
+  },
+  {
+   "location": "Body paragraph 310",
+   "text": "[4] Djuricic I, Calder PC. Pros and Cons of Long-Chain Omega-3 Polyunsaturated Fatty Acids in Cardiovascular Health. Annual Review of Pharmacology and Toxicology. 2023;63:383-406. doi:10.1146/annurev-pharmtox-051921-090208. PMID: 36662586. https://pubmed.ncbi.nlm.nih.gov/36662586/ (file ID R4)"
+  },
+  {
+   "location": "Body paragraph 311",
+   "text": "[5] Djuricic I, Calder PC. N-3 Fatty Acids (EPA and DHA) and Cardiovascular Health - Updated Review of Mechanisms and Clinical Outcomes. Current Atherosclerosis Reports. 2025;27(1):116. doi:10.1007/s11883-025-01363-2. PMID: 41247613. https://pubmed.ncbi.nlm.nih.gov/41247613/ (file ID R5)"
+  },
+  {
+   "location": "Body paragraph 312",
+   "text": "[6] Aung T, Halsey J, Kromhout D, et al.; Omega-3 Treatment Trialists’ Collaboration. Associations of Omega-3 Fatty Acid Supplement Use With Cardiovascular Disease Risks: Meta-analysis of 10 Trials Involving 77,917 Individuals. JAMA Cardiology. 2018;3(3):225-234. doi:10.1001/jamacardio.2017.5205. PMID: 29387889. PMCID: PMC5885893. https://pmc.ncbi.nlm.nih.gov/articles/PMC5885893/ (file ID R10)"
+  },
+  {
+   "location": "Body paragraph 313",
+   "text": "[7] Bhatt DL, Steg PG, Miller M, et al.; REDUCE-IT Investigators. Cardiovascular Risk Reduction with Icosapent Ethyl for Hypertriglyceridemia. New England Journal of Medicine. 2019;380(1):11-22. doi:10.1056/NEJMoa1812792. PMID: 30415628. https://pubmed.ncbi.nlm.nih.gov/30415628 (file ID R11)"
+  },
+  {
+   "location": "Body paragraph 314",
+   "text": "[8] Nicholls SJ, Lincoff AM, Garcia M, et al. Effect of High-Dose Omega-3 Fatty Acids vs Corn Oil on Major Adverse Cardiovascular Events in Patients at High Cardiovascular Risk: The STRENGTH Randomized Clinical Trial. JAMA. 2020;324(22):2268-2280. doi:10.1001/jama.2020.22258. PMID: 33190147. PMCID: PMC7667577. https://pubmed.ncbi.nlm.nih.gov/33190147 (file ID R12)"
+  },
+  {
+   "location": "Body paragraph 315",
+   "text": "[9] Sydenham E, Dangour AD, Lim WS. Omega 3 fatty acid for the prevention of cognitive decline and dementia. Cochrane Database of Systematic Reviews. 2012;6:CD005379. doi:10.1002/14651858.CD005379.pub3. PMID: 22696350. PMCID: PMC11830470. https://pubmed.ncbi.nlm.nih.gov/22696350/ (file ID R16)"
+  },
+  {
+   "location": "Body paragraph 316",
+   "text": "[10] Quinn JF, Raman R, Thomas RG, et al. Docosahexaenoic Acid Supplementation and Cognitive Decline in Alzheimer Disease: A Randomized Trial. JAMA. 2010;304(17):1903-1911. doi:10.1001/jama.2010.1510. PMID: 21045096. PMCID: PMC3259852. https://pubmed.ncbi.nlm.nih.gov/21045096/ (file ID R15)"
+  },
+  {
+   "location": "Body paragraph 317",
+   "text": "[11] Andrieu S, Guyonnet S, Coley N, et al. Effect of long-term omega 3 polyunsaturated fatty acid supplementation with or without multidomain intervention on cognitive function in elderly adults with memory complaints (MAPT): a randomised, placebo-controlled trial. The Lancet Neurology. 2017;16(5):377-389. doi:10.1016/S1474-4422(17)30040-6. PMID: 28359749. https://pubmed.ncbi.nlm.nih.gov/28359749/ (file ID R38)"
+  },
+  {
+   "location": "Body paragraph 318",
+   "text": "[12] Soininen H, Solomon A, Visser PJ, et al. 24-month intervention with a specific multinutrient in people with prodromal Alzheimer’s disease (LipiDiDiet): a randomised, double-blind, controlled trial. The Lancet Neurology. 2017;16(12):965-975. doi:10.1016/S1474-4422(17)30332-0. PMID: 29097166. PMCID: PMC5697936. https://pubmed.ncbi.nlm.nih.gov/29097166/ (file ID R39)"
+  },
+  {
+   "location": "Body paragraph 319",
+   "text": "[13] Age-Related Eye Disease Study 2 Research Group. Lutein + zeaxanthin and omega-3 fatty acids for age-related macular degeneration: the AREDS2 randomized clinical trial. JAMA. 2013;309(19):2005-2015. doi:10.1001/jama.2013.4997. PMID: 23644932. https://pubmed.ncbi.nlm.nih.gov/23644932/ (file ID R23)"
+  },
+  {
+   "location": "Body paragraph 320",
+   "text": "[14] Dry Eye Assessment and Management Study Research Group. n-3 Fatty Acid Supplementation for the Treatment of Dry Eye Disease. New England Journal of Medicine. 2018;378(18):1681-1690. doi:10.1056/NEJMoa1709691. PMID: 29652551. https://pubmed.ncbi.nlm.nih.gov/29652551/ (file ID R24)"
+  },
+  {
+   "location": "Body paragraph 321",
+   "text": "[15] Javaid M, Kadhim K, Bawamia B, et al. Bleeding Risk in Patients Receiving Omega-3 Polyunsaturated Fatty Acids: A Systematic Review and Meta-Analysis of Randomized Clinical Trials. Journal of the American Heart Association. 2024;13(10):e032390. doi:10.1161/JAHA.123.032390. PMID: 38742535. https://pubmed.ncbi.nlm.nih.gov/38742535/ (file ID R32)"
+  },
+  {
+   "location": "Body paragraph 322",
+   "text": "[16] Gencer B, Djousse L, Al-Ramady OT, et al. Effect of long-term marine omega-3 fatty acids supplementation on the risk of atrial fibrillation in randomized controlled trials of cardiovascular outcomes: a systematic review and meta-analysis. Circulation. 2021;144(25):1981-1990. doi:10.1161/CIRCULATIONAHA.121.055654. PMID: 34612056. https://pubmed.ncbi.nlm.nih.gov/34612056/ (file ID R13)"
+  },
+  {
+   "location": "Body paragraph 323",
+   "text": "[17] Dyerberg J, Madsen P, Møller JM, Aardestrup I, Schmidt EB. Bioavailability of marine n-3 fatty acid formulations. Prostaglandins, Leukotrienes and Essential Fatty Acids. 2010;83(3):137-141. doi:10.1016/j.plefa.2010.06.007. PMID: 20638827. https://pubmed.ncbi.nlm.nih.gov/20638827/ (file ID R18)"
+  },
+  {
+   "location": "Body paragraph 324",
+   "text": "[18] Lawson LD, Hughes BG. Human absorption of fish oil fatty acids as triacylglycerols, free acids, or ethyl esters. Biochemical and Biophysical Research Communications. 1988;152(1):328-335. doi:10.1016/S0006-291X(88)80718-6. PMID: 3358766. https://pubmed.ncbi.nlm.nih.gov/3358766/ (file ID R19)"
+  },
+  {
+   "location": "Body paragraph 325",
+   "text": "[19] Alijani S, Hahn A, Harris WS, Schuchardt JP. Bioavailability of EPA and DHA in humans: A comprehensive review. Progress in Lipid Research. 2025;97:101318. doi:10.1016/j.plipres.2024.101318. PMID: 39736417. https://pubmed.ncbi.nlm.nih.gov/39736417/ (file ID R36)"
+  },
+  {
+   "location": "Body paragraph 326",
+   "text": "[20] Urina-Triana M, David-Pardo DG, Urina-Triana M, et al. Efficacy of phospholipid-bound omega-3 versus standard omega-3 in patients with hypertriglyceridemia: a randomized clinical trial. BMC Complementary Medicine and Therapies. 2026;26(1):48. doi:10.1186/s12906-026-05245-1. PMID: 41514392. https://pubmed.ncbi.nlm.nih.gov/41514392/ (file ID R21)"
+  },
+  {
+   "location": "Body paragraph 327",
+   "text": "[21] Middleton P, Gomersall JC, Gould JF, et al. Omega-3 fatty acid addition during pregnancy. Cochrane Database of Systematic Reviews. 2018;11(11):CD003402. doi:10.1002/14651858.CD003402.pub3. PMID: 30480773. PMCID: PMC6516961. https://pubmed.ncbi.nlm.nih.gov/30480773/ (file ID R8)"
+  },
+  {
+   "location": "Body paragraph 328",
+   "text": "[23] Galizzi G. Omega-3 Fatty Acids and Alzheimer’s Disease: Toward a New Understanding of Neuroprotective Mechanisms and Intervention Strategies. Marine Drugs. 2026;24(7):224. doi:10.3390/md24070224. PMID: 42505964. PMCID: PMC13413024. https://pmc.ncbi.nlm.nih.gov/articles/PMC13413024/ (file ID R37)"
+  },
+  {
+   "location": "Body paragraph 329",
+   "text": "[24] Gkiouras K, Grammatikopoulou MG, Myrogiannis I, et al. Efficacy of n-3 fatty acid supplementation on rheumatoid arthritis’ disease activity indicators: a systematic review and meta-analysis of randomized placebo-controlled trials. Critical Reviews in Food Science and Nutrition. 2024;64(1):16-30. doi:10.1080/10408398.2022.2104210. PMID: 35900212. https://pubmed.ncbi.nlm.nih.gov/35900212/ (file ID R25)"
+  },
+  {
+   "location": "Body paragraph 330",
+   "text": "[25] Goldberg RJ, Katz J. A meta-analysis of the analgesic effects of omega-3 polyunsaturated fatty acid supplementation for inflammatory joint pain. Pain. 2007;129(1-2):210-223. doi:10.1016/j.pain.2007.01.020. PMID: 17335973. https://pubmed.ncbi.nlm.nih.gov/17335973/ (file ID R26)"
+  },
+  {
+   "location": "Body paragraph 331",
+   "text": "[26] Mocking RJT, Harmsen I, Assies J, et al. Meta-analysis and meta-regression of omega-3 polyunsaturated fatty acid supplementation for major depressive disorder. Translational Psychiatry. 2016;6(3):e756. doi:10.1038/tp.2016.29. PMID: 26978738. PMCID: PMC4872453. https://pmc.ncbi.nlm.nih.gov/articles/PMC4872453/ (file ID R27)"
+  },
+  {
+   "location": "Body paragraph 332",
+   "text": "[27] Kelaiditis CF, Gibson EL, Dyall SC. Effects of long-chain omega-3 polyunsaturated fatty acids on reducing anxiety and/or depression in adults: a systematic review and meta- analysis of randomised controlled trials. Prostaglandins, Leukotrienes and Essential Fatty Acids. 2023;192:102572. doi:10.1016/j.plefa.2023.102572. PMID: 37028202. https://pubmed.ncbi.nlm.nih.gov/37028202/ (file ID R28)"
+  },
+  {
+   "location": "Body paragraph 333",
+   "text": "[30] McGlory C, Gorissen SHM, Kamal M, et al. Omega-3 fatty acid supplementation attenuates skeletal muscle disuse atrophy during two weeks of unilateral leg immobilization in healthy young women. FASEB Journal. 2019;33(3):4586-4597. PMID: 30629458. https://pubmed.ncbi.nlm.nih.gov/30629458/ (file ID R40)"
+  },
+  {
+   "location": "Body paragraph 334",
+   "text": "[31] Hands JM, Anderson ML, Cooperman T, Frame LA. A Multi-Year Rancidity Analysis of 72 Marine and Microalgal Oil Omega-3 Supplements. Journal of Dietary Supplements. 2024;21(2):195-206. doi:10.1080/19390211.2023.2252064. PMID: 37712532. https://pubmed.ncbi.nlm.nih.gov/37712532/ (file ID R20)"
+  },
+  {
+   "location": "Body paragraph 335",
+   "text": "[32] Shahinfar H, Yazdian Z, Asgari Avini N, et al. A systematic review and dose response meta analysis of Omega 3 supplementation on cognitive function. Scientific Reports. 2025;15:30610. doi:10.1038/s41598-025-16129-8. PMID: 40836005. https://pubmed.ncbi.nlm.nih.gov/40836005/ (file ID R14)"
+  },
+  {
+   "location": "Body paragraph 336",
+   "text": "[33] Chang JPC, Su KP, Mondelli V, Pariante CM. Omega-3 Polyunsaturated Fatty Acids in Youths with Attention Deficit Hyperactivity Disorder: a Systematic Review and Meta-Analysis of Clinical Trials and Biological Studies. Neuropsychopharmacology. 2018;43(3):534-545. doi:10.1038/npp.2017.160. PMID: 28741625. PMCID: PMC5669464. https://pubmed.ncbi.nlm.nih.gov/28741625/ (file ID R29)"
+  },
+  {
+   "location": "Body paragraph 337",
+   "text": "[34] Händel MN, Rohde JF, Rimestad ML, et al. Efficacy and Safety of Polyunsaturated Fatty Acids Supplementation in the Treatment of ADHD in Children and Adolescents: A Systematic Review and Meta-Analysis of Clinical Trials. Nutrients. 2021;13(4):1226. doi:10.3390/nu13041226. PMID: 33917727. PMCID: PMC8068201. https://pubmed.ncbi.nlm.nih.gov/33917727/ (file ID R30)"
+  },
+  {
+   "location": "Body paragraph 338",
+   "text": "[35] Rimm EB, Appel LJ, Chiuve SE, et al. Seafood Long-Chain n-3 Polyunsaturated Fatty Acids and Cardiovascular Disease: A Science Advisory From the American Heart Association. Circulation. 2018;138(1):e35-e47. doi:10.1161/CIR.0000000000000574. PMID: 29773586. PMCID: PMC6903778. https://pubmed.ncbi.nlm.nih.gov/29773586/ (file ID R9)"
+  }
+ ]
+}

@@ -8,6 +8,8 @@ import { intake, parseDocument } from '../index.js';
 import { loadRulebook } from '../rulebook.js';
 import { createLLM, LimitReached } from '../llm/provider.js';
 import { adjudicateDocument, restate } from './adjudicate.js';
+import { loadSourceMaterial, sourceCheckDocument } from './source-check.js';
+import { SOURCE_PROMPT_VERSION } from './prompts.js';
 import { ADJ_PROMPT_VERSION } from './prompts.js';
 import { detectDocument } from './detect.js';
 import { scoreSeeded, scoreClean } from './score.js';
@@ -88,8 +90,11 @@ export function testSetItems({ set = 'all', caseId } = {}) {
   return ids ? items.filter(match) : items;
 }
 
-export async function runTestSet({ set = 'all', caseId, llm, log = console.log, outDir, adjudicate = false } = {}) {
+export async function runTestSet({ set = 'all', caseId, llm, log = console.log, outDir, adjudicate = false, sources = null } = {}) {
   llm ||= createLLM();
+  // Source check (step 8): only after adjudication, only with one company's stored sources.
+  const material = sources ? loadSourceMaterial(sources.root, sources.company) : null;
+  if (material && !adjudicate) throw new Error('the source check runs after the second check: add --adjudicate');
   const rb = loadRulebook();
   const started = new Date();
   const runId = `${started.toISOString().replace(/[-:]/g, '').slice(0, 15)}-${llm.provider}-${crypto.randomBytes(3).toString('hex')}`;
@@ -103,9 +108,10 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
     try {
       const r = await detectDocument(doc, { llm, rb, channel: item.channel, product: productFacts(item.product) });
       if (adjudicate) await adjudicateDocument(doc, r, { llm, rb, channel: item.channel, product: productFacts(item.product) });
+      if (material) await sourceCheckDocument(doc, r, { llm, rb, material, product: productFacts(item.product) });
       const score = item.kind === 'seeded' ? scoreSeeded(item.expected, doc, r) : item.kind === 'fresh' ? null : scoreClean(r);
       results.push({ ...item, expected: undefined, result: r, score });
-      log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded${r.adjudication ? `, adjudicated ${r.adjudication.candidates} (confirm ${r.adjudication.confirmed}, reject ${r.adjudication.rejected}, change ${r.adjudication.changed}, unverified ${r.adjudication.unverified})` : ''} (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
+      log(`  ${item.id}: ${r.findings.filter((f) => f.state === 'shown').length} shown, ${r.discarded.length} discarded${r.adjudication ? `, adjudicated ${r.adjudication.candidates} (confirm ${r.adjudication.confirmed}, reject ${r.adjudication.rejected}, change ${r.adjudication.changed}, unverified ${r.adjudication.unverified})` : ''}${r.source_check ? `, source check ${r.source_check.sentences} (says more ${r.source_check.says_more}, no change ${r.source_check.no_change}, unverified ${r.source_check.unverified})` : ''} (calls so far ${llm.stats.calls}, cache hits ${llm.stats.cacheHits})`);
     } catch (e) {
       if (e instanceof LimitReached) { stopped = e.message; log(`  ${e.message}`); break; }
       throw e;
@@ -113,7 +119,8 @@ export async function runTestSet({ set = 'all', caseId, llm, log = console.log, 
   }
   const run = {
     run_id: runId, started: started.toISOString(), finished: new Date().toISOString(), notice: llm.notice,
-    llm: llm.metadata(), prompt_version: PROMPT_VERSION, adjudication: adjudicate ? { prompt_version: ADJ_PROMPT_VERSION } : null, rulebook_version: rb.version, set, case: caseId ?? null,
+    llm: llm.metadata(), prompt_version: PROMPT_VERSION, adjudication: adjudicate ? { prompt_version: ADJ_PROMPT_VERSION } : null,
+    source_check: material ? { prompt_version: SOURCE_PROMPT_VERSION, company: material.company, sources: [...new Set(material.paragraphs.map((p) => `${p.source_id} v${p.version} ${p.source}`))], ledger_entries: material.entries.length } : null, rulebook_version: rb.version, set, case: caseId ?? null,
     documents_planned: items.length, documents_done: results.length, stopped, stats: { ...llm.stats },
     metrics: metrics(results), results,
   };
@@ -247,6 +254,43 @@ export async function planTestSet({ set = 'all', caseId, llm }) {
   };
   for (const item of testSetItems({ set, caseId })) await detectDocument(loadDoc(item.file), { llm: planner, rb, channel: item.channel, product: productFacts(item.product) });
   return { needed, cached, inputChars, cap: llm.config.limits.max_calls_per_run };
+}
+
+/**
+ * Source-check plan: replays the saved detection and second-check answers (no calls), then counts the source-check
+ * calls not yet cached. Worst case counts every call with its 2 retries. Nothing is sent.
+ */
+export async function planSourceCheck({ set = 'all', caseId, llm, sources, outputTokens = 150 }) {
+  const rb = loadRulebook();
+  const material = loadSourceMaterial(sources.root, sources.company);
+  const out = { documents: 0, detection_not_cached: 0, sentences: 0, no_passage: 0, needed: 0, cached: 0, inputChars: 0, perDocument: [] };
+  const replay = {
+    ...llm,
+    call: async (task, req) => {
+      if (String(req.cacheTag || '').startsWith('source-check')) {
+        if (llm.isCached(task, req)) { out.cached++; return llm.call(task, req); }
+        out.needed++; out.inputChars += (req.system || '').length + req.user.length + JSON.stringify(req.schema).length;
+        return { ok: false, reason: 'plan' };
+      }
+      if (!llm.isCached(task, req)) { out.detection_not_cached++; return { ok: false, reason: 'not cached' }; }
+      return llm.call(task, req);
+    },
+  };
+  for (const item of testSetItems({ set, caseId })) {
+    const doc = loadDoc(item.file);
+    const product = productFacts(item.product);
+    const r = await detectDocument(doc, { llm: replay, rb, channel: item.channel, product });
+    await adjudicateDocument(doc, r, { llm: replay, rb, channel: item.channel, product });
+    const before = out.needed;
+    const s = await sourceCheckDocument(doc, r, { llm: replay, rb, material, product });
+    out.documents++; out.no_passage += s.no_passage; out.sentences += s.sentences;
+    out.perDocument.push({ id: item.id, calls: out.needed - before });
+  }
+  const model = llm.models.adjudicate;
+  const pr = llm.config.providers?.[llm.provider]?.pricing_per_million_usd || {};
+  const price = typeof pr.input === 'number' ? pr : pr[model];
+  const cost = (calls) => (price ? (calls * (out.inputChars / Math.max(out.needed, 1) / 4) * price.input + calls * outputTokens * price.output) / 1e6 : null);
+  return { ...out, model, worst_case_calls: out.needed * 3, cost_usd: cost(out.needed), worst_case_cost_usd: cost(out.needed * 3), cap: llm.config.limits.max_calls_per_run, cap_usd: llm.config.limits.max_cost_usd_per_run };
 }
 
 /** Re-score a saved run against the current answer keys and scoring rules. No model calls. */

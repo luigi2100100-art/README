@@ -308,10 +308,18 @@ Build order: SPEC_v2.md section 13.
 - Approved with three changes, all built: possible matches by word overlap, confirmed or rejected by the client with who and when, never automatic; the matching label is "Matches your source's wording" with "This does not say your source is enough evidence" on every such row; tests that "Green", "approved", "compliant" and "safe" never appear.
 - Built: `src/sources/bands.js` (see SPEC 3.3a), the "Claims and your sources" list in the report, the client's answers in the ledger (`recordMatch`; command `ledger match ... --answer confirmed|rejected|accepted`). Ledger entries now keep the source paragraph their quote is in, so the page is compared with the source's own words.
 - Tests: `test/bands.test.js` (7 tests). Full check: 257 pass, 0 fail.
-- Next: nothing started. A plan for passing source passages into Sonnet's re-check was given in the chat reply of 2026-12-12; waiting for the owner.
+- Next: the source-passages re-check (below).
+
+## Source passages in Sonnet's re-check (2026-12-12, code only, stand-in model, no paid calls)
+- Approved: the re-check plan including passages from "possible match" entries; Pratham builds the test ledger from the briefs.
+- Built: `src/detect/source-check.js` (see SPEC 3.3a), prompt, schema and 3 fictional few-shot examples (`tests/fewshot/source_check_examples.json`), the raise-only hook in `restate`, the runner and CLI flags (`detect <set> --adjudicate --sources-company <name> --sources-root <dir>`, and `--plan` with them for the source-check cost), and a report section "Sentences compared with your source passages".
+- Test company: "PeakFuel (test)" in `tests/sources-store/` with both research briefs (S001 omega-3, S002 creatine), no ledger entries yet.
+- Claim Sheet: template `examples/claim-sheet/claim-sheet-PeakFuel-test.xlsx` (lists the stored file names); `ledger sheet-check <sheet.xlsx> --company "PeakFuel (test)" --root tests/sources-store` reports each row accepted or rejected with the reason and adds nothing; `ledger import` adds the accepted rows only.
+- Tests: `test/source-check.test.js` (8 tests) and one more in `test/sources.test.js`. Full check: 266 pass, 0 fail.
+- Known: without ledger entries, omega-06 gets three absorption passages but not the brief's "with a meal" passage (no shared words with "breakfast"); not tuned. The ledger (Pratham) is the intended route for it.
 
 ## Waiting on the owner
-- The plan for source passages in Sonnet's re-check (no build until approved).
+- The filled Claim Sheet. Then: import it into `tests/sources-store`, and give the `--plan` figure for the re-check on omega-06, creatine-03, the 8 clean and the 20 fresh files. Nothing paid until approved.
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

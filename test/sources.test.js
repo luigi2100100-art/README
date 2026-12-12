@@ -8,7 +8,7 @@ import path from 'node:path';
 import { ROOT } from './helpers.js';
 import { intake, parseDocument } from '../src/index.js';
 import { addSource, listSources, readSource, sourcesSnapshot, companyDir, SourceError, ACCEPTED } from '../src/sources/store.js';
-import { addEntry, listEntries, quoteCheck, recheckLedger, addSourceAndRecheck, claimSheetXlsx, importClaimSheet, CLAIM_SHEET_HELP, normQuote } from '../src/sources/ledger.js';
+import { addEntry, listEntries, quoteCheck, recheckLedger, addSourceAndRecheck, claimSheetXlsx, importClaimSheet, checkClaimSheet, CLAIM_SHEET_HELP, normQuote } from '../src/sources/ledger.js';
 import { xlsxFromRows, readTemplateRows } from '../src/facts/load.js';
 import { sourcesRecord } from '../src/report/run.js';
 import { loadRulebook, requiredStatements } from '../src/rulebook.js';
@@ -171,4 +171,40 @@ test('Claim Sheet: the optional spreadsheet; each row passes the quote check or 
   assert.deepEqual(r.rejected.map((x) => x.row), [4, 5]);
   assert.match(r.rejected[0].reason, /No quote, no entry/);
   assert.match(r.rejected[1].reason, /no stored source named "rival\.txt" for this company/, 'another company\'s file is never found');
+});
+
+test('Claim Sheet check: every row accepted or rejected with the reason, and nothing is added', () => {
+  const root = tmp();
+  add(root, 'PeakFuel', BRIEF, briefBytes);
+  add(root, 'Rival Labs', 'rival.txt', Buffer.from('Rival creatine helps every athlete win more often.\n'));
+  // The template lists this company's stored file names, and only those.
+  const help = readTemplateRows(claimSheetXlsx({ files: listSources(root, 'PeakFuel').map((x) => x.name) }))[1];
+  assert.match(help[1], new RegExp(`Stored: ${BRIEF.replace(/[.]/g, '\\.')}`));
+  assert.doesNotMatch(help.join(' '), /rival/);
+  const sheet = xlsxFromRows([CLAIM_SHEET_HELP[0], CLAIM_SHEET_HELP[1],
+    ['Creatine may support strength in older adults who train.', BRIEF, OLDER, '', '', ''],
+    ['Creatine builds muscle in everyone.', BRIEF, 'creatine builds muscle in everyone', '', '', ''],
+    ['Creatine may support strength.', 'rival.txt', 'Rival creatine helps every athlete win', '', '', ''],
+    ['Creatine may support strength.', BRIEF, 'creatine may support', '', '', ''],
+    ['Creatine may support strength in older adults who train.', BRIEF, OLDER, '', '', ''],
+    ['Creatine may support strength.', BRIEF, OLDER, '', '', 'miracle'],
+    ['Creatine may support strength.', BRIEF, '', '', '', ''],
+    ['', BRIEF, OLDER, '', '', '']], 'Claim Sheet');
+  const { rows } = checkClaimSheet(root, 'PeakFuel', sheet);
+  assert.deepEqual(rows.map((r) => [r.row, r.accepted]), [[3, true], [4, false], [5, false], [6, false], [7, false], [8, false], [9, false], [10, false]]);
+  const why = rows.map((r) => r.reason);
+  assert.match(why[0], /found word for word in .* version 1, Body paragraph/);
+  assert.match(why[1], /No quote, no entry: the quote is not in/);
+  assert.match(why[2], /no stored source named "rival\.txt"/);
+  assert.doesNotMatch(why[2], /Rival Labs|helps every athlete/, 'another company\'s files are never named');
+  assert.match(why[3], /at least 4 are needed/);
+  assert.match(why[4], /same claim and quote as row 3/);
+  assert.match(why[5], /claim type must be one of/);
+  assert.match(why[6], /quote cell is empty/);
+  assert.match(why[7], /claim cell is empty/);
+  assert.equal(listEntries(root, 'PeakFuel').entries.length, 0, 'the check adds nothing');
+  // The import adds exactly the accepted rows; checking again then says the row is already in the ledger.
+  const imp = importClaimSheet(root, 'PeakFuel', sheet, { who: 'Ana', at: AT });
+  assert.deepEqual([imp.added.length, imp.rejected.length], [1, 7]);
+  assert.match(checkClaimSheet(root, 'PeakFuel', sheet).rows[0].reason, /already in the ledger as L001/);
 });

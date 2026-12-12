@@ -131,24 +131,59 @@ export const CLAIM_SHEET_HELP = [
   ['Claim', 'Source file', 'Quote from the source', 'Who it is for', 'Dose or condition', 'Claim type'],
   ['One claim per row, as you want to say it.', 'The file name, as stored (see "sources list").', 'At least 4 words, copied exactly from one paragraph of that file.', 'Optional, e.g. "trained adults".', 'Optional, e.g. "3-5 g a day".', `Optional: ${CLAIM_TYPES.join(', ')}.`],
 ];
-export const claimSheetXlsx = () => xlsxFromRows(CLAIM_SHEET_HELP, 'Claim Sheet', [40, 34, 60, 22, 22, 20]);
+/** The blank Claim Sheet. With `files`, the help row lists the stored file names to copy into "Source file". */
+export const claimSheetXlsx = ({ files = [] } = {}) => {
+  const help = [...CLAIM_SHEET_HELP[1]];
+  if (files.length) help[1] = `${help[1]} Stored: ${files.join('; ')}`;
+  return xlsxFromRows([CLAIM_SHEET_HELP[0], help], 'Claim Sheet', [40, 34, 60, 22, 22, 20]);
+};
 
 /**
- * Import a filled-in Claim Sheet. Each row passes the quote check or is not added; the result lists both.
- * The file name is looked up among this company's sources only.
+ * Check each row of a filled-in Claim Sheet, writing nothing: the same checks the import makes.
+ * Returns { rows: [{ row, claim, accepted, reason, source, location }] }.
  */
-export function importClaimSheet(root, company, bytes, { who, at, product = null }) {
+export function checkClaimSheet(root, company, bytes, { product = null } = {}) {
   const rows = readTemplateRows(bytes);
   const sources = listSources(root, company, { product });
-  const added = [], rejected = [];
+  const existing = listEntries(root, company).entries;
+  const seen = new Map();
+  const out = [];
   for (const [k, row] of rows.entries()) {
     const [claim = '', file = '', quote = '', population = '', dose = '', type = ''] = row.map((x) => String(x ?? '').trim());
-    if (k === 0 || !claim || claim === CLAIM_SHEET_HELP[1][0]) continue;
-    const matches = sources.filter((s) => s.name === file);
-    if (matches.length !== 1) { rejected.push({ row: k + 1, claim, reason: matches.length ? `"${file}" matches more than one stored source; add a product` : `no stored source named "${file}" for this company` }); continue; }
+    if (k === 0 || claim === CLAIM_SHEET_HELP[1][0] || (!claim && !file && !quote)) continue;
+    const r = { row: k + 1, claim, accepted: false, reason: '', source: file || null, location: null, entry: { claim_text: claim, source_quote: quote, population, dose_or_condition: dose, claim_type: type || null } };
+    out.push(r);
+    const matches = sources.filter((x) => x.name === file);
+    const key = `${claimNorm(claim)}|${normQuote(quote).toLowerCase()}`;
+    if (!claim) r.reason = 'the claim cell is empty';
+    else if (type && !CLAIM_TYPES.includes(type)) r.reason = `claim type must be one of: ${CLAIM_TYPES.join(', ')}`;
+    else if (!file) r.reason = 'the source file cell is empty';
+    else if (matches.length !== 1) r.reason = matches.length ? `"${file}" matches more than one stored source; add a product` : `no stored source named "${file}" for this company (stored: ${sources.map((x) => x.name).join('; ') || 'none'})`;
+    else if (!quote) r.reason = 'the quote cell is empty. No quote, no entry';
+    else if (seen.has(key)) r.reason = `same claim and quote as row ${seen.get(key)}`;
+    else {
+      const dup = existing.find((e) => `${claimNorm(e.claim_text)}|${e.source_quote.toLowerCase()}` === key);
+      const chk = quoteCheck(root, company, { source_id: matches[0].id, version: null, quote });
+      if (dup) r.reason = `already in the ledger as ${dup.id}`;
+      else if (!chk.ok) r.reason = `No quote, no entry: ${chk.said}`;
+      else Object.assign(r, { accepted: true, reason: `quote found word for word in ${chk.source.name} version ${chk.source.version}, ${chk.location}`, source_id: matches[0].id, location: chk.location });
+    }
+    if (r.accepted) seen.set(key, r.row);
+  }
+  return { rows: out };
+}
+
+/**
+ * Import a filled-in Claim Sheet: only the rows that pass checkClaimSheet are added; the result lists both.
+ */
+export function importClaimSheet(root, company, bytes, { who, at, product = null }) {
+  if (!who || !String(who).trim()) throw new SourceError('who added the entries is needed');
+  const added = [], rejected = [];
+  for (const r of checkClaimSheet(root, company, bytes, { product }).rows) {
+    if (!r.accepted) { rejected.push({ row: r.row, claim: r.claim, reason: r.reason }); continue; }
     try {
-      added.push(addEntry(root, company, { claim_text: claim, source_id: matches[0].id, source_quote: quote, population, dose_or_condition: dose, claim_type: type || null }, { who, at }));
-    } catch (e) { if (e instanceof SourceError) rejected.push({ row: k + 1, claim, reason: e.message }); else throw e; }
+      added.push(addEntry(root, company, { ...r.entry, source_id: r.source_id }, { who, at }));
+    } catch (e) { if (e instanceof SourceError) rejected.push({ row: r.row, claim: r.claim, reason: e.message }); else throw e; }
   }
   return { added, rejected };
 }

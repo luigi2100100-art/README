@@ -117,6 +117,12 @@ ${table(['Claim', 'Where', 'Result', 'Your source'], r.claims_and_sources.map((c
     c.entry ? `${esc(c.entry.id)}: “${esc(c.entry.quote)}”<br><small>${esc(c.entry.source)}, version ${esc(c.entry.version)}, ${esc(c.entry.location)}</small>`
       : c.possible.length ? c.possible.map((p) => `${esc(p.id)}: “${esc(p.claim)}”<br><small>Words in common: ${esc(p.shared_words.join(', '))}. ${esc(p.source)}, version ${esc(p.version)}</small>`).join('<br>') : '—',
   ]))}` : ''}
+${(r.source_check_log || []).length ? `<h2>Sentences compared with your source passages (${r.source_check_log.length})</h2>
+<p><small>A second model read up to 3 passages from your own stored files next to these sentences. Its quotes were checked word for word in code. This check can only add a problem to the list; it never removes one.</small></p>
+${table(['Sentence', 'Where', 'Result', 'Your source says'], r.source_check_log.map((c) => [
+    sentenceHtml(c), esc(c.where), `<b>${esc(c.result)}.</b>${c.page_quote ? `<br><small>Words on the page: “${esc(c.page_quote)}”</small>` : ''}${c.why ? `<br><small>${esc(c.why)}</small>` : ''}`,
+    c.passage ? `“${esc(c.source_quote)}”<br><small>${esc(c.passage.source)}, version ${esc(c.passage.version)}, ${esc(c.passage.location)}</small>` : '—',
+  ]))}` : ''}
 <h2>Left untouched and context mismatches (${r.left_untouched.length + r.context_mismatches.length})</h2>
 ${r.context_mismatches.length ? `<h3>Facts that do not match your product (${r.context_mismatches.length})</h3>
 <p class="note"><small>Compared by code with your product facts. These are never changed automatically: only you know whether the page or the facts file is right.</small></p>

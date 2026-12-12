@@ -1,0 +1,41 @@
+{
+ "company": "PeakFuel (test)",
+ "company_key": "peakfuel (test)",
+ "sources": [
+  {
+   "id": "S001",
+   "name": "Executive_Research_Brief_Omega-3_V5.1_Writer-Facing.docx",
+   "product": "omega3",
+   "product_key": "omega3",
+   "kind": "research_brief",
+   "versions": [
+    {
+     "version": 1,
+     "sha256": "610e930fe29b7ea35a1a315b543fa720c16320c021ed4f997d957c1a9689120a",
+     "file": "original.docx",
+     "added_by": "Owner",
+     "added_at": "2026-12-12T04:51:55Z",
+     "paragraphs": 338
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "product": "creatine",
+   "product_key": "creatine",
+   "kind": "research_brief",
+   "versions": [
+    {
+     "version": 1,
+     "sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+     "file": "original.docx",
+     "added_by": "Owner",
+     "added_at": "2026-12-12T04:51:55Z",
+     "paragraphs": 165
+    }
+   ]
+  }
+ ],
+ "version": 2
+}

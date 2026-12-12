@@ -23,7 +23,7 @@ export const OVERLAP_MIN_WORDS = 3;
 export const OVERLAP_MIN_SHARE = 0.5;
 
 const flat = claimNorm;
-const content = (t) => [...new Set(wordList(t).filter((w) => !FUNCTION_WORDS.has(w) && w.length > 2 && !/^\d/.test(w)).map(base))];
+export const content = (t) => [...new Set(wordList(t).filter((w) => !FUNCTION_WORDS.has(w) && w.length > 2 && !/^\d/.test(w)).map(base))];
 const claimKey = (t) => flat(t);
 
 /** Word overlap between a page claim and a ledger entry's claim. */
@@ -35,7 +35,7 @@ export function overlap(a, b) {
 }
 
 /** Whether the page sentence contains the entry's claim or its source quote word for word. */
-const exactMatch = (sentence, e) => [e.claim_text, e.source_quote].some((t) => flat(t).length > 0 && flat(sentence).includes(flat(t)));
+export const exactMatch = (sentence, e) => [e.claim_text, e.source_quote].some((t) => flat(t).length > 0 && flat(sentence).includes(flat(t)));
 
 /** Reasons a matched claim needs checking against its source (none: the wording matches). */
 export function differences(sentence, entry, { product = null, highSeverity = false } = {}) {
@@ -130,4 +130,16 @@ function optionsFor(r) {
     { label: 'Remove or change the claim', decision: null },
   ];
   return [];
+}
+
+/**
+ * Ledger entries for one page sentence (used by the source check): matched (word for word, or confirmed or accepted by
+ * the client) and possible matches by word overlap (not rejected by the client).
+ */
+export function entriesFor(sentence, entries = [], decisions = []) {
+  const key = flat(sentence);
+  const last = (id) => decisions.filter((d) => d.claim_norm === key && d.entry_id === id).at(-1)?.decision || null;
+  const matched = entries.filter((e) => exactMatch(sentence, e) || ['confirmed', 'accepted'].includes(last(e.id)));
+  const possible = entries.filter((e) => !matched.includes(e) && last(e.id) !== 'rejected' && overlap(sentence, e.claim_text).possible);
+  return { matched, possible };
 }

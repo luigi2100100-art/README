@@ -1,0 +1,26 @@
+{
+  "_note": "Fictional examples for the source check prompt (a magnesium product, not PeakFuel). Never test answers or test documents.",
+  "examples": [
+    {
+      "sentence": "Magnesium glycinate may support restful sleep in adults with low magnesium intake.",
+      "passage": "In adults with low dietary magnesium intake, magnesium supplementation may support sleep quality (Lee et al., 2021).",
+      "says_more": false, "relation": "supports",
+      "source_quote": "magnesium supplementation may support sleep quality",
+      "page_quote": "may support restful sleep in adults with low magnesium intake"
+    },
+    {
+      "sentence": "Magnesium helps everyone fall asleep faster.",
+      "passage": "In adults with low dietary magnesium intake, magnesium supplementation may support sleep quality (Lee et al., 2021).",
+      "says_more": true, "relation": "broader_population",
+      "source_quote": "In adults with low dietary magnesium intake",
+      "page_quote": "helps everyone fall asleep faster"
+    },
+    {
+      "sentence": "Taking magnesium at night boosts how much your body absorbs.",
+      "passage": "Taking magnesium with an evening meal may reduce stomach upset in some adults (Ortiz, 2019).",
+      "says_more": true, "relation": "different_outcome",
+      "source_quote": "may reduce stomach upset in some adults",
+      "page_quote": "boosts how much your body absorbs"
+    }
+  ]
+}

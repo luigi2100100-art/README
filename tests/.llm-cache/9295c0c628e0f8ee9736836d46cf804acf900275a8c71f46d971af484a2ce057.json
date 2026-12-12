@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p20",
+    "claim": "Bone mineralization & calcium absorption is supported by strong evidence.",
+    "source_quote": "Bone mineralization & calcium absorption",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p26",
+    "claim": "Fetal skeletal development is supported by strong evidence.",
+    "source_quote": "Fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

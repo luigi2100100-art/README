@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "Supports respiratory health",
+    "source_quote": "Supports respiratory health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p4",
+    "claim": "Supports neurological health",
+    "source_quote": "Supports neurological health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

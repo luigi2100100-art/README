@@ -1,0 +1,33 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p14",
+    "claim": "Softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption of fat-soluble vitamin D.",
+    "source_quote": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption",
+    "population": "",
+    "dose_or_condition": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT)",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p10",
+    "claim": "An expired vitamin D supplement does not become toxic; it simply loses potency.",
+    "source_quote": "an expired vitamin D supplement does not become toxic",
+    "population": "",
+    "dose_or_condition": "expired supplement",
+    "claim_type": "safety"
+   },
+   {
+    "para_id": "p34",
+    "claim": "Sunscreen, indoor work, latitude, and skin tone cause a documented, real reduction in cutaneous vitamin D synthesis.",
+    "source_quote": "documented, real reduction in cutaneous synthesis from sunscreen, indoor work, latitude, and skin tone",
+    "population": "Limited Sun-Exposure Consumers (indoor workers, northern climates, higher melanin)",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   }
+  ]
+ }
+}

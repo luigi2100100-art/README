@@ -1,0 +1,41 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p13",
+    "claim": "Older adults (75+): to support bone density and reduce fall/fracture risk, per Endocrine Society guidance.",
+    "source_quote": "To support bone density and reduce fall/fracture risk",
+    "population": "Older adults (75+)",
+    "dose_or_condition": "per Endocrine Society guidance",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p14",
+    "claim": "Pregnant individuals: to support maternal health and fetal skeletal development, where appropriate for the individual.",
+    "source_quote": "To support maternal health and fetal skeletal development",
+    "population": "Pregnant individuals",
+    "dose_or_condition": "where appropriate for the individual",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight in people with darker skin tones.",
+    "source_quote": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight",
+    "population": "People with darker skin tones",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p18",
+    "claim": "Celiac disease, Crohn's disease, or a history of gastric bypass surgery can impair vitamin absorption from food.",
+    "source_quote": "can impair vitamin absorption from food",
+    "population": "People with malabsorption conditions",
+    "dose_or_condition": "Celiac disease, Crohn's disease, or a history of gastric bypass surgery",
+    "claim_type": "population"
+   }
+  ]
+ }
+}

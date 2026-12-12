@@ -363,8 +363,10 @@ Build order: SPEC_v2.md section 13.
 - Brief 3 stored ("Vitamin D brief 3 (test)"), Part A as built: 4 drafts, committed before any key. Part B plan: 12 calls, ~US$0.183 (worst 36, US$0.561).
 - Tests: 290 pass, 0 fail.
 
+- Brief 3 Part B (approved): 16 calls, US$0.166; 53 drafts (4 Part A + 49 text), 3 dropped by checks. Committed before any key (`tests/brief-drafts/vitamin-d-3/`).
+
 ## Waiting on the owner
-- Approval for Part B on brief 3 (US$0.183, worst case US$0.561), then the key.
+- The brief 3 key, then scoring by the same method.
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 

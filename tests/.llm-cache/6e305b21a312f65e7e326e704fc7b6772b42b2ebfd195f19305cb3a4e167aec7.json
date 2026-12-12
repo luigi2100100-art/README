@@ -1,0 +1,57 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p3",
+    "claim": "Taking vitamin D on an empty stomach or with water alone limits absorption, since the vitamin is fat-soluble.",
+    "source_quote": "Taking vitamin D on an empty stomach or with water alone limits absorption",
+    "population": "",
+    "dose_or_condition": "on an empty stomach or with water alone",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p4",
+    "claim": "Take vitamin D alongside a meal containing healthy fats (avocado, eggs, nuts, olive oil, full-fat dairy).",
+    "source_quote": "Take it alongside a meal containing healthy fats",
+    "population": "",
+    "dose_or_condition": "with a meal containing healthy fats",
+    "claim_type": "dose"
+   },
+   {
+    "para_id": "p9",
+    "claim": "Vitamin D3 is generally more effective than D2 at raising and maintaining blood levels.",
+    "source_quote": "D3 is generally more effective at raising and maintaining blood levels",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p12",
+    "claim": "Vitamin D requirements can vary with body size and health status.",
+    "source_quote": "Vitamin D requirements can vary with body size and health status",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p15",
+    "claim": "Certain medications (weight-loss drugs, steroids, cholesterol-lowering agents, anticonvulsants) can interfere with vitamin D absorption or metabolism.",
+    "source_quote": "can interfere with vitamin D absorption or metabolism",
+    "population": "",
+    "dose_or_condition": "certain medications (weight-loss drugs, steroids, cholesterol-lowering agents, anticonvulsants)",
+    "claim_type": "safety"
+   },
+   {
+    "para_id": "p39",
+    "claim": "UV light degrades vitamin D, so keep it in a dark pantry, closed drawer, or its original opaque container.",
+    "source_quote": "UV light degrades vitamin D",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   }
+  ]
+ }
+}

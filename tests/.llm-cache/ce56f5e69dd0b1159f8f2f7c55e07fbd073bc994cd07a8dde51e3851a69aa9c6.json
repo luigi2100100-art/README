@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "Vitamin D may stimulate production of natural antimicrobial peptides (defensins).",
+    "source_quote": "May stimulate production of natural antimicrobial peptides (defensins)",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2.",
+    "source_quote": "Raises and sustains blood vitamin D levels more effectively than D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p19",
+    "claim": "Vitamin D2 is generally less effective at maintaining long-term blood levels than D3.",
+    "source_quote": "Generally less effective at maintaining long-term blood levels than D3",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p26",
+    "claim": "Softgels suspend the vitamin in a carrier oil to support absorption.",
+    "source_quote": "Softgels suspend the vitamin in a carrier oil to support absorption",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p28",
+    "claim": "Liquid drops/syrups are best for infants, children, or those with pill-swallowing difficulty.",
+    "source_quote": "Infants, children, or those with pill-swallowing difficulty",
+    "population": "Infants, children, or those with pill-swallowing difficulty",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "Sunscreen use, time spent indoors, skin tone, and latitude can all reduce cutaneous vitamin D production and may contribute to lower status even in sunny climates.",
+    "source_quote": "can all reduce cutaneous vitamin D production",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p4",
+    "claim": "Third-party testing seals (USP, NSF, ConsumerLab) provide additional quality assurance.",
+    "source_quote": "Third-party testing seals (USP, NSF, ConsumerLab) provide additional quality assurance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p8",
+    "claim": "Supports bone health and calcium absorption",
+    "source_quote": "Supports bone health and calcium absorption",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p9",
+    "claim": "Supports normal immune system function",
+    "source_quote": "Supports normal immune system function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p10",
+    "claim": "Helps maintain muscle strength and physical balance",
+    "source_quote": "Helps maintain muscle strength and physical balance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p11",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p12",
+    "claim": "Supports maternal health and normal fetal skeletal development",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p13",
+    "claim": "Helps maintain healthy cellular function",
+    "source_quote": "Helps maintain healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p14",
+    "claim": "Supports muscle recovery after exercise",
+    "source_quote": "Supports muscle recovery after exercise",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p15",
+    "claim": "May help support healthy mood balance",
+    "source_quote": "May help support healthy mood balance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Supports normal cardiovascular function",
+    "source_quote": "Supports normal cardiovascular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p27",
+    "claim": "Helps maintain healthy vitamin D levels",
+    "source_quote": "Helps maintain healthy vitamin D levels",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

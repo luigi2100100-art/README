@@ -1,0 +1,24 @@
+[
+ {
+  "edit_id": "C1",
+  "finding_id": "F002",
+  "blockId": "B0059",
+  "start": 0,
+  "end": 36,
+  "before": "Only 12 bottles left at this price. ",
+  "after": "",
+  "at": "2026-12-12T04:21:36Z",
+  "deletes_violation": true,
+  "removed_numbers": [
+   "12 bottles"
+  ],
+  "issue_id": "I001",
+  "card": 1,
+  "option": "Remove the line",
+  "who_decided": "Tester",
+  "decided_at": "2026-12-11T19:42:50Z",
+  "via": "chosen",
+  "state": "Changed by your choice",
+  "recheck": "pending: needs model calls (SPEC Stage 7, checks 5-6: new-claim check and re-audit)"
+ }
+]

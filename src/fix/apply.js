@@ -19,6 +19,8 @@ export const STATES = {
   needs_decision: 'Needs decision',
 };
 const PENDING_RECHECK = 'pending: needs model calls (SPEC Stage 7, checks 5-6: new-claim check and re-audit)';
+/** Shown next to every edit applied from wording the client wrote themselves (owner request 2026-12-12). */
+export const OWN_WORDING_NOTE = 'Your own wording. Not re-checked yet: our checks for new claims and new problems have not been run on it.';
 
 /** The latest decision per card number (the log is appended to; a later choice replaces an earlier one). */
 export function latestDecisions(log) {
@@ -167,9 +169,9 @@ export function applyChoices(doc, report, decisionsLog, { rb, product = null, ex
       if (!findingId) r.problems.push('the report has no finding for this line');
       if (r.problems.length) { out.lines.push(lineOut(line, STATES.needs_decision, `not applied: ${r.problems.join('; ')}`)); continue; }
       const edit = { id: `C${++n}`, ...r.edit, finding_id: findingId, issue_id: line.issue_id };
-      const lo = lineOut(line, STATES.changed, null, { edit_id: edit.id, after: edit.after });
+      const lo = lineOut(line, STATES.changed, null, { edit_id: edit.id, after: edit.after, ...(act.own ? { own_wording: true, note: OWN_WORDING_NOTE } : {}) });
       out.lines.push(lo);
-      const p = { edit, los: [lo], decision: d, card };
+      const p = { edit, los: [lo], decision: d, card, own: Boolean(act.own) };
       seenUnits.set(at.unit.id, p);
       planned.push(p);
     }
@@ -178,7 +180,8 @@ export function applyChoices(doc, report, decisionsLog, { rb, product = null, ex
   const edits = planned.map((p) => p.edit);
   const requiredTexts = rb ? requiredStatements(rb).map((r) => r.text) : [];
   const auditOf = (p) => ({ ...auditEntry(p.edit, date), issue_id: p.edit.issue_id, card: p.card.number, option: p.decision.option,
-    who_decided: p.decision.who, decided_at: p.decision.at, via: p.decision.via, state: STATES.changed, recheck: PENDING_RECHECK });
+    who_decided: p.decision.who, decided_at: p.decision.at, via: p.decision.via, state: STATES.changed, recheck: PENDING_RECHECK,
+    ...(p.own ? { own_wording: true, note: OWN_WORDING_NOTE } : {}) });
   const auditLog = planned.map(auditOf);
   const v = edits.length ? verifyPerEdit({ original: doc, edits, auditLog, product, requiredTexts, extraProtected, date })
     : { ok: true, kept: [], dropped: [], out: null, checks: [], fileProblems: [] };
@@ -187,7 +190,7 @@ export function applyChoices(doc, report, decisionsLog, { rb, product = null, ex
     if (!p) continue;
     for (const lo of p.los) {
       Object.assign(lo, { state: STATES.needs_decision, reason: `the edit failed our checks and was dropped: ${x.problems.join('; ')}`, after: null });
-      delete lo.edit_id;
+      delete lo.edit_id; delete lo.note;
     }
   }
   for (const o of outcomes) {

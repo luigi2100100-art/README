@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "cards": 2,
+  "lines_changed": 1,
+  "lines_kept": 1,
+  "lines_needing_decision": 0,
+  "edits_dropped_by_checks": 0,
+  "file_level_failure": false
+ },
+ "outcomes": [
+  {
+   "card": 1,
+   "label": "Pressure to buy now",
+   "option": "Remove the line",
+   "who": "Tester",
+   "decided_at": "2026-12-11T19:42:50Z",
+   "via": "chosen",
+   "action": "delete_line",
+   "lines": [
+    {
+     "issue_id": "I001",
+     "where": "Under “One-off bottle or a 30-day subscription”",
+     "before": "Only 12 bottles left at this price.",
+     "state": "Changed by your choice",
+     "reason": null,
+     "edit_id": "C1",
+     "after": ""
+    }
+   ],
+   "state": "Changed by your choice"
+  },
+  {
+   "card": 2,
+   "label": "Pressure to buy now",
+   "option": "Confirm the claim is true",
+   "who": "Tester",
+   "decided_at": "2026-12-11T19:42:50Z",
+   "via": "chosen",
+   "action": "keep",
+   "lines": [
+    {
+     "issue_id": "I002",
+     "where": "Under “One-off bottle or a 30-day subscription”",
+     "before": "The offer ends at midnight tonight.",
+     "state": "Kept by your choice",
+     "reason": "Kept as written; keep proof that it is true on file."
+    }
+   ],
+   "state": "Kept by your choice"
+  }
+ ],
+ "verification": {
+  "ok": true,
+  "checks": [
+   {
+    "name": "diff check",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "name": "protected-span check",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "name": "required-statement check",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "name": "number check",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "name": "format round-trip check",
+    "ok": true,
+    "problems": []
+   }
+  ],
+  "dropped": [],
+  "fileProblems": []
+ }
+}

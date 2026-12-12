@@ -151,7 +151,7 @@ export function labelPass(doc, facts, stats = {}) {
       if (!(/^allergens?$/.test(w) || terms.has(w) || Object.values(FAMILIES).some((f) => f.includes(w)))) continue;
       stats.free_from++;
       if (!hit) continue;
-      add(u, at, at + m[0].length, 'free_from', 'context_mismatch_free_from', m[0].trim(), hit.from, labelOf(hit),
+      add(u, at, at + m[0].length, 'free_from', 'context_mismatch_free_from', m[0].trim(), hit.from, hit.text,
         `The page says "${m[0].trim()}"; your label lists ${labelOf(hit)}.`);
     }
     const diet = /\b(?:100%\s+)?(vegan|vegetarian|plant-based)(?:-friendly)?\s+(?:formula|softgels?|capsules?|product|supplement|option|choice|certified)\b|\bsuitable\s+for\s+(vegans|vegetarians)\b|\b(?:is|are|it's|its|they're)\s+(?:100%\s+|fully\s+|completely\s+)?(vegan|vegetarian|plant-based)\b/gi;
@@ -163,7 +163,7 @@ export function labelPass(doc, facts, stats = {}) {
       const w = bad.find((x) => entries.some((e) => e.from !== 'allergens' && words(e.text).includes(x)));
       if (!w) continue;
       const e = entries.find((x) => x.from !== 'allergens' && words(x.text).includes(w));
-      add(u, m.index, m.index + m[0].length, 'free_from', 'context_mismatch_free_from', m[0].trim(), e.from, labelOf(e),
+      add(u, m.index, m.index + m[0].length, 'free_from', 'context_mismatch_free_from', m[0].trim(), e.from, e.text,
         `The page says "${m[0].trim()}"; your label lists ${labelOf(e)}, which is not ${kind}.`);
     }
 

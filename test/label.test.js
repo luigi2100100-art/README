@@ -54,7 +54,8 @@ test('"free from", "no X" and vegan lines that the label contradicts', () => {
   assert.deepEqual(found('# A\n\nThese softgels are vegan.\n', omega), ['free_from: are vegan']);
   assert.deepEqual(found('# A\n\nSuitable for vegetarians.\n', omega), ['free_from: Suitable for vegetarians']);
   const [m] = labelPass(md('# A\n\nOur softgels are gelatin-free.\n'), omega);
-  assert.equal(m.fact_value, 'gelatin (bovine) (other ingredients)');
+  assert.equal(m.fact_value, 'gelatin (bovine)');
+  assert.equal(m.fact, 'other ingredients');
   assert.match(m.note, /The page says "gelatin-free"; your label lists gelatin \(bovine\)/);
   // Not flagged: what the label does not contradict, a negated line, a phrase that only starts with the word.
   for (const line of [

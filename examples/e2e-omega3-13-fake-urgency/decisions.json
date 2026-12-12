@@ -1,0 +1,44 @@
+[
+ {
+  "card": 1,
+  "label": "Pressure to buy now",
+  "option": "Remove the line",
+  "decision": "delete",
+  "approved_wording": null,
+  "via": "chosen",
+  "remembered": true,
+  "who": "Tester",
+  "at": "2026-12-11T19:42:50Z",
+  "locations": [
+   {
+    "issue_id": "I001",
+    "where": "Under “One-off bottle or a 30-day subscription”",
+    "before": "Only 12 bottles left at this price.",
+    "action": "delete",
+    "after": null
+   }
+  ],
+  "document_changed": false
+ },
+ {
+  "card": 2,
+  "label": "Pressure to buy now",
+  "option": "Confirm the claim is true",
+  "decision": "other",
+  "approved_wording": null,
+  "via": "chosen",
+  "remembered": true,
+  "who": "Tester",
+  "at": "2026-12-11T19:42:50Z",
+  "locations": [
+   {
+    "issue_id": "I002",
+    "where": "Under “One-off bottle or a 30-day subscription”",
+    "before": "The offer ends at midnight tonight.",
+    "action": "other",
+    "after": null
+   }
+  ],
+  "document_changed": false
+ }
+]

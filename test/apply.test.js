@@ -181,3 +181,32 @@ test('in a Word file the confirmed wording is a tracked change and passes the sa
   assert.ok(again.canonicalText.includes(wording));
   assert.equal(r.auditLog.length, 1);
 });
+
+test('an edit from the client\'s own wording says, next to it, that it is not re-checked yet; suggested wording does not', async () => {
+  const { OWN_WORDING_NOTE } = await import('../src/fix/apply.js');
+  const { applyReportHtml } = await import('../src/report/apply-html.js');
+  const { reportHtml } = await import('../src/report/html.js');
+  const rep = report();
+  const own = 'Our capsules fit easily into a morning routine.';
+  const r = applyChoices(doc, rep, [choose(rep, 'FDA-DIS-01', /^Replace/, { approved_wording: own })], { rb, date: AT });
+  assert.ok(r.out);
+  const line = r.outcomes.flatMap((o) => o.lines).find((l) => l.edit_id);
+  assert.equal(line.own_wording, true);
+  assert.equal(line.note, OWN_WORDING_NOTE);
+  assert.match(OWN_WORDING_NOTE, /Not re-checked yet/);
+  assert.equal(r.auditLog[0].note, OWN_WORDING_NOTE);
+  const html = applyReportHtml(r, { document: 'm.md' });
+  assert.ok(html.includes(`“${own}”<br><span class="own"><b>${OWN_WORDING_NOTE}</b>`), 'the note sits next to the edit');
+  assert.match(html, /1 edit\(s\) use your own wording and are not re-checked yet/);
+  // The tool's own suggested wording carries no "your own wording" note.
+  const r2 = applyChoices(doc, rep, [choose(rep, 'FDA-DIS-01', /^Replace/)], { rb, date: AT });
+  assert.ok(!r2.outcomes.flatMap((o) => o.lines).some((l) => l.own_wording));
+  assert.ok(!applyReportHtml(r2).includes(OWN_WORDING_NOTE));
+  // In the main report, an option that uses the client's approved wording says so too.
+  const store = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'apply-')), 'client-rules.json');
+  recordChoice(store, 'PeakFuel', { claim: CLAIM, rule_ids: ['FDA-DIS-01'], decision: 'replace', approved_wording: own, date: '2026-12-01T09:00:00Z', who: 'Ana (marketing)' });
+  const main = reportHtml(report({ clientRules: listChoices(store, 'PeakFuel') }));
+  const at = main.indexOf('Use your approved wording');
+  assert.ok(at > 0);
+  assert.match(main.slice(at, main.indexOf('</label>', at)), /Your own wording\. Not re-checked yet\./);
+});

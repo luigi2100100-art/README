@@ -64,7 +64,34 @@ if (cmd === 'facts') {
     } else if (file === 'check') {
       const f = loadProductFacts(rest[0]);
       console.log(`${f.product_name}: serving ${f.serving_size}; ${f.ingredients.length} ingredient(s); ${f.servings_per_container ?? '?'} servings; minimum age ${f.target_age_min ?? 'none'}; ${(f.prices || []).length} price(s). The file is complete.`);
-    } else { console.error('Usage: facts template [out.xlsx] [--from facts.json] | facts check <file>'); process.exit(1); }
+    } else if (file === 'compare') {
+      // node src/cli.js facts compare <document> --facts <file> [--out <dir>]   the page vs the product facts only; code only, no model calls
+      const one = (n) => { const i = rest.indexOf(n); return i >= 0 ? rest[i + 1] : null; };
+      const docFile = rest.find((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--')));
+      if (!docFile || !one('--facts')) { console.error('Usage: facts compare <document> --facts <file> [--out dir]'); process.exit(1); }
+      const { consistencyPass } = await import('./facts/consistency.js');
+      const { loadRulebook, requiredStatements } = await import('./rulebook.js');
+      const { fixDocument, runTimestamp } = await import('./fix/index.js');
+      const { buildReport, auditCsv } = await import('./report/build.js');
+      const { reportHtml } = await import('./report/html.js');
+      const product = loadProductFacts(one('--facts'));
+      const doc = parseDocument(intake({ name: path.basename(docFile), bytes: fs.readFileSync(docFile) }));
+      const rb = loadRulebook();
+      const at = runTimestamp();
+      const mismatches = consistencyPass(doc, product);
+      const detection = { findings: [], claims: [] };
+      const fix = fixDocument(doc, detection, { rb, product, date: at, mismatches });
+      const rep = buildReport({ doc, detection, fix, rb, product, channel: 'landing_page', documentName: path.basename(docFile), requiredTexts: requiredStatements(rb).map((r) => r.text), at, mismatches, run: { run_id: 'facts-compare' } });
+      rep.not_checked.unshift('This is a facts-only report: the page was compared with your product facts in code. No claim, disease, testimonial or other rule check was run, and no model was called.');
+      const out = one('--out') || path.dirname(docFile);
+      fs.mkdirSync(out, { recursive: true });
+      fs.writeFileSync(path.join(out, 'report.html'), reportHtml(rep));
+      fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(rep, null, 1) + '\n');
+      fs.writeFileSync(path.join(out, 'audit-log.json'), JSON.stringify(rep.audit_log, null, 1) + '\n');
+      fs.writeFileSync(path.join(out, 'audit-log.csv'), auditCsv(rep.audit_log));
+      for (const m of rep.context_mismatches) console.log(`${m.label}: "${m.quote}" (${m.note})`);
+      console.log(`${rep.context_mismatches.length} fact(s) that do not match the product facts. Wrote ${path.join(out, 'report.html')}`);
+    } else { console.error('Usage: facts template [out.xlsx] [--from facts.json] | facts check <file> | facts compare <document> --facts <file> [--out dir]'); process.exit(1); }
   } catch (e) { if (e instanceof FactsError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }
@@ -119,6 +146,8 @@ if (cmd === 'apply') {
     const dir = path.dirname(file);
     fs.writeFileSync(path.join(dir, 'apply-log.json'), JSON.stringify({ summary: r.summary, outcomes: r.outcomes, verification: r.verification }, null, 1) + '\n');
     fs.writeFileSync(path.join(dir, 'audit-log-applied.json'), JSON.stringify(r.auditLog, null, 1) + '\n');
+    const { applyReportHtml } = await import('./report/apply-html.js');
+    fs.writeFileSync(path.join(dir, 'apply-report.html'), applyReportHtml(r, { document: path.basename(docFile), at: runTimestamp() }));
     for (const o of r.outcomes) for (const l of o.lines) console.log(`Decision ${o.card} (${o.label}), ${l.where}: ${l.state}${l.reason ? ` — ${l.reason}` : ''}`);
     if (r.summary.file_level_failure) console.log(`No edited file: a file-level problem (${r.verification.fileProblems.join('; ')}). The original stays as it is.`);
     if (r.out) {

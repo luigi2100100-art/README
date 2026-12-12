@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "document": "page.md",
+  "document_sha256": "1ed1e520122a32c38c7652ca5a67ab6929d5714c073c6f0c8a466f7027200c9b",
+  "format": "md",
+  "channel": "landing_page",
+  "channel_name": "landing page",
+  "product": "PeakFuel Omega-3",
+  "mode": "Rules-only mode: claims not checked against your sources. Upload your research brief to add this.",
+  "rulebook_version": "2026.12.04-e25d2e62",
+  "rulebook_reviewed": "2026-11-27",
+  "provider": null,
+  "models": null,
+  "detection_run": "facts-compare",
+  "generated_at": "2026-12-12T04:22:09Z",
+  "generated_readable": "12 December 2026, 04:22 UTC",
+  "rulebook_reviewed_readable": "27 November 2026",
+  "not_legal_advice": "This report is an automated risk screen. It is not legal advice.",
+  "stale_rules": []
+ },
+ "summary_line": "2 issues: 0 fixed automatically, 0 need your decision, 0 left untouched, 2 facts that do not match your product.",
+ "counts": {
+  "fixed": 0,
+  "decisions": 0,
+  "left_untouched": 0,
+  "context_mismatches": 2,
+  "earlier_choice_cards": 0,
+  "statement_findings": 0,
+  "kept_earlier": 0,
+  "decision_issues": 0,
+  "worth_a_look": 0,
+  "set_aside": 0,
+  "words": 11,
+  "decisions_per_1000_words": 0,
+  "report_gate_dropped": 0,
+  "file_level_failure": false
+ },
+ "decisions": [],
+ "fixed": [],
+ "left_untouched": [],
+ "statement_notes": [],
+ "kept_earlier": [],
+ "context_mismatches": [
+  {
+   "id": "C1",
+   "kind": "free_from",
+   "category": "context_mismatch_free_from",
+   "label": "\"Free from\" line your label contradicts",
+   "rule_ids": [
+    "FTC-FACT-01"
+   ],
+   "quote": "gelatin-free",
+   "sentence": "Our softgels are gelatin-free.",
+   "mark": [
+    17,
+    29
+   ],
+   "heading": "PeakFuel Omega-3",
+   "where": "Under “PeakFuel Omega-3”",
+   "internal_location": "paragraph, line 3",
+   "page_value": "gelatin-free",
+   "fact": "other ingredients",
+   "fact_value": "gelatin (bovine)",
+   "note": "The page says \"gelatin-free\"; your label lists gelatin (bovine) (other ingredients).",
+   "options": [
+    {
+     "label": "Remove or correct the \"free from\" line so it matches your label",
+     "recommended": true,
+     "risk": "Check the label first: the page may be right and the facts file out of date."
+    },
+    {
+     "label": "The page is right: update the product facts",
+     "recommended": false,
+     "risk": "The label and every other page must say the same."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The page and the label disagree; buyers and regulators may notice."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "kind": "warning",
+   "category": "context_mismatch_warning",
+   "label": "Contradicts a label warning",
+   "rule_ids": [
+    "FTC-FACT-01"
+   ],
+   "quote": "safe for everyone",
+   "sentence": "It is safe for everyone.",
+   "mark": [
+    6,
+    23
+   ],
+   "heading": "PeakFuel Omega-3",
+   "where": "Under “PeakFuel Omega-3”",
+   "internal_location": "paragraph, line 3",
+   "page_value": "safe for everyone",
+   "fact": "label warning",
+   "fact_value": "Consult a healthcare professional before use if you are pregnant or nursing, take any medication (including blood thinners), have a bleeding disorder or a medical condition, or have a fish allergy.",
+   "note": "The page says \"safe for everyone\"; your label warns: \"Consult a healthcare professional before use if you are pregnant or nursing, take any medication (including blood thinners), have a bleeding disorder or a medical condition, or have a fish allergy.\"",
+   "options": [
+    {
+     "label": "Remove or change the line so it agrees with your label warning",
+     "recommended": true,
+     "risk": "Check the label first: the page may be right and the facts file out of date."
+    },
+    {
+     "label": "The page is right: update the product facts",
+     "recommended": false,
+     "risk": "The label and every other page must say the same."
+    },
+    {
+     "label": "Keep as is",
+     "recommended": false,
+     "risk": "The page and the label disagree; buyers and regulators may notice."
+    }
+   ]
+  }
+ ],
+ "worth_a_look": [],
+ "set_aside": [],
+ "second_check_log": [],
+ "not_checked": [
+  "This is a facts-only report: the page was compared with your product facts in code. No claim, disease, testimonial or other rule check was run, and no model was called.",
+  "Claims were not checked against your sources (Rules-only mode).",
+  "Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.",
+  "Ingredients, allergens and warnings: lines that say the product contains an ingredient, \"free from\", \"no X\", vegan or vegetarian lines, and safety lines (\"safe for everyone\", \"no side effects\") were compared with the ingredients, allergens and warnings in your product facts. Quoted text, questions and sentences about studies are skipped, and only ingredient names the tool knows are checked.",
+  "Video and image content: text or claims inside images, video frames, on-screen graphics and audio are not read; only the document text is checked.",
+  "Built-in paid-partnership tags and other platform labels: they are added by the platform, so whether one is shown, and how visibly, is not checked.",
+  "Softened wording for \"soften\" options is not written yet; the card shows the rule's examples instead."
+ ],
+ "voice": null,
+ "files": [
+  "audit log (JSON and CSV)",
+  "report (web page)"
+ ],
+ "audit_log": [
+  {
+   "id": "A001",
+   "issue_id": "C1",
+   "finding_ids": [],
+   "edit_id": null,
+   "location": "Under “PeakFuel Omega-3”",
+   "internal_location": "paragraph, line 3",
+   "edit_type": null,
+   "before": "gelatin-free",
+   "after": "",
+   "rule_or_precedent": "FTC-FACT-01",
+   "reason": "The page says \"gelatin-free\"; your label lists gelatin (bovine) (other ingredients). Never changed automatically.",
+   "state": "Context mismatch",
+   "who_decided": "awaiting your decision",
+   "at": "2026-12-12T04:22:09Z"
+  },
+  {
+   "id": "A002",
+   "issue_id": "C2",
+   "finding_ids": [],
+   "edit_id": null,
+   "location": "Under “PeakFuel Omega-3”",
+   "internal_location": "paragraph, line 3",
+   "edit_type": null,
+   "before": "safe for everyone",
+   "after": "",
+   "rule_or_precedent": "FTC-FACT-01",
+   "reason": "The page says \"safe for everyone\"; your label warns: \"Consult a healthcare professional before use if you are pregnant or nursing, take any medication (including blood thinners), have a bleeding disorder or a medical condition, or have a fish allergy.\" Never changed automatically.",
+   "state": "Context mismatch",
+   "who_decided": "awaiting your decision",
+   "at": "2026-12-12T04:22:09Z"
+  }
+ ]
+}

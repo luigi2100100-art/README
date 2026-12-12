@@ -1,0 +1,5 @@
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.
+Vitamin_D_Executive_Research_Brief_Final_Version.docx: 17 draft(s) from the claims tables (code), 36 from the text (14 model call(s)); 0 model suggestion(s) dropped by our checks.
+  Tab "From a claims table": 17 row(s). Tab "Research statements" (not licensed wording; empty decision = Reject): 36 row(s).
+Wrote tests/brief-drafts/vitamin-d/v2/partB-S001.xlsx and its record. Nothing was added to the ledger.
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.

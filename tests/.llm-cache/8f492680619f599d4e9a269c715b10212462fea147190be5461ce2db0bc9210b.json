@@ -1,0 +1,57 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p1",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p2",
+    "claim": "Supports maternal health and normal fetal skeletal development",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p3",
+    "claim": "Helps maintain healthy cellular function",
+    "source_quote": "Helps maintain healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p4",
+    "claim": "Supports muscle recovery after exercise",
+    "source_quote": "Supports muscle recovery after exercise",
+    "population": "",
+    "dose_or_condition": "after exercise",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p5",
+    "claim": "May help maintain healthy mood balance",
+    "source_quote": "May help maintain healthy mood balance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p6",
+    "claim": "Supports normal cardiovascular function",
+    "source_quote": "Supports normal cardiovascular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

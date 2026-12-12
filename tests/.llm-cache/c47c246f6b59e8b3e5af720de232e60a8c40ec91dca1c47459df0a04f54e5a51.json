@@ -1,0 +1,89 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p7",
+    "claim": "Muscle strength/balance support in older adults",
+    "source_quote": "Muscle strength/balance support in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p13",
+    "claim": "May help support a healthy mood",
+    "source_quote": "May help support a healthy mood",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p15",
+    "claim": "May help support healthy glucose metabolism",
+    "source_quote": "May help support healthy glucose metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p17",
+    "claim": "Supports normal metabolic function",
+    "source_quote": "Supports normal metabolic function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p11",
+    "claim": "Supports healthy aging and physical function in older adults",
+    "source_quote": "Supports healthy aging and physical function in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p19",
+    "claim": "Supports healthy cellular function",
+    "source_quote": "Supports healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p21",
+    "claim": "Supports normal respiratory function",
+    "source_quote": "Supports normal respiratory function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p23",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p25",
+    "claim": "Regulates skin-cell growth; supports healthy skin function",
+    "source_quote": "Regulates skin-cell growth; supports healthy skin function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p37",
+    "claim": "May support intestinal barrier integrity and microbiome balance.",
+    "source_quote": "May support intestinal barrier integrity and microbiome balance.",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p8",
+    "claim": "Vitamin D supports normal immune function.",
+    "source_quote": "supports normal immune function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p8",
+    "claim": "Vitamin D helps maintain muscle strength and physical balance in older adults.",
+    "source_quote": "helps maintain muscle strength and physical balance in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p9",
+    "claim": "Vitamin D may help support a healthy mood.",
+    "source_quote": "May help support a healthy mood",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p9",
+    "claim": "Vitamin D may help support healthy blood sugar levels already within normal range.",
+    "source_quote": "healthy blood sugar levels already within normal range",
+    "population": "",
+    "dose_or_condition": "blood sugar levels already within normal range",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p11",
+    "claim": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels.",
+    "source_quote": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p23",
+    "claim": "Vitamin D regulates intestinal calcium absorption and skeletal mineralization.",
+    "source_quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p26",
+    "claim": "Vitamin D supports normal immune-cell function.",
+    "source_quote": "Supports normal immune-cell function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p35",
+    "claim": "Vitamin D absorbs calcium and supports normal bone mineralization and skeletal health.",
+    "source_quote": "supports normal bone mineralization and skeletal health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

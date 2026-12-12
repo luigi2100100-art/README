@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "May support normal post-exercise muscle recovery.",
+    "source_quote": "May support normal post-exercise muscle recovery",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p8",
+    "claim": "May support normal inner-ear function.",
+    "source_quote": "May support normal inner-ear function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p28",
+    "claim": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2.",
+    "source_quote": "Raises and sustains blood vitamin D levels more effectively than D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p31",
+    "claim": "Vitamin D2 is generally less effective at maintaining long-term blood levels than D3.",
+    "source_quote": "Generally less effective at maintaining long-term blood levels than D3",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p38",
+    "claim": "Softgels suspend the vitamin in a carrier oil to support absorption.",
+    "source_quote": "Softgels suspend the vitamin in a carrier oil to support absorption",
+    "population": "",
+    "dose_or_condition": "softgels",
+    "claim_type": "other"
+   }
+  ]
+ }
+}

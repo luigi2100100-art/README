@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p34",
+    "claim": "For children under 9, consumer-facing messaging and daily intake instructions must adhere to age-appropriate UL caps of 1,000 – 3,000 IU/day rather than the general 4,000 IU/day upper threshold.",
+    "source_quote": "age-appropriate UL caps (1,000 – 3,000 IU/day)",
+    "population": "children under 9",
+    "dose_or_condition": "pediatric formulations (drops, syrups, chewables)",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

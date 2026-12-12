@@ -1,0 +1,89 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p12",
+    "claim": "May help support a healthy mood",
+    "source_quote": "May help support a healthy mood",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p14",
+    "claim": "May help support healthy glucose metabolism",
+    "source_quote": "May help support healthy glucose metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Supports normal metabolic function",
+    "source_quote": "Supports normal metabolic function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p18",
+    "claim": "Supports healthy cellular function",
+    "source_quote": "Supports healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p20",
+    "claim": "Supports healthy respiratory function",
+    "source_quote": "Supports healthy respiratory function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p22",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p24",
+    "claim": "Supports healthy skin function",
+    "source_quote": "supports healthy skin function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p31",
+    "claim": "May support intestinal barrier and microbiome health",
+    "source_quote": "May support intestinal barrier and microbiome health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p34",
+    "claim": "May support normal muscle recovery after exercise",
+    "source_quote": "May support normal muscle recovery after exercise",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p37",
+    "claim": "Supports eye health",
+    "source_quote": "supports eye health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

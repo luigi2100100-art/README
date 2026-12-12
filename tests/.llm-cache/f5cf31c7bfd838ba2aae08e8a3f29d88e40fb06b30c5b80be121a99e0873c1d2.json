@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p39",
+    "claim": "Vitamin D is fat-soluble; taking it with a meal containing fat may improve absorption.",
+    "source_quote": "taking it with a meal containing fat may improve absorption",
+    "population": "",
+    "dose_or_condition": "taken with a meal containing fat",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

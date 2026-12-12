@@ -384,6 +384,11 @@ Build order: SPEC_v2.md section 13.
 - The "close to licensed wording" hint is tested on Research-tab rows.
 - Tests: 300 pass, 0 fail. Revised Part B plan on the two seen briefs: 25 calls, ~US$0.382 (unchanged; approved up to US$1.20).
 
+## Second Part B run on the seen briefs (2026-12-12, approved up to US$1.20)
+- 27 calls, US$0.250. Final Version: A+B 5/14 -> 8/14 (Part A 0 -> 5). Brief (2): A+B 2/16 -> 12/16. Judgment rows 0/4 both runs. Zero tolerance 0 both runs. Details: `tests/brief-drafts/vitamin-d/v2/score.md`.
+- Final Version's Allowed list (paragraphs 234-242) again sat at the end of a call (paragraphs 29-38 of 40, after the myth-busting table): no drafts from it; row 23, found in run 1, is now missed.
+- For the owner: 10 Part A drafts come from table 17's Use Instead column, which sits under the subheading "Non-Compliant / High-Risk Claims" (read as decided; not counted as wrong). "Upper Safety Limit: 4,000 IU/day…" (Brief (2)) comes from the paragraphs right after the unnumbered heading "Who Should Proceed with Caution or Avoid": Part B skips only numbered prohibited headings. Brief (2)'s reference list is also partly sent (its numbered entries look like section headings).
+
 ## Waiting on the owner
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.

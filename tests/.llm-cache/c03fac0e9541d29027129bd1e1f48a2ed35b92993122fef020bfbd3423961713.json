@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p4",
+    "claim": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults.",
+    "source_quote": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p7",
+    "claim": "Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2 (ergocalciferol).",
+    "source_quote": "raises and sustains blood vitamin D levels more effectively than vitamin D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p8",
+    "claim": "The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older.",
+    "source_quote": "The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older",
+    "population": "adults and children aged 9 and older",
+    "dose_or_condition": "4,000 IU/day without medical supervision",
+    "claim_type": "dose"
+   },
+   {
+    "para_id": "p21",
+    "claim": "Vitamin D regulates intestinal calcium absorption and skeletal mineralization.",
+    "source_quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p24",
+    "claim": "Vitamin D supports normal immune-cell function and activation.",
+    "source_quote": "Supports normal immune-cell function and activation",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p27",
+    "claim": "Vitamin D supports normal contraction and maintenance of muscle fibers.",
+    "source_quote": "Supports normal contraction and maintenance of muscle fibers",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p36",
+    "claim": "Vitamin D supports calcium absorption and normal bone mineralization.",
+    "source_quote": "Supports calcium absorption and normal bone mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p38",
+    "claim": "Vitamin D supports maternal health and normal fetal skeletal development.",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p39",
+    "claim": "Vitamin D supports healthy menstrual function.",
+    "source_quote": "Supports healthy menstrual function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

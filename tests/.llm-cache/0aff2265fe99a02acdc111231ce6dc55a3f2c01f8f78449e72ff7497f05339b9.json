@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "Calcitriol exerts strong regulatory effect on NGF-mediated signaling.",
+    "source_quote": "Calcitriol exerts strong regulatory effect on NGF-mediated signaling",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

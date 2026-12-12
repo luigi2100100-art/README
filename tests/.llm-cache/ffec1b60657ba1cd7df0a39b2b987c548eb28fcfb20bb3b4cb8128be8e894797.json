@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p38",
+    "claim": "Supports bone health and calcium absorption",
+    "source_quote": "Supports bone health and calcium absorption",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p39",
+    "claim": "Supports normal immune system function",
+    "source_quote": "Supports normal immune system function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p40",
+    "claim": "Helps maintain muscle strength and physical balance",
+    "source_quote": "Helps maintain muscle strength and physical balance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p20",
+    "claim": "Take with healthy fats (avocado, eggs, nuts, olive oil, full-fat dairy) to address poor absorption",
+    "source_quote": "Take with healthy fats (avocado, eggs, nuts, olive oil, full-fat dairy)",
+    "population": "",
+    "dose_or_condition": "Take with healthy fats",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p14",
+    "claim": "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision",
+    "source_quote": "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision",
+    "population": "most adults",
+    "dose_or_condition": "4,000 IU/day without medical supervision",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight in people with darker skin tones.",
+    "source_quote": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight",
+    "population": "People with darker skin tones",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   }
+  ]
+ }
+}

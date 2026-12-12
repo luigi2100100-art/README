@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p14",
+    "claim": "Since vitamin D is fat-soluble, softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption.",
+    "source_quote": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption",
+    "population": "",
+    "dose_or_condition": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT)",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p10",
+    "claim": "An expired vitamin D supplement does not become toxic; it simply loses potency.",
+    "source_quote": "an expired vitamin D supplement does not become toxic",
+    "population": "",
+    "dose_or_condition": "expired supplement",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

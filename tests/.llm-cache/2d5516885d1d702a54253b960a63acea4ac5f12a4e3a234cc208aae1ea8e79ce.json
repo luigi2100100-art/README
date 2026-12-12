@@ -1,0 +1,41 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p2",
+    "claim": "Supports normal inner-ear function",
+    "source_quote": "Supports normal inner-ear function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p5",
+    "claim": "Stimulates defensin production; supports oral and gum health",
+    "source_quote": "Stimulates defensin production; supports oral and gum health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p8",
+    "claim": "May support healthy cellular function",
+    "source_quote": "May support healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p17",
+    "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+    "source_quote": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   }
+  ]
+ }
+}

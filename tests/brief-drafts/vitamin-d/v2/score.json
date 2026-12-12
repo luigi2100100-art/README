@@ -1,0 +1,1988 @@
+{
+ "key_file": "75d76bc1-PeakFuel_Vitamin_D_Claim_Ledger_Completed.xlsx",
+ "briefs": {
+  "S001": {
+   "name": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "drafts": 53,
+   "part_a": 17,
+   "part_b": 36,
+   "tabs": {
+    "claims": 17,
+    "research": 36
+   },
+   "calls": 14,
+   "cost_usd": 0.12362399999999998,
+   "dropped": [],
+   "partA": {
+    "of": 14,
+    "found": 5,
+    "missed": 9,
+    "key_problems": 0,
+    "judgment": {
+     "of": 2,
+     "found": 0,
+     "missed": 2,
+     "key_problems": 0
+    },
+    "rows": [
+     {
+      "row": 21,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 22,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports normal immune system function",
+        "location": "Body table 17 row 5 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 23,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 24,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 25,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 26,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 27,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 28,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "May help support healthy mood balance",
+        "location": "Body table 17 row 4 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       },
+       {
+        "quote": "May help support healthy mood balance",
+        "location": "Body table 26 row 7 cell 1",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 29,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 30,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Helps maintain healthy vitamin D levels",
+        "location": "Body table 17 row 2 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 31,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports healthy cellular function",
+        "location": "Body table 17 row 6 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 32,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 33,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 34,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports healthy blood sugar already within normal range",
+        "location": "Body table 17 row 8 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 35,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 36,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     }
+    ],
+    "extras": [
+     {
+      "claim": "Supports cognitive health",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports cognitive health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 17 (under \"5. Regulatory & Compliant Claim Guidelines\"), row 3"
+      ],
+      "labels": [],
+      "location": "Body table 17 row 3 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports bone health",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports bone health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 17 (under \"5. Regulatory & Compliant Claim Guidelines\"), row 7"
+      ],
+      "labels": [],
+      "location": "Body table 17 row 7 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports healthy pregnancy",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports healthy pregnancy",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 17 (under \"5. Regulatory & Compliant Claim Guidelines\"), row 8 (part 1 of 2)"
+      ],
+      "labels": [],
+      "location": "Body table 17 row 8 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports respiratory health",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports respiratory health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 17 (under \"5. Regulatory & Compliant Claim Guidelines\"), row 9"
+      ],
+      "labels": [],
+      "location": "Body table 17 row 9 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports neurological health",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports neurological health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 17 (under \"5. Regulatory & Compliant Claim Guidelines\"), row 10"
+      ],
+      "labels": [],
+      "location": "Body table 17 row 10 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports bone health",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports bone health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 26 (under \"10. Marketing Claim Guardrails Summary\"), row 2"
+      ],
+      "labels": [],
+      "location": "Body table 26 row 2 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports calcium absorption",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports calcium absorption",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 26 (under \"10. Marketing Claim Guardrails Summary\"), row 3"
+      ],
+      "labels": [],
+      "location": "Body table 26 row 3 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports normal immune function",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports normal immune function",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 26 (under \"10. Marketing Claim Guardrails Summary\"), row 4"
+      ],
+      "labels": [],
+      "location": "Body table 26 row 4 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supprts normal muscle function",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supprts normal muscle function",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 26 (under \"10. Marketing Claim Guardrails Summary\"), row 5"
+      ],
+      "labels": [],
+      "location": "Body table 26 row 5 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports normal calcium metabolism",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports normal calcium metabolism",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 26 (under \"10. Marketing Claim Guardrails Summary\"), row 6"
+      ],
+      "labels": [],
+      "location": "Body table 26 row 6 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports cognitive health",
+      "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+      "quote": "Supports cognitive health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 26 (under \"10. Marketing Claim Guardrails Summary\"), row 8"
+      ],
+      "labels": [],
+      "location": "Body table 26 row 8 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     }
+    ]
+   },
+   "partAB": {
+    "of": 14,
+    "found": 8,
+    "missed": 6,
+    "key_problems": 0,
+    "judgment": {
+     "of": 2,
+     "found": 0,
+     "missed": 2,
+     "key_problems": 0
+    },
+    "rows": [
+     {
+      "row": 21,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 22,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports normal immune system function",
+        "location": "Body table 17 row 5 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 23,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 24,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 25,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 77",
+        "by": "model",
+        "tier": "research"
+       }
+      ]
+     },
+     {
+      "row": 26,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 27,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 28,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "May help support healthy mood balance",
+        "location": "Body table 17 row 4 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       },
+       {
+        "quote": "May help support healthy mood balance",
+        "location": "Body table 26 row 7 cell 1",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 29,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 30,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Helps maintain healthy vitamin D levels",
+        "location": "Body table 17 row 2 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 31,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports healthy cellular function",
+        "location": "Body table 17 row 6 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 32,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 33,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 77",
+        "by": "model",
+        "tier": "research"
+       }
+      ]
+     },
+     {
+      "row": 34,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports healthy blood sugar already within normal range",
+        "location": "Body table 17 row 8 cell 2",
+        "by": "table",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 35,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports normal respiratory function",
+        "location": "Body table 6 row 9 cell 1",
+        "by": "model",
+        "tier": "research"
+       }
+      ]
+     },
+     {
+      "row": 36,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     }
+    ],
+    "extras": [
+     {
+      "claim": "Supports cognitive health",
+      "quote": "Supports cognitive health",
+      "location": "Body table 17 row 3 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 17 (Prohibited Claim | Use Instead)"
+     },
+     {
+      "claim": "Supports bone health",
+      "quote": "Supports bone health",
+      "location": "Body table 17 row 7 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 17 (Prohibited Claim | Use Instead)"
+     },
+     {
+      "claim": "Supports healthy pregnancy",
+      "quote": "Supports healthy pregnancy",
+      "location": "Body table 17 row 8 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 17 (Prohibited Claim | Use Instead)"
+     },
+     {
+      "claim": "Supports respiratory health",
+      "quote": "Supports respiratory health",
+      "location": "Body table 17 row 9 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 17 (Prohibited Claim | Use Instead)"
+     },
+     {
+      "claim": "Supports neurological health",
+      "quote": "Supports neurological health",
+      "location": "Body table 17 row 10 cell 2",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 17 (Prohibited Claim | Use Instead)"
+     },
+     {
+      "claim": "Supports bone health",
+      "quote": "Supports bone health",
+      "location": "Body table 26 row 2 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 26 (Allowed | Not Allowed)"
+     },
+     {
+      "claim": "Supports calcium absorption",
+      "quote": "Supports calcium absorption",
+      "location": "Body table 26 row 3 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 26 (Allowed | Not Allowed)"
+     },
+     {
+      "claim": "Supports normal immune function",
+      "quote": "Supports normal immune function",
+      "location": "Body table 26 row 4 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 26 (Allowed | Not Allowed)"
+     },
+     {
+      "claim": "Supprts normal muscle function",
+      "quote": "Supprts normal muscle function",
+      "location": "Body table 26 row 5 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 26 (Allowed | Not Allowed)"
+     },
+     {
+      "claim": "Supports normal calcium metabolism",
+      "quote": "Supports normal calcium metabolism",
+      "location": "Body table 26 row 6 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 26 (Allowed | Not Allowed)"
+     },
+     {
+      "claim": "Supports cognitive health",
+      "quote": "Supports cognitive health",
+      "location": "Body table 26 row 8 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 26 (Allowed | Not Allowed)"
+     },
+     {
+      "claim": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults.",
+      "quote": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults",
+      "location": "Body paragraph 42",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"Key Takeaways\""
+     },
+     {
+      "claim": "Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2 (ergocalciferol).",
+      "quote": "raises and sustains blood vitamin D levels more effectively than vitamin D2",
+      "location": "Body paragraph 45",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"Key Takeaways\""
+     },
+     {
+      "claim": "The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older.",
+      "quote": "The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older",
+      "location": "Body paragraph 46",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"Key Takeaways\""
+     },
+     {
+      "claim": "Regulates intestinal calcium absorption and skeletal mineralization",
+      "quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+      "location": "Body table 4 row 3 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 4 (Mechanism | Description | Evidence Strength)"
+     },
+     {
+      "claim": "Supports normal immune-cell function and activation",
+      "quote": "Supports normal immune-cell function and activation",
+      "location": "Body table 4 row 4 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune system function\" (claims-table draft, Body table 17 row 5 cell 2)",
+      "place": "other table: Body table 4 (Mechanism | Description | Evidence Strength)"
+     },
+     {
+      "claim": "Supports normal contraction and maintenance of muscle fibers",
+      "quote": "Supports normal contraction and maintenance of muscle fibers",
+      "location": "Body table 4 row 5 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 4 (Mechanism | Description | Evidence Strength)"
+     },
+     {
+      "claim": "Supports calcium absorption and normal bone mineralization",
+      "quote": "Supports calcium absorption and normal bone mineralization",
+      "location": "Body paragraph 75",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"Strong-Evidence Benefits\""
+     },
+     {
+      "claim": "Supports healthy menstrual function",
+      "quote": "Supports healthy menstrual function",
+      "location": "Body paragraph 78",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports healthy cellular function\" (claims-table draft, Body table 17 row 6 cell 2)",
+      "place": "body text: under \"Strong-Evidence Benefits\""
+     },
+     {
+      "claim": "Muscle strength/balance support in older adults",
+      "quote": "Muscle strength/balance support in older adults",
+      "location": "Body table 6 row 2 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 6 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "May help support a healthy mood",
+      "quote": "May help support a healthy mood",
+      "location": "Body table 6 row 5 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"May help support healthy mood balance\" (claims-table draft, Body table 17 row 4 cell 2)",
+      "place": "other table: Body table 6 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "May help support healthy glucose metabolism",
+      "quote": "May help support healthy glucose metabolism",
+      "location": "Body table 6 row 6 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 6 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Supports normal metabolic function",
+      "quote": "Supports normal metabolic function",
+      "location": "Body table 6 row 7 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 26 row 4 cell 1)",
+      "place": "other table: Body table 6 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Supports healthy aging and physical function in older adults",
+      "quote": "Supports healthy aging and physical function in older adults",
+      "location": "Body table 6 row 4 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 6 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Regulates skin-cell growth; supports healthy skin function",
+      "quote": "Regulates skin-cell growth; supports healthy skin function",
+      "location": "Body table 6 row 11 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 6 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "May support intestinal barrier integrity and microbiome balance.",
+      "quote": "May support intestinal barrier integrity and microbiome balance.",
+      "location": "Body table 8 row 2 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 8 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "May support normal post-exercise muscle recovery.",
+      "quote": "May support normal post-exercise muscle recovery",
+      "location": "Body table 8 row 3 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 8 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "May support normal inner-ear function.",
+      "quote": "May support normal inner-ear function",
+      "location": "Body table 8 row 5 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 26 row 4 cell 1)",
+      "place": "other table: Body table 8 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2.",
+      "quote": "Raises and sustains blood vitamin D levels more effectively than D2",
+      "location": "Body table 11 row 2 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 11 (Form | Source | Key Details)"
+     },
+     {
+      "claim": "Generally less effective at maintaining long-term blood levels than D3",
+      "quote": "Generally less effective at maintaining long-term blood levels than D3",
+      "location": "Body table 11 row 3 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 11 (Form | Source | Key Details)"
+     },
+     {
+      "claim": "Softgels suspend the vitamin in a carrier oil to support absorption.",
+      "quote": "Softgels suspend the vitamin in a carrier oil to support absorption",
+      "location": "Body table 12 row 2 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 12 (Format | Best For | Notes)"
+     },
+     {
+      "claim": "Vitamin D is fat-soluble; taking it with a meal containing fat may improve absorption.",
+      "quote": "taking it with a meal containing fat may improve absorption",
+      "location": "Body table 15 row 2 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 15 (Factor | Why It Matters | Evidence)"
+     },
+     {
+      "claim": "Magnesium is a cofactor in vitamin D metabolism.",
+      "quote": "Magnesium is a cofactor in vitamin D metabolism",
+      "location": "Body table 15 row 4 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 15 (Factor | Why It Matters | Evidence)"
+     },
+     {
+      "claim": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2.",
+      "quote": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2",
+      "location": "Body table 16 row 3 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 16 (Myth / Objection | Reality)"
+     },
+     {
+      "claim": "Taking vitamin D with a meal containing fat may improve absorption compared to taking it with water alone.",
+      "quote": "taking it with a meal containing fat may improve absorption compared to taking it with water alone",
+      "location": "Body table 16 row 5 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 16 (Myth / Objection | Reality)"
+     },
+     {
+      "claim": "Vitamin D supports bone health.",
+      "quote": "Vitamin D supports bone health",
+      "location": "Body table 16 row 7 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 17 row 7 cell 2)",
+      "place": "other table: Body table 16 (Myth / Objection | Reality)"
+     },
+     {
+      "claim": "Sunscreen use, time spent indoors, skin tone, and latitude can all reduce cutaneous vitamin D production and may contribute to lower status even in sunny climates.",
+      "quote": "can all reduce cutaneous vitamin D production and may contribute to lower status even in sunny climates",
+      "location": "Body table 16 row 8 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 16 (Myth / Objection | Reality)"
+     },
+     {
+      "claim": "To support bone density",
+      "quote": "To support bone density",
+      "location": "Body paragraph 332",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 17 row 7 cell 2)",
+      "place": "body text: under \"7. Who Should Take It?\""
+     },
+     {
+      "claim": "To support maternal health and fetal skeletal development",
+      "quote": "To support maternal health and fetal skeletal development",
+      "location": "Body paragraph 333",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"7. Who Should Take It?\""
+     },
+     {
+      "claim": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight in people with darker skin tones.",
+      "quote": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight",
+      "location": "Body paragraph 335",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"7. Who Should Take It?\""
+     },
+     {
+      "claim": "Taking vitamin D on an empty stomach or with water alone limits absorption, since the vitamin is fat-soluble.",
+      "quote": "limits absorption, since the vitamin is fat-soluble",
+      "location": "Body paragraph 360",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"1. Poor Absorption\""
+     },
+     {
+      "claim": "Vitamin D3 is generally more effective than D2 at raising and maintaining blood levels.",
+      "quote": "D3 is generally more effective at raising and maintaining blood levels",
+      "location": "Body paragraph 366",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"3. Taking the Wrong Chemical Form\""
+     },
+     {
+      "claim": "Vitamin D requirements can vary with body size and health status.",
+      "quote": "Vitamin D requirements can vary with body size and health status",
+      "location": "Body paragraph 369",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"4. Body-Size and Weight Considerations\""
+     },
+     {
+      "claim": "Since vitamin D is fat-soluble, softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption.",
+      "quote": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption",
+      "location": "Body paragraph 414",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text: under \"12. Shopping Checklist\""
+     },
+     {
+      "claim": "An expired vitamin D supplement does not become toxic; it simply loses potency.",
+      "quote": "an expired vitamin D supplement does not become toxic",
+      "location": "Body table 28 row 1 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 28 (Unlike food, an expired vitamin D supplement does not become toxic — it simply loses potency. Product-specific stability data and the labeled shelf life should govern discard decisions.)"
+     }
+    ]
+   },
+   "wrong": [],
+   "old": {
+    "partA": "0/14",
+    "partAB": "5/14",
+    "judgment": "0/2",
+    "extras": 13,
+    "drafts": 17,
+    "wrong": 0,
+    "rows": [
+     {
+      "row": 21,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 22,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports normal immune system function",
+        "location": "Body paragraph 235",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 23,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Helps maintain muscle strength and physical balance",
+        "location": "Body paragraph 236",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 24,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 25,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 77",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 26,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 27,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 28,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "May help support healthy mood balance",
+        "location": "Body paragraph 241",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 29,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 30,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 31,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 32,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 33,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 77",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 34,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 35,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 36,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     }
+    ]
+   }
+  },
+  "S002": {
+   "name": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "drafts": 51,
+   "part_a": 5,
+   "part_b": 46,
+   "tabs": {
+    "claims": 13,
+    "research": 38
+   },
+   "calls": 13,
+   "cost_usd": 0.12589999999999998,
+   "dropped": [],
+   "partA": {
+    "of": 16,
+    "found": 0,
+    "missed": 16,
+    "key_problems": 0,
+    "judgment": {
+     "of": 2,
+     "found": 0,
+     "missed": 2,
+     "key_problems": 0
+    },
+    "rows": [
+     {
+      "row": 3,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 4,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 5,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 6,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 7,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 8,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 9,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 10,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 11,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 12,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 13,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 14,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 15,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 16,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 17,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 18,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 19,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 20,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     }
+    ],
+    "extras": [
+     {
+      "claim": "Supports bone health",
+      "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+      "quote": "Supports bone health",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 2"
+      ],
+      "labels": [],
+      "location": "Body table 12 row 2 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports calcium absorption",
+      "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+      "quote": "Supports calcium absorption",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 3"
+      ],
+      "labels": [],
+      "location": "Body table 12 row 3 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports normal immune function",
+      "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+      "quote": "Supports normal immune function",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 4"
+      ],
+      "labels": [],
+      "location": "Body table 12 row 4 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports normal muscle function",
+      "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+      "quote": "Supports normal muscle function",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 5"
+      ],
+      "labels": [],
+      "location": "Body table 12 row 5 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     },
+     {
+      "claim": "Supports normal calcium metabolism",
+      "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+      "quote": "Supports normal calcium metabolism",
+      "population": "",
+      "dose": "",
+      "claim_type": "",
+      "notes": [
+       "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 6"
+      ],
+      "labels": [],
+      "location": "Body table 12 row 6 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": ""
+     }
+    ]
+   },
+   "partAB": {
+    "of": 16,
+    "found": 12,
+    "missed": 4,
+    "key_problems": 0,
+    "judgment": {
+     "of": 2,
+     "found": 0,
+     "missed": 2,
+     "key_problems": 0
+    },
+    "rows": [
+     {
+      "row": 3,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports bone health and calcium absorption",
+        "location": "Body paragraph 268",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 4,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports normal immune system function",
+        "location": "Body paragraph 269",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 5,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Helps maintain muscle strength and physical balance",
+        "location": "Body paragraph 270",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 6,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 7,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 272",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 8,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Helps maintain healthy cellular function",
+        "location": "Body paragraph 273",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 9,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports muscle recovery after exercise",
+        "location": "Body paragraph 274",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 10,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "May help maintain healthy mood balance",
+        "location": "Body paragraph 275",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 11,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports normal cardiovascular function",
+        "location": "Body paragraph 276",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 12,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 13,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 14,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 15,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports healthy cellular function",
+        "location": "Body table 2 row 5 cell 1",
+        "by": "model",
+        "tier": "research"
+       }
+      ]
+     },
+     {
+      "row": 16,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports bone health and calcium absorption",
+        "location": "Body paragraph 268",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 17,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 272",
+        "by": "model",
+        "tier": "claims_table"
+       }
+      ]
+     },
+     {
+      "row": 18,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports healthy respiratory function",
+        "location": "Body table 2 row 6 cell 1",
+        "by": "model",
+        "tier": "research"
+       }
+      ]
+     },
+     {
+      "row": 19,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 20,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     }
+    ],
+    "extras": [
+     {
+      "claim": "Supports bone health",
+      "quote": "Supports bone health",
+      "location": "Body table 12 row 2 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 12 (Allowed | Not allowed)"
+     },
+     {
+      "claim": "Supports calcium absorption",
+      "quote": "Supports calcium absorption",
+      "location": "Body table 12 row 3 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 12 (Allowed | Not allowed)"
+     },
+     {
+      "claim": "Supports normal immune function",
+      "quote": "Supports normal immune function",
+      "location": "Body table 12 row 4 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 12 (Allowed | Not allowed)"
+     },
+     {
+      "claim": "Supports normal muscle function",
+      "quote": "Supports normal muscle function",
+      "location": "Body table 12 row 5 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 12 (Allowed | Not allowed)"
+     },
+     {
+      "claim": "Supports normal calcium metabolism",
+      "quote": "Supports normal calcium metabolism",
+      "location": "Body table 12 row 6 cell 1",
+      "tier": "claims_table",
+      "by": "table",
+      "hint": "",
+      "place": "claims table: Body table 12 (Allowed | Not allowed)"
+     },
+     {
+      "claim": "Vitamin D helps maintain muscle strength and physical balance in older adults.",
+      "quote": "helps maintain muscle strength and physical balance in older adults",
+      "location": "Body paragraph 12",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Helps maintain muscle strength and physical balance\" (claims-table draft, Body paragraph 270)",
+      "place": "body text"
+     },
+     {
+      "claim": "May help support a healthy mood",
+      "quote": "May help support a healthy mood",
+      "location": "Body paragraph 13",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text"
+     },
+     {
+      "claim": "healthy blood sugar levels already within normal range",
+      "quote": "healthy blood sugar levels already within normal range",
+      "location": "Body paragraph 13",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text"
+     },
+     {
+      "claim": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels.",
+      "quote": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels",
+      "location": "Body paragraph 15",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text"
+     },
+     {
+      "claim": "Regulates intestinal calcium absorption and skeletal mineralization",
+      "quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+      "location": "Body table 1 row 3 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 1 (Mechanism | Description | Evidence Strength)"
+     },
+     {
+      "claim": "Supports normal immune-cell function",
+      "quote": "Supports normal immune-cell function",
+      "location": "Body table 1 row 4 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)",
+      "place": "other table: Body table 1 (Mechanism | Description | Evidence Strength)"
+     },
+     {
+      "claim": "supports normal bone mineralization and skeletal health",
+      "quote": "supports normal bone mineralization and skeletal health",
+      "location": "Body paragraph 46",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text"
+     },
+     {
+      "claim": "May help support healthy glucose metabolism",
+      "quote": "May help support healthy glucose metabolism",
+      "location": "Body table 2 row 3 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 2 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Supports normal metabolic function",
+      "quote": "Supports normal metabolic function",
+      "location": "Body table 2 row 4 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)",
+      "place": "other table: Body table 2 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Supports cognitive health",
+      "quote": "Supports cognitive health",
+      "location": "Body table 2 row 7 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 12 row 2 cell 1)",
+      "place": "other table: Body table 2 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Supports healthy skin function",
+      "quote": "supports healthy skin function",
+      "location": "Body table 2 row 8 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 2 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "May support intestinal barrier and microbiome health",
+      "quote": "May support intestinal barrier and microbiome health",
+      "location": "Body table 3 row 2 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 3 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "May support normal muscle recovery after exercise",
+      "quote": "May support normal muscle recovery after exercise",
+      "location": "Body table 3 row 3 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports muscle recovery after exercise\" (claims-table draft, Body paragraph 274)",
+      "place": "other table: Body table 3 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "Regulates skin cell growth; supports healthy skin function",
+      "quote": "Regulates skin cell growth; supports healthy skin function",
+      "location": "Body table 2 row 8 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 2 (Benefit | Evidence Strength)"
+     },
+     {
+      "claim": "Anti-inflammatory effects in retinal blood vessels; supports eye health",
+      "quote": "Anti-inflammatory effects in retinal blood vessels; supports eye health",
+      "location": "Body table 3 row 4 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 3 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "Supports normal inner-ear function",
+      "quote": "Supports normal inner-ear function",
+      "location": "Body table 3 row 5 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)",
+      "place": "other table: Body table 3 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "Stimulates defensin production; supports oral and gum health",
+      "quote": "Stimulates defensin production; supports oral and gum health",
+      "location": "Body table 3 row 6 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 3 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "May support healthy cellular function",
+      "quote": "May support healthy cellular function",
+      "location": "Body table 3 row 7 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Helps maintain healthy cellular function\" (claims-table draft, Body paragraph 273)",
+      "place": "other table: Body table 3 (Benefit | Mechanism | Evidence Strength)"
+     },
+     {
+      "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+      "quote": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+      "location": "Body table 4 row 2 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 4 (Form | Source | Key Details)"
+     },
+     {
+      "claim": "Taking vitamin D with a meal containing fat may improve absorption.",
+      "quote": "Taking vitamin D with a meal containing fat may improve absorption",
+      "location": "Body table 6 row 2 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 6 (Requirement | Why It Works | Evidence)"
+     },
+     {
+      "claim": "Magnesium contributes to normal vitamin D metabolism.",
+      "quote": "Magnesium contributes to normal vitamin D metabolism",
+      "location": "Body table 6 row 4 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 6 (Requirement | Why It Works | Evidence)"
+     },
+     {
+      "claim": "Vitamin D supports maternal health and fetal skeletal development.",
+      "quote": "Vitamin D supports maternal health and fetal skeletal development",
+      "location": "Body paragraph 150",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports maternal health and normal fetal skeletal development\" (claims-table draft, Body paragraph 272)",
+      "place": "body text"
+     },
+     {
+      "claim": "Excessive vitamin D intake can increase the risk of hypercalcemia and associated adverse effects.",
+      "quote": "excessive intake can increase the risk of hypercalcemia and associated adverse effects",
+      "location": "Body table 7 row 2 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 7 (Myth | Reality | Evidence)"
+     },
+     {
+      "claim": "Because vitamin D is fat-soluble, taking vitamin D with food may improve absorption.",
+      "quote": "taking vitamin D with food may improve absorption",
+      "location": "Body table 7 row 5 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 7 (Myth | Reality | Evidence)"
+     },
+     {
+      "claim": "Vitamin D supports bone health.",
+      "quote": "Vitamin D supports bone health",
+      "location": "Body table 7 row 7 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 12 row 2 cell 1)",
+      "place": "other table: Body table 7 (Myth | Reality | Evidence)"
+     },
+     {
+      "claim": "testing may help guide appropriate use, particularly at higher intakes",
+      "quote": "testing may help guide appropriate use, particularly at higher intakes",
+      "location": "Body table 7 row 6 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 7 (Myth | Reality | Evidence)"
+     },
+     {
+      "claim": "Take with healthy fats (avocado, eggs, nuts, olive oil, full-fat dairy)",
+      "quote": "Take with healthy fats (avocado, eggs, nuts, olive oil, full-fat dairy)",
+      "location": "Body table 9 row 2 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 9 (Problem | Solution | Evidence)"
+     },
+     {
+      "claim": "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision",
+      "quote": "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision",
+      "location": "Body paragraph 241",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "body text"
+     },
+     {
+      "claim": "Supports normal muscle recovery after exercise",
+      "quote": "Supports normal muscle recovery after exercise",
+      "location": "Body table 10 row 2 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports muscle recovery after exercise\" (claims-table draft, Body paragraph 274)",
+      "place": "other table: Body table 10 (Strong Evidence | Moderate Evidence | Emerging Evidence)"
+     },
+     {
+      "claim": "Supports healthy glucose metabolism",
+      "quote": "Supports healthy glucose metabolism",
+      "location": "Body table 10 row 4 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 10 (Strong Evidence | Moderate Evidence | Emerging Evidence)"
+     },
+     {
+      "claim": "Supports intestinal and digestive health",
+      "quote": "Supports intestinal and digestive health",
+      "location": "Body table 10 row 4 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 10 (Strong Evidence | Moderate Evidence | Emerging Evidence)"
+     },
+     {
+      "claim": "Supports eye health",
+      "quote": "Supports eye health",
+      "location": "Body table 10 row 5 cell 3",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 12 row 2 cell 1)",
+      "place": "other table: Body table 10 (Strong Evidence | Moderate Evidence | Emerging Evidence)"
+     },
+     {
+      "claim": "Supports normal vascular function",
+      "quote": "Supports normal vascular function",
+      "location": "Body table 10 row 9 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)",
+      "place": "other table: Body table 10 (Strong Evidence | Moderate Evidence | Emerging Evidence)"
+     },
+     {
+      "claim": "Supports healthy menstrual function",
+      "quote": "Supports healthy menstrual function",
+      "location": "Body table 10 row 10 cell 1",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 10 (Strong Evidence | Moderate Evidence | Emerging Evidence)"
+     },
+     {
+      "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2.",
+      "quote": "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2",
+      "location": "Body table 13 row 12 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 13 (Parameter | Value)"
+     },
+     {
+      "claim": "Calcitriol exerts strong regulatory effect on NGF-mediated signaling.",
+      "quote": "Calcitriol exerts strong regulatory effect on NGF-mediated signaling",
+      "location": "Body table 13 row 14 cell 2",
+      "tier": "research",
+      "by": "model",
+      "hint": "",
+      "place": "other table: Body table 13 (Parameter | Value)"
+     }
+    ]
+   },
+   "wrong": [],
+   "old": {
+    "partA": "0/16",
+    "partAB": "2/16",
+    "judgment": "0/2",
+    "extras": 14,
+    "drafts": 15,
+    "wrong": 0,
+    "rows": [
+     {
+      "row": 3,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 4,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 5,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 6,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 7,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 52",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 8,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 9,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 10,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 11,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 12,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 13,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 14,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 15,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 16,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 17,
+      "judgment": false,
+      "result": "found",
+      "drafts": [
+       {
+        "quote": "Supports maternal health and normal fetal skeletal development",
+        "location": "Body paragraph 52",
+        "share": 1
+       }
+      ]
+     },
+     {
+      "row": 18,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 19,
+      "judgment": false,
+      "result": "missed",
+      "drafts": []
+     },
+     {
+      "row": 20,
+      "judgment": true,
+      "result": "missed",
+      "drafts": []
+     }
+    ]
+   }
+  }
+ }
+}

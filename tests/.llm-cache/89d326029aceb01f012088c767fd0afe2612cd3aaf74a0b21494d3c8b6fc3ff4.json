@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p9",
+    "claim": "Helps maintain healthy vitamin D levels",
+    "source_quote": "Helps maintain healthy vitamin D levels",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p11",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p13",
+    "claim": "May help support healthy mood balance",
+    "source_quote": "May help support healthy mood balance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p15",
+    "claim": "Supports normal immune system function",
+    "source_quote": "Supports normal immune system function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p17",
+    "claim": "Supports healthy cellular function",
+    "source_quote": "Supports healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p19",
+    "claim": "Supports bone health",
+    "source_quote": "Supports bone health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p23",
+    "claim": "Supports respiratory health",
+    "source_quote": "Supports respiratory health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p25",
+    "claim": "Supports neurological health",
+    "source_quote": "Supports neurological health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p3",
+    "claim": "Supports normal muscle recovery after exercise",
+    "source_quote": "Supports normal muscle recovery after exercise",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p8",
+    "claim": "Supports healthy glucose metabolism",
+    "source_quote": "Supports healthy glucose metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p9",
+    "claim": "Supports intestinal and digestive health",
+    "source_quote": "Supports intestinal and digestive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p12",
+    "claim": "Supports eye health",
+    "source_quote": "Supports eye health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p14",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p15",
+    "claim": "Supports normal inner-ear function",
+    "source_quote": "Supports normal inner-ear function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p19",
+    "claim": "Supports normal vascular function",
+    "source_quote": "Supports normal vascular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p20",
+    "claim": "Supports healthy menstrual function",
+    "source_quote": "Supports healthy menstrual function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p37",
+    "claim": "Supports bone health",
+    "source_quote": "Supports bone health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p39",
+    "claim": "Supports calcium absorption",
+    "source_quote": "Supports calcium absorption",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

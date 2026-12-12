@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p39",
+    "claim": "Older adults (75+) may take it to support bone density, per Endocrine Society guidance.",
+    "source_quote": "To support bone density",
+    "population": "Older adults (75+)",
+    "dose_or_condition": "per Endocrine Society guidance",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p40",
+    "claim": "Pregnant individuals may take it to support maternal health and fetal skeletal development, where appropriate for the individual.",
+    "source_quote": "To support maternal health and fetal skeletal development",
+    "population": "Pregnant individuals",
+    "dose_or_condition": "where appropriate for the individual",
+    "claim_type": "population"
+   }
+  ]
+ }
+}

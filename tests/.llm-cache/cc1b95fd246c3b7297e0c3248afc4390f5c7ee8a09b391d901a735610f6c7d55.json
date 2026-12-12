@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p36",
+    "claim": "Taking vitamin D with a meal containing fat may improve absorption.",
+    "source_quote": "Taking vitamin D with a meal containing fat may improve absorption",
+    "population": "",
+    "dose_or_condition": "taken with a meal containing fat",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p38",
+    "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2.",
+    "source_quote": "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   }
+  ]
+ }
+}

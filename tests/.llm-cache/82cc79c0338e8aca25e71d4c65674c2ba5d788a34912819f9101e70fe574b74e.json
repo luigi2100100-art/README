@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p5",
+    "claim": "Magnesium is a cofactor in vitamin D metabolism.",
+    "source_quote": "Magnesium is a cofactor in vitamin D metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p14",
+    "claim": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2.",
+    "source_quote": "Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p18",
+    "claim": "Taking vitamin D with a meal containing fat may improve absorption compared to taking it with water alone.",
+    "source_quote": "taking it with a meal containing fat may improve absorption compared to taking it with water alone",
+    "population": "",
+    "dose_or_condition": "taken with a meal containing fat",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p22",
+    "claim": "Vitamin D supports bone health.",
+    "source_quote": "Vitamin D supports bone health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p24",
+    "claim": "Sunscreen use, time spent indoors, skin tone, and latitude can all reduce cutaneous vitamin D production and may contribute to lower status even in sunny climates.",
+    "source_quote": "can all reduce cutaneous vitamin D production and may contribute to lower status even in sunny climates",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   }
+  ]
+ }
+}

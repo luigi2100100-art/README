@@ -55,11 +55,13 @@ test('guards: prohibited headings or columns, INTERNAL text, short wordings and 
     ...table(4, [['Population', 'Licensed wording', 'Grade'], ['Older adults', '“May support normal bone strength in older adults.”', 'Moderate']]),
   ]);
   const r = draftRows(src, check(src));
-  assert.deepEqual(r.tables.map((t) => t.used), [true, false, false, true]);
-  assert.match(r.tables[1].reason, /heading says these claims are not to be used: "5\.2 Prohibited claims/);
+  // Table 2 has its own Licensed wording column: read even under a prohibited heading (owner, 2026-12-12); its only
+  // wording is a disease claim, so nothing is drafted from it.
+  assert.deepEqual(r.tables.map((t) => t.used), [true, true, false, true]);
   assert.match(r.tables[2].reason, /columns name prohibited claims/);
   assert.deepEqual(r.drafts.map((d) => [d.claim, d.population]), [['Supports normal muscle function in adults.', ''], ['May support normal bone strength in older adults.', 'Older adults']]);
-  assert.deepEqual(r.skipped.map((x) => x.reason), ['the row has text marked INTERNAL', 'the wording has 1 word(s); at least 2 are needed for a whole cell, at least 4 for a quote']);
+  assert.deepEqual(r.skipped.map((x) => x.reason), ['the row has text marked INTERNAL', 'the wording has 1 word(s); at least 2 are needed for a whole cell, at least 4 for a quote',
+    'a disease claim (including reducing a risk, or preventing or protecting against a condition or event); never drafted']);
   // A quote the check cannot find is not drafted.
   const r2 = draftRows(src, () => ({ ok: false, said: 'the quote is not in brief.docx (version 1) word for word' }));
   assert.equal(r2.drafts.length, 0);
@@ -130,7 +132,7 @@ test('"Allowed | Not allowed" tables: only the Allowed column is drafted, in eit
     ...table(4, [['Allowed', 'Not allowed'], ['Supports healthy joints every day', 'Heals joints']]),
   ]);
   const o = draftRows(src, check(src));
-  assert.deepEqual(o.drafts.map((d) => d.claim), ['Supports normal muscle function in adults', 'Helps maintain normal energy levels daily', 'May help support training recovery']);
+  assert.deepEqual(o.drafts.map((d) => d.claim), ['Supports normal muscle function in adults', 'Helps maintain normal energy levels daily', 'May help support training recovery', 'Supports healthy joints every day']);
   // Nothing from a "Not allowed" cell anywhere: not as a claim, not in Notes.
   const all = JSON.stringify(o.drafts);
   for (const bad of ['Cures', 'Boosts energy', 'Guaranteed', 'Builds bones', 'Heals', 'Reverses', 'Prevents', 'Treats']) assert.ok(!all.includes(bad), bad);
@@ -139,5 +141,6 @@ test('"Allowed | Not allowed" tables: only the Allowed column is drafted, in eit
   assert.ok(o.skipped.some((s) => /INTERNAL/.test(s.reason)));
   assert.ok(o.skipped.some((s) => /empty/.test(s.reason)));
   assert.match(o.tables.find((t) => t.table === 'Body table 3').reason, /not an "Allowed \| Not allowed" table/);
-  assert.match(o.tables.find((t) => t.table === 'Body table 4').reason, /heading says these claims are not to be used/);
+  // Under "Red-Light Claims (Avoid)" the table's own Allowed column is still read (owner, 2026-12-12); "Not allowed" never is.
+  assert.equal(o.tables.find((t) => t.table === 'Body table 4').used, true);
 });

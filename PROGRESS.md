@@ -389,6 +389,15 @@ Build order: SPEC_v2.md section 13.
 - Final Version's Allowed list (paragraphs 234-242) again sat at the end of a call (paragraphs 29-38 of 40, after the myth-busting table): no drafts from it; row 23, found in run 1, is now missed.
 - For the owner: 10 Part A drafts come from table 17's Use Instead column, which sits under the subheading "Non-Compliant / High-Risk Claims" (read as decided; not counted as wrong). "Upper Safety Limit: 4,000 IU/day…" (Brief (2)) comes from the paragraphs right after the unnumbered heading "Who Should Proceed with Caution or Avoid": Part B skips only numbered prohibited headings. Brief (2)'s reference list is also partly sent (its numbered entries look like section headings).
 
+## Section rules for Part B and the claims-table heading rule (2026-12-12, owner's decisions, code only)
+- Part A: a table whose own headers name an allowed-side column (Licensed wording, Allowed, Use Instead) has that column read even under a Prohibited / Non-Compliant heading; the Prohibited Claim and Not allowed columns never are. (Unchanged: a "Licensed wording" table with any other column naming prohibited claims is still skipped whole.)
+- Part B never sends a part under an avoid, caution, contraindication or prohibited heading, numbered or not. An unnumbered one runs to the next main section, the next numbered subsection (or a higher section number), or the next Allowed / claims heading. Numbered list lines inside it do not end it. This is deliberately cautious: Brief (2)'s "Common Consumer Issues & Solutions" table now falls inside the caution part and is not sent.
+- Main sections are numbered 1, 2, 3… in order (styled headings only when the brief styles them, so a table of contents does not count). A new call starts at each main section and each Allowed / claims heading. A reference list runs to the next main section, every line in it included, numbered or not.
+- Known limit (owner): the "use …" wordings inside lines under "High-Risk Claims (Red Light)" (Brief (2) key rows 12, 13, 14, 19) are not drafted.
+- Zero-tolerance record, second run: Brief (2) 1 wrong ("Upper Safety Limit: 4,000 IU/day…", owner's review). Scorers of past runs now use a frozen copy of the section rules they were made with (`tests/brief-drafts/frozen/`).
+- New tests: `test/brief-sections.test.js` (4, invented iron and zinc briefs); two Part A tests updated for the heading decision.
+- Plan for re-running Part B on the two seen briefs: Final Version 19 calls (17 new) ~US$0.248; Brief (2) 12 calls ~US$0.174; total ~US$0.422 (worst case with retries US$1.285). Waiting for approval.
+
 ## Waiting on the owner
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.

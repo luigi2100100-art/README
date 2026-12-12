@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { readTemplateRows } from '../../../src/facts/load.js';
 import { readSource } from '../../../src/sources/store.js';
 import { normQuote, quoteCheck } from '../../../src/sources/ledger.js';
-import { sectionsOf, chunksOf, DISEASE } from '../../../src/sources/brief-draft.js';
+import { sectionsOf, chunksOf, DISEASE } from '../frozen/brief-draft-a98400c.mjs'; // section rules the scored run was made with
 import { PROHIBITED } from '../../../src/sources/table-import.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));

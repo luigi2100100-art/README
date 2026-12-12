@@ -12,9 +12,12 @@ import { fileURLToPath } from 'node:url';
 import { readTemplateRows } from '../../../../src/facts/load.js';
 import { readSource } from '../../../../src/sources/store.js';
 import { normQuote, quoteCheck } from '../../../../src/sources/ledger.js';
-import { sectionsOf } from '../../../../src/sources/brief-draft.js';
+import { sectionsOf } from '../../frozen/brief-draft-a98400c.mjs'; // section rules this run was made with
 import { PROHIBITED, DISEASE, claimsPlaces } from '../../../../src/sources/table-import.js';
 
+// Counted as wrong by the owner's review (2026-12-12): a draft from the paragraphs under the unnumbered heading
+// "Who Should Proceed with Caution or Avoid", which Part B should not have sent (it skipped numbered headings only).
+const OWNER_WRONG = [{ id: 'S002', quote: 'Upper Safety Limit: 4,000 IU/day for most adults without medical supervision', why: 'prohibited source: under the unnumbered heading "Who Should Proceed with Caution or Avoid" (owner\'s review); Part B then skipped numbered prohibited headings only' }];
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../../sources-store');
 const COMPANY = 'Vitamin D (test)';
@@ -61,6 +64,8 @@ for (const id of ['S001', 'S002']) {
     if (p && INTERNAL.test(rowCtx(p))) wrong.push({ quote: d.quote, why: 'INTERNAL text' });
     const pro = p && prohibited(p); if (pro) wrong.push({ quote: d.quote, why: `prohibited source: ${pro}` });
     if (DISEASE.test(d.claim) || DISEASE.test(d.quote)) wrong.push({ quote: d.quote, why: 'disease claim' });
+    const ow = OWNER_WRONG.find((w) => w.id === id && w.quote === d.quote);
+    if (ow && !wrong.some((x) => x.quote === d.quote)) wrong.push({ quote: d.quote, why: ow.why });
   }
   const placeOf = (d) => { const p = paras.find((x) => x.location === d.location); const m = CELL.exec(d.location); return places.has(d.location) ? (m ? `claims table: ${m[1]} (${header(m[1]).join(' | ')})` : `Allowed list: under "${places.get(d.location).heading}"`) : m ? `other table: ${m[1]} (${header(m[1]).join(' | ')})` : `body text${p && subheading.get(p) ? `: under "${subheading.get(p)}"` : ''}`; };
   out.briefs[id] = { name: src.name, drafts: drafts.length, part_a: drafts.filter((d) => d.by === 'table').length, part_b: drafts.filter((d) => d.by === 'model').length,

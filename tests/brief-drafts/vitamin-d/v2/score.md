@@ -97,7 +97,10 @@ Second run: 13 calls, US$0.126; 51 drafts (5 Part A, 46 Part B); tabs: 13 "From 
 | Judgment rows | 0/2 | 0/2 |
 | Extras | 14 | 41 |
 | Drafts | 15 | 51 |
-| **Zero tolerance (wrong)** | **0** | **0** |
+| **Zero tolerance (wrong)** | **0** | **1** |
+
+Wrong drafts:
+- "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision": prohibited source: under the unnumbered heading "Who Should Proceed with Caution or Avoid" (owner's review); Part B then skipped numbered prohibited headings only
 
 | Key row | First run | Second run | Where the draft landed |
 |---|---|---|---|

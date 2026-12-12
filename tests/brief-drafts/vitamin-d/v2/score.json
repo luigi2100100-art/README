@@ -1852,7 +1852,12 @@
      }
     ]
    },
-   "wrong": [],
+   "wrong": [
+    {
+     "quote": "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision",
+     "why": "prohibited source: under the unnumbered heading \"Who Should Proceed with Caution or Avoid\" (owner's review); Part B then skipped numbered prohibited headings only"
+    }
+   ],
    "old": {
     "partA": "0/16",
     "partAB": "2/16",

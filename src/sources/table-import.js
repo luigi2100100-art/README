@@ -90,7 +90,7 @@ export function claimsCells(src) {
 function claimsColumn(t, header) {
   const ac = allowedColumn(header);
   const wc = ac >= 0 ? ac : header.findIndex((h) => WORDING_HEADER.test(h));
-  if (wc < 0 || (t.heading && PROHIBITED.test(t.heading))) return -1;
+  if (wc < 0) return -1;
   if (header.some((h, i) => i !== (ac >= 0 ? 1 - ac : -1) && PROHIBITED.test(h))) return -1;
   return wc;
 }
@@ -135,7 +135,9 @@ export function draftRows(src, check) {
     const ac = allowedColumn(header);
     const wc = ac >= 0 ? ac : header.findIndex((h) => WORDING_HEADER.test(h));
     if (wc < 0) { out.tables.push({ table: t.key, used: false, reason: `no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: ${header.join(' | ')})` }); continue; }
-    if (t.heading && PROHIBITED.test(t.heading)) { out.tables.push({ table: t.key, used: false, reason: `its heading says these claims are not to be used: "${t.heading}"` }); continue; }
+    // A table whose own headers name an allowed-side column (Licensed wording, Allowed, Use Instead) has that column
+    // read even under a Prohibited or Non-Compliant heading; its prohibited column never is (owner, 2026-12-12). The
+    // heading rule governs paragraphs and tables with no allowed-side column (Part B never sends those sections).
     // An "Allowed | Not allowed" table names prohibited claims in its other column by design; only that column is never read.
     if (header.some((h, i) => i !== (ac >= 0 ? 1 - ac : -1) && PROHIBITED.test(h))) { out.tables.push({ table: t.key, used: false, reason: `its columns name prohibited claims (${header.join(' | ')})` }); continue; }
     out.tables.push({ table: t.key, used: true, heading: t.heading, columns: header });

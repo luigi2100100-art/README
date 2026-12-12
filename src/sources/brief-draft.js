@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { readSource } from './store.js';
 import { quoteCheck, normQuote, CLAIM_TYPES, listEntries, claimNorm, wholeText, wholeParts, MIN_SHORT_QUOTE_WORDS } from './ledger.js';
 import { labelsAt, isReferenceEntry } from './references.js';
-import { draftRows, PROHIBITED, DISCLAIMER, DISCLAIMER_REASON, DISEASE, claimsPlaces } from './table-import.js';
+import { draftRows, PROHIBITED, DISCLAIMER, DISCLAIMER_REASON, DISEASE, claimsPlaces, CLAIMS_HEADING } from './table-import.js';
 export { DISEASE };
 import { differences, content } from './bands.js';
 
@@ -48,22 +48,76 @@ const ROW = /^(.*\btable \d+ row \d+) cell \d+$/;
 const words = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 const isHeading = (p) => !CELL.test(p.location || '') && SECTION_HEADING.test(p.text.trim()) && p.text.trim().length < 120 && !isReferenceEntry(p.text) && !/[.:;]$/.test(p.text.trim());
 
-/** The brief split into sections at numbered headings: [{ heading, paragraphs, skip }]. */
-export function sectionsOf(paragraphs) {
-  const out = [{ heading: null, paragraphs: [] }];
+// Unnumbered headings that say "avoid" or "caution" (or prohibited, red light, not allowed…) start a part that is never
+// sent, whether or not they carry a number (owner, 2026-12-12).
+export const SKIP_HEADING = new RegExp(`${PROHIBITED.source}|\\bcaution\\w*\\b|\\bcontraindicat\\w*\\b`, 'i');
+const isStyled = (p) => /\bheading, paragraph \d+$/.test(p.location || '');
+// A short line that reads as a heading: a styled heading, or a short line with no end period that does not start
+// with a bullet or a quotation mark.
+const isShortHeading = (p) => {
+  if (CELL.test(p.location || '')) return false;
+  const t = p.text.trim();
+  if (!t) return false;
+  if (isStyled(p)) return true;
+  return t.length < 90 && words(t) <= 12 && !/[.;!]$/.test(t) && /^[A-Z✓✗]/.test(t) && !isReferenceEntry(t);
+};
+const SINGLE_NUMBER = /^(\d+)\.?\s+\S/;
+
+/**
+ * Main sections: "1. Summary", "2. …", numbered one after the other. When the brief styles its headings, only styled
+ * ones count (a table of contents does not); a numbered line with a " - " in it (a reference entry) never counts.
+ */
+export function mainHeadings(paragraphs) {
+  const numbered = (p) => !CELL.test(p.location || '') && SINGLE_NUMBER.test(p.text.trim()) && !/^\d+\.\d/.test(p.text.trim())
+    && words(p.text) <= 10 && !/\s[-–—]\s/.test(p.text) && !isReferenceEntry(p.text) && !/[.;]$/.test(p.text.trim()) && p.text.trim().length < 120;
+  const styled = paragraphs.filter((p) => isStyled(p) && numbered(p)).length >= 2;
+  const out = new Set();
+  let last = 0;
   for (const p of paragraphs) {
-    if (isHeading(p)) out.push({ heading: p.text.trim(), paragraphs: [] });
+    if (!numbered(p) || (styled && !isStyled(p))) continue;
+    const n = +SINGLE_NUMBER.exec(p.text.trim())[1];
+    if (n === last + 1) { out.add(p); last = n; }
+  }
+  return out;
+}
+
+/**
+ * The brief split into sections: [{ heading, paragraphs, skip, main, claims }].
+ * - Main sections (1., 2., …) start a new section. A main section headed as a reference list is skipped to the next
+ *   main section, every line in it included, numbered or not (owner, 2026-12-12).
+ * - A heading that says avoid, caution or prohibited, numbered or not, starts a skipped part. A numbered subsection
+ *   ("5.2 Red Light…") ends at the next numbered heading; an unnumbered one ends only at the next main section, the next
+ *   numbered subsection, or the next Allowed / claims heading: with no number, its end cannot be told otherwise.
+ * - An Allowed / claims heading (CLAIMS_HEADING, never PROHIBITED) starts its own section.
+ */
+export function sectionsOf(paragraphs) {
+  const main = mainHeadings(paragraphs);
+  const out = [{ heading: null, paragraphs: [], skip: null, main: false, claims: false }];
+  let refs = false, avoid = null, mainNo = 0; // avoid: the unnumbered heading whose part is being skipped
+  const open = (p, skip, extra = {}) => out.push({ heading: p.text.trim(), paragraphs: [], skip, main: false, claims: false, ...extra });
+  for (const p of paragraphs) {
+    const t = p.text.trim();
+    if (main.has(p)) {
+      refs = REF_HEADING.test(t); avoid = null; mainNo = +SINGLE_NUMBER.exec(t)[1];
+      open(p, refs ? 'reference list' : SKIP_HEADING.test(t) ? `its heading says these claims are not to be used ("${t}")` : null, { main: true });
+    } else if (refs) {
+      // every line of a reference list stays in it
+    } else if (isHeading(p) && !(avoid && !/^\d+\.\d/.test(t) && !(+SINGLE_NUMBER.exec(t)?.[1] > mainNo))) {
+      // Inside an unnumbered avoid part, a numbered list line ("1. Treats …") does not end it; "4.3 …" or a section
+      // number above the current main section ("6. …" in section 5) does.
+      avoid = null;
+      if (REF_HEADING.test(t)) { refs = true; open(p, 'reference list'); }
+      else open(p, SKIP_HEADING.test(t) ? `its heading says these claims are not to be used ("${t}")` : null, { claims: CLAIMS_HEADING.test(t) && !SKIP_HEADING.test(t) });
+    } else if (isShortHeading(p) && CLAIMS_HEADING.test(t) && !SKIP_HEADING.test(t)) {
+      avoid = null; open(p, null, { claims: true });
+    } else if (isShortHeading(p) && SKIP_HEADING.test(t) && !avoid) {
+      avoid = t; open(p, `its heading says these claims are not to be used ("${t}")`);
+    } else if (isShortHeading(p) && isStyled(p) && REF_HEADING.test(t) && !avoid) {
+      refs = true; open(p, 'reference list');
+    }
     out.at(-1).paragraphs.push(p);
   }
-  // A subsection inherits a prohibited or reference parent only through its own heading; "5.2 Red Light…" is skipped,
-  // "5.3 Regulatory Context" is not.
-  let inRefs = false;
-  return out.filter((s) => s.paragraphs.length).map((s) => {
-    if (s.heading && /^\d+\.?\s/.test(s.heading)) inRefs = REF_HEADING.test(s.heading);
-    const skip = s.heading && PROHIBITED.test(s.heading) ? `its heading says these claims are not to be used ("${s.heading}")`
-      : inRefs || (s.heading && REF_HEADING.test(s.heading)) ? 'reference list' : null;
-    return { ...s, skip };
-  });
+  return out.filter((s) => s.paragraphs.length);
 }
 
 /**
@@ -80,6 +134,10 @@ export function chunksOf(src) {
   const rowOf = (p) => ROW.exec(p.location || '')?.[1] || null;
   for (const s of sectionsOf(src.paragraphs)) {
     if (s.skip) { flush(); skipped.push({ heading: s.heading, reason: s.skip }); continue; }
+    // A new call at each main section and each Allowed / claims heading (owner, 2026-12-12): a list of allowed wordings
+    // is never at the end of a call that began with other material.
+    // (A pack holding only heading lines, such as a title, is not worth a call of its own and goes along.)
+    if ((s.main || s.claims) && !(cur.length <= 3 && cur.every((p) => isHeading(p) || isShortHeading(p)))) flush();
     // Units that stay together: one paragraph, or all the cells of one table row.
     const units = [];
     for (const p of s.paragraphs.filter((x) => x.text.trim())) {

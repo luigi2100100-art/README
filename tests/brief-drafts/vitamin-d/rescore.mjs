@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { readTemplateRows } from '../../../src/facts/load.js';
 import { readSource } from '../../../src/sources/store.js';
 import { normQuote, quoteCheck } from '../../../src/sources/ledger.js';
-import { sectionsOf, DISEASE } from '../../../src/sources/brief-draft.js';
+import { sectionsOf, DISEASE } from '../frozen/brief-draft-a98400c.mjs'; // section rules the scored runs were made with
 
 // The batching of the run (commit 1cf1797), unchanged.
 const W = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;

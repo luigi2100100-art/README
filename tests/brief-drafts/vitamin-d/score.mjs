@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { readTemplateRows } from '../../../src/facts/load.js';
 import { readSource } from '../../../src/sources/store.js';
 import { normQuote, quoteCheck } from '../../../src/sources/ledger.js';
-import { sectionsOf, DISEASE } from '../../../src/sources/brief-draft.js';
+import { sectionsOf, DISEASE } from '../frozen/brief-draft-a98400c.mjs'; // section rules the scored runs were made with
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../sources-store');

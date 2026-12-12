@@ -358,7 +358,7 @@ Build order: SPEC_v2.md section 13.
 
 ## Email re-ask, batch diagnosis, recall fixes, brief 3 (2026-12-12)
 - Email Sequence re-ask (approved): 2 calls, US$0.010. Still shown, now for stronger certainty ("are effective" vs "supports"), not dose. Clean-file criterion still not met.
-- Batch diagnosis (`tests/brief-drafts/vitamin-d/batches.md`): every call was under 1,800 words, but two held 226 and 305 paragraphs; 9 of the 14 missed non-judgment key rows sat at 77-96% of those calls.
+- Batch diagnosis (`tests/brief-drafts/vitamin-d/batches.md`): every call was under 1,800 words, but two held 226 and 305 paragraphs; 21 of the 23 missed non-judgment key rows had their paragraph at 77-96% of those calls (the other 2 were early table cells; 3 found rows also sat near the end).
 - Fixes (code, stand-in tests): Part B calls now at most 600 words and 40 paragraphs, table rows never split; Part A reads the Allowed column of two-column "Allowed | Not allowed" tables, never the other column, guards unchanged. The two vitamin D briefs are now seen data.
 - Brief 3 stored ("Vitamin D brief 3 (test)"), Part A as built: 4 drafts, committed before any key. Part B plan: 12 calls, ~US$0.183 (worst 36, US$0.561).
 - Tests: 290 pass, 0 fail.

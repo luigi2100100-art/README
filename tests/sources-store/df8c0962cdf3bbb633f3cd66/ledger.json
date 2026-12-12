@@ -1,6 +1,6 @@
 {
  "company": "PeakFuel (test)",
- "version": 13,
+ "version": 14,
  "entries": [
   {
    "id": "L001",
@@ -19,13 +19,18 @@
    "source_location": "Body table 2 row 2 cell 1",
    "source_paragraph": "“Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -47,13 +52,18 @@
    "source_location": "Body table 2 row 3 cell 1",
    "source_paragraph": "“Supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -75,13 +85,18 @@
    "source_location": "Body table 2 row 4 cell 1",
    "source_paragraph": "“Supports intramuscular creatine stores with daily use.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -104,13 +119,18 @@
    "source_location": "Body table 2 row 5 cell 1",
    "source_paragraph": "“May support muscle mass and strength in older adults who also do resistance training.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -133,13 +153,18 @@
    "source_location": "Body table 2 row 6 cell 1",
    "source_paragraph": "“May support lean tissue mass and muscular strength in vegetarians.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -159,13 +184,18 @@
    "source_location": "Body table 1 row 2 cell 2",
    "source_paragraph": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals [1.8]. Do not extend this to people with kidney conditions.",
    "source_strength": "cited_study",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -185,13 +215,18 @@
    "source_location": "Body paragraph 91",
    "source_paragraph": "“Current evidence does not indicate that creatine causes hair loss” [1.10].",
    "source_strength": "cited_study",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -211,13 +246,18 @@
    "source_location": "Body table 1 row 4 cell 2",
    "source_paragraph": "Supplemental creatine does not appear to lead to adverse or pathological water retention [1.4]. Do not claim “no bloating”; the source covers adverse or pathological water retention only.",
    "source_strength": "cited_study",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -237,13 +277,18 @@
    "source_location": "Body paragraph 93",
    "source_paragraph": "“Creatine is not an anabolic steroid” [1.5].",
    "source_strength": "cited_study",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -263,13 +308,18 @@
    "source_location": "Body table 2 row 2 cell 2",
    "source_paragraph": "“Omega-3 fatty acids are incorporated into cell membranes throughout the body.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -291,13 +341,18 @@
    "source_location": "Body table 2 row 3 cell 2",
    "source_paragraph": "“EPA and DHA can alter membrane composition and influence cell signalling.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -317,13 +372,18 @@
    "source_location": "Body table 2 row 4 cell 2",
    "source_paragraph": "“Provides EPA and DHA, which are omega-3 fatty acids.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -345,13 +405,699 @@
    "source_location": "Body table 2 row 5 cell 2",
    "source_paragraph": "“Taking with a meal may improve tolerability.”",
    "source_strength": "marketing_copy_only",
-   "status": "active",
+   "status": "replaced",
    "added_by": "Pratham",
    "added_at": "2026-12-12T06:07:00Z",
    "history": [
     {
      "event": "added; quote found in version 1",
      "at": "2026-12-12T06:07:00Z",
+     "who": "Pratham"
+    },
+    {
+     "event": "replaced by a new ledger version from a Claim Sheet; no longer used",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L014",
+   "claim_text": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+   "claim_type": "structure_function",
+   "population": "Adults 19+",
+   "dose_or_condition": null,
+   "hedge_words": [
+    "supports"
+   ],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+   "source_location": "Body table 2 row 2 cell 1",
+   "source_paragraph": "“Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.7]",
+      "point": "1.7",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": "Claim is limited to heavy, high-intensity (anaerobic) exercise.",
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L015",
+   "claim_text": "Supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+   "claim_type": "structure_function",
+   "population": "Heavy anaerobic exercise; adults 19+",
+   "dose_or_condition": null,
+   "hedge_words": [
+    "supports"
+   ],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "Supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.",
+   "source_location": "Body table 2 row 3 cell 1",
+   "source_paragraph": "“Supports phosphocreatine stores and ATP resynthesis during heavy anaerobic exercise.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.7]",
+      "point": "1.7",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L016",
+   "claim_text": "Supports intramuscular creatine stores with daily use.",
+   "claim_type": "structure_function",
+   "population": "Adults 19+",
+   "dose_or_condition": "3–5 g/day",
+   "hedge_words": [
+    "supports"
+   ],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "Supports intramuscular creatine stores with daily use.",
+   "source_location": "Body table 2 row 4 cell 1",
+   "source_paragraph": "“Supports intramuscular creatine stores with daily use.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.13]",
+      "point": "1.13",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": "Population is not specified in the research point; the Client Brief specifies adults 19+. The 3–5 g/day amount is a studied daily intake, not a universal dose.",
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L017",
+   "claim_text": "May support muscle mass and strength in older adults who also do resistance training.",
+   "claim_type": "population",
+   "population": "Older adults performing resistance training",
+   "dose_or_condition": null,
+   "hedge_words": [
+    "may",
+    "support"
+   ],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "May support muscle mass and strength in older adults who also do resistance training.",
+   "source_location": "Body table 2 row 5 cell 1",
+   "source_paragraph": "“May support muscle mass and strength in older adults who also do resistance training.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[2.1]",
+      "point": "2.1",
+      "refs": []
+     },
+     {
+      "label": "[2.2]",
+      "point": "2.2",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 2,
+      "first_author": "Candow",
+      "year": "2019",
+      "citation": "2. Candow et al. (2019). Effectiveness of creatine supplementation on aging muscle and bone: Focus on falls prevention and inflammation. Journal of Clinical …",
+      "location": "Body paragraph 169"
+     },
+     {
+      "n": 3,
+      "first_author": "Candow",
+      "year": "2022",
+      "citation": "3. Candow et al. (2022). Creatine supplementation for older adults: Focus on sarcopenia, osteoporosis, frailty and cachexia. Bone, 162, 116467. Supports poin…",
+      "location": "Body paragraph 170"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L018",
+   "claim_text": "May support lean tissue mass and muscular strength in vegetarians.",
+   "claim_type": "population",
+   "population": "Vegetarians",
+   "dose_or_condition": null,
+   "hedge_words": [
+    "may",
+    "support"
+   ],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "May support lean tissue mass and muscular strength in vegetarians.",
+   "source_location": "Body table 2 row 6 cell 1",
+   "source_paragraph": "“May support lean tissue mass and muscular strength in vegetarians.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[5.7]",
+      "point": "5.7",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     },
+     {
+      "n": 4,
+      "first_author": "Forbes",
+      "year": "2022",
+      "citation": "4. Forbes et al. (2022). Effects of creatine supplementation on brain function and health. Nutrients, 14(5), 921. Supports points 5.5–5.8.",
+      "location": "Body paragraph 171"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L019",
+   "claim_text": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+   "claim_type": "safety",
+   "population": "Healthy individuals",
+   "dose_or_condition": "At recommended doses",
+   "hedge_words": [],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals",
+   "source_location": "Body table 1 row 2 cell 2",
+   "source_paragraph": "At recommended doses, current evidence does not indicate kidney damage or renal dysfunction in healthy individuals [1.8]. Do not extend this to people with kidney conditions.",
+   "source_strength": "cited_study",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.8]",
+      "point": "1.8",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L020",
+   "claim_text": "Current evidence does not indicate that creatine causes hair loss",
+   "claim_type": "safety",
+   "population": null,
+   "dose_or_condition": null,
+   "hedge_words": [],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "Current evidence does not indicate that creatine causes hair loss",
+   "source_location": "Body paragraph 91",
+   "source_paragraph": "“Current evidence does not indicate that creatine causes hair loss” [1.10].",
+   "source_strength": "cited_study",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.10]",
+      "point": "1.10",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L021",
+   "claim_text": "Supplemental creatine does not appear to lead to adverse or pathological water retention",
+   "claim_type": "safety",
+   "population": null,
+   "dose_or_condition": null,
+   "hedge_words": [],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "Supplemental creatine does not appear to lead to adverse or pathological water retention",
+   "source_location": "Body table 1 row 4 cell 2",
+   "source_paragraph": "Supplemental creatine does not appear to lead to adverse or pathological water retention [1.4]. Do not claim “no bloating”; the source covers adverse or pathological water retention only.",
+   "source_strength": "cited_study",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.4]",
+      "point": "1.4",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": "Limited to adverse or pathological water retention; not a 'no bloating' claim.",
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L022",
+   "claim_text": "Creatine is not an anabolic steroid",
+   "claim_type": "comparative",
+   "population": null,
+   "dose_or_condition": null,
+   "hedge_words": [],
+   "source_id": "S002",
+   "source_name": "Executive_Research_Brief_Creatine_V3_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "5f2e6218f0e4449f0566cdee58cb5eabda41738a53b84292a69bbfa8b598feb7",
+   "source_quote": "Creatine is not an anabolic steroid",
+   "source_location": "Body paragraph 93",
+   "source_paragraph": "“Creatine is not an anabolic steroid” [1.5].",
+   "source_strength": "cited_study",
+   "links": {
+    "labels": [
+     {
+      "label": "[1.5]",
+      "point": "1.5",
+      "refs": []
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Kreider",
+      "year": "2017",
+      "citation": "1. Kreider et al. (2017). International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and m…",
+      "location": "Body paragraph 168"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L023",
+   "claim_text": "Omega-3 fatty acids are incorporated into cell membranes throughout the body.",
+   "claim_type": "structure_function",
+   "population": "General adult population",
+   "dose_or_condition": null,
+   "hedge_words": [],
+   "source_id": "S001",
+   "source_name": "Executive_Research_Brief_Omega-3_V5.1_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "610e930fe29b7ea35a1a315b543fa720c16320c021ed4f997d957c1a9689120a",
+   "source_quote": "Omega-3 fatty acids are incorporated into cell membranes throughout the body.",
+   "source_location": "Body table 2 row 2 cell 2",
+   "source_paragraph": "“Omega-3 fatty acids are incorporated into cell membranes throughout the body.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[P7: 1, 2]",
+      "point": "P7",
+      "refs": [
+       1,
+       2
+      ]
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Calder",
+      "year": "2018",
+      "citation": "[1] Calder PC. Very long-chain n-3 fatty acids and human health: fact, fiction and the future. Proceedings of the Nutrition Society. 2018;77(1):52-72. doi:10…",
+      "location": "Body paragraph 307"
+     },
+     {
+      "n": 2,
+      "first_author": "Swanson",
+      "year": "2012",
+      "citation": "[2] Swanson D, Block R, Mousa SA. Omega-3 fatty acids EPA and DHA: health benefits throughout life. Advances in Nutrition. 2012;3(1):1-7. doi:10.3945/an.111.…",
+      "location": "Body paragraph 308"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L024",
+   "claim_text": "EPA and DHA can alter membrane composition and influence cell signalling.",
+   "claim_type": "structure_function",
+   "population": "General adult population",
+   "dose_or_condition": null,
+   "hedge_words": [
+    "can"
+   ],
+   "source_id": "S001",
+   "source_name": "Executive_Research_Brief_Omega-3_V5.1_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "610e930fe29b7ea35a1a315b543fa720c16320c021ed4f997d957c1a9689120a",
+   "source_quote": "EPA and DHA can alter membrane composition and influence cell signalling.",
+   "source_location": "Body table 2 row 3 cell 2",
+   "source_paragraph": "“EPA and DHA can alter membrane composition and influence cell signalling.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[P11: 1, 2]",
+      "point": "P11",
+      "refs": [
+       1,
+       2
+      ]
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Calder",
+      "year": "2018",
+      "citation": "[1] Calder PC. Very long-chain n-3 fatty acids and human health: fact, fiction and the future. Proceedings of the Nutrition Society. 2018;77(1):52-72. doi:10…",
+      "location": "Body paragraph 307"
+     },
+     {
+      "n": 2,
+      "first_author": "Swanson",
+      "year": "2012",
+      "citation": "[2] Swanson D, Block R, Mousa SA. Omega-3 fatty acids EPA and DHA: health benefits throughout life. Advances in Nutrition. 2012;3(1):1-7. doi:10.3945/an.111.…",
+      "location": "Body paragraph 308"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L025",
+   "claim_text": "Provides EPA and DHA, which are omega-3 fatty acids.",
+   "claim_type": "other",
+   "population": "General adult population",
+   "dose_or_condition": null,
+   "hedge_words": [],
+   "source_id": "S001",
+   "source_name": "Executive_Research_Brief_Omega-3_V5.1_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "610e930fe29b7ea35a1a315b543fa720c16320c021ed4f997d957c1a9689120a",
+   "source_quote": "Provides EPA and DHA, which are omega-3 fatty acids.",
+   "source_location": "Body table 2 row 4 cell 2",
+   "source_paragraph": "“Provides EPA and DHA, which are omega-3 fatty acids.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[P14: 1, 2, 3]",
+      "point": "P14",
+      "refs": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "references": [
+     {
+      "n": 1,
+      "first_author": "Calder",
+      "year": "2018",
+      "citation": "[1] Calder PC. Very long-chain n-3 fatty acids and human health: fact, fiction and the future. Proceedings of the Nutrition Society. 2018;77(1):52-72. doi:10…",
+      "location": "Body paragraph 307"
+     },
+     {
+      "n": 2,
+      "first_author": "Swanson",
+      "year": "2012",
+      "citation": "[2] Swanson D, Block R, Mousa SA. Omega-3 fatty acids EPA and DHA: health benefits throughout life. Advances in Nutrition. 2012;3(1):1-7. doi:10.3945/an.111.…",
+      "location": "Body paragraph 308"
+     },
+     {
+      "n": 3,
+      "first_author": "National",
+      "year": "2025",
+      "citation": "[3] National Institutes of Health, Office of Dietary Supplements. Omega-3 Fatty Acids: Fact Sheet for Health Professionals. Updated August 22, 2025. https://…",
+      "location": "Body paragraph 309"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": "Product facts per 2-softgel serving: 900 mg total omega-3, 480 mg EPA, and 320 mg DHA. These amounts belong in product facts and are covered by the separate number check.",
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
+     "who": "Pratham"
+    }
+   ]
+  },
+  {
+   "id": "L026",
+   "claim_text": "Taking with a meal may improve tolerability.",
+   "claim_type": "safety",
+   "population": "General adult population",
+   "dose_or_condition": "With a meal",
+   "hedge_words": [
+    "may"
+   ],
+   "source_id": "S001",
+   "source_name": "Executive_Research_Brief_Omega-3_V5.1_Writer-Facing.docx",
+   "source_version": 1,
+   "source_sha256": "610e930fe29b7ea35a1a315b543fa720c16320c021ed4f997d957c1a9689120a",
+   "source_quote": "Taking with a meal may improve tolerability.",
+   "source_location": "Body table 2 row 5 cell 2",
+   "source_paragraph": "“Taking with a meal may improve tolerability.”",
+   "source_strength": "marketing_copy_only",
+   "links": {
+    "labels": [
+     {
+      "label": "[P89: 3, 19]",
+      "point": "P89",
+      "refs": [
+       3,
+       19
+      ]
+     }
+    ],
+    "references": [
+     {
+      "n": 3,
+      "first_author": "National",
+      "year": "2025",
+      "citation": "[3] National Institutes of Health, Office of Dietary Supplements. Omega-3 Fatty Acids: Fact Sheet for Health Professionals. Updated August 22, 2025. https://…",
+      "location": "Body paragraph 309"
+     },
+     {
+      "n": 19,
+      "first_author": "Alijani",
+      "year": "2025",
+      "citation": "[19] Alijani S, Hahn A, Harris WS, Schuchardt JP. Bioavailability of EPA and DHA in humans: A comprehensive review. Progress in Lipid Research. 2025;97:10131…",
+      "location": "Body paragraph 325"
+     }
+    ],
+    "unresolved": []
+   },
+   "notes": null,
+   "status": "active",
+   "added_by": "Pratham",
+   "added_at": "2026-12-12T09:44:02Z",
+   "history": [
+    {
+     "event": "added; quote found in version 1",
+     "at": "2026-12-12T09:44:02Z",
      "who": "Pratham"
     }
    ]
@@ -434,6 +1180,12 @@
    "version": 13,
    "event": "added L013",
    "at": "2026-12-12T06:07:00Z",
+   "who": "Pratham"
+  },
+  {
+   "version": 14,
+   "event": "new version from a Claim Sheet: 13 entries replaced (L001-L013), 13 added (L014-L026)",
+   "at": "2026-12-12T09:44:02Z",
    "who": "Pratham"
   }
  ]

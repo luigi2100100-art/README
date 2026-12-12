@@ -346,8 +346,12 @@ Build order: SPEC_v2.md section 13.
 - Source re-check, 8 clean + 20 fresh: 16 Sonnet calls, US$0.075, every quote verified. creatine-03 and omega-06 both shown. One new medium flag on a clean file (3 Email Sequence FINAL, FTC-QUAL-01, different dose against L016): the "no new false flags on clean files" criterion is not met. Zero tolerance 0. Details: `tests/results/source-check-2026-12-12.md`.
 - Vitamin D Part A (code, before Part B ran): 0 drafts (no licensed-wording table). Part B: Final Version 17 drafts, 1 dropped (disease claim), US$0.138; Brief (2) 15 drafts, US$0.069. Drafts committed with fingerprints in `tests/brief-drafts/vitamin-d/` before the owner's key.
 
+## Vitamin D unseen test scored (2026-12-12, owner's key; no code changed)
+- Final Version: Part A 0/14, A+B 5/14 found, 13 extras to review, judgment rows (24, 36) 0/2. Brief (2): Part A 0/16, A+B 2/16, 14 extras, judgment rows (6, 20) 0/2. Wrong (zero tolerance): 0 and 0. No key rows came from section 8 "Who Should Avoid It". Details: `tests/brief-drafts/vitamin-d/score.md`.
+- Cause of most misses: the Section 5 "Allowed" lists were sent, but at the end of very large packed calls (226 and 305 paragraphs); Sonnet drafted few entries from there. Not fixed yet.
+- INTERNAL text checked: PeakFuel run records and reports hold no Vitamin D brief text or names, and the Vitamin D drafts hold no PeakFuel INTERNAL text.
+
 ## Waiting on the owner
-- The vitamin D ledger key, then scoring (found / missed / wrong, Part A alone and A+B, zero tolerance separately).
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 

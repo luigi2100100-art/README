@@ -4,11 +4,13 @@ import { citationExists, precedentsFor, staleScopes } from '../rulebook.js';
 import { QUALIFIER, norm } from '../detect/detect.js';
 import { clean, SOFTEN } from '../fix/plan.js';
 import { findChoice, choiceStatus, decisionOf as decisionOfLabel } from '../memory/store.js';
+import { compareWithSources } from '../sources/bands.js';
 import { plainLabel, plainReason, plainFix, readableDate, contextOf, categoryOf, channelName, DISEASE_CATEGORIES, NOT_RECHECKED } from './plain.js';
 import { isDiseaseOrDrug, SOURCE_SIGNS } from '../detect/severity.js';
 import { claimCore, wordsOf } from '../detect/repetition.js';
 
 export const NOT_LEGAL_ADVICE = 'This report is an automated risk screen. It is not legal advice.';
+export const SOURCES_BANNER = 'Claims compared with your claim ledger by wording only. A match does not say your source is enough evidence.';
 export const RULES_ONLY_BANNER = 'Rules-only mode: claims not checked against your sources. Upload your research brief to add this.';
 const SEVERITY_ORDER = { high: 0, medium: 1, low: 2 };
 
@@ -19,9 +21,10 @@ const FIRST_OPTION = {
   free_from: 'Remove or correct the "free from" line so it matches your label',
   warning: 'Remove or change the line so it agrees with your label warning',
 };
-export function notChecked({ fixedCount = 0, factsGiven = false } = {}) {
+export function notChecked({ fixedCount = 0, factsGiven = false, sourcesUsed = false } = {}) {
   return [
-    'Claims were not checked against your sources (Rules-only mode).',
+    sourcesUsed ? 'Claims and your sources: claims were compared with your claim ledger by wording only, in code. Whether a source is enough evidence for a claim is not judged, and a claim worded differently from your ledger is only offered as a possible match for you to confirm.'
+      : 'Claims were not checked against your sources (Rules-only mode).',
     factsGiven ? 'Product facts: doses, serving sizes, counts, minimum age, prices and discounts were compared with your product facts. A number is compared only when the words next to it make clear what it is.'
       : 'Context mismatches (a wrong dose, serving, count, age, price or discount) were not checked: no product facts file was given.',
     factsGiven ? 'Ingredients, allergens and warnings: lines that say the product contains an ingredient, "free from", "no X", vegan or vegetarian lines, and safety lines ("safe for everyone", "no side effects") were compared with the ingredients, allergens and warnings in your product facts. Quoted text, questions and sentences about studies are skipped, and only ingredient names the tool knows are checked.'
@@ -418,6 +421,10 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       { label: 'Keep as is', recommended: false, risk: 'The page and the label disagree; buyers and regulators may notice.' },
     ],
   }));
+  // Claims and your sources (step 8 part 4): the page's claims compared with the company's ledger, by wording, in code.
+  const sourcesUsed = Boolean(sources?.entries?.length);
+  const claimsAndSources = sourcesUsed ? compareWithSources({ doc, claims: detection.claims || [], findings: detection.findings || [], entries: sources.entries, decisions: sources.decisions || [], product,
+    where: (u) => contextOf(doc, u, '', null).where }).filter((r) => doc.canonicalText.includes(r.claim)) : [];
   const docWords = doc.blocks.reduce((s, b) => s + words(b.text), 0);
   const counts = { fixed: fixed.length, decisions: cards.length, left_untouched: untouched.length, context_mismatches: contextMismatches.length };
   const issueCount = fixed.length + decisions.length + untouched.length + keptEarlier.length + contextMismatches.length;
@@ -425,7 +432,7 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
   return {
     meta: {
       document: documentName, document_sha256: doc.sha256 || null, format: doc.format, channel, channel_name: channelName(channel), product: product?.product_name || null,
-      mode: RULES_ONLY_BANNER, rulebook_version: rb.version, rulebook_reviewed: rb.manifest?.last_reviewed || null,
+      mode: sourcesUsed ? SOURCES_BANNER : RULES_ONLY_BANNER, rulebook_version: rb.version, rulebook_reviewed: rb.manifest?.last_reviewed || null,
       provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at, generated_readable: readableDate(at), rulebook_reviewed_readable: readableDate(rb.manifest?.last_reviewed),
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
       // The company's stored sources and ledger, with the versions this report used (step 8 parts 2-3). Not yet used to
@@ -436,7 +443,8 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
     summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${cm ? `, ${cm} fact${cm === 1 ? '' : 's'} that do${cm === 1 ? 'es' : ''} not match your product` : ''}${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
     counts: { ...counts, earlier_choice_cards: cards.filter((c) => c.earlier_choice).length, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, set_aside: setAside.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },
     decisions: cards, fixed, left_untouched: untouched, statement_notes: statementNotes, kept_earlier: keptEarlier, context_mismatches: contextMismatches, worth_a_look: worthALook, set_aside: setAside, second_check_log: secondCheckLog,
-    not_checked: notChecked({ fixedCount: fixed.length, factsGiven: mismatches !== null && Boolean(product) }),
+    claims_and_sources: claimsAndSources,
+    not_checked: notChecked({ fixedCount: fixed.length, factsGiven: mismatches !== null && Boolean(product), sourcesUsed }),
     voice: voice ? { fingerprint: voice.fingerprint, protected: voice.protected } : null,
     files: fix.out ? ['edited document (tracked changes in Word)', 'audit log (JSON and CSV)', 'report (web page)'] : ['audit log (JSON and CSV)', 'report (web page)'],
     audit_log: auditLog({ issues, fix, cards, at, keptEarlier, contextMismatches, where: (i) => (i.state === 'fixed' && i.edit_type === 'I1' ? 'End of the document' : lineOf(i).where) }),

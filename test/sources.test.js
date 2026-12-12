@@ -153,8 +153,8 @@ test('the report records each source file with the version used and the ledger v
   const rep = buildReport({ doc, detection, fix: fixDocument(doc, detection, { rb }), rb, channel: 'landing_page', documentName: 'p.md', requiredTexts: [], at: AT, sources: sourcesRecord(root, 'PeakFuel') });
   assert.deepEqual(rep.meta.sources.files.map((f) => [f.id, f.name, f.version]), [['S001', BRIEF, 1]]);
   assert.equal(rep.meta.sources.ledger_version, 1);
-  assert.match(reportHtml(rep), /Executive_Research_Brief_Creatine_V3_Writer-Facing\.docx \(version 1, SHA-256 [0-9a-f]{12}…\)\. Claim ledger version 1 \(1 entry\)\. They are stored but not yet used to check claims\./);
-  assert.match(rep.meta.mode, /Rules-only/, 'claims are still not checked against sources (part 4 not built)');
+  assert.match(reportHtml(rep), /Executive_Research_Brief_Creatine_V3_Writer-Facing\.docx \(version 1, SHA-256 [0-9a-f]{12}…\)\. Claim ledger version 1 \(1 entry\)\. Claims were compared with the ledger by wording only\./);
+  assert.match(rep.meta.mode, /by wording only\. A match does not say your source is enough evidence/, 'part 4: claims compared by wording');
 });
 
 test('Claim Sheet: the optional spreadsheet; each row passes the quote check or is not added', () => {

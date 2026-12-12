@@ -10,13 +10,13 @@ import { reportHtml } from './html.js';
 import { voiceProfile } from '../voice/index.js';
 import { consistencyPass } from '../facts/consistency.js';
 import { sourcesSnapshot } from '../sources/store.js';
-import { listEntries } from '../sources/ledger.js';
+import { listEntries, listMatchDecisions } from '../sources/ledger.js';
 
 /** Source files with the versions used, and the ledger version (one company only). */
 export function sourcesRecord(root, company) {
   const snap = sourcesSnapshot(root, company);
   const ledger = listEntries(root, company);
-  return { ...snap, ledger_version: ledger.version, ledger_entries: ledger.entries.length };
+  return { ...snap, ledger_version: ledger.version, ledger_entries: ledger.entries.length, entries: ledger.entries, decisions: listMatchDecisions(root, company) };
 }
 import { loadClientProtected } from '../voice/protected-store.js';
 import { listChoices, alwaysKeep } from '../memory/store.js';

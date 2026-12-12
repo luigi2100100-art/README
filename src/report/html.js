@@ -108,6 +108,15 @@ ${r.fixed.length ? table(['Problem', 'Where', 'Before', 'After', 'What was done'
 ${(r.kept_earlier || []).length ? table(['Problem', 'Where', 'Line', 'Your earlier choice'], r.kept_earlier.map((k) => [
     `<b>${esc(k.label)}</b> ${codes(k.rule_ids)}`, esc(k.where), sentenceHtml(k), `Kept (${esc(SEVERITY[k.severity] || k.severity)}). ${esc(k.note)}`])) : '<p>No earlier choices applied.</p>'}
 
+${r.claims_and_sources?.length ? `<h2>Claims and your sources (${r.claims_and_sources.length})</h2>
+<p><small>Each claim on the page compared with your claim ledger, by wording, in code. Nothing here changes your document. A claim on several lines is listed once.</small></p>
+${table(['Claim', 'Where', 'Result', 'Your source'], r.claims_and_sources.map((c) => [
+    `“${esc(c.claim)}”`,
+    esc(c.lines.map((l) => l.where).join('; ')),
+    `<b>${esc(c.label)}</b>${c.note ? `<br><small><b>${esc(c.note)}.</b></small>` : ''}${c.reasons.length ? `<br><small>${c.reasons.map(esc).join('; ')}.</small>` : ''}${c.confirmed ? `<br><small>Confirmed by ${esc(c.confirmed.who)}, ${esc(c.confirmed.at)}.</small>` : ''}${c.options.length ? `<br><small>Choices: ${c.options.map((o) => esc(o.label)).join(' · ')}</small>` : ''}`,
+    c.entry ? `${esc(c.entry.id)}: “${esc(c.entry.quote)}”<br><small>${esc(c.entry.source)}, version ${esc(c.entry.version)}, ${esc(c.entry.location)}</small>`
+      : c.possible.length ? c.possible.map((p) => `${esc(p.id)}: “${esc(p.claim)}”<br><small>Words in common: ${esc(p.shared_words.join(', '))}. ${esc(p.source)}, version ${esc(p.version)}</small>`).join('<br>') : '—',
+  ]))}` : ''}
 <h2>Left untouched and context mismatches (${r.left_untouched.length + r.context_mismatches.length})</h2>
 ${r.context_mismatches.length ? `<h3>Facts that do not match your product (${r.context_mismatches.length})</h3>
 <p class="note"><small>Compared by code with your product facts. These are never changed automatically: only you know whether the page or the facts file is right.</small></p>
@@ -145,7 +154,7 @@ ${r.voice ? voiceHtml(r.voice) : ''}
   if (all) all.addEventListener('click', function () { document.querySelectorAll('input[data-recommended]').forEach(function (x) { x.checked = true; sync(x); }); });
 })();
 </script>
-<footer>${m.stale_rules.map((s) => `<p>${esc(s)}</p>`).join('')}${m.sources ? `<p>Your sources on file: ${m.sources.files.length ? m.sources.files.map((f) => `${esc(f.name)} (version ${f.version}, SHA-256 ${esc(f.sha256.slice(0, 12))}…)`).join('; ') : 'none'}. Claim ledger version ${m.sources.ledger_version} (${m.sources.ledger_entries} entr${m.sources.ledger_entries === 1 ? 'y' : 'ies'}). They are stored but not yet used to check claims.</p>` : ''}<p>Files: ${esc(r.files.join(', '))}. Run reference ${esc(m.detection_run)}.</p><p>${esc(m.not_legal_advice)}</p></footer>
+<footer>${m.stale_rules.map((s) => `<p>${esc(s)}</p>`).join('')}${m.sources ? `<p>Your sources on file: ${m.sources.files.length ? m.sources.files.map((f) => `${esc(f.name)} (version ${f.version}, SHA-256 ${esc(f.sha256.slice(0, 12))}…)`).join('; ') : 'none'}. Claim ledger version ${m.sources.ledger_version} (${m.sources.ledger_entries} entr${m.sources.ledger_entries === 1 ? 'y' : 'ies'}). ${m.sources.ledger_entries ? 'Claims were compared with the ledger by wording only.' : 'The ledger has no entries yet, so claims were not compared with your sources.'}</p>` : ''}<p>Files: ${esc(r.files.join(', '))}. Run reference ${esc(m.detection_run)}.</p><p>${esc(m.not_legal_advice)}</p></footer>
 </body></html>
 `;
 }

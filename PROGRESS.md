@@ -304,8 +304,14 @@ Build order: SPEC_v2.md section 13.
 - Full check: 250 pass, 0 fail.
 - Proposed for part 4 (not started; waiting for the owner): see the chat reply of 2026-12-12.
 
+## Step 8 part 4: claims compared with the ledger (2026-12-12, code only, no paid calls)
+- Approved with three changes, all built: possible matches by word overlap, confirmed or rejected by the client with who and when, never automatic; the matching label is "Matches your source's wording" with "This does not say your source is enough evidence" on every such row; tests that "Green", "approved", "compliant" and "safe" never appear.
+- Built: `src/sources/bands.js` (see SPEC 3.3a), the "Claims and your sources" list in the report, the client's answers in the ledger (`recordMatch`; command `ledger match ... --answer confirmed|rejected|accepted`). Ledger entries now keep the source paragraph their quote is in, so the page is compared with the source's own words.
+- Tests: `test/bands.test.js` (7 tests). Full check: 257 pass, 0 fail.
+- Next: nothing started. A plan for passing source passages into Sonnet's re-check was given in the chat reply of 2026-12-12; waiting for the owner.
+
 ## Waiting on the owner
-- Approval of the part 4 proposal (bands with plain labels; code matching first).
+- The plan for source passages in Sonnet's re-check (no build until approved).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

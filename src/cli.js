@@ -188,6 +188,10 @@ if (cmd === 'sources' || cmd === 'ledger') {
       const { version, entries } = L.listEntries(root, company, { all: true });
       console.log(`Claim ledger version ${version}`);
       for (const e of entries) console.log(`${e.id} [${e.status}] "${e.claim_text}" <- "${e.source_quote}" (${e.source_name} v${e.source_version}, ${e.source_location})`);
+    } else if (cmd === 'ledger' && file === 'match') {
+      // node src/cli.js ledger match --company <name> --who <name> --claim "<page claim>" --entry L001 --answer confirmed|rejected|accepted
+      const m = L.recordMatch(root, company, { claim: one('--claim'), entry_id: one('--entry'), decision: one('--answer') }, { who: one('--who'), at });
+      console.log(`Recorded ${m.id}: ${m.decision} ${m.entry_id} for "${m.claim}" (${m.who}, ${m.at}).`);
     } else if (cmd === 'ledger' && file === 'template') {
       const out = rest[0] || 'claim-sheet.xlsx';
       fs.writeFileSync(out, L.claimSheetXlsx());
@@ -196,7 +200,7 @@ if (cmd === 'sources' || cmd === 'ledger') {
       const r = L.importClaimSheet(root, company, fs.readFileSync(rest[0]), { who: one('--who'), at, product: one('--product') });
       for (const e of r.added) console.log(`Added ${e.id}: "${e.claim_text}"`);
       for (const x of r.rejected) console.log(`Row ${x.row} not added: ${x.reason}`);
-    } else { console.error('Usage: sources add|list ...; ledger add|list|check|template|import ... (see src/cli.js)'); process.exit(1); }
+    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|import ... (see src/cli.js)'); process.exit(1); }
   } catch (e) { if (e instanceof S.SourceError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }

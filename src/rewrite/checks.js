@@ -125,9 +125,9 @@ export function layoutLimit(channel, element, original = null) {
 const words = (t) => (String(t).match(/[A-Za-z0-9][\w'’.-]*/g) || []).length;
 
 // Small connecting words a narrowed sentence may add without copying them from the source.
-const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'in', 'on', 'of', 'for', 'with', 'to', 'and', 'or', 'but', 'who', 'whose', 'that', 'which', 'as', 'by', 'during',
+export const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'in', 'on', 'of', 'for', 'with', 'to', 'and', 'or', 'but', 'who', 'whose', 'that', 'which', 'as', 'by', 'during',
   'among', 'at', 'from', 'into', 'than', 'this', 'these', 'those', 'your', 'you', 'it', 'its', 'their', 'they', 'is', 'are', 'be', 'when', 'while', 'may', 'can', 'help', 'helps']);
-const wordList = (t) => (norm(String(t)).match(/[a-z0-9][a-z0-9'’-]*/g) || []).map((w) => w.replace(/['’]s$/, ''));
+export const wordList = (t) => (norm(String(t)).match(/[a-z0-9][a-z0-9'’-]*/g) || []).map((w) => w.replace(/['’]s$/, ''));
 /** Content words the candidate adds that are not in the original (citations and protected text left out). */
 export function addedWords(original, candidate, skipTexts = []) {
   let c = String(candidate);
@@ -137,7 +137,7 @@ export function addedWords(original, candidate, skipTexts = []) {
 }
 /** Whether every added content word is copied from the source text. */
 // The same word with or without a simple ending (supports / support, trained / train, increased / increase) counts as copied.
-const base = (w) => w.replace(/(?:ing|ed|es|s|e)$/, '');
+export const base = (w) => w.replace(/(?:ing|ed|es|s|e)$/, '');
 export const fromSource = (added, source) => { const src = new Set(wordList(source).flatMap((w) => [w, base(w)])); return added.filter((w) => !src.has(w) && !src.has(base(w))); };
 
 /**

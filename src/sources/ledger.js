@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { companyDir, readSource, listSources, addSource, SourceError } from './store.js';
 import { xlsxFromRows, readTemplateRows } from '../facts/load.js';
+import { norm } from '../detect/detect.js';
 
 export const CLAIM_TYPES = ['structure_function', 'safety', 'comparative', 'dose', 'population', 'other'];
 export const MIN_QUOTE_WORDS = 4;
@@ -15,6 +16,8 @@ const CITED = /\([^()]*\b(?:19|20)\d{2}[a-z]?\)|\[[A-Z]?\d+(?:\.\d+)?(?::\s*[\d,
 
 /** Only spacing (any run of whitespace, no-break spaces included) and typographic quotes are normalised. */
 export const normQuote = (t) => String(t ?? '').replace(/[‘’‛′]/g, "'").replace(/[“”‟″]/g, '"').replace(/[\s   ]+/g, ' ').trim();
+/** The key a page claim is remembered by (the same in src/sources/bands.js). */
+export const claimNorm = (t) => norm(normQuote(t)).replace(/[.!?;:,]+$/, '').trim();
 const wordCount = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 
 /**
@@ -66,7 +69,7 @@ export function addEntry(root, company, entry, { who, at }) {
     population: entry.population || null, dose_or_condition: entry.dose_or_condition || null,
     hedge_words: [...new Set((String(entry.claim_text).match(HEDGES) || []).map((w) => w.toLowerCase()))],
     source_id: chk.source.source_id, source_name: chk.source.name, source_version: chk.source.version, source_sha256: chk.source.sha256,
-    source_quote: normQuote(entry.source_quote), source_location: chk.location, source_strength: strengthOf(chk.source, chk.paragraph),
+    source_quote: normQuote(entry.source_quote), source_location: chk.location, source_paragraph: chk.paragraph, source_strength: strengthOf(chk.source, chk.paragraph),
     status: 'active', added_by: String(who).trim(), added_at: at,
     history: [{ event: `added; quote found in version ${chk.source.version}`, at, who: String(who).trim() }],
   };
@@ -99,7 +102,7 @@ export function recheckLedger(root, company, { at, who = 'source check' }) {
     if (chk.ok && target === e.source_version) continue;
     if (chk.ok) {
       e.history.push({ event: `quote found in version ${target}; moved from version ${e.source_version}`, at, who });
-      Object.assign(e, { source_version: target, source_sha256: chk.source.sha256, source_location: chk.location });
+      Object.assign(e, { source_version: target, source_sha256: chk.source.sha256, source_location: chk.location, source_paragraph: chk.paragraph });
       changes.push({ id: e.id, result: 'moved', version: target });
     } else {
       e.status = 'quote_not_found';
@@ -149,3 +152,31 @@ export function importClaimSheet(root, company, bytes, { who, at, product = null
   }
   return { added, rejected };
 }
+
+// ------------------------------------------------------------ the client's match decisions (step 8 part 4)
+
+export const MATCH_DECISIONS = ['confirmed', 'rejected', 'accepted'];
+/**
+ * Record the client's answer on one page claim and one ledger entry, with who and when:
+ * "confirmed" (a possible match is the same claim), "rejected" (it is not), or "accepted" (the client checked a
+ * "Check this against your source" row against the source). Nothing is ever decided without this record.
+ */
+export function recordMatch(root, company, { claim, entry_id, decision }, { who, at }) {
+  if (!who || !String(who).trim()) throw new SourceError('who made the choice is needed');
+  if (!at || Number.isNaN(new Date(at).getTime())) throw new SourceError('a valid date is needed');
+  if (!MATCH_DECISIONS.includes(decision)) throw new SourceError(`the answer must be one of: ${MATCH_DECISIONS.join(', ')}`);
+  if (!String(claim || '').trim()) throw new SourceError('the page claim is needed');
+  const l = readLedger(root, company);
+  const e = l.entries.find((x) => x.id === entry_id && x.status === 'active');
+  if (!e) throw new SourceError(`ledger entry ${entry_id} was not found for this company`);
+  l.match_decisions ||= [];
+  const rec = { id: `M${String(l.match_decisions.length + 1).padStart(3, '0')}`, claim: String(claim).trim(),
+    claim_norm: claimNorm(claim),
+    entry_id, entry_version: e.source_version, decision, who: String(who).trim(), at };
+  l.match_decisions.push(rec);
+  l.version += 1;
+  l.history.push({ version: l.version, event: `${decision} ${entry_id} for "${rec.claim}"`, at, who: rec.who });
+  writeLedger(root, company, l);
+  return { ...rec };
+}
+export const listMatchDecisions = (root, company) => structuredClone(readLedger(root, company).match_decisions || []);

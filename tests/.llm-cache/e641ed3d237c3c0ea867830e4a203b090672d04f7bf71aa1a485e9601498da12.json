@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": false,
+  "relation": "supports",
+  "passage_id": "P1",
+  "source_quote": "Supports intramuscular creatine stores with daily use.",
+  "page_quote": "Daily use supports intramuscular creatine stores",
+  "why": "The sentence repeats the source finding of daily use supporting intramuscular creatine stores, and its remark that no group is named adds no broader claim, though the ledger lists adults 19+ at 3–5 g/day."
+ }
+}

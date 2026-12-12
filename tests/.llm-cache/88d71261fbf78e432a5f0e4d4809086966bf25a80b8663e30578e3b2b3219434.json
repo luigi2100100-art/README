@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": true,
+  "relation": "stronger_certainty",
+  "passage_id": "P3",
+  "source_quote": "Supports intramuscular creatine stores with daily use.",
+  "page_quote": "are effective for gradually increasing intramuscular creatine stores over time",
+  "why": "The source only says daily use \"supports\" creatine stores at 3–5 g/day, while the sentence asserts the doses are \"effective\" for gradually increasing them and attributes this to Kreider et al., which the passage does not name."
+ }
+}

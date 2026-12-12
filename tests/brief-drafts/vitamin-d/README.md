@@ -13,3 +13,9 @@
 - S002 Brief (2): 15 drafts from the text, 0 dropped. 5 model calls, US$0.069. Files: `partB-S002.xlsx`, `partB-S002.json`, `partB-S002.txt`.
 - Fingerprints (SHA-256): partB-S001.xlsx 0cf726cf00dcf21c0d7bcb176418cba13a590c224b69f9a0cdc48143464cb122; partB-S002.xlsx ea42b53eca056d3097ad94edef08c04fef58238eb62df0e05f75ae36b6c6ac02; partB-S001.json 20f337c76c7842a24a19bc2551e24647999e9bfe84066f85bc11e02517757022; partB-S002.json 3e0161a260b02db8cab5516aa31dd9a946ca3b8ac55bf53fc4d5f3a8bd23f238.
 - Committed before the owner's key was received. Nothing added to any ledger.
+
+## Score (2026-12-12, owner's key received after the drafts were committed)
+- Key: PeakFuel_Vitamin_D_Claim_Ledger_Completed.xlsx, kept outside the folder. SHA-256 020874b1f5456ea19794eb19c05c4b0db020c896d090eb353f68489a53c774d2 (an earlier upload, 696bfa3e…, has the same 36 rows). Key file names mapped by name: "(2)" -> S002, "Final Version" -> S001.
+- Scorer `score.mjs`, written after the key arrived (not before, as planned), following the owner's method exactly; results in `score.md` and `score.json`. No tool code changed.
+- Final Version (S001): Part A 0/14, A+B 5/14 found, 9 missed, 13 extras; judgment rows 0/2. Brief (2) (S002): Part A 0/16, A+B 2/16 found, 14 missed, 14 extras; judgment rows 0/2. Zero tolerance (wrong): 0 and 0. Key rows from section 8 "Who Should Avoid It": none.
+- Why most rows were missed (diagnosis, no code changed): every missed key paragraph was sent, but inside very large packed calls (S001 call 3: 226 paragraphs; S002 call 1: 305 paragraphs). Sonnet returned 11 and 9 entries for them, mostly from the earlier sections, and few from the Section 5 "Allowed" lists at the end. The packing (added while building Part B to save calls) works against recall.

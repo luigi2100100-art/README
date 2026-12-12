@@ -189,3 +189,24 @@ test('the report lists each sentence compared with a source passage, with the ve
   assert.match(html, /brief\.docx, version 1, Body paragraph 1/);
   assert.doesNotMatch(html, /\bgreen\b|approved|compliant|safe to publish/i);
 });
+
+test('a passage from a ledger entry carries its "who it is for" and "dose or condition" to the model', async () => {
+  const real = loadSourceMaterial(path.join(ROOT, 'tests/sources-store'), 'PeakFuel (test)');
+  const email = loadDoc('tests/clean/3 Email Sequence FINAL.docx');
+  const u = email.units.find((x) => /3.5 g\/day are effective/.test(x.text));
+  assert.ok(u, 'the email sentence is in the clean file');
+  const ps = passagesFor({ doc: email, unit: u, material: real });
+  const p16 = ps.find((p) => p.ledger?.entry === 'L016');
+  assert.ok(p16, 'L016 is among the passages');
+  assert.deepEqual(p16.ledger, { entry: 'L016', population: 'Adults 19+', dose_or_condition: '3–5 g/day' });
+  // The prompt shows the record next to the passage; a passage with no ledger entry has none.
+  const { sourceUser } = await import('../src/detect/prompts.js');
+  const text = sourceUser({ sentence: u.text, paragraph: u.text, passages: [p16, { id: 'P9', source: 'b.docx', version: 1, location: 'x', text: PASSAGE }] });
+  assert.match(text, /<ledger_record entry="L016">\nWho it is for: Adults 19\+\nDose or condition: 3–5 g\/day\n<\/ledger_record>/);
+  assert.equal((text.match(/<ledger_record/g) || []).length, 1);
+  // An empty field says so rather than being left out.
+  const blank = sourceUser({ sentence: 'x', paragraph: 'x', passages: [{ ...p16, ledger: { entry: 'L020', population: null, dose_or_condition: null } }] });
+  assert.match(blank, /Who it is for: \(not stated\)\nDose or condition: \(not stated\)/);
+  // The answer's source quote is still checked against the passage text only, not the ledger record.
+  assert.ok(verifySourceAnswer({ says_more: false, relation: 'supports', passage_id: p16.id, source_quote: 'Who it is for: Adults 19+', page_quote: 'are effective', why: 'x' }, { passages: [p16], sentence: u.text }));
+});

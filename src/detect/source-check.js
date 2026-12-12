@@ -63,18 +63,20 @@ export function passagesFor({ doc, unit, material }) {
   const sentence = unit.text.trim();
   const block = doc.blockById[unit.blockId]?.text || sentence;
   const picked = [];
-  const add = (p, why) => {
+  // A passage from a ledger entry carries the entry's "who it is for" and "dose or condition" (owner, 2026-12-12).
+  const add = (p, why, e = null) => {
     if (picked.length >= MAX_PASSAGES || !p || picked.some((x) => normQuote(x.text) === normQuote(p.text))) return;
-    picked.push({ id: `P${picked.length + 1}`, source_id: p.source_id, source: p.source, version: p.version, location: p.location, text: p.text, why });
+    const ledger = e ? { entry: e.id, population: e.population || null, dose_or_condition: e.dose_or_condition || null } : null;
+    picked.push({ id: `P${picked.length + 1}`, source_id: p.source_id, source: p.source, version: p.version, location: p.location, text: p.text, why, ...(ledger ? { ledger } : {}) });
   };
   const paraOf = (e) => material.paragraphs.find((p) => p.source_id === e.source_id && p.version === e.source_version && (e.source_paragraph ? p.text === e.source_paragraph : normQuote(p.text).includes(normQuote(e.source_quote))))
     || (e.source_paragraph ? { source_id: e.source_id, source: e.source_name, version: e.source_version, location: e.source_location, text: e.source_paragraph } : null);
   const { matched, possible } = entriesFor(sentence, material.entries, material.decisions);
   // (a) ledger entries matched to the sentence.
-  for (const e of matched) add(paraOf(e), `ledger entry ${e.id}`);
+  for (const e of matched) add(paraOf(e), `ledger entry ${e.id}`, e);
   // (a') Part C: ledger entries whose brief labels lead to a study the page names ("Alijani (2025)" -> [19] -> [P89: 3, 19]).
   const cited = citationsIn(`${sentence} ${block}`);
-  for (const c of cited) for (const e of material.entries.filter((x) => linksStudy(x, c))) add(paraOf(e), `ledger entry ${e.id}, linked to ${c.author} (${c.year}) by your brief's labels`);
+  for (const c of cited) for (const e of material.entries.filter((x) => linksStudy(x, c))) add(paraOf(e), `ledger entry ${e.id}, linked to ${c.author} (${c.year}) by your brief's labels`, e);
   // (b) author and year: the paragraphs that name them, or, for a bare reference, the paragraphs that cite it.
   // Ranked by shared claim words; a passage that shares none is used only when it names the author itself.
   const words = content(sentence);
@@ -91,7 +93,7 @@ export function passagesFor({ doc, unit, material }) {
   }
   cands.filter((c) => c.n >= c.need).sort((a, b) => b.n - a.n || a.x.idx - b.x.idx).forEach((c) => add(c.x, c.why));
   // (c) "possible match" ledger entries, labelled as such.
-  for (const e of possible) add(paraOf(e), `possible match with ledger entry ${e.id}`);
+  for (const e of possible) add(paraOf(e), `possible match with ledger entry ${e.id}`, e);
   return picked;
 }
 

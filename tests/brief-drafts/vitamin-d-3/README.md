@@ -7,3 +7,9 @@
 - Part B plan: 12 calls, about US$0.183 (worst case 36, US$0.561); approved by the owner.
 - Part B run (code unchanged since e2b888b, no key opened): 16 Sonnet calls (12 batches + 4 entry retry calls, 0 invalid-JSON re-asks), US$0.166. 53 drafts: 4 from the Allowed table (Part A) + 49 from the text. 3 suggestions dropped by our checks: two quotes under 4 words ("Supports respiratory health", "Supports neurological health") and one disease claim (celiac/Crohn's). Not sent: both "8. Who Should Avoid It…" sections and both reference lists.
 - Files: `partB-S001.xlsx` (draft Claim Sheet), `partB-S001.json` (full record), `partB-S001.txt` (console output). SHA-256: partB-S001.xlsx 00954d7f93f8285fc8591166dc15952067a7804cef018e44d39fab913f22236f; partB-S001.json c7cdb1e93579eeb14b1be07119d306bca9658c4dc60ced933d588802ce3a34c1.
+
+## Score (2026-12-12, owner's key received after the drafts were committed)
+- Key: PeakFuel_VitaminD_Claim_Ledger.xlsm (no macros inside), kept outside the folder, SHA-256 9ded6e0d21ced313214f76a2f93271c3508df6ec875e02b2320f644c2001f02b. 18 key rows (3-20).
+- Scorer `score.mjs`, written after the key arrived; results in `score.md` and `score.json`. No tool code changed.
+- Main total (A+B): 12/14 found (Part A alone 1/14). Allowed list 8/8, claims table 4/6 (rows 15 and 16 missed). Judgment rows 6, 18: 0/2. Required statements 19, 20: 0/2. Extras: 42. Zero tolerance (wrong): 0.
+- Defect found while scoring (not fixed): a draft's recorded location is the first place its words appear in the file, not the paragraph it was drafted from. For 1 draft, this shows a location in section 8 ("Who Should Avoid It", never sent) on the Claim Sheet, although it came from paragraph 329 (section 9). The score uses the paragraph each draft actually came from (2 drafts relocated).

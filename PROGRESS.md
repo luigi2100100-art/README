@@ -365,8 +365,10 @@ Build order: SPEC_v2.md section 13.
 
 - Brief 3 Part B (approved): 16 calls, US$0.166; 53 drafts (4 Part A + 49 text), 3 dropped by checks. Committed before any key (`tests/brief-drafts/vitamin-d-3/`).
 
+- Brief 3 scored (owner's key, no code changed): main 12/14 (Part A alone 1/14; allowed list 8/8, claims table 4/6), judgment 0/2, required statements 0/2, 42 extras, wrong 0. Seen briefs for comparison: 5/14 and 2/16. Defect found: a draft's Claim Sheet location is the first place its words appear in the file, which showed one draft at a section-8 location though it came from section 9. Details: `tests/brief-drafts/vitamin-d-3/score.md`.
+
 ## Waiting on the owner
-- The brief 3 key, then scoring by the same method.
+- Decisions after the brief 3 score (including the location defect).
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 

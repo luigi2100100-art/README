@@ -351,7 +351,13 @@ Build order: SPEC_v2.md section 13.
 - Cause of most misses: the Section 5 "Allowed" lists were sent, but at the end of very large packed calls (226 and 305 paragraphs); Sonnet drafted few entries from there. Not fixed yet.
 - INTERNAL text checked: PeakFuel run records and reports hold no Vitamin D brief text or names, and the Vitamin D drafts hold no PeakFuel INTERNAL text.
 
+## Ledger who/dose in the source re-check (2026-12-12, code only, no paid calls)
+- Each passage that comes from a ledger entry now carries the entry's "who it is for" and "dose or condition" to Sonnet, next to the quote ("(not stated)" when empty). Quotes are still checked against the passage text only. New source prompt version.
+- Plan to re-ask only 3 Email Sequence FINAL: 2 calls, about US$0.007 (worst case 6 calls, US$0.022). Not run.
+- Tests: 288 pass, 0 fail.
+
 ## Waiting on the owner
+- Approval to re-ask the Email Sequence file (above).
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 

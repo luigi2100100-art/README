@@ -23,6 +23,10 @@ export const normQuote = (t) => String(t ?? '').replace(/[‘’‛′]/g, "'").
 export const claimNorm = (t) => norm(normQuote(t)).replace(/[.!?;:,]+$/, '').trim();
 /** A paragraph or quote without outer quotation marks and end punctuation, lower case: for "the whole cell" checks. */
 export const wholeText = (t) => normQuote(t).replace(/^["'“‘]\s*/, '').replace(/\s*["'”’]$/, '').replace(/[.;:,!]+$/, '').replace(/\s*["'”’]$/, '').trim().toLowerCase();
+/** A cell holding several wordings separated by " / " (owner, 2026-12-12): each part counts as a whole wording. */
+export const SPLIT_WORDINGS = /\s+\/\s+/;
+/** The whole wordings of a paragraph or cell: the whole text, and each " / " part when there are several. */
+export const wholeParts = (t) => { const parts = normQuote(t).split(SPLIT_WORDINGS); return [wholeText(t), ...(parts.length > 1 ? parts.map(wholeText) : [])]; };
 const wordCount = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 
 /**
@@ -35,8 +39,9 @@ export function quoteCheck(root, company, { source_id, version = null, quote, lo
   if (n < MIN_SHORT_QUOTE_WORDS) return { ok: false, said: `the quote has ${n} word(s); at least ${MIN_QUOTE_WORDS} are needed (or ${MIN_SHORT_QUOTE_WORDS}-${MIN_QUOTE_WORDS - 1} words that are a whole table cell or paragraph)` };
   let src;
   try { src = readSource(root, company, source_id, version); } catch (e) { if (e instanceof SourceError) return { ok: false, said: e.message }; throw e; }
-  // A short quote (2-3 words) counts only when it is the whole table cell or the whole paragraph (owner, 2026-12-12).
-  const fits = (x) => (n >= MIN_QUOTE_WORDS ? normQuote(x.text).includes(q) : wholeText(x.text) === wholeText(q));
+  // A short quote (2-3 words) counts only when it is the whole table cell or the whole paragraph, or one whole part of a
+  // " / " cell (owner, 2026-12-12).
+  const fits = (x) => (n >= MIN_QUOTE_WORDS ? normQuote(x.text).includes(q) : wholeParts(x.text).includes(wholeText(q)));
   // With a location (a draft knows the paragraph it came from), the quote must be in that paragraph; the location
   // recorded is that paragraph, never the first place the same words appear (owner, 2026-12-12).
   if (location) {

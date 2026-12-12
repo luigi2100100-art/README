@@ -12,7 +12,7 @@ import { createLLM } from '../src/llm/provider.js';
 import { addSource, readSource } from '../src/sources/store.js';
 import { addEntry, quoteCheck, checkClaimSheet, importClaimSheet, listEntries, DECISION_HEADER, WHERE_HEADER, RESEARCH_TAB, CLAIMS_TAB, RESEARCH_LABEL } from '../src/sources/ledger.js';
 import { draftBrief, chunksOf, addHints, sheetRows, DRAFT_SYSTEM } from '../src/sources/brief-draft.js';
-import { draftRows, draftSheetXlsx, claimsCells, allowedColumn } from '../src/sources/table-import.js';
+import { draftRows, draftSheetXlsx, claimsCells, claimsPlaces, allowedColumn, DISEASE } from '../src/sources/table-import.js';
 import { readSheets, xlsxFromSheets } from '../src/facts/load.js';
 
 const AT = '2026-12-12T10:00:00Z';
@@ -73,12 +73,13 @@ test('(2) Part A reads "Use Instead" (never "Prohibited Claim") and splits a " /
   const r = draftRows(src, check(src));
   assert.deepEqual(r.drafts.map((d) => [d.claim, d.location]), [
     ['Supports normal energy-yielding metabolism', 'Body table 1 row 2 cell 2'], ['Helps maintain normal muscle function daily', 'Body table 1 row 2 cell 2'],
-    ['Supports bone health', 'Body table 1 row 3 cell 2'], ['May help support restful sleep quality', 'Body table 1 row 4 cell 2']]);
+    ['Supports bone health', 'Body table 1 row 3 cell 2'], ['Supports healthy sleep', 'Body table 1 row 4 cell 2'], ['May help support restful sleep quality', 'Body table 1 row 4 cell 2']]);
   const all = JSON.stringify(r.drafts);
   for (const bad of ['Cures', 'Prevents', 'Treats', 'Boosts']) assert.ok(!all.includes(bad), bad);
   // Guards unchanged: INTERNAL row; a 3-word part of a split cell is not a whole cell.
   assert.ok(r.skipped.some((x) => /INTERNAL/.test(x.reason)));
-  assert.ok(r.skipped.some((x) => x.wording === 'Supports healthy sleep' && /part of a cell/.test(x.reason)));
+  // Each part of a " / " cell is a whole wording (2 words at least).
+  assert.ok(!r.skipped.some((x) => x.wording === 'Supports healthy sleep'));
   assert.equal(r.skipped.filter((x) => /no usable wording/.test(x.reason)).length, 2);
   assert.ok(!all.includes('Not usable') && !all.includes('No compliant'));
   assert.ok(r.drafts.every((d) => d.tier === 'claims_table'));
@@ -163,4 +164,76 @@ test('(4) "close to licensed wording" hint: from the ledger or a claims-table dr
   // A hint changes nothing else: every draft is still there, with its own claim, tier and location.
   assert.deepEqual(drafts.map((d) => [d.tier, d.location]), [['claims_table', 'Body table 1 row 2 cell 1'], ['research', 'Body paragraph 9'], ['research', 'Body paragraph 10'], ['research', 'Body paragraph 11']]);
   assert.equal(listEntries(root, 'Co').entries.length, 1);
+});
+
+// ---- Owner decisions 2026-12-12 (second set)
+
+test('Allowed lists: paragraphs under an Allowed / Lower-Risk … Claims / Use Instead heading go on the claims tab; never under Prohibited, Not allowed, Red Light or Non-Compliant', async () => {
+  const brief = ['Zinc Brief', '1. Summary', 'Zinc supports normal immune function in adults, as several trials report.',
+    '5. Claim Guidelines', 'Lower-Risk Structure/Function Claims', '“Supports normal immune system function”', '“Helps maintain normal skin health”',
+    'Non-Compliant / High-Risk Claims', '“Boosts immunity against every infection”', 'Compliant alternatives', '“Contributes to normal cognitive function”',
+    'Red Light Claims', '“Makes colds go away overnight for everyone”', '6. Strength of Evidence', 'Zinc contributes to normal protein synthesis in adults.'].join('\n\n') + '\n';
+  const root = tmp();
+  addSource(root, 'Co', { name: 'zinc.txt', bytes: Buffer.from(brief), kind: 'research_brief', who: 'Ana', at: AT });
+  const src = readSource(root, 'Co', 'S001');
+  const placeOf = (t) => src.paragraphs.find((p) => p.text.includes(t)).location;
+  const places = claimsPlaces(src);
+  for (const t of ['Supports normal immune system function', 'Helps maintain normal skin health', 'Contributes to normal cognitive function']) assert.ok(places.has(placeOf(t)), t);
+  for (const t of ['Boosts immunity', 'Makes colds go away', 'Zinc supports normal immune function', 'protein synthesis']) assert.ok(!places.has(placeOf(t)), t);
+  // The model says nothing about tiers; code sets them from the heading text.
+  const quotes = ['Supports normal immune system function', 'Contributes to normal cognitive function', 'Zinc contributes to normal protein synthesis in adults', 'Zinc supports normal immune function in adults'];
+  const { llm } = standIn((req) => ({ entries: quotes.map((q) => pid(req, q) && entry({ para_id: pid(req, q), claim: q, source_quote: q })).filter(Boolean) }));
+  const r = await draftBrief(root, 'Co', 'S001', { llm });
+  const tiers = Object.fromEntries(r.drafts.map((d) => [d.quote, d.tier]));
+  assert.deepEqual(tiers, { 'Supports normal immune system function': 'claims_table', 'Contributes to normal cognitive function': 'claims_table',
+    'Zinc supports normal immune function in adults': 'research', 'Zinc contributes to normal protein synthesis in adults': 'research' });
+  assert.deepEqual(r.drafts.map((d) => d.tier), ['claims_table', 'claims_table', 'research', 'research'], 'claims tab first');
+});
+
+test('disease guard: reducing a risk, preventing or protecting against a condition or event is never drafted (invented sentences)', async () => {
+  for (const t of ['To support joint strength and reduce fall/fracture risk', 'May lower the risk of heart problems in adults', 'Helps protect your body against seasonal colds',
+    'Reduces your risk of falls as you age', 'Cuts fracture risk in older adults', 'Wards off winter sniffles', 'Risk reduction for people over 60', 'Prevents muscle cramps after exercise']) assert.ok(DISEASE.test(t), t);
+  for (const t of ['Supports normal immune system function', 'Supports bone health and calcium absorption', 'Lower-risk structure/function claims', 'High intake can increase the risk of side effects',
+    'Supports healthy blood sugar already within normal range']) assert.ok(!DISEASE.test(t), t);
+  // Part B: dropped at once (no retry), with the reason.
+  const brief = ['Calcium Brief', '1. Summary', 'For older adults: to support bone density and reduce fall/fracture risk, per guidance.', 'Calcium helps protect the body against brittle bones in later life.', 'Calcium supports normal bone structure in adults.'].join('\n\n') + '\n';
+  const root = tmp();
+  addSource(root, 'Co', { name: 'ca.txt', bytes: Buffer.from(brief), kind: 'research_brief', who: 'Ana', at: AT });
+  const qs = ['to support bone density and reduce fall/fracture risk', 'Calcium helps protect the body against brittle bones', 'Calcium supports normal bone structure in adults'];
+  const { llm, sent } = standIn((req) => ({ entries: qs.map((q) => pid(req, q) && entry({ para_id: pid(req, q), claim: q, source_quote: q })).filter(Boolean) }));
+  const r = await draftBrief(root, 'Co', 'S001', { llm });
+  assert.deepEqual(r.drafts.map((d) => d.quote), ['Calcium supports normal bone structure in adults']);
+  assert.equal(r.dropped.filter((x) => /disease claim \(including reducing a risk/.test(x.reason)).length, 2);
+  assert.equal(sent.length, 1, 'no retry for a disease claim');
+  // Part A: a claims-table wording with risk reduction is skipped.
+  const fsrc = fake([['Body paragraph 1', '5. Claims'], ...table(1, [['Allowed', 'Not allowed'], ['May reduce the risk of bone fractures', 'Cures osteoporosis'], ['Supports normal bone structure', 'Builds new bone']])]);
+  const a = draftRows(fsrc, check(fsrc));
+  assert.deepEqual(a.drafts.map((d) => d.claim), ['Supports normal bone structure']);
+  assert.match(a.skipped[0].reason, /disease claim/);
+});
+
+test('" / " parts: each is a whole wording for the quote check too (2 words at least, still word for word)', () => {
+  const root = tmp();
+  addSource(root, 'Co', { name: 'b.txt', bytes: Buffer.from('Use instead:\n\n“Supports healthy pregnancy” / “Supports healthy blood sugar already within normal range”\n\nOther text here for context.\n'), kind: 'research_brief', who: 'Ana', at: AT });
+  assert.ok(quoteCheck(root, 'Co', { source_id: 'S001', quote: 'Supports healthy pregnancy' }).ok);
+  assert.equal(quoteCheck(root, 'Co', { source_id: 'S001', quote: 'Supports healthy pregnancies' }).ok, false);
+  assert.equal(quoteCheck(root, 'Co', { source_id: 'S001', quote: 'healthy pregnancy' }).ok, false, 'a piece of a part is not a whole part');
+  assert.ok(quoteCheck(root, 'Co', { source_id: 'S001', quote: 'Supports healthy blood sugar already within normal range' }).ok);
+});
+
+test('the "close to licensed wording" hint shows on Research-tab rows of the sheet', async () => {
+  const brief = ['Zinc Brief', '1. Summary', 'Across trials, zinc supports normal immune system function in adults.', '5. Claim Guidelines', 'Lower-Risk Structure/Function Claims', '“Supports normal immune system function in adults”'].join('\n\n') + '\n';
+  const root = tmp();
+  addSource(root, 'Co', { name: 'zinc.txt', bytes: Buffer.from(brief), kind: 'research_brief', who: 'Ana', at: AT });
+  const qs = ['zinc supports normal immune system function in adults', 'Supports normal immune system function in adults'];
+  const { llm } = standIn((req) => ({ entries: qs.map((q) => pid(req, q) && entry({ para_id: pid(req, q), claim: q, source_quote: q })).filter(Boolean) }));
+  const r = await draftBrief(root, 'Co', 'S001', { llm });
+  const tabs = readSheets(draftSheetXlsx(sheetRows(r.drafts)));
+  const H = tabs[1].rows[0].indexOf('Close to licensed wording');
+  assert.equal(tabs[1].name, RESEARCH_TAB);
+  assert.equal(tabs[1].rows.length - 2, 1);
+  const claimsAt = r.drafts.find((d) => d.tier === 'claims_table').location;
+  assert.equal(tabs[1].rows[2][H], `close to licensed wording: "Supports normal immune system function in adults" (claims-table draft, ${claimsAt})`);
+  // A hint never moves a row or merges it: both rows stay, each on its own tab.
+  assert.equal(tabs[0].rows.length - 2, 1);
 });

@@ -377,9 +377,14 @@ Build order: SPEC_v2.md section 13.
 - Tests: 296 pass, 0 fail (new: `test/draft-tiers.test.js`, 6 stand-in tests).
 - Part B plan on the two seen briefs with the new code: Final Version 13 calls ~US$0.199 (worst 39, US$0.609); Brief (2) 12 calls ~US$0.183 (worst 36, US$0.559). Not run.
 
+## Owner decisions applied (2026-12-12, code only)
+- Paragraphs under a heading such as Allowed, Lower-Risk … Claims, Use Instead or Compliant alternatives go on the claims tab, by heading text in code; never under Prohibited, Not allowed, Red Light or Non-Compliant.
+- Each part of a " / " cell is a whole wording (at least 2 words, still word for word), also in the ledger's quote check.
+- Disease guard widened (Part A and Part B): reducing a risk, preventing or protecting against a condition or event (falls, fractures) is a disease claim, never drafted. Brief 3's zero-tolerance record now counts 1 wrong draft (fall/fracture risk), from the owner's review.
+- The "close to licensed wording" hint is tested on Research-tab rows.
+- Tests: 300 pass, 0 fail. Revised Part B plan on the two seen briefs: 25 calls, ~US$0.382 (unchanged; approved up to US$1.20).
+
 ## Waiting on the owner
-- Approval for Part B on the two seen briefs (~US$0.382 together).
-- Whether Allowed *lists* (body paragraphs under an "Allowed"/"Lower-risk claims" heading) belong on the claims tab, and whether a 3-word part of a " / " cell may count as a whole wording.
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 

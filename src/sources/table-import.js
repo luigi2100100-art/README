@@ -12,10 +12,11 @@
 //   - notes: the other cells (grade, topic, labels), and where the row is in the brief.
 // Never drafted: a table under a heading that says its claims are prohibited (red light, do not publish, not permitted,
 // avoid), a table whose header names prohibited claims, a row with text marked "(INTERNAL", a wording under 4 words
-// (2-3 words only when it is the whole cell), a cell saying there is no usable wording, a disclaimer (the FDA statement is handled by rule I1), and a wording the
+// (2-3 words when it is the whole cell or one " / " part of it), a cell saying there is no usable wording, a disease
+// claim (including risk reduction, preventing or protecting against a condition or event), a disclaimer (the FDA statement is handled by rule I1), and a wording the
 // quote check cannot find in its own cell.
 import { listSources, readSource } from './store.js';
-import { quoteCheck, CLAIM_SHEET_HELP, DECISION_HEADER, WHERE_HEADER, HINT_HEADER, CLAIMS_TAB, RESEARCH_TAB, RESEARCH_LABEL, MIN_SHORT_QUOTE_WORDS, normQuote } from './ledger.js';
+import { quoteCheck, CLAIM_SHEET_HELP, DECISION_HEADER, WHERE_HEADER, HINT_HEADER, CLAIMS_TAB, RESEARCH_TAB, RESEARCH_LABEL, MIN_SHORT_QUOTE_WORDS, SPLIT_WORDINGS, normQuote } from './ledger.js';
 import { labelsAt } from './references.js';
 import { isGenericPopulation } from './bands.js';
 import { xlsxFromSheets } from '../facts/load.js';
@@ -47,8 +48,32 @@ export const DISCLAIMER_REASON = 'a disclaimer or required statement, not a clai
 // A claims cell that says there is no usable wording ("Not usable — do not reference these conditions", "No compliant
 // alternative") is not a claim: never drafted (found on a seen brief, 2026-12-12; a general guard).
 export const NO_WORDING = /\bnot usable\b|\bno (?:compliant|permitted|acceptable) (?:substitute|alternative|wording|framing)\b|\bdo not (?:reference|mention|use|say|publish)\b|^\s*(?:none|n\/a|-+|—)\s*$/i;
-// A cell holding several wordings separated by " / " gives one draft per wording.
-const SPLIT = /\s+\/\s+/;
+// A cell holding several wordings separated by " / " gives one draft per wording; each part is a whole wording.
+const SPLIT = SPLIT_WORDINGS;
+
+// Disease claims are never drafted (Part A and Part B). Besides the disease words, wording about reducing a risk,
+// preventing or protecting against a condition or event (falls, fractures) is a disease claim (owner, 2026-12-12).
+const DISEASE_WORDS = /\b(?:cur(?:e|es|ed|ing)|treat(?:s|ed|ing|ment)?|prevent(?:s|ed|ing|ion|ive)?|diagnos\w*|heal(?:s|ed|ing)?|disease|disorder|fractures?)\b/;
+const RISK_WORDS = /\b(?:reduc|lower|decreas|cut|minimi[sz]|lessen)\w*(?:\s+[\w'\/-]+){0,4}?\s+risks?\b|\brisks?\W+(?:of\W+)?(?:[\w'-]+\W+){0,3}?(?:reduc|lower|decreas)\w*|\brisk[- ]reduc\w*|\bprotect\w*(?:\W+[\w'-]+){0,3}?\W+against\b|\b(?:ward|stav)(?:e|es|ed|ing|s)? off\b/;
+export const DISEASE = new RegExp(`${DISEASE_WORDS.source}|${RISK_WORDS.source}`, 'i');
+
+// Paragraphs under a heading that names allowed wording go on the claims tab (owner, 2026-12-12), decided by the
+// heading text: Allowed, Permitted, Approved, Lower-Risk … Claims, Use Instead, Compliant alternatives, Licensed
+// wording. Never under a heading that says Prohibited, Not allowed, Red Light, Non-Compliant (PROHIBITED wins).
+export const CLAIMS_HEADING = /\b(?:allowed|permitted|approved|acceptable|lower[- ]risk|use instead|compliant alternatives?|licen[cs]ed (?:wording|claims?))\b/i;
+const NUMBERED = /^\d+(?:\.\d+)*\.?\s+\S/;
+const headingLike = (p) => !CELL.test(p.location || '') && (/^Body heading/.test(p.location || '') || (p.text.trim().length < 120 && !/[.;]$/.test(p.text.trim()) && (NUMBERED.test(p.text.trim()) || CLAIMS_HEADING.test(p.text) || PROHIBITED.test(p.text))));
+/** Every place whose drafts go on the claims tab: claims-column cells, and paragraphs under a claims heading. */
+export function claimsPlaces(src) {
+  const out = new Map(claimsCells(src));
+  let under = null;
+  for (const p of src.paragraphs) {
+    if (CELL.test(p.location || '')) continue;
+    if (headingLike(p)) { const h = p.text.trim(); under = CLAIMS_HEADING.test(h) && !PROHIBITED.test(h) ? h : null; continue; }
+    if (under && p.text.trim()) out.set(p.location, { heading: under });
+  }
+  return out;
+}
 
 /** Where Part A reads in one source: the cells of its claims columns, by location -> { table, column }. */
 export function claimsCells(src) {
@@ -124,11 +149,11 @@ export function draftRows(src, check) {
       const parts = normQuote(cell.text).split(SPLIT).map(unquote).filter(Boolean);
       for (const wording of parts) {
         const atp = parts.length > 1 ? `${at} (part ${parts.indexOf(wording) + 1} of ${parts.length})` : at;
-        // 2-3 words only when the wording is the whole cell (owner, 2026-12-12); a part of a split cell never is.
-        const whole = parts.length === 1;
-        if (words(wording) < 4 && !(whole && words(wording) >= MIN_SHORT_QUOTE_WORDS)) { out.skipped.push({ at: atp, wording, reason: `the wording has ${words(wording)} word(s); at least 4 are needed for a quote${whole ? '' : ' (part of a cell)'}` }); continue; }
+        // 2-3 words are allowed: each wording is the whole cell or one whole " / " part of it (owner, 2026-12-12).
+        if (words(wording) < MIN_SHORT_QUOTE_WORDS) { out.skipped.push({ at: atp, wording, reason: `the wording has ${words(wording)} word(s); at least ${MIN_SHORT_QUOTE_WORDS} are needed for a whole cell, at least 4 for a quote` }); continue; }
         if (NO_WORDING.test(wording)) { out.skipped.push({ at: atp, wording, reason: 'the cell says there is no usable wording; not a claim' }); continue; }
         if (DISCLAIMER.test(wording)) { out.skipped.push({ at: atp, wording, reason: DISCLAIMER_REASON }); continue; }
+        if (DISEASE.test(wording)) { out.skipped.push({ at: atp, wording, reason: 'a disease claim (including reducing a risk, or preventing or protecting against a condition or event); never drafted' }); continue; }
         const chk = check(wording, cell.location);
         if (!chk.ok) { out.skipped.push({ at: atp, wording, reason: `the quote check failed: ${chk.said}` }); continue; }
         const pop = pc >= 0 ? text(cells[pc]) : '';

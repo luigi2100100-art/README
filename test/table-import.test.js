@@ -59,7 +59,7 @@ test('guards: prohibited headings or columns, INTERNAL text, short wordings and 
   assert.match(r.tables[1].reason, /heading says these claims are not to be used: "5\.2 Prohibited claims/);
   assert.match(r.tables[2].reason, /columns name prohibited claims/);
   assert.deepEqual(r.drafts.map((d) => [d.claim, d.population]), [['Supports normal muscle function in adults.', ''], ['May support normal bone strength in older adults.', 'Older adults']]);
-  assert.deepEqual(r.skipped.map((x) => x.reason), ['the row has text marked INTERNAL', 'the wording has 1 word(s); at least 4 are needed for a quote']);
+  assert.deepEqual(r.skipped.map((x) => x.reason), ['the row has text marked INTERNAL', 'the wording has 1 word(s); at least 2 are needed for a whole cell, at least 4 for a quote']);
   // A quote the check cannot find is not drafted.
   const r2 = draftRows(src, () => ({ ok: false, said: 'the quote is not in brief.docx (version 1) word for word' }));
   assert.equal(r2.drafts.length, 0);
@@ -135,7 +135,7 @@ test('"Allowed | Not allowed" tables: only the Allowed column is drafted, in eit
   const all = JSON.stringify(o.drafts);
   for (const bad of ['Cures', 'Boosts energy', 'Guaranteed', 'Builds bones', 'Heals', 'Reverses', 'Prevents', 'Treats']) assert.ok(!all.includes(bad), bad);
   // Existing guards unchanged: too short, INTERNAL row, empty cell; a third column means it is not this kind of table; a prohibited heading skips it.
-  assert.ok(o.skipped.some((s) => /at least 4 are needed/.test(s.reason)));
+  assert.ok(o.skipped.some((s) => /at least 2 are needed for a whole cell/.test(s.reason)));
   assert.ok(o.skipped.some((s) => /INTERNAL/.test(s.reason)));
   assert.ok(o.skipped.some((s) => /empty/.test(s.reason)));
   assert.match(o.tables.find((t) => t.table === 'Body table 3').reason, /not an "Allowed \| Not allowed" table/);

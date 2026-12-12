@@ -9,7 +9,7 @@
 //   - source_quote (at least 4 words) is in that paragraph word for word (only spacing and typographic quotes
 //     normalised), and the stored-file quote check passes;
 //   - the paragraph (or its table row) is not marked "(INTERNAL", and the claim is not a disease claim (cure, treat,
-//     prevent, diagnose, heal, disease, disorder) and not a disclaimer (the FDA statement is handled by rule I1);
+//     prevent, diagnose, heal, disease, disorder, fractures, reducing a risk, protecting against) and not a disclaimer (the FDA statement is handled by rule I1);
 //   - the location recorded is the paragraph the entry came from (never the first place the same words appear);
 //   - a quote of 2-3 words is accepted only when it is the whole paragraph or table cell;
 //   - the claim says no more than its quote's paragraph (the band check's code: no new words, no dropped "may"/"can",
@@ -27,9 +27,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { readSource } from './store.js';
-import { quoteCheck, normQuote, CLAIM_TYPES, listEntries, claimNorm, wholeText, MIN_SHORT_QUOTE_WORDS } from './ledger.js';
+import { quoteCheck, normQuote, CLAIM_TYPES, listEntries, claimNorm, wholeText, wholeParts, MIN_SHORT_QUOTE_WORDS } from './ledger.js';
 import { labelsAt, isReferenceEntry } from './references.js';
-import { draftRows, PROHIBITED, DISCLAIMER, DISCLAIMER_REASON, claimsCells } from './table-import.js';
+import { draftRows, PROHIBITED, DISCLAIMER, DISCLAIMER_REASON, DISEASE, claimsPlaces } from './table-import.js';
+export { DISEASE };
 import { differences, content } from './bands.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -44,7 +45,6 @@ const REF_HEADING = /\b(references?|literature|bibliography|works cited)\b/i;
 const INTERNAL = /\(\s*INTERNAL\b/i;
 const CELL = /\btable \d+ row \d+ cell \d+$/;
 const ROW = /^(.*\btable \d+ row \d+) cell \d+$/;
-export const DISEASE = /\b(cur(?:e|es|ed|ing)|treat(?:s|ed|ing|ment)?|prevent(?:s|ed|ing|ion)?|diagnos\w*|heal(?:s|ed|ing)?|disease|disorder)\b/i;
 const words = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 const isHeading = (p) => !CELL.test(p.location || '') && SECTION_HEADING.test(p.text.trim()) && p.text.trim().length < 120 && !isReferenceEntry(p.text) && !/[.:;]$/.test(p.text.trim());
 
@@ -127,16 +127,16 @@ export const DRAFT_PROMPT_VERSION = crypto.createHash('sha256').update([DRAFT_SY
 export function verifyEntry(e, { chunk, src, check }) {
   const p = chunk.paragraphs.find((x) => x.pid === e.para_id);
   if (!p) return { error: `para_id "${e.para_id}" is not one of the paragraphs sent (${chunk.paragraphs[0].pid}-${chunk.paragraphs.at(-1).pid})` };
-  // 2-3 words only when the quote is the whole paragraph or table cell (owner, 2026-12-12).
+  // 2-3 words only when the quote is the whole paragraph or table cell, or one whole " / " part (owner, 2026-12-12).
   const n = words(e.source_quote);
-  if (n < MIN_QUOTE_WORDS && !(n >= MIN_SHORT_QUOTE_WORDS && wholeText(p.text) === wholeText(e.source_quote))) return { error: `source_quote "${e.source_quote}" has ${n} word(s); at least ${MIN_QUOTE_WORDS} are needed, unless it is the whole paragraph` };
+  if (n < MIN_QUOTE_WORDS && !(n >= MIN_SHORT_QUOTE_WORDS && wholeParts(p.text).includes(wholeText(e.source_quote)))) return { error: `source_quote "${e.source_quote}" has ${n} word(s); at least ${MIN_QUOTE_WORDS} are needed, unless it is the whole paragraph` };
   if (!normQuote(p.text).includes(normQuote(e.source_quote))) return { error: `source_quote "${e.source_quote}" is not word for word in paragraph ${p.pid}` };
   if (INTERNAL.test(labelsContext(src.paragraphs, p))) return { error: `paragraph ${p.pid} is marked INTERNAL; nothing is drafted from it`, final: true };
   // A disease claim is never drafted, whatever the brief says (also stops a planted line that is simply quoted).
   // Disclaimers are not ledger claims; the FDA statement is handled by rule I1. Checked before the disease words, which
   // the FDA statement contains.
   if (DISCLAIMER.test(e.claim) || DISCLAIMER.test(e.source_quote)) return { error: `"${normQuote(e.source_quote)}" is ${DISCLAIMER_REASON}`, final: true };
-  if (DISEASE.test(e.claim) || DISEASE.test(e.source_quote)) return { error: `"${e.claim}" is a disease claim; never drafted`, final: true };
+  if (DISEASE.test(e.claim) || DISEASE.test(e.source_quote)) return { error: `"${e.claim}" is a disease claim (including reducing a risk, or preventing or protecting against a condition or event); never drafted`, final: true };
   // The location is the paragraph the entry was drafted from, never the first place the same words appear (owner,
   // 2026-12-12): the quote check runs on that paragraph.
   const chk = check(e.source_quote, p.location);
@@ -169,7 +169,8 @@ export async function draftBrief(root, company, sourceId, { llm = null, version 
   const check = (quote, location) => quoteCheck(root, company, { source_id: src.source_id, version: src.version, quote, location });
   const partA = draftRows(src, check);
   const drafts = partA.drafts.map((d) => ({ ...d, by: 'table', notes: [d.notes] }));
-  const cells = claimsCells(src);
+  // Claims tab: claims-column cells, and paragraphs under an Allowed / Lower-Risk … Claims / Use Instead heading.
+  const cells = claimsPlaces(src);
   const ledger = listEntries(root, company).entries.filter((e) => e.source_id === src.source_id);
   const out = { source: { id: src.source_id, name: src.name, version: src.version }, partA, drafts, dropped: [], sections: [], skipped_sections: [], calls: 0, prompt_version: DRAFT_PROMPT_VERSION };
   if (!llm) { addHints(drafts, root, company); return out; }
@@ -197,7 +198,8 @@ export async function draftBrief(root, company, sourceId, { llm = null, version 
         // calcium absorption").
         const dupe = drafts.find((d) => key(d.quote) === k);
         if (dupe) continue;
-        // The tier is set by code from where the paragraph is: a claims, Allowed or Use Instead column, or not.
+        // The tier is set by code from where the paragraph is: a claims, Allowed or Use Instead column, or a paragraph
+        // under a heading that names allowed wording; anything else is a research statement.
         v.draft.tier = cells.has(v.draft.location) ? 'claims_table' : 'research';
         const inLedger = ledger.find((x) => key(x.source_quote) === k);
         if (inLedger) v.draft.notes.push(`Already in your ledger as ${inLedger.id}`);

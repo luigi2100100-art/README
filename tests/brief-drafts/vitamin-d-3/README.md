@@ -1,0 +1,7 @@
+# Vitamin D brief 3: unseen test (Part A, then Part B)
+
+- Company: "Vitamin D brief 3 (test)" in `tests/sources-store/`, source S001 version 1.
+- Brief: Vitamin_D_Executive_Research_Brief1.docx (the owner's "Vitamin_D_Executive_Research_Brief(1)"), SHA-256 d48036446499e747c11a5bca58212b0ac925e90e1ee74f9852047fbf639b9353.
+- Code: commit e2b888b (600 words and 40 paragraphs per Part B call; Part A reads the Allowed column of "Allowed | Not allowed" tables). No code changed after the brief was stored. No key opened.
+- Part A (code only, no model): 4 drafts, all from table 12 (under "10. Marketing Claim Guardrails Summary"); 3 rows not drafted (under 4 words). `partA-S001.txt`, `partA-S001.xlsx` (SHA-256 2c673bb74f9e8c6edede0e4bc178901c7915c16ce50c84e18e3a96b799984c08).
+- Part B: not run yet (waiting for the owner's approval of the plan figure).

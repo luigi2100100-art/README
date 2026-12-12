@@ -1,0 +1,22 @@
+Vitamin_D_Executive_Research_Brief1.docx (version 1):
+  Body table 1: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Mechanism | Description | Evidence Strength)
+  Body table 2: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Benefit | Evidence Strength)
+  Body table 3: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Benefit | Mechanism | Evidence Strength)
+  Body table 4: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Form | Source | Key Details)
+  Body table 5: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Format | Best For | Notes)
+  Body table 6: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Factor | Why It Matters | Evidence)
+  Body table 7: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Myth / Objection | Reality)
+  Body table 8: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Prohibited Claim | Use Instead)
+  Body table 9: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Strong Evidence | Moderate Evidence | Emerging Evidence)
+  Body table 10: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Condition/Claim | Issue)
+  Body table 11: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Condition/Medication | Reason | Evidence)
+  Body table 12: used (under "10. Marketing Claim Guardrails Summary")
+  Body table 13: not used, no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: Audience | Headline Direction | Why It Holds Up)
+  Drafted: "Supports normal immune function"
+  Drafted: "Supports normal muscle function"
+  Drafted: "Supports normal calcium metabolism"
+  Drafted: "May help support healthy mood balance"
+  Not drafted, table 12 (under "10. Marketing Claim Guardrails Summary"), row 2: the wording has 3 word(s); at least 4 are needed for a quote ("Supports bone health")
+  Not drafted, table 12 (under "10. Marketing Claim Guardrails Summary"), row 3: the wording has 3 word(s); at least 4 are needed for a quote ("Supports calcium absorption")
+  Not drafted, table 12 (under "10. Marketing Claim Guardrails Summary"), row 8: the wording has 3 word(s); at least 4 are needed for a quote ("Supports cognitive health")
+Wrote tests/brief-drafts/vitamin-d-3/partA-S001.xlsx: 4 draft row(s). Mark each Accept, Edit or Reject, then run "ledger sheet-check" and "ledger import". Nothing was added to the ledger.

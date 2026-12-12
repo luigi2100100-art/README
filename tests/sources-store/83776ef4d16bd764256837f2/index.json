@@ -1,0 +1,24 @@
+{
+ "company": "Vitamin D brief 3 (test)",
+ "company_key": "vitamin d brief 3 (test)",
+ "sources": [
+  {
+   "id": "S001",
+   "name": "Vitamin_D_Executive_Research_Brief1.docx",
+   "product": null,
+   "product_key": "",
+   "kind": "research_brief",
+   "versions": [
+    {
+     "version": 1,
+     "sha256": "d48036446499e747c11a5bca58212b0ac925e90e1ee74f9852047fbf639b9353",
+     "file": "original.docx",
+     "added_by": "Owner",
+     "added_at": "2026-12-12T13:21:17Z",
+     "paragraphs": 404
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

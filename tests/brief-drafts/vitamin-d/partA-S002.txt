@@ -1,0 +1,15 @@
+VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx (version 1):
+  Body table 1: not used, no "Licensed wording" column (columns: Mechanism | Description | Evidence Strength)
+  Body table 2: not used, no "Licensed wording" column (columns: Benefit | Evidence Strength)
+  Body table 3: not used, no "Licensed wording" column (columns: Benefit | Mechanism | Evidence Strength)
+  Body table 4: not used, no "Licensed wording" column (columns: Form | Source | Key Details)
+  Body table 5: not used, no "Licensed wording" column (columns: Format | Best For | Notes)
+  Body table 6: not used, no "Licensed wording" column (columns: Requirement | Why It Works | Evidence)
+  Body table 7: not used, no "Licensed wording" column (columns: Myth | Reality | Evidence)
+  Body table 8: not used, no "Licensed wording" column (columns: Condition | Reason | Evidence)
+  Body table 9: not used, no "Licensed wording" column (columns: Problem | Solution | Evidence)
+  Body table 10: not used, no "Licensed wording" column (columns: Strong Evidence | Moderate Evidence | Emerging Evidence)
+  Body table 11: not used, no "Licensed wording" column (columns: Condition | Issue)
+  Body table 12: not used, no "Licensed wording" column (columns: Allowed | Not allowed)
+  Body table 13: not used, no "Licensed wording" column (columns: Parameter | Value)
+  No licensed-claims table found: nothing drafted.

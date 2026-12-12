@@ -1,0 +1,1759 @@
+{
+ "source_id": "S001",
+ "version": 1,
+ "sha256": "f805de318a4ce41322f7430373aa244da76bf2f5f4bd414d9150b024f37695c1",
+ "paragraphs": [
+  {
+   "location": "Body paragraph 1",
+   "text": "PEAKFUEL NUTRITION"
+  },
+  {
+   "location": "Body paragraph 2",
+   "text": "MARKETING & CONTENT STRATEGY"
+  },
+  {
+   "location": "Body heading, paragraph 3",
+   "text": "EXECUTIVE RESEARCH BRIEF"
+  },
+  {
+   "location": "Body heading, paragraph 4",
+   "text": "Vitamin-D"
+  },
+  {
+   "location": "Body paragraph 5",
+   "text": "Evidence Summary · Dosage Protocols · Bioavailability · Safety Profile · Compliance Guidelines"
+  },
+  {
+   "location": "Body table 1 row 1 cell 1",
+   "text": "Prepared for:"
+  },
+  {
+   "location": "Body table 1 row 1 cell 2",
+   "text": "PeakFuel Nutrition — Marketing & Content Strategy Team"
+  },
+  {
+   "location": "Body table 1 row 2 cell 1",
+   "text": "Prepared by:"
+  },
+  {
+   "location": "Body table 1 row 2 cell 2",
+   "text": "Health Content & Research Specialist"
+  },
+  {
+   "location": "Body table 1 row 3 cell 1",
+   "text": "Version:"
+  },
+  {
+   "location": "Body table 1 row 3 cell 2",
+   "text": "1.0"
+  },
+  {
+   "location": "Body table 1 row 4 cell 1",
+   "text": "Prepared:"
+  },
+  {
+   "location": "Body table 1 row 4 cell 2",
+   "text": "August 12, 2026"
+  },
+  {
+   "location": "Body table 1 row 5 cell 1",
+   "text": "Status:"
+  },
+  {
+   "location": "Body table 1 row 5 cell 2",
+   "text": "For Internal Use — Legal Review Required Prior to Publication"
+  },
+  {
+   "location": "Body table 2 row 1 cell 1",
+   "text": "Regulatory Use Notice — Internal Only"
+  },
+  {
+   "location": "Body table 2 row 1 cell 1",
+   "text": "• This document is a research and claim-development reference. Inclusion of a study, mechanism, statistic, or research finding does not authorize its use in consumer advertising or product labeling."
+  },
+  {
+   "location": "Body table 2 row 1 cell 1",
+   "text": "• Consumer-facing claims must be selected from the designated permissible claim library (Section 5) and separately substantiated for the marketed product, formulation, dose, population, and context."
+  },
+  {
+   "location": "Body table 2 row 1 cell 1",
+   "text": "• Final labeling and advertising should undergo qualified FDA/FTC regulatory and legal review."
+  },
+  {
+   "location": "Body heading, paragraph 23",
+   "text": "Table of Contents"
+  },
+  {
+   "location": "Body paragraph 24",
+   "text": "1.  Executive Summary"
+  },
+  {
+   "location": "Body paragraph 25",
+   "text": "2.  Key Mechanisms & Proven Benefits"
+  },
+  {
+   "location": "Body paragraph 26",
+   "text": "3.  Dosing Protocol & Form Selection"
+  },
+  {
+   "location": "Body paragraph 27",
+   "text": "4.  Objection Handling & Safety Profile (Myth-Busting)"
+  },
+  {
+   "location": "Body paragraph 28",
+   "text": "5.  Regulatory & Compliant Claim Guidelines"
+  },
+  {
+   "location": "Body paragraph 29",
+   "text": "6.  Strength of Evidence"
+  },
+  {
+   "location": "Body paragraph 30",
+   "text": "7.  Who Should Take It?"
+  },
+  {
+   "location": "Body paragraph 31",
+   "text": "8.  Who Should Avoid It or Consult a Doctor?"
+  },
+  {
+   "location": "Body paragraph 32",
+   "text": "9.  Common Problems & Solutions"
+  },
+  {
+   "location": "Body paragraph 33",
+   "text": "10.  Marketing Claim Guardrails Summary"
+  },
+  {
+   "location": "Body paragraph 34",
+   "text": "11.  The Golden Rules of Vitamin D Storage"
+  },
+  {
+   "location": "Body paragraph 35",
+   "text": "12.  Shopping Checklist"
+  },
+  {
+   "location": "Body paragraph 36",
+   "text": "13.  Messaging & Content Angle Opportunities"
+  },
+  {
+   "location": "Body paragraph 37",
+   "text": "14.  Primary Literature References"
+  },
+  {
+   "location": "Body heading, paragraph 39",
+   "text": "1. Executive Summary"
+  },
+  {
+   "location": "Body paragraph 40",
+   "text": "Vitamin D is a secosteroid hormone, produced primarily in the skin following UVB exposure and obtained secondarily through diet and supplementation. Its established role is calcium homeostasis and skeletal mineralization; vitamin D receptors (VDR) have also been identified in tissues beyond bone, and research is actively investigating roles in immune function, muscle performance, and other systems. Evidence strength varies considerably by benefit area and should not be treated uniformly — see Section 6."
+  },
+  {
+   "location": "Body heading, paragraph 41",
+   "text": "Key Takeaways"
+  },
+  {
+   "location": "Body paragraph 42",
+   "text": "Well established: Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults."
+  },
+  {
+   "location": "Body paragraph 43",
+   "text": "Mechanism: Vitamin D and its active metabolite (calcitriol) bind the vitamin D receptor (VDR), a nuclear transcription factor expressed in bone, immune, muscle, and other tissues."
+  },
+  {
+   "location": "Body paragraph 44",
+   "text": "Beyond bone: Moderate evidence supports roles in mood support, glucose metabolism, and cognitive health; emerging evidence covers gut, eye, dental, and athletic-recovery applications. These should be marketed only with appropriately qualified language (Section 5)."
+  },
+  {
+   "location": "Body paragraph 45",
+   "text": "Form matters: Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2 (ergocalciferol)."
+  },
+  {
+   "location": "Body paragraph 46",
+   "text": "Safety profile: Vitamin D is fat-soluble and accumulates in tissue; excessive intake carries a real risk of hypercalcemia. The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older. Lower age-specific limits apply to infants and younger children (see pediatric breakdown in Section 3C)."
+  },
+  {
+   "location": "Body paragraph 47",
+   "text": "Individuals with certain conditions or medications should consult a clinician before supplementing (Section 8)."
+  },
+  {
+   "location": "Body table 3 row 1 cell 1",
+   "text": "Note:"
+  },
+  {
+   "location": "Body table 3 row 1 cell 1",
+   "text": "Earlier drafts of this brief referenced disease-treatment claims (e.g., for Alzheimer's, Parkinson's, multiple sclerosis, autism, cancer, and sleep apnea) and unverifiable statistics attributed to non-existent or misattributed sources. Those references have been removed throughout this version — see Section 5 for what can and cannot be claimed."
+  },
+  {
+   "location": "Body heading, paragraph 50",
+   "text": "2. Key Mechanisms & Proven Benefits"
+  },
+  {
+   "location": "Body heading, paragraph 51",
+   "text": "Core Mechanisms"
+  },
+  {
+   "location": "Body table 4 row 1 cell 1",
+   "text": "Mechanism"
+  },
+  {
+   "location": "Body table 4 row 1 cell 2",
+   "text": "Description"
+  },
+  {
+   "location": "Body table 4 row 1 cell 3",
+   "text": "Evidence Strength"
+  },
+  {
+   "location": "Body table 4 row 2 cell 1",
+   "text": "Nuclear Receptor Activation"
+  },
+  {
+   "location": "Body table 4 row 2 cell 2",
+   "text": "VDR is expressed in bone, immune cells, muscle, and additional tissues including regions of the brain and reproductive tract."
+  },
+  {
+   "location": "Body table 4 row 2 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 4 row 3 cell 1",
+   "text": "Calcium Homeostasis"
+  },
+  {
+   "location": "Body table 4 row 3 cell 2",
+   "text": "Regulates intestinal calcium absorption and skeletal mineralization."
+  },
+  {
+   "location": "Body table 4 row 3 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 4 row 4 cell 1",
+   "text": "Immune Modulation"
+  },
+  {
+   "location": "Body table 4 row 4 cell 2",
+   "text": "Supports normal immune-cell function and activation."
+  },
+  {
+   "location": "Body table 4 row 4 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 4 row 5 cell 1",
+   "text": "Muscle Function"
+  },
+  {
+   "location": "Body table 4 row 5 cell 2",
+   "text": "Supports normal contraction and maintenance of muscle fibers."
+  },
+  {
+   "location": "Body table 4 row 5 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 4 row 6 cell 1",
+   "text": "Neuroprotective Signaling"
+  },
+  {
+   "location": "Body table 4 row 6 cell 2",
+   "text": "Research suggests vitamin D may support normal neuronal and cellular function through antioxidant and anti-inflammatory pathways; this is an active area of study rather than an established treatment mechanism."
+  },
+  {
+   "location": "Body table 4 row 6 cell 3",
+   "text": "Moderate/Emerging"
+  },
+  {
+   "location": "Body table 4 row 7 cell 1",
+   "text": "Anti-inflammatory Activity"
+  },
+  {
+   "location": "Body table 4 row 7 cell 2",
+   "text": "Supports normal inflammatory signaling."
+  },
+  {
+   "location": "Body table 4 row 7 cell 3",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body heading, paragraph 74",
+   "text": "Strong-Evidence Benefits"
+  },
+  {
+   "location": "Body paragraph 75",
+   "text": "Supports calcium absorption and normal bone mineralization"
+  },
+  {
+   "location": "Body paragraph 76",
+   "text": "Supports normal immune-cell function (mechanistic — see note below on infection-prevention claims)"
+  },
+  {
+   "location": "Body paragraph 77",
+   "text": "Supports maternal health and normal fetal skeletal development"
+  },
+  {
+   "location": "Body paragraph 78",
+   "text": "Supports healthy menstrual function"
+  },
+  {
+   "location": "Body table 5 row 1 cell 1",
+   "text": "Verification Note"
+  },
+  {
+   "location": "Body table 5 row 1 cell 1",
+   "text": "• A 2024 meta-analysis of stratified aggregate data (46 RCT’s, ~64,000 participants; Jolliffe et al., Lancet Diabetes & Endocrinology) found no significant reduction in acute respiratory infection incidence from routine vitamin D supplementation."
+  },
+  {
+   "location": "Body table 5 row 1 cell 1",
+   "text": "• The immune-cell mechanism is well established, but \"prevents infections\" is not a supportable outcome claim — this is already reflected in the Not-Allowed list in Section 5/10."
+  },
+  {
+   "location": "Body heading, paragraph 84",
+   "text": "Moderate-Evidence Benefits"
+  },
+  {
+   "location": "Body table 6 row 1 cell 1",
+   "text": "Benefit"
+  },
+  {
+   "location": "Body table 6 row 1 cell 2",
+   "text": "Evidence Strength"
+  },
+  {
+   "location": "Body table 6 row 2 cell 1",
+   "text": "Muscle strength/balance support in older adults"
+  },
+  {
+   "location": "Body table 6 row 2 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 3 cell 1",
+   "text": "Supports normal cardiovascular function (mechanistic)"
+  },
+  {
+   "location": "Body table 6 row 3 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 4 cell 1",
+   "text": "Supports healthy aging and physical function in older adults"
+  },
+  {
+   "location": "Body table 6 row 4 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 5 cell 1",
+   "text": "May help support a healthy mood"
+  },
+  {
+   "location": "Body table 6 row 5 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 6 cell 1",
+   "text": "May help support healthy glucose metabolism"
+  },
+  {
+   "location": "Body table 6 row 6 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 7 cell 1",
+   "text": "Supports normal metabolic function"
+  },
+  {
+   "location": "Body table 6 row 7 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 8 cell 1",
+   "text": "Supports healthy cellular function"
+  },
+  {
+   "location": "Body table 6 row 8 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 9 cell 1",
+   "text": "Supports normal respiratory function"
+  },
+  {
+   "location": "Body table 6 row 9 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 10 cell 1",
+   "text": "Supports cognitive health"
+  },
+  {
+   "location": "Body table 6 row 10 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 6 row 11 cell 1",
+   "text": "Regulates skin-cell growth; supports healthy skin function"
+  },
+  {
+   "location": "Body table 6 row 11 cell 2",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 7 row 1 cell 1",
+   "text": "Verification Note"
+  },
+  {
+   "location": "Body table 7 row 1 cell 1",
+   "text": "• Fall-prevention evidence is inconsistent across large meta-analyses (e.g., a 2024 network meta-analysis of 35 RCTs / ~59,000 participants found mixed results on falls specifically, though modest benefit on strength/balance measures persists)."
+  },
+  {
+   "location": "Body table 7 row 1 cell 1",
+   "text": "• Cardiovascular outcome trials — including the VITAL trial itself and multiple pooled meta-analyses — consistently show no reduction in cardiovascular events, MI, stroke, or CVD mortality from supplementation; the USPSTF does not recommend vitamin D for this purpose."
+  },
+  {
+   "location": "Body table 7 row 1 cell 1",
+   "text": "• Both benefits are downgraded here from an earlier Strong rating and should be marketed only at the mechanistic \"supports\" level, never as fall or cardiac-event prevention."
+  },
+  {
+   "location": "Body table 7 row 1 cell 1",
+   "text": "• Glucose-metabolism and cognitive-health ratings were independently checked and held up: prediabetes trials show a ~15% reduction (Pittas et al. 2023, IPD meta-analysis of 3 RCTs) in progression to type 2 diabetes, and several 2023–2024 meta-analyses in older adults show measurable cognitive benefit — both appropriately Moderate."
+  },
+  {
+   "location": "Body heading, paragraph 114",
+   "text": " Emerging-Evidence Benefits"
+  },
+  {
+   "location": "Body table 8 row 1 cell 1",
+   "text": "Benefit"
+  },
+  {
+   "location": "Body table 8 row 1 cell 2",
+   "text": "Mechanism"
+  },
+  {
+   "location": "Body table 8 row 1 cell 3",
+   "text": "Evidence Strength"
+  },
+  {
+   "location": "Body table 8 row 2 cell 1",
+   "text": "Gut microbiome support"
+  },
+  {
+   "location": "Body table 8 row 2 cell 2",
+   "text": "May support intestinal barrier integrity and microbiome balance."
+  },
+  {
+   "location": "Body table 8 row 2 cell 3",
+   "text": "Emerging"
+  },
+  {
+   "location": "Body table 8 row 3 cell 1",
+   "text": "Muscle recovery after exercise"
+  },
+  {
+   "location": "Body table 8 row 3 cell 2",
+   "text": "May support normal post-exercise muscle recovery."
+  },
+  {
+   "location": "Body table 8 row 3 cell 3",
+   "text": "Emerging"
+  },
+  {
+   "location": "Body table 8 row 4 cell 1",
+   "text": "Eye health"
+  },
+  {
+   "location": "Body table 8 row 4 cell 2",
+   "text": "Anti-inflammatory activity in retinal blood vessels."
+  },
+  {
+   "location": "Body table 8 row 4 cell 3",
+   "text": "Emerging"
+  },
+  {
+   "location": "Body table 8 row 5 cell 1",
+   "text": "Inner-ear function"
+  },
+  {
+   "location": "Body table 8 row 5 cell 2",
+   "text": "May support normal inner-ear function."
+  },
+  {
+   "location": "Body table 8 row 5 cell 3",
+   "text": "Emerging"
+  },
+  {
+   "location": "Body table 8 row 6 cell 1",
+   "text": "Dental/gum health"
+  },
+  {
+   "location": "Body table 8 row 6 cell 2",
+   "text": "May stimulate production of natural antimicrobial peptides (defensins)."
+  },
+  {
+   "location": "Body table 8 row 6 cell 3",
+   "text": "Emerging"
+  },
+  {
+   "location": "Body table 8 row 7 cell 1",
+   "text": "Weight-management support"
+  },
+  {
+   "location": "Body table 8 row 7 cell 2",
+   "text": "Mechanistic links to fat-cell signaling and inflammation."
+  },
+  {
+   "location": "Body table 8 row 7 cell 3",
+   "text": "Emerging"
+  },
+  {
+   "location": "Body table 9 row 1 cell 1",
+   "text": "Verification Note"
+  },
+  {
+   "location": "Body table 9 row 1 cell 1",
+   "text": "• Weight-management was reclassified here from Moderate. The most rigorous available meta-analysis (18 RCTs, no caloric restriction imposed) found vitamin D supplementation had no significant effect on body weight, fat mass, or lean mass."
+  },
+  {
+   "location": "Body table 9 row 1 cell 1",
+   "text": "• Some other analyses report a small effect on BMI/waist circumference but not on weight itself, and effects are inconsistent across studies."
+  },
+  {
+   "location": "Body table 9 row 1 cell 1",
+   "text": "• Eye health and gut microbiome claims remain supported mainly by observational/mechanistic data rather than intervention trials — appropriately Emerging. Muscle-recovery evidence for athletes is genuinely mixed across systematic reviews, also appropriately Emerging."
+  },
+  {
+   "location": "Body table 10 row 1 cell 1",
+   "text": "Emerging-evidence items require \"may help\" / \"is being studied for\" qualifiers if used in marketing, and should not be presented with the same confidence as Strong-evidence items. See Section 5."
+  },
+  {
+   "location": "Body heading, paragraph 143",
+   "text": "3. Dosing Protocol & Form Selection"
+  },
+  {
+   "location": "Body heading, paragraph 144",
+   "text": "Vitamin D Forms Comparison"
+  },
+  {
+   "location": "Body table 11 row 1 cell 1",
+   "text": "Form"
+  },
+  {
+   "location": "Body table 11 row 1 cell 2",
+   "text": "Source"
+  },
+  {
+   "location": "Body table 11 row 1 cell 3",
+   "text": "Key Details"
+  },
+  {
+   "location": "Body table 11 row 2 cell 1",
+   "text": "Vitamin D3 (Cholecalciferol)"
+  },
+  {
+   "location": "Body table 11 row 2 cell 2",
+   "text": "Skin synthesis (sunlight), lanolin, or lichen/algae (vegan sources)"
+  },
+  {
+   "location": "Body table 11 row 2 cell 3",
+   "text": "Raises and sustains blood vitamin D levels more effectively than D2."
+  },
+  {
+   "location": "Body table 11 row 3 cell 1",
+   "text": "Vitamin D2 (Ergocalciferol)"
+  },
+  {
+   "location": "Body table 11 row 3 cell 2",
+   "text": "Plant-based (UV-exposed mushrooms, fortified foods)"
+  },
+  {
+   "location": "Body table 11 row 3 cell 3",
+   "text": "Generally less effective at maintaining long-term blood levels than D3."
+  },
+  {
+   "location": "Body heading, paragraph 155",
+   "text": "Delivery Formats Available"
+  },
+  {
+   "location": "Body table 12 row 1 cell 1",
+   "text": "Format"
+  },
+  {
+   "location": "Body table 12 row 1 cell 2",
+   "text": "Best For"
+  },
+  {
+   "location": "Body table 12 row 1 cell 3",
+   "text": "Notes"
+  },
+  {
+   "location": "Body table 12 row 2 cell 1",
+   "text": "Oral capsules/tablets"
+  },
+  {
+   "location": "Body table 12 row 2 cell 2",
+   "text": "General use"
+  },
+  {
+   "location": "Body table 12 row 2 cell 3",
+   "text": "Softgels suspend the vitamin in a carrier oil to support absorption."
+  },
+  {
+   "location": "Body table 12 row 3 cell 1",
+   "text": "Liquid drops/syrups"
+  },
+  {
+   "location": "Body table 12 row 3 cell 2",
+   "text": "Infants, children, or those with pill-swallowing difficulty"
+  },
+  {
+   "location": "Body table 12 row 3 cell 3",
+   "text": "Typically blended with a carrier fat."
+  },
+  {
+   "location": "Body table 12 row 4 cell 1",
+   "text": "Gummies"
+  },
+  {
+   "location": "Body table 12 row 4 cell 2",
+   "text": "Daily maintenance dosing"
+  },
+  {
+   "location": "Body table 12 row 4 cell 3",
+   "text": "Chewable, flavored."
+  },
+  {
+   "location": "Body table 12 row 5 cell 1",
+   "text": "Mouth sprays/strips"
+  },
+  {
+   "location": "Body table 12 row 5 cell 2",
+   "text": "Convenient oral delivery"
+  },
+  {
+   "location": "Body table 12 row 5 cell 3",
+   "text": "Applied under the tongue or inside the cheek."
+  },
+  {
+   "location": "Body table 12 row 6 cell 1",
+   "text": "Powder/sachets"
+  },
+  {
+   "location": "Body table 12 row 6 cell 2",
+   "text": "Clinician-directed dosing protocols"
+  },
+  {
+   "location": "Body table 12 row 6 cell 3",
+   "text": "Mixed with water or milk; dosing should follow label directions or clinical guidance."
+  },
+  {
+   "location": "Body table 12 row 7 cell 1",
+   "text": "Nanoemulsion/liposomal liquids"
+  },
+  {
+   "location": "Body table 12 row 7 cell 2",
+   "text": "Specialized delivery for some individuals with malabsorption"
+  },
+  {
+   "location": "Body table 12 row 7 cell 3",
+   "text": "Formulation choice should be guided by product-specific evidence and professional advice where appropriate."
+  },
+  {
+   "location": "Body heading, paragraph 178",
+   "text": "Dosing Guidance"
+  },
+  {
+   "location": "Body paragraph 179",
+   "text": "This brief does not prescribe specific IU dosing protocols for marketing use. Vitamin D status should be assessed with a 25-hydroxyvitamin D blood test, and dosing — including any higher-dose or \"correction\" protocol for confirmed deficiency — should be determined with a healthcare provider. Commonly cited reference points from the literature:"
+  },
+  {
+   "location": "Body table 13 row 1 cell 1",
+   "text": "Age Group"
+  },
+  {
+   "location": "Body table 13 row 1 cell 2",
+   "text": "Tolerable intake level"
+  },
+  {
+   "location": "Body table 13 row 2 cell 1",
+   "text": "0-6 months"
+  },
+  {
+   "location": "Body table 13 row 2 cell 2",
+   "text": "1,000 IU/day"
+  },
+  {
+   "location": "Body table 13 row 3 cell 1",
+   "text": "7-12 months"
+  },
+  {
+   "location": "Body table 13 row 3 cell 2",
+   "text": "1,500 IU/day"
+  },
+  {
+   "location": "Body table 13 row 4 cell 1",
+   "text": "1-3 years"
+  },
+  {
+   "location": "Body table 13 row 4 cell 2",
+   "text": "2,500 IU/day"
+  },
+  {
+   "location": "Body table 13 row 5 cell 1",
+   "text": "4-8 years"
+  },
+  {
+   "location": "Body table 13 row 5 cell 2",
+   "text": "3,000 IU/day"
+  },
+  {
+   "location": "Body table 13 row 6 cell 1",
+   "text": "9+ years & Adults"
+  },
+  {
+   "location": "Body table 13 row 6 cell 2",
+   "text": "4,000 IU/ day"
+  },
+  {
+   "location": "Body paragraph 193",
+   "text": "Deficiency threshold: 25(OH)D below 20 ng/mL"
+  },
+  {
+   "location": "Body paragraph 194",
+   "text": "Insufficiency range: 20–30 ng/mL"
+  },
+  {
+   "location": "Body paragraph 195",
+   "text": "Markedly elevated levels are associated with hypervitaminosis D (toxicity)"
+  },
+  {
+   "location": "Body table 14 row 1 cell 1",
+   "text": "These are general reference points from public health sources (NIH ODS, Endocrine Society), not individualized medical advice, and should be paired with a healthcare-professional disclaimer in any consumer-facing use."
+  },
+  {
+   "location": "Body paragraph 198",
+   "text": "Absorption Optimization"
+  },
+  {
+   "location": "Body table 15 row 1 cell 1",
+   "text": "Factor"
+  },
+  {
+   "location": "Body table 15 row 1 cell 2",
+   "text": "Why It Matters"
+  },
+  {
+   "location": "Body table 15 row 1 cell 3",
+   "text": "Evidence"
+  },
+  {
+   "location": "Body table 15 row 2 cell 1",
+   "text": "Take with dietary fat"
+  },
+  {
+   "location": "Body table 15 row 2 cell 2",
+   "text": "Vitamin D is fat-soluble; taking it with a meal containing fat may improve absorption."
+  },
+  {
+   "location": "Body table 15 row 2 cell 3",
+   "text": "Strong"
+  },
+  {
+   "location": "Body table 15 row 3 cell 1",
+   "text": "Morning/afternoon timing"
+  },
+  {
+   "location": "Body table 15 row 3 cell 2",
+   "text": "Some people may prefer earlier dosing; evidence on time-of-day effects on absorption is limited, though very high evening doses may affect sleep-hormone (melatonin) signaling in some individuals."
+  },
+  {
+   "location": "Body table 15 row 3 cell 3",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body table 15 row 4 cell 1",
+   "text": "Pair with magnesium"
+  },
+  {
+   "location": "Body table 15 row 4 cell 2",
+   "text": "Magnesium is a cofactor in vitamin D metabolism."
+  },
+  {
+   "location": "Body table 15 row 4 cell 3",
+   "text": "Moderate"
+  },
+  {
+   "location": "Body heading, paragraph 211",
+   "text": "4. Objection Handling & Safety Profile (Myth-Busting)"
+  },
+  {
+   "location": "Body paragraph 212",
+   "text": "Each row addresses a common buyer objection or misconception and states the evidence-based reality."
+  },
+  {
+   "location": "Body table 16 row 1 cell 1",
+   "text": "Myth / Objection"
+  },
+  {
+   "location": "Body table 16 row 1 cell 2",
+   "text": "Reality"
+  },
+  {
+   "location": "Body table 16 row 2 cell 1",
+   "text": "\"You can't overdo it — your body flushes out the extra.\""
+  },
+  {
+   "location": "Body table 16 row 2 cell 2",
+   "text": "False. Vitamin D is fat-soluble and stored in the liver and fat tissue. Excessive intake can increase the risk of hypercalcemia and associated adverse effects."
+  },
+  {
+   "location": "Body table 16 row 3 cell 1",
+   "text": "\"D2 and D3 are the same thing.\""
+  },
+  {
+   "location": "Body table 16 row 3 cell 2",
+   "text": "Not equivalent. Vitamin D3 raises and sustains blood vitamin D levels more effectively than D2."
+  },
+  {
+   "location": "Body table 16 row 4 cell 1",
+   "text": "\"Time of day doesn't matter.\""
+  },
+  {
+   "location": "Body table 16 row 4 cell 2",
+   "text": "Absorption isn't strongly time-dependent, but some people may prefer taking vitamin D earlier in the day due to its relationship with sleep-hormone signaling."
+  },
+  {
+   "location": "Body table 16 row 5 cell 1",
+   "text": "\"Water is enough to take it with.\""
+  },
+  {
+   "location": "Body table 16 row 5 cell 2",
+   "text": "Because vitamin D is fat-soluble, taking it with a meal containing fat may improve absorption compared to taking it with water alone."
+  },
+  {
+   "location": "Body table 16 row 6 cell 1",
+   "text": "\"No blood test needed — just start with a high dose.\""
+  },
+  {
+   "location": "Body table 16 row 6 cell 2",
+   "text": "Individual needs vary by genetics, body size, and baseline status. Testing helps guide appropriate use, particularly at higher intakes."
+  },
+  {
+   "location": "Body table 16 row 7 cell 1",
+   "text": "\"Vitamin D alone protects bones.\""
+  },
+  {
+   "location": "Body table 16 row 7 cell 2",
+   "text": "Vitamin D supports bone health, but calcium, vitamin K2, and other nutrients also contribute to normal bone metabolism."
+  },
+  {
+   "location": "Body table 16 row 8 cell 1",
+   "text": "\"Living somewhere sunny means I don't need it.\""
+  },
+  {
+   "location": "Body table 16 row 8 cell 2",
+   "text": "Sunscreen use, time spent indoors, skin tone, and latitude can all reduce cutaneous vitamin D production and may contribute to lower status even in sunny climates."
+  },
+  {
+   "location": "Body table 16 row 9 cell 1",
+   "text": "\"All supplement bottles on shelves are pre-approved and safe.\""
+  },
+  {
+   "location": "Body table 16 row 9 cell 2",
+   "text": "The FDA generally does not pre-approve dietary supplements before they reach the market. Third-party testing seals (USP, NSF, ConsumerLab) provide additional quality assurance."
+  },
+  {
+   "location": "Body heading, paragraph 231",
+   "text": "5. Regulatory & Compliant Claim Guidelines"
+  },
+  {
+   "location": "Body paragraph 232",
+   "text": "Use the language below as a guardrail when developing marketing and educational copy. Structure/function claims are permitted when appropriately framed; disease-treatment, cure, and prevention claims are not. Inclusion below indicates a candidate claim for further substantiation and regulatory review — it does not constitute FDA approval or a compliance determination for a specific product."
+  },
+  {
+   "location": "Body heading, paragraph 233",
+   "text": "✓ Lower-Risk Structure/Function Claims"
+  },
+  {
+   "location": "Body paragraph 234",
+   "text": "Supports bone health and calcium absorption"
+  },
+  {
+   "location": "Body paragraph 235",
+   "text": "Supports normal immune system function"
+  },
+  {
+   "location": "Body paragraph 236",
+   "text": "Helps maintain muscle strength and physical balance"
+  },
+  {
+   "location": "Body paragraph 237",
+   "text": "Supports cognitive health"
+  },
+  {
+   "location": "Body paragraph 238",
+   "text": "Supports maternal health and normal fetal skeletal development"
+  },
+  {
+   "location": "Body paragraph 239",
+   "text": "Helps maintain healthy cellular function"
+  },
+  {
+   "location": "Body paragraph 240",
+   "text": "Supports muscle recovery after exercise"
+  },
+  {
+   "location": "Body paragraph 241",
+   "text": "May help support healthy mood balance"
+  },
+  {
+   "location": "Body paragraph 242",
+   "text": "Supports normal cardiovascular function"
+  },
+  {
+   "location": "Body heading, paragraph 244",
+   "text": "Permitted Strength Qualifiers"
+  },
+  {
+   "location": "Body paragraph 245",
+   "text": "\"Emerging research suggests...\""
+  },
+  {
+   "location": "Body paragraph 246",
+   "text": "\"Studies indicate...\""
+  },
+  {
+   "location": "Body paragraph 247",
+   "text": "\"May help support...\""
+  },
+  {
+   "location": "Body paragraph 248",
+   "text": "\"Support...\""
+  },
+  {
+   "location": "Body heading, paragraph 250",
+   "text": "✗ Non-Compliant / High-Risk Claims"
+  },
+  {
+   "location": "Body paragraph 251",
+   "text": "Strictly prohibited: any claim referencing treatment, cure, prevention, or symptom reduction of a diagnosed medical condition. Examples and required substitutions:"
+  },
+  {
+   "location": "Body table 17 row 1 cell 1",
+   "text": "Prohibited Claim"
+  },
+  {
+   "location": "Body table 17 row 1 cell 2",
+   "text": "Use Instead"
+  },
+  {
+   "location": "Body table 17 row 2 cell 1",
+   "text": "“Treats Vitamin-D deficiency”"
+  },
+  {
+   "location": "Body table 17 row 2 cell 2",
+   "text": "\"Helps maintain healthy vitamin D levels\""
+  },
+  {
+   "location": "Body table 17 row 3 cell 1",
+   "text": "“Prevents Alzheimer’s disease” / “Slows dementia\""
+  },
+  {
+   "location": "Body table 17 row 3 cell 2",
+   "text": "\"Supports cognitive health\""
+  },
+  {
+   "location": "Body table 17 row 4 cell 1",
+   "text": "“Cures depression”"
+  },
+  {
+   "location": "Body table 17 row 4 cell 2",
+   "text": "\"May help support healthy mood balance\""
+  },
+  {
+   "location": "Body table 17 row 5 cell 1",
+   "text": "“Reduces symptoms of multiple sclerosis”"
+  },
+  {
+   "location": "Body table 17 row 5 cell 2",
+   "text": "\"Supports normal immune system function\""
+  },
+  {
+   "location": "Body table 17 row 6 cell 1",
+   "text": "“Prevents cancer”"
+  },
+  {
+   "location": "Body table 17 row 6 cell 2",
+   "text": "\"Supports healthy cellular function\""
+  },
+  {
+   "location": "Body table 17 row 7 cell 1",
+   "text": "“Treats osteoporosis”"
+  },
+  {
+   "location": "Body table 17 row 7 cell 2",
+   "text": "\"Supports bone health\""
+  },
+  {
+   "location": "Body table 17 row 8 cell 1",
+   "text": "“Prevents preeclampsia / gestational diabetes”"
+  },
+  {
+   "location": "Body table 17 row 8 cell 2",
+   "text": "\"Supports healthy pregnancy\" / \"Supports healthy blood sugar already within normal range\""
+  },
+  {
+   "location": "Body table 17 row 9 cell 1",
+   "text": "“Reduces asthma attacks”"
+  },
+  {
+   "location": "Body table 17 row 9 cell 2",
+   "text": "\"Supports respiratory health\""
+  },
+  {
+   "location": "Body table 17 row 10 cell 1",
+   "text": "“Treats Parkinson’s disease”"
+  },
+  {
+   "location": "Body table 17 row 10 cell 2",
+   "text": "\"Supports neurological health\""
+  },
+  {
+   "location": "Body table 17 row 11 cell 1",
+   "text": "“Prevents or cures autism spectrum disorder”"
+  },
+  {
+   "location": "Body table 17 row 11 cell 2",
+   "text": "Not usable in any form — no compliant substitute; do not reference ASD"
+  },
+  {
+   "location": "Body table 17 row 12 cell 1",
+   "text": "“Cures insomnia or sleep apnea\""
+  },
+  {
+   "location": "Body table 17 row 12 cell 2",
+   "text": "Not usable — do not reference these conditions"
+  },
+  {
+   "location": "Body table 17 row 13 cell 1",
+   "text": "“Reverses hair loss / baldness”"
+  },
+  {
+   "location": "Body table 17 row 13 cell 2",
+   "text": "Not usable — insufficient evidence for any framing"
+  },
+  {
+   "location": "Body table 18 row 1 cell 1",
+   "text": "Additional high-risk phrases to avoid: \"treat,\" \"cure,\" \"prevent,\" \"diagnose,\" \"reverse,\" \"eliminate\"; \"proven to treat [disease name]\"; \"alternative to [prescription medication]\"; any claim of slowing or altering the progression of a diagnosed disease."
+  },
+  {
+   "location": "Body table 19 row 1 cell 1",
+   "text": "⚠  Pediatric Dosing Guardrail:"
+  },
+  {
+   "location": "Body table 19 row 1 cell 1",
+   "text": "When developing content or packaging for pediatric formulations (drops, syrups, chewables), do not quote or rely on the general 4,000 IU/day upper threshold. All consumer-facing messaging and daily intake instructions for children under 9 must strictly adhere to age-appropriate UL caps (1,000 – 3,000 IU/day)."
+  },
+  {
+   "location": "Body table 20 row 1 cell 1",
+   "text": "Required FDA Disclaimer"
+  },
+  {
+   "location": "Body table 20 row 1 cell 1",
+   "text": "• \"These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.\""
+  },
+  {
+   "location": "Body table 20 row 1 cell 1",
+   "text": "• Optional consumer-safety line: \"Consult your healthcare professional before starting any new supplement regimen.\""
+  },
+  {
+   "location": "Body heading, paragraph 287",
+   "text": "6. Strength of Evidence"
+  },
+  {
+   "location": "Body paragraph 288",
+   "text": "Evidence strength reflects the current research base only and does not indicate that any claim is pre-approved for consumer marketing — all claims should still be checked against Section 5 before use."
+  },
+  {
+   "location": "Body table 21 row 1 cell 1",
+   "text": "Strong Evidence"
+  },
+  {
+   "location": "Body table 21 row 1 cell 2",
+   "text": "Moderate Evidence"
+  },
+  {
+   "location": "Body table 21 row 1 cell 3",
+   "text": "Emerging Evidence"
+  },
+  {
+   "location": "Body table 21 row 2 cell 1",
+   "text": "Bone mineralization & calcium absorption"
+  },
+  {
+   "location": "Body table 21 row 2 cell 2",
+   "text": "Muscle strength/balance in older adults"
+  },
+  {
+   "location": "Body table 21 row 2 cell 3",
+   "text": "Gut microbiome / intestinal health"
+  },
+  {
+   "location": "Body table 21 row 3 cell 1",
+   "text": "Immune-cell function (mechanism)"
+  },
+  {
+   "location": "Body table 21 row 3 cell 2",
+   "text": "Cardiovascular function (mechanism)"
+  },
+  {
+   "location": "Body table 21 row 3 cell 3",
+   "text": "Eye health"
+  },
+  {
+   "location": "Body table 21 row 4 cell 1",
+   "text": "Fetal skeletal development"
+  },
+  {
+   "location": "Body table 21 row 4 cell 2",
+   "text": "Mood support"
+  },
+  {
+   "location": "Body table 21 row 4 cell 3",
+   "text": "Inner-ear function"
+  },
+  {
+   "location": "Body table 21 row 5 cell 1",
+   "text": "Healthy menstrual function"
+  },
+  {
+   "location": "Body table 21 row 5 cell 2",
+   "text": "Blood-sugar / glucose metabolism"
+  },
+  {
+   "location": "Body table 21 row 5 cell 3",
+   "text": "Dental/gum health"
+  },
+  {
+   "location": "Body table 21 row 6 cell 1",
+   "text": "Cognitive health, respiratory health, skin-cell function"
+  },
+  {
+   "location": "Body table 21 row 6 cell 2",
+   "text": "Muscle recovery after exercise"
+  },
+  {
+   "location": "Body table 21 row 7 cell 2",
+   "text": "Weight-management support"
+  },
+  {
+   "location": "Body table 22 row 1 cell 1",
+   "text": "Note:"
+  },
+  {
+   "location": "Body table 22 row 1 cell 1",
+   "text": "Reclassified from an earlier draft that rated muscle/fall prevention and cardiovascular outcomes as Strong. Large RCTs and meta-analyses (VITAL trial; 2024 falls network meta-analysis; 2024 respiratory-infection IPD meta-analysis) do not support supplementation as reducing falls, cardiovascular events, or infections at the population level — only the underlying receptor/mechanistic activity is Strong."
+  },
+  {
+   "location": "Body table 22 row 1 cell 1",
+   "text": "Reclassified from Moderate — the most rigorous RCT meta-analysis (no caloric restriction) found no significant effect on weight, fat mass, or lean mass. See Section 2 verification notes for full detail on all reclassified items."
+  },
+  {
+   "location": "Body heading, paragraph 315",
+   "text": "Conditions with Insufficient Evidence (Red Light for Claims)"
+  },
+  {
+   "location": "Body table 23 row 1 cell 1",
+   "text": "Condition/Claim"
+  },
+  {
+   "location": "Body table 23 row 1 cell 2",
+   "text": "Issue"
+  },
+  {
+   "location": "Body table 23 row 2 cell 1",
+   "text": "Hair-loss reversal or prevention"
+  },
+  {
+   "location": "Body table 23 row 2 cell 2",
+   "text": "Insufficient evidence; does not reverse male- or female-pattern baldness."
+  },
+  {
+   "location": "Body table 23 row 3 cell 1",
+   "text": "Chronic fatigue syndrome"
+  },
+  {
+   "location": "Body table 23 row 3 cell 2",
+   "text": "No evidence it relieves the deep exhaustion or muscle pain associated with CFS."
+  },
+  {
+   "location": "Body table 23 row 4 cell 1",
+   "text": "Atopic dermatitis / seasonal allergy prevention"
+  },
+  {
+   "location": "Body table 23 row 4 cell 2",
+   "text": "Inconsistent, weak trial results; does not reliably reduce allergy symptoms."
+  },
+  {
+   "location": "Body table 23 row 5 cell 1",
+   "text": "Insomnia / sleep apnea cure"
+  },
+  {
+   "location": "Body table 23 row 5 cell 2",
+   "text": "No evidence of a curative effect; high evening doses may disrupt sleep."
+  },
+  {
+   "location": "Body table 23 row 6 cell 1",
+   "text": "Autism spectrum disorder"
+  },
+  {
+   "location": "Body table 23 row 6 cell 2",
+   "text": "Rigorous trials have not shown a preventive or treatment effect."
+  },
+  {
+   "location": "Body table 23 row 7 cell 1",
+   "text": "Weight-regain prevention after dieting"
+  },
+  {
+   "location": "Body table 23 row 7 cell 2",
+   "text": "Insufficient evidence once a diet ends."
+  },
+  {
+   "location": "Body heading, paragraph 330",
+   "text": "7. Who Should Take It?"
+  },
+  {
+   "location": "Body paragraph 331",
+   "text": "Individuals with confirmed low status: Anyone with a lab-confirmed low 25-hydroxyvitamin D result, per clinician guidance."
+  },
+  {
+   "location": "Body paragraph 332",
+   "text": "Older adults (75+): To support bone density and reduce fall/fracture risk, per Endocrine Society guidance."
+  },
+  {
+   "location": "Body paragraph 333",
+   "text": "Pregnant individuals: To support maternal health and fetal skeletal development, where appropriate for the individual."
+  },
+  {
+   "location": "Body paragraph 334",
+   "text": "Children/adolescents: According to applicable pediatric nutritional and clinical guidance."
+  },
+  {
+   "location": "Body paragraph 335",
+   "text": "People with darker skin tones: Higher melanin content reduces cutaneous vitamin D synthesis from sunlight (NHS)."
+  },
+  {
+   "location": "Body paragraph 336",
+   "text": "Those with limited sun exposure: Night-shift workers, those who cover skin for cultural or religious reasons, or residents of far northern/southern latitudes."
+  },
+  {
+   "location": "Body paragraph 337",
+   "text": "People with malabsorption conditions: Celiac disease, Crohn's disease, or a history of gastric bypass surgery can impair vitamin absorption from food."
+  },
+  {
+   "location": "Body heading, paragraph 338",
+   "text": "8. Who Should Avoid It or Consult a Doctor First"
+  },
+  {
+   "location": "Body table 24 row 1 cell 1",
+   "text": "Condition/Medication"
+  },
+  {
+   "location": "Body table 24 row 1 cell 2",
+   "text": "Reason"
+  },
+  {
+   "location": "Body table 24 row 2 cell 1",
+   "text": "Hypercalcemia"
+  },
+  {
+   "location": "Body table 24 row 2 cell 2",
+   "text": "Vitamin D will worsen an existing high-calcium condition and increase toxicity risk."
+  },
+  {
+   "location": "Body table 24 row 3 cell 1",
+   "text": "Kidney stones or severe kidney disease"
+  },
+  {
+   "location": "Body table 24 row 3 cell 2",
+   "text": "Impaired kidneys struggle to process vitamin D and excess calcium; risk of stone formation."
+  },
+  {
+   "location": "Body table 24 row 4 cell 1",
+   "text": "Digoxin (heart medication)"
+  },
+  {
+   "location": "Body table 24 row 4 cell 2",
+   "text": "Elevated calcium from high-dose vitamin D can increase arrhythmia risk when combined with digoxin."
+  },
+  {
+   "location": "Body table 24 row 5 cell 1",
+   "text": "Thiazide diuretics"
+  },
+  {
+   "location": "Body table 24 row 5 cell 2",
+   "text": "These reduce calcium excretion; combined with vitamin D, calcium can rise to unsafe levels."
+  },
+  {
+   "location": "Body table 24 row 6 cell 1",
+   "text": "Granulomatous diseases (e.g., sarcoidosis)"
+  },
+  {
+   "location": "Body table 24 row 6 cell 2",
+   "text": "These conditions can cause the body to produce extra active vitamin D independently, raising toxicity risk."
+  },
+  {
+   "location": "Body table 24 row 7 cell 1",
+   "text": "Corticosteroids, anti-seizure medications, or fat-blocking/cholesterol drugs"
+  },
+  {
+   "location": "Body table 24 row 7 cell 2",
+   "text": "These medications can interfere with vitamin D absorption or metabolism; dosing and timing should be discussed with a clinician or pharmacist."
+  },
+  {
+   "location": "Body paragraph 353",
+   "text": "Sarcoidosis involves extrarenal 1-alpha-hydroxylase expression (producing uncontrolled active 1,25(OH)₂D), while Thiazides decrease urinary calcium excretion."
+  },
+  {
+   "location": "Body table 25 row 1 cell 1",
+   "text": "Signs of Excessive Intake"
+  },
+  {
+   "location": "Body table 25 row 1 cell 1",
+   "text": "• Early/mild: nausea, vomiting, loss of appetite, excessive thirst, frequent urination."
+  },
+  {
+   "location": "Body table 25 row 1 cell 1",
+   "text": "• More severe (associated with hypercalcemia): severe fatigue, confusion, disorientation, and — over time — kidney stones or impaired kidney function."
+  },
+  {
+   "location": "Body table 25 row 1 cell 1",
+   "text": "• Anyone experiencing these symptoms while supplementing should stop and consult a healthcare provider."
+  },
+  {
+   "location": "Body heading, paragraph 358",
+   "text": "9. Common Problems & Solutions"
+  },
+  {
+   "location": "Body heading, paragraph 359",
+   "text": "1. Poor Absorption"
+  },
+  {
+   "location": "Body paragraph 360",
+   "text": "The problem: Taking vitamin D on an empty stomach or with water alone limits absorption, since the vitamin is fat-soluble."
+  },
+  {
+   "location": "Body paragraph 361",
+   "text": "The solution: Take it alongside a meal containing healthy fats (avocado, eggs, nuts, olive oil, full-fat dairy). Those with malabsorption conditions may discuss liquid or specialized delivery formats with a clinician."
+  },
+  {
+   "location": "Body heading, paragraph 362",
+   "text": "2. Forgetting the Daily Dose"
+  },
+  {
+   "location": "Body paragraph 363",
+   "text": "The problem: As a micronutrient without an immediate perceptible effect, vitamin D is easy to forget."
+  },
+  {
+   "location": "Body paragraph 364",
+   "text": "The solution: Anchor the habit to an existing routine, such as breakfast. Higher-interval dosing options should only be used on a clinician's recommendation."
+  },
+  {
+   "location": "Body heading, paragraph 365",
+   "text": "3. Taking the Wrong Chemical Form"
+  },
+  {
+   "location": "Body paragraph 366",
+   "text": "The problem: Consumers may purchase vitamin D2 without realizing D3 is generally more effective at raising and maintaining blood levels."
+  },
+  {
+   "location": "Body paragraph 367",
+   "text": "The solution: Check the supplement facts panel for \"Vitamin D3 (Cholecalciferol).\""
+  },
+  {
+   "location": "Body heading, paragraph 368",
+   "text": "4. Body-Size and Weight Considerations"
+  },
+  {
+   "location": "Body paragraph 369",
+   "text": "The problem: Vitamin D requirements can vary with body size and health status."
+  },
+  {
+   "location": "Body paragraph 370",
+   "text": "The solution: Individuals with obesity should work with a clinician to determine an appropriate dose rather than assuming a standard dose is sufficient."
+  },
+  {
+   "location": "Body heading, paragraph 371",
+   "text": "5. Medication Interactions"
+  },
+  {
+   "location": "Body paragraph 372",
+   "text": "The problem: Certain medications (weight-loss drugs, steroids, cholesterol-lowering agents, anticonvulsants) can interfere with vitamin D absorption or metabolism."
+  },
+  {
+   "location": "Body paragraph 373",
+   "text": "The solution: Follow pharmacist or clinician guidance on timing and dose adjustment rather than self-adjusting."
+  },
+  {
+   "location": "Body heading, paragraph 374",
+   "text": "10. Marketing Claim Guardrails Summary"
+  },
+  {
+   "location": "Body table 26 row 1 cell 1",
+   "text": "Allowed"
+  },
+  {
+   "location": "Body table 26 row 1 cell 2",
+   "text": "Not Allowed"
+  },
+  {
+   "location": "Body table 26 row 2 cell 1",
+   "text": "“Supports bone health”"
+  },
+  {
+   "location": "Body table 26 row 2 cell 2",
+   "text": "“Prevents osteoporosis”"
+  },
+  {
+   "location": "Body table 26 row 3 cell 1",
+   "text": "“Supports calcium absorption”"
+  },
+  {
+   "location": "Body table 26 row 3 cell 2",
+   "text": "“Treats osteoporosis”"
+  },
+  {
+   "location": "Body table 26 row 4 cell 1",
+   "text": "“Supports normal immune function”"
+  },
+  {
+   "location": "Body table 26 row 4 cell 2",
+   "text": "“Prevents infection”"
+  },
+  {
+   "location": "Body table 26 row 5 cell 1",
+   "text": "“Supprts normal muscle function”"
+  },
+  {
+   "location": "Body table 26 row 5 cell 2",
+   "text": "“Treats muscle disease”"
+  },
+  {
+   "location": "Body table 26 row 6 cell 1",
+   "text": "“Supports normal calcium metabolism”"
+  },
+  {
+   "location": "Body table 26 row 6 cell 2",
+   "text": "“Treats hypercalcemia”"
+  },
+  {
+   "location": "Body table 26 row 7 cell 1",
+   "text": "“May help support healthy mood balance”"
+  },
+  {
+   "location": "Body table 26 row 7 cell 2",
+   "text": "“Cures depression” or “treats seasonal affective disorder”"
+  },
+  {
+   "location": "Body table 26 row 8 cell 1",
+   "text": "“Supports cognitive health”"
+  },
+  {
+   "location": "Body table 26 row 8 cell 2",
+   "text": "“Prevents or slows Alzheimer’s / dementia”"
+  },
+  {
+   "location": "Body paragraph 392",
+   "text": "Claim status: candidate language only. Final consumer-facing claims require product-specific substantiation and regulatory/legal review."
+  },
+  {
+   "location": "Body table 27 row 1 cell 1",
+   "text": "✎  Working Rule for Every Angle"
+  },
+  {
+   "location": "Body table 27 row 1 cell 1",
+   "text": "Every consumer-facing claim must be truthful, not misleading, and supported by substantiation appropriate to the exact claim, product, formulation, dose, population, and context. Use only permissible structure/function or general well-being language. Do not make claims that expressly or implicitly diagnose, treat, cure, mitigate, or prevent disease, or reduce disease symptoms. Where evidence is limited or emerging, do not rely on qualifiers alone to make an otherwise unsupported health claim."
+  },
+  {
+   "location": "Body heading, paragraph 395",
+   "text": "11. The Golden Rules of Vitamin D Storage"
+  },
+  {
+   "location": "Body paragraph 396",
+   "text": "Keep it cool and dry: Store between 15–25°C (59–77°F) in a room that doesn't fluctuate significantly."
+  },
+  {
+   "location": "Body paragraph 397",
+   "text": "Avoid direct sunlight: UV light degrades vitamin D; keep it in a dark pantry, closed drawer, or its original opaque container."
+  },
+  {
+   "location": "Body paragraph 398",
+   "text": "Seal the container tightly: Air and moisture can degrade softgel casings or cause tablets to crumble."
+  },
+  {
+   "location": "Body paragraph 399",
+   "text": "Leave any desiccant pack inside: It helps absorb stray moisture."
+  },
+  {
+   "location": "Body paragraph 400",
+   "text": "Avoid the bathroom cabinet: Shower humidity accelerates degradation."
+  },
+  {
+   "location": "Body paragraph 401",
+   "text": "Avoid the refrigerator or freezer: Unless the label specifically instructs otherwise, cold storage can cause condensation inside the bottle."
+  },
+  {
+   "location": "Body heading, paragraph 403",
+   "text": "Signs a Product May Have Degraded"
+  },
+  {
+   "location": "Body paragraph 404",
+   "text": "Discoloration, fading, or uneven dark spots on tablets"
+  },
+  {
+   "location": "Body paragraph 405",
+   "text": "Leaking or cracked softgels"
+  },
+  {
+   "location": "Body paragraph 406",
+   "text": "Mold growth (discard immediately)"
+  },
+  {
+   "location": "Body paragraph 407",
+   "text": "Rancid, sour, or musty odor from oil-based capsules"
+  },
+  {
+   "location": "Body paragraph 408",
+   "text": "Clumped, melted, or crumbling texture"
+  },
+  {
+   "location": "Body table 28 row 1 cell 1",
+   "text": "Unlike food, an expired vitamin D supplement does not become toxic — it simply loses potency. Product-specific stability data and the labeled shelf life should govern discard decisions."
+  },
+  {
+   "location": "Body heading, paragraph 411",
+   "text": "12. Shopping Checklist"
+  },
+  {
+   "location": "Body paragraph 412",
+   "text": "Confirm the chemical form: The supplement facts panel should explicitly list \"Vitamin D3 (Cholecalciferol)\". Standard D3 on the market is overwhelmingly lanolin-derived (from sheep's wool)."
+  },
+  {
+   "location": "Body paragraph 413",
+   "text": "Look for third-party testing: Seals from USP, NSF International, or ConsumerLab.com indicate independent verification of label accuracy and contaminant screening."
+  },
+  {
+   "location": "Body paragraph 414",
+   "text": "Check for a carrier fat: Since vitamin D is fat-soluble, softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption."
+  },
+  {
+   "location": "Body paragraph 415",
+   "text": "Consider D3 + K2 combinations: For higher maintenance doses, some formulations pair D3 with vitamin K2, which is involved in directing calcium toward bone rather than soft tissue — a rationale supported by preliminary cardiovascular/skeletal research; frame as \"supports\" language only."
+  },
+  {
+   "location": "Body paragraph 416",
+   "text": "Match dietary and lifestyle needs: Vegans/vegetarians should look for D3 sourced from lichen or algae rather than lanolin. Those with allergies should review the \"other ingredients\" list for common allergens."
+  },
+  {
+   "location": "Body paragraph 417",
+   "text": "Compare cost-per-serving: Divide total cost by servings rather than comparing sticker price alone."
+  },
+  {
+   "location": "Body heading, paragraph 418",
+   "text": "13. Messaging & Content Angle Opportunities"
+  },
+  {
+   "location": "Body paragraph 419",
+   "text": "Translating the evidence base into content requires holding two things at once: a hook that earns attention, and a claim that survives the guardrails in Section 5. The angles below map each core audience to a compliant hook so creative and compliance are never working from separate documents."
+  },
+  {
+   "location": "Body table 29 row 1 cell 1",
+   "text": "Audience"
+  },
+  {
+   "location": "Body table 29 row 1 cell 2",
+   "text": "Headline Direction"
+  },
+  {
+   "location": "Body table 29 row 1 cell 3",
+   "text": "Why It Holds Up"
+  },
+  {
+   "location": "Body table 29 row 2 cell 1",
+   "text": "Bone & Healthy-Aging Segment"
+  },
+  {
+   "location": "Body table 29 row 2 cell 2",
+   "text": "“Give your bones what sunlight used to.”"
+  },
+  {
+   "location": "Body table 29 row 2 cell 3",
+   "text": "Grounded in the Strong-evidence calcium-absorption and bone-mineralization findings (Sections 2 & 6)."
+  },
+  {
+   "location": "Body table 29 row 3 cell 1",
+   "text": "Older Adults (75+)"
+  },
+  {
+   "location": "Body table 29 row 3 cell 2",
+   "text": "“Support the strength and balance that keeps you steady.”"
+  },
+  {
+   "location": "Body table 29 row 3 cell 3",
+   "text": "Ties to the Moderate-evidence muscle strength/balance data (Sections 2 & 6). Avoid implying fracture or fall prevention as a medical outcome — trial evidence on falls specifically is inconsistent."
+  },
+  {
+   "location": "Body table 29 row 4 cell 1",
+   "text": "Pregnant individuals"
+  },
+  {
+   "location": "Body table 29 row 4 cell 2",
+   "text": "“Support your baby’s bone development and your own health, together.”"
+  },
+  {
+   "location": "Body table 29 row 4 cell 3",
+   "text": "Reflects the maternal-health/fetal-skeletal-development claim in Section 5's approved list."
+  },
+  {
+   "location": "Body table 29 row 5 cell 1",
+   "text": "Limited Sun-Exposure Consumers"
+  },
+  {
+   "location": "Body table 29 row 5 cell 2",
+   "text": "“Sunlight isn’t always enough. Give your body a backup”"
+  },
+  {
+   "location": "Body table 29 row 5 cell 3",
+   "text": "Grounded in the documented, real reduction in cutaneous synthesis from sunscreen, indoor work, latitude, and skin tone (Section 4)."
+  },
+  {
+   "location": "Body table 29 row 6 cell 1",
+   "text": "Immune-Conscious Consumers"
+  },
+  {
+   "location": "Body table 29 row 6 cell 2",
+   "text": "“Support the immune function you rely on, year-round”"
+  },
+  {
+   "location": "Body table 29 row 6 cell 3",
+   "text": "Uses the Strong-evidence immune structure/function claim without implying infection prevention."
+  },
+  {
+   "location": "Body table 29 row 7 cell 1",
+   "text": "Active Adults / Recovery-Focused"
+  },
+  {
+   "location": "Body table 29 row 7 cell 2",
+   "text": "“Support muscle recovery as part of your training routine.”"
+  },
+  {
+   "location": "Body table 29 row 7 cell 3",
+   "text": "Uses the Emerging-evidence muscle-recovery claim with an appropriately soft \"supports\" framing."
+  },
+  {
+   "location": "Body table 30 row 1 cell 1",
+   "text": "Working Rule for Every Angle"
+  },
+  {
+   "location": "Body table 30 row 1 cell 1",
+   "text": "• Every headline above should be traceable to a specific line in Section 5's approved-claims list or Section 6's Strong/Moderate evidence tiers."
+  },
+  {
+   "location": "Body table 30 row 1 cell 1",
+   "text": "• If a hook can only be supported by an Emerging or Insufficient-evidence claim, soften the language (\"may support,\" \"is being studied for\") rather than the ambition of the headline."
+  },
+  {
+   "location": "Body heading, paragraph 445",
+   "text": "14. Primary Literature References"
+  },
+  {
+   "location": "Body heading, paragraph 446",
+   "text": "Foundational Sources & Guidelines"
+  },
+  {
+   "location": "Body paragraph 447",
+   "text": "NIH Office of Dietary Supplements — Vitamin D fact sheet: bone health, calcium absorption, deficiency thresholds."
+  },
+  {
+   "location": "Body paragraph 448",
+   "text": "Endocrine Society Official Guidelines — pregnancy recommendations, clinical dosing protocols, mortality data in older adults."
+  },
+  {
+   "location": "Body paragraph 449",
+   "text": "Harvard T.H. Chan School of Public Health — immune function, D3 vs. D2 comparative efficacy, weight-management research."
+  },
+  {
+   "location": "Body paragraph 450",
+   "text": "Mayo Clinic — bone disease prevention, safety thresholds, hypercalcemia, medication interactions, storage guidance."
+  },
+  {
+   "location": "Body paragraph 451",
+   "text": "Cleveland Clinic — D3 superiority, medication interactions, absorption optimization."
+  },
+  {
+   "location": "Body paragraph 452",
+   "text": "Stanford Lifestyle Medicine — muscle health, fall-prevention research."
+  },
+  {
+   "location": "Body paragraph 453",
+   "text": "MedlinePlus (U.S. National Library of Medicine) — cardiovascular research, toxicity monitoring."
+  },
+  {
+   "location": "Body paragraph 454",
+   "text": "CDC — population health registries, sun exposure/deficiency tracking."
+  },
+  {
+   "location": "Body paragraph 455",
+   "text": "NHS UK — skin-tone/deficiency relationship, medication interactions."
+  },
+  {
+   "location": "Body paragraph 456",
+   "text": "National Library of Medicine (PMC) — VDR expression research, enzymatic cofactor (magnesium) studies."
+  },
+  {
+   "location": "Body heading, paragraph 458",
+   "text": "Key Clinical Trials & Regulatory Sources"
+  },
+  {
+   "location": "Body paragraph 459",
+   "text": "VITAL Study — large-scale randomized trial on vitamin D and cancer/cardiovascular outcomes."
+  },
+  {
+   "location": "Body paragraph 460",
+   "text": "FDA Health Fraud Product Database — regulatory oversight of supplement claims."
+  },
+  {
+   "location": "Body paragraph 461",
+   "text": "ConsumerLab.com, USP, and NSF International — independent testing and certification standards referenced for the shopping checklist (Section 12)."
+  },
+  {
+   "location": "Body paragraph 462",
+   "text": "2024 meta-analysis of stratified aggregate data (46 RCTs, ~64,000 participants; Jolliffe et al., Lancet Diabetes & Endocrinology) – no significant protective effect at the population level, OR 0.94, CI crossing 1.00."
+  },
+  {
+   "location": "Body paragraph 463",
+   "text": "Ghaemi et al.2024, Psychological Medicine (dose-response meta-analysis, mood) - Mood/Depression."
+  },
+  {
+   "location": "Body paragraph 464",
+   "text": "Zhang et al.2024, Nutrition Reviews (GRADE meta-analysis, cognition) – Cognitive health."
+  },
+  {
+   "location": "Body paragraph 465",
+   "text": "Rojano-Ortega & Berral-de la Rosa systemic review; Nutrients 2021 meta-analysis – Post-exercise muscle recovery."
+  },
+  {
+   "location": "Body paragraph 466",
+   "text": "This brief is for internal marketing research use only. All claims should be vetted by legal/regulatory compliance before use in consumer-facing materials."
+  },
+  {
+   "location": "Header 1 paragraph 1",
+   "text": "Vitamin D — Executive Research Brief | Internal Use"
+  },
+  {
+   "location": "Footer 1 paragraph 1",
+   "text": "Page  of "
+  }
+ ]
+}

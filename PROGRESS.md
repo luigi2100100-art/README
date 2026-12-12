@@ -335,9 +335,16 @@ Build order: SPEC_v2.md section 13.
 - Preview on a scratch copy (not the test store): with the owner's current sheet re-imported with labels, omega-06 gets "Taking with a meal may improve tolerability" first, through Alijani (2025) -> [19] -> [P89: 3, 19].
 - Tests: `test/references.test.js` (6), `test/table-import.test.js` (5). Full check: 279 pass, 0 fail.
 
+## Corrected Claim Sheet and Part B (2026-12-12, code only, stand-in model, no paid calls)
+- Corrected sheet: 13 rows, 13 accepted with --replace; imported by Pratham as ledger version 14 (L014-L026, L001-L013 kept as "replaced"). All 13 entries linked to the brief references; none unresolved. creatine-03 now gets L017 first (via Candow 2019), omega-06 gets L026 "Taking with a meal may improve tolerability" first (via Alijani 2025).
+- Source-check plan (not run): 8 clean 7 calls ~US$0.025 (worst 21, ~US$0.075); 20 fresh 9 calls ~US$0.032 (worst 27, ~US$0.095).
+- Part B built (`src/sources/brief-draft.js`, command `ledger draft <source> --company <name> [--out draft.xlsx] [--plan]`): Part A first, then Sonnet (the second-check model) on the brief's text, neighbouring sections packed up to 1,800 words per call, at most 15 entries per call; prohibited sections and the reference list never sent. Code checks each entry: paragraph id sent, quote word for word (and the stored-file quote check), not INTERNAL (paragraph or table row), not a disease claim, claim no stronger than its paragraph (else the quote is used as the claim), who/dose in the brief's words (else left empty), labels by code. Failing entries retried 2 times with the errors, then dropped and counted; a failed call leaves its section "not drafted: Needs decision". Same quotes merged; table drafts first; entries already in the ledger noted. Model drafting refuses stores outside tests/. Few-shot: `tests/fewshot/brief_draft_examples.json` (fictional magnesium).
+- Part B plan on the PeakFuel briefs: omega-3 3 calls ~US$0.042 (worst 9, ~US$0.13); creatine 2 calls ~US$0.026 (worst 6, ~US$0.08). Not run.
+- Tests: `test/brief-draft.test.js` (8). Full check: 287 pass, 0 fail.
+
 ## Waiting on the owner
-- The updated Claim Sheet: re-import it with `--replace` as a new ledger version (the current L001-L013 were imported before labels were stored), then give the `--plan` figure for one paid re-check on omega-06, creatine-03, the 8 clean and 20 fresh files. Nothing paid until approved.
-- The go for Part B (model drafting from the brief's text). Then the unseen test of Parts A and B on the two vitamin D briefs, scored against the owner's key kept outside the folder.
+- Approval for the paid source-check run (figures above).
+- Vitamin D unseen test: store the two briefs for a separate test company in tests/, run Part A as built, commit the drafts, then the Part B plan. No code changes after seeing the briefs. Scored against the owner's key after the drafts are committed.
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

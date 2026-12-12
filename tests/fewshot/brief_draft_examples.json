@@ -1,0 +1,17 @@
+{
+  "about": "Fictional examples for the brief-drafting prompt (Part B). Made-up magnesium brief text; never a scored test answer.",
+  "examples": [
+    {
+      "paragraph": "Magnesium contributes to normal muscle function in adults [M3: 2, 4]. Studies used 300 mg a day.",
+      "entry": { "claim": "Magnesium contributes to normal muscle function in adults.", "source_quote": "Magnesium contributes to normal muscle function in adults", "population": "", "dose_or_condition": "300 mg a day", "claim_type": "structure_function" }
+    },
+    {
+      "paragraph": "In people with low dietary intake, magnesium may support normal sleep quality [M7: 5].",
+      "entry": { "claim": "In people with low dietary intake, magnesium may support normal sleep quality.", "source_quote": "In people with low dietary intake, magnesium may support normal sleep quality", "population": "people with low dietary intake", "dose_or_condition": "", "claim_type": "population" }
+    },
+    {
+      "paragraph": "Myth: magnesium cures migraines. Evidence: no supplement can claim to treat a disease.",
+      "entry": null
+    }
+  ]
+}

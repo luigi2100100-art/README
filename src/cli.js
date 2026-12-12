@@ -220,6 +220,37 @@ if (cmd === 'sources' || cmd === 'ledger') {
         fs.writeFileSync(out, T.draftSheetXlsx(r.drafts));
         console.log(`Wrote ${out}: ${r.drafts.length} draft row(s). Mark each Accept, Edit or Reject, then run "ledger sheet-check" and "ledger import". Nothing was added to the ledger.`);
       }
+    } else if (cmd === 'ledger' && file === 'draft') {
+      // node src/cli.js ledger draft <source id or file> --company <name> [--out draft.xlsx] [--plan]
+      // Part A (table, code) then Part B (Sonnet drafts from the brief's text, every quote checked by code).
+      // --plan: Part B calls and cost only, nothing sent. While a test provider is used, only stores inside tests/.
+      const B = await import('./sources/brief-draft.js');
+      const T = await import('./sources/table-import.js');
+      const { createLLM } = await import('./llm/provider.js');
+      const ref = rest.find((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--')));
+      const s = T.findSource(root, company, ref);
+      if (!s) { console.error(`No stored source "${ref}" for this company.`); process.exit(1); }
+      if (path.relative(path.resolve('tests'), path.resolve(root)).startsWith('..')) { console.error('Model drafting runs only on sources stored inside tests/ (the fictional test data) until the privacy review is done.'); process.exit(1); }
+      if (rest.includes('--plan')) {
+        const llm = createLLM({ send: async () => { throw new Error('plan mode makes no calls'); } });
+        console.log(llm.notice);
+        const p = B.planBrief(root, company, s.id, { llm });
+        const usd = (x) => (x == null ? 'unknown' : `US$${x.toFixed(3)}`);
+        console.log(`Part B plan for ${p.source} (${p.model}): ${p.sections} call(s) of brief text; ${p.needed} new, ${p.cached} cached; about ${usd(p.cost_usd)}. Worst case with 2 retries each: ${p.worst_case_calls} calls, ${usd(p.worst_case_cost_usd)}.`);
+        for (const x of p.skipped_sections) console.log(`  Not sent: "${x.heading}" (${x.reason})`);
+      } else {
+        const llm = createLLM();
+        console.log(llm.notice);
+        const r = await B.draftBrief(root, company, s.id, { llm });
+        console.log(`${r.source.name}: ${r.drafts.filter((d) => d.by === 'table').length} draft(s) from the licensed-claims table, ${r.drafts.filter((d) => d.by === 'model').length} from the text (${r.calls} model call(s)); ${r.dropped.length} model suggestion(s) dropped by our checks.`);
+        for (const x of r.sections.filter((y) => y.state !== 'drafted')) console.log(`  Section "${x.heading}": ${x.state} (${x.reason})`);
+        for (const x of r.dropped) console.log(`  Dropped: ${x.reason}`);
+        const out = one('--out') || `draft-${s.id}.xlsx`;
+        fs.writeFileSync(out, T.draftSheetXlsx(B.sheetRows(r.drafts)));
+        fs.writeFileSync(out.replace(/[.]xlsx$/, '') + '.json', JSON.stringify({ ...r, llm: llm.metadata(), stats: llm.stats }, null, 1) + '\n');
+        console.log(`Wrote ${out} and its record. Nothing was added to the ledger.`);
+        console.log(llm.notice);
+      }
     } else if (cmd === 'ledger' && file === 'sheet-check') {
       // node src/cli.js ledger sheet-check <sheet.xlsx> --company <name> [--root <dir>]: checks every row, adds nothing.
       const { rows } = L.checkClaimSheet(root, company, fs.readFileSync(rest[0]), { product: one('--product'), replace: rest.includes('--replace') });
@@ -233,7 +264,7 @@ if (cmd === 'sources' || cmd === 'ledger') {
       if (r.replaced) console.log(`New ledger version ${r.version}: ${r.replaced.length} earlier entr${r.replaced.length === 1 ? 'y' : 'ies'} kept as "replaced" and no longer used.`);
       for (const e of r.added) console.log(`Added ${e.id}: "${e.claim_text}"${e.links?.labels.length ? ` (labels ${e.links.labels.map((x) => x.label).join('')})` : ''}`);
       for (const x of r.rejected) console.log(`Row ${x.row} not added: ${x.reason}`);
-    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|draft-table|sheet-check|import ... (see src/cli.js)'); process.exit(1); }
+    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|draft-table|draft|sheet-check|import ... (see src/cli.js)'); process.exit(1); }
   } catch (e) { if (e instanceof S.SourceError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }

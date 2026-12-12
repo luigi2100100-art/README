@@ -52,7 +52,11 @@ test('passage selection: author and year, numbered reference lists, ledger entri
   assert.ok(isReferenceEntry('2. Candow et al. (2019). Effectiveness of creatine supplementation on aging muscle and bone. Supports points 2.1–2.2.'));
   // The stored creatine brief: its reference list entry for Candow (2019) points to [2.1][2.2]; those body passages are sent.
   const real = loadSourceMaterial(path.join(ROOT, 'tests/sources-store'), 'PeakFuel (test)');
-  const ps = passagesFor({ doc, unit, material: real });
+  // With the test ledger: the entry the brief's labels link to Candow (2019) comes first.
+  const withLedger = passagesFor({ doc, unit, material: real });
+  assert.match(withLedger[0].why, /^ledger entry L\d+, linked to Candow \(2019\) by your brief's labels$/);
+  // Without any ledger entries: the body passages that cite the reference.
+  const ps = passagesFor({ doc, unit, material: { ...real, entries: [] } });
   assert.ok(ps.length >= 1 && ps.length <= MAX_PASSAGES);
   assert.ok(ps.every((p) => p.source_id === 'S002' && /\[2\.[12]\]/.test(p.text)), ps.map((p) => p.text).join('\n'));
   assert.ok(ps.some((p) => /resistance training/.test(p.text)));

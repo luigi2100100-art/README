@@ -1,0 +1,10 @@
+(node:8955) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.
+Cost cap for this run: US$0.35
+Vitamin_D_Executive_Research_Brief_Final_Version.docx: 17 draft(s) from the claims tables (code), 47 from the text (19 model call(s)); 2 model suggestion(s) dropped by our checks.
+  "From a claims table": 22 row(s). Research statements (not licensed wording; empty decision = Reject): 42 row(s), 9 close to licensed wording.
+  Dropped: "Vitamin D may support bone density in older adults (75+), per Endocrine Society guidance." is a disease claim (including reducing a risk, or preventing or protecting against a condition or event); never drafted
+  Dropped: "Celiac disease, Crohn's disease, or a history of gastric bypass surgery can impair vitamin absorption from food." is a disease claim (including reducing a risk, or preventing or protecting against a condition or event); never drafted
+Wrote tests/brief-drafts/vitamin-d/v3/partB-S001.xlsx (client sheet: 9 research statement(s) close to licensed wording; the rest are not in it), tests/brief-drafts/vitamin-d/v3/partB-S001-research-review.xlsx (all 42 research statement(s), for review only, never imported) and its record. Nothing was added to the ledger.
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.

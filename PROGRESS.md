@@ -405,6 +405,11 @@ Build order: SPEC_v2.md section 13.
 - Zero-tolerance record, second run of Brief (2): 3 wrong ("Upper Safety Limit…", and the two drafts from the "For Internal Reference Only" appendix, owner's review).
 - Tests: `test/client-sheet.test.js` (3, invented iron and zinc text); a cost-cap test in `test/provider.test.js`.
 
+## Third Part B run on the seen briefs (2026-12-12, approved up to US$0.55)
+- Plan US$0.421; run 31 calls, US$0.254 (`--max-cost` caps 0.35 and 0.39). Final Version: A+B 5/14 -> 8/14 -> 14/14, judgment 0/2 -> 0/2 -> 2/2. Brief (2): A+B 2/16 -> 12/16 -> 12/16 (rows 12, 13, 14, 19: known limit), judgment 0/2 -> 0/2 -> 1/2. Zero tolerance third run: 0 and 0 (second run as recorded: 0 and 3). Details: `tests/brief-drafts/vitamin-d/v3/score.md`.
+- Client sheets: Final Version 22 claims + 9 close to licensed wording (33 more in the review file); Brief (2) 11 + 11 (23 more).
+- Defect found: a duplicate quote keeps the first draft even when the later one is in an Allowed list, so a licensed wording can land on the research side (4 cases; 2 not on the client sheet). Proposed fix: the claims-place draft replaces a research draft with the same words. Not built; waiting for the owner.
+
 ## Later (owner's list)
 - A "Licensed wording" table that also has a column naming prohibited claims is still skipped whole (owner, 2026-12-12: leave as is for now).
 

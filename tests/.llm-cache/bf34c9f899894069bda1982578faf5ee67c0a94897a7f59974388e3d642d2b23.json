@@ -1,0 +1,17 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p17",
+    "claim": "Sunscreen, indoor work, latitude, and skin tone cause a documented, real reduction in cutaneous synthesis.",
+    "source_quote": "documented, real reduction in cutaneous synthesis from sunscreen, indoor work, latitude, and skin tone",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   }
+  ]
+ }
+}

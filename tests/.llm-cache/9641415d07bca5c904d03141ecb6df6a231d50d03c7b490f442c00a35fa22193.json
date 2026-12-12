@@ -1,0 +1,105 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p10",
+    "claim": "Regulates intestinal calcium absorption and skeletal mineralization",
+    "source_quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p13",
+    "claim": "Supports normal immune-cell function",
+    "source_quote": "Supports normal immune-cell function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Vitamin D may support normal neuronal and cellular function",
+    "source_quote": "vitamin D may support normal neuronal and cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p19",
+    "claim": "Supports normal inflammatory signaling",
+    "source_quote": "Supports normal inflammatory signaling",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p22",
+    "claim": "Absorbs calcium; supports normal bone mineralization and skeletal health",
+    "source_quote": "Absorbs calcium; supports normal bone mineralization and skeletal health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p24",
+    "claim": "Supports normal immune function",
+    "source_quote": "Supports normal immune function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p26",
+    "claim": "Helps maintain muscle strength and physical balance in older adults",
+    "source_quote": "helps maintain muscle strength and physical balance in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p28",
+    "claim": "Supports maternal health and normal fetal skeletal development",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p30",
+    "claim": "Supports normal cardiovascular function",
+    "source_quote": "Supports normal cardiovascular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p32",
+    "claim": "Supports healthy menstrual function",
+    "source_quote": "Supports healthy menstrual function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p34",
+    "claim": "Supports healthy aging and physical function in older adults",
+    "source_quote": "Supports healthy aging and physical function in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p39",
+    "claim": "May help support a healthy mood",
+    "source_quote": "May help support a healthy mood",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

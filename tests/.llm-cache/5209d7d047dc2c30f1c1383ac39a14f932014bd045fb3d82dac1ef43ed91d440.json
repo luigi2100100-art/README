@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p4",
+    "claim": "Supports bone health",
+    "source_quote": "Supports bone health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p6",
+    "claim": "Supports calcium absorption",
+    "source_quote": "Supports calcium absorption",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p8",
+    "claim": "Supports normal immune function",
+    "source_quote": "Supports normal immune function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p10",
+    "claim": "Supports normal muscle function",
+    "source_quote": "Supports normal muscle function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p12",
+    "claim": "Supports normal calcium metabolism",
+    "source_quote": "Supports normal calcium metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

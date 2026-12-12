@@ -1,0 +1,105 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p1",
+    "claim": "May help support healthy glucose metabolism",
+    "source_quote": "May help support healthy glucose metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p3",
+    "claim": "Supports normal metabolic function",
+    "source_quote": "Supports normal metabolic function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p5",
+    "claim": "Supports healthy cellular function",
+    "source_quote": "Supports healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p7",
+    "claim": "Supports healthy respiratory function",
+    "source_quote": "Supports healthy respiratory function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p9",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p11",
+    "claim": "Supports healthy skin function",
+    "source_quote": "supports healthy skin function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p18",
+    "claim": "May support intestinal barrier and microbiome health",
+    "source_quote": "May support intestinal barrier and microbiome health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p21",
+    "claim": "May support normal muscle recovery after exercise",
+    "source_quote": "May support normal muscle recovery after exercise",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p24",
+    "claim": "Supports eye health",
+    "source_quote": "supports eye health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p27",
+    "claim": "Supports normal inner-ear function",
+    "source_quote": "Supports normal inner-ear function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p30",
+    "claim": "Supports oral and gum health",
+    "source_quote": "supports oral and gum health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p33",
+    "claim": "May support healthy cellular function",
+    "source_quote": "May support healthy cellular function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

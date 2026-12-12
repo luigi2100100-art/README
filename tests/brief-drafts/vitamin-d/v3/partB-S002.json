@@ -1,0 +1,1077 @@
+{
+ "source": {
+  "id": "S002",
+  "name": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+  "version": 1
+ },
+ "partA": {
+  "source": {
+   "id": "S002",
+   "name": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "version": 1
+  },
+  "tables": [
+   {
+    "table": "Body table 1",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Mechanism | Description | Evidence Strength)"
+   },
+   {
+    "table": "Body table 2",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Benefit | Evidence Strength)"
+   },
+   {
+    "table": "Body table 3",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Benefit | Mechanism | Evidence Strength)"
+   },
+   {
+    "table": "Body table 4",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Form | Source | Key Details)"
+   },
+   {
+    "table": "Body table 5",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Format | Best For | Notes)"
+   },
+   {
+    "table": "Body table 6",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Requirement | Why It Works | Evidence)"
+   },
+   {
+    "table": "Body table 7",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Myth | Reality | Evidence)"
+   },
+   {
+    "table": "Body table 8",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Condition | Reason | Evidence)"
+   },
+   {
+    "table": "Body table 9",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Problem | Solution | Evidence)"
+   },
+   {
+    "table": "Body table 10",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Strong Evidence | Moderate Evidence | Emerging Evidence)"
+   },
+   {
+    "table": "Body table 11",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Condition | Issue)"
+   },
+   {
+    "table": "Body table 12",
+    "used": true,
+    "heading": "7. Claims Guardrails Summary",
+    "columns": [
+     "Allowed",
+     "Not allowed"
+    ]
+   },
+   {
+    "table": "Body table 13",
+    "used": false,
+    "reason": "no \"Licensed wording\" column and not an \"Allowed | Not allowed\" table (columns: Parameter | Value)"
+   }
+  ],
+  "drafts": [
+   {
+    "claim": "Supports bone health",
+    "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+    "quote": "Supports bone health",
+    "population": "",
+    "dose": "",
+    "claim_type": "",
+    "notes": "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 2",
+    "labels": [],
+    "location": "Body table 12 row 2 cell 1",
+    "tier": "claims_table"
+   },
+   {
+    "claim": "Supports calcium absorption",
+    "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+    "quote": "Supports calcium absorption",
+    "population": "",
+    "dose": "",
+    "claim_type": "",
+    "notes": "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 3",
+    "labels": [],
+    "location": "Body table 12 row 3 cell 1",
+    "tier": "claims_table"
+   },
+   {
+    "claim": "Supports normal immune function",
+    "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+    "quote": "Supports normal immune function",
+    "population": "",
+    "dose": "",
+    "claim_type": "",
+    "notes": "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 4",
+    "labels": [],
+    "location": "Body table 12 row 4 cell 1",
+    "tier": "claims_table"
+   },
+   {
+    "claim": "Supports normal muscle function",
+    "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+    "quote": "Supports normal muscle function",
+    "population": "",
+    "dose": "",
+    "claim_type": "",
+    "notes": "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 5",
+    "labels": [],
+    "location": "Body table 12 row 5 cell 1",
+    "tier": "claims_table"
+   },
+   {
+    "claim": "Supports normal calcium metabolism",
+    "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+    "quote": "Supports normal calcium metabolism",
+    "population": "",
+    "dose": "",
+    "claim_type": "",
+    "notes": "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 6",
+    "labels": [],
+    "location": "Body table 12 row 6 cell 1",
+    "tier": "claims_table"
+   }
+  ],
+  "skipped": []
+ },
+ "drafts": [
+  {
+   "claim": "Supports bone health",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports bone health",
+   "population": "",
+   "dose": "",
+   "claim_type": "",
+   "notes": [
+    "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 2"
+   ],
+   "labels": [],
+   "location": "Body table 12 row 2 cell 1",
+   "tier": "claims_table",
+   "by": "table",
+   "hint": ""
+  },
+  {
+   "claim": "Supports calcium absorption",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports calcium absorption",
+   "population": "",
+   "dose": "",
+   "claim_type": "",
+   "notes": [
+    "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 3"
+   ],
+   "labels": [],
+   "location": "Body table 12 row 3 cell 1",
+   "tier": "claims_table",
+   "by": "table",
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal immune function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal immune function",
+   "population": "",
+   "dose": "",
+   "claim_type": "",
+   "notes": [
+    "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 4"
+   ],
+   "labels": [],
+   "location": "Body table 12 row 4 cell 1",
+   "tier": "claims_table",
+   "by": "table",
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal muscle function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal muscle function",
+   "population": "",
+   "dose": "",
+   "claim_type": "",
+   "notes": [
+    "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 5"
+   ],
+   "labels": [],
+   "location": "Body table 12 row 5 cell 1",
+   "tier": "claims_table",
+   "by": "table",
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal calcium metabolism",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal calcium metabolism",
+   "population": "",
+   "dose": "",
+   "claim_type": "",
+   "notes": [
+    "Drafted by code from table 12 (under \"7. Claims Guardrails Summary\"), row 6"
+   ],
+   "labels": [],
+   "location": "Body table 12 row 6 cell 1",
+   "tier": "claims_table",
+   "by": "table",
+   "hint": ""
+  },
+  {
+   "claim": "Supports bone health and calcium absorption",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports bone health and calcium absorption",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 268",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 268 (section \"Lower-Risk Candidate Structure/Function Claims (Green Light):\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "claims_table",
+   "section": 9,
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal immune system function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal immune system function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 269",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 269 (section \"Lower-Risk Candidate Structure/Function Claims (Green Light):\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "claims_table",
+   "section": 9,
+   "hint": ""
+  },
+  {
+   "claim": "Helps maintain muscle strength and physical balance",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Helps maintain muscle strength and physical balance",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 270",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 270 (section \"Lower-Risk Candidate Structure/Function Claims (Green Light):\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "claims_table",
+   "section": 9,
+   "hint": ""
+  },
+  {
+   "claim": "Helps maintain healthy cellular function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Helps maintain healthy cellular function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 273",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 273 (section \"Lower-Risk Candidate Structure/Function Claims (Green Light):\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "claims_table",
+   "section": 9,
+   "hint": ""
+  },
+  {
+   "claim": "Supports muscle recovery after exercise",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports muscle recovery after exercise",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 274",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 274 (section \"Lower-Risk Candidate Structure/Function Claims (Green Light):\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "claims_table",
+   "section": 9,
+   "hint": ""
+  },
+  {
+   "claim": "May help maintain healthy mood balance",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "May help maintain healthy mood balance",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 275",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 275 (section \"Lower-Risk Candidate Structure/Function Claims (Green Light):\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "claims_table",
+   "section": 9,
+   "hint": ""
+  },
+  {
+   "claim": "Vitamin D supports normal immune function.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "supports normal immune function, muscle strength",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 12",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 12 (section \"1. Executive Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 2,
+   "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)"
+  },
+  {
+   "claim": "Vitamin D helps maintain muscle strength and physical balance in older adults.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "helps maintain muscle strength and physical balance in older adults",
+   "population": "older adults",
+   "dose": "",
+   "claim_type": "population",
+   "location": "Body paragraph 12",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 12 (section \"1. Executive Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 2,
+   "hint": "close to licensed wording: \"Helps maintain muscle strength and physical balance\" (claims-table draft, Body paragraph 270)"
+  },
+  {
+   "claim": "May help support a healthy mood",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "May help support a healthy mood",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 13",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Vitamin D may help support a healthy mood.\") went beyond the quote (the page says \"vitamin\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body paragraph 13 (section \"1. Executive Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 2,
+   "hint": ""
+  },
+  {
+   "claim": "healthy blood sugar levels already within normal range",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "healthy blood sugar levels already within normal range",
+   "population": "",
+   "dose": "blood sugar levels already within normal range",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 13",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Vitamin D may help support healthy blood sugar levels already within normal range.\") went beyond the quote (the page says \"vitamin\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body paragraph 13 (section \"1. Executive Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 2,
+   "hint": ""
+  },
+  {
+   "claim": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels",
+   "population": "",
+   "dose": "",
+   "claim_type": "comparative",
+   "location": "Body paragraph 15",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 15 (section \"1. Executive Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 2,
+   "hint": ""
+  },
+  {
+   "claim": "Excessive vitamin-D intake can increase the risk of hypercalcemia and other adverse effects",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Excessive vitamin-D intake can increase the risk of hypercalcemia and other adverse effects",
+   "population": "",
+   "dose": "excessive intake",
+   "claim_type": "safety",
+   "location": "Body paragraph 14",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Excessive vitamin D intake can increase the risk of hypercalcemia and other adverse effects.\") went beyond the quote (the page says \"vitamin\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body paragraph 14 (section \"1. Executive Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 2,
+   "hint": ""
+  },
+  {
+   "claim": "Regulates intestinal calcium absorption and skeletal mineralization",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 1 row 3 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 1 row 3 cell 2 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal immune-cell function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal immune-cell function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 1 row 4 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 1 row 4 cell 2 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)"
+  },
+  {
+   "claim": "Vitamin D may support normal neuronal and cellular function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "vitamin D may support normal neuronal and cellular function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 1 row 5 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 1 row 5 cell 2 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal inflammatory signaling",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal inflammatory signaling",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 1 row 6 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 1 row 6 cell 2 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "Absorbs calcium; supports normal bone mineralization and skeletal health",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Absorbs calcium; supports normal bone mineralization and skeletal health",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 46",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 46 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "Supports maternal health and normal fetal skeletal development",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports maternal health and normal fetal skeletal development",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 52",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 52 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal cardiovascular function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal cardiovascular function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 54",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 54 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)"
+  },
+  {
+   "claim": "Supports healthy menstrual function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports healthy menstrual function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 56",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 56 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "Supports healthy aging and physical function in older adults",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports healthy aging and physical function in older adults",
+   "population": "older adults",
+   "dose": "",
+   "claim_type": "population",
+   "location": "Body paragraph 58",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 58 (section \"2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 3,
+   "hint": ""
+  },
+  {
+   "claim": "May help support healthy glucose metabolism",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "May help support healthy glucose metabolism",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 2 row 3 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 2 row 3 cell 1 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": ""
+  },
+  {
+   "claim": "Supports normal metabolic function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal metabolic function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 2 row 4 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 2 row 4 cell 1 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)"
+  },
+  {
+   "claim": "Supports healthy cellular function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports healthy cellular function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 2 row 5 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 2 row 5 cell 1 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": "close to licensed wording: \"Helps maintain healthy cellular function\" (claims-table draft, Body paragraph 273)"
+  },
+  {
+   "claim": "Supports healthy respiratory function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports healthy respiratory function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 2 row 6 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 2 row 6 cell 1 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": ""
+  },
+  {
+   "claim": "Supports cognitive health",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports cognitive health",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 2 row 7 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 2 row 7 cell 1 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 12 row 2 cell 1)"
+  },
+  {
+   "claim": "Supports healthy skin function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "supports healthy skin function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 2 row 8 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 2 row 8 cell 1 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": ""
+  },
+  {
+   "claim": "May support intestinal barrier and microbiome health",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "May support intestinal barrier and microbiome health",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 3 row 2 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 3 row 2 cell 2 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": ""
+  },
+  {
+   "claim": "May support normal muscle recovery after exercise",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "May support normal muscle recovery after exercise",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 3 row 3 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 3 row 3 cell 2 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": "close to licensed wording: \"Supports muscle recovery after exercise\" (claims-table draft, Body paragraph 274)"
+  },
+  {
+   "claim": "Supports normal inner-ear function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal inner-ear function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 3 row 5 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 3 row 5 cell 2 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": "close to licensed wording: \"Supports normal immune function\" (claims-table draft, Body table 12 row 4 cell 1)"
+  },
+  {
+   "claim": "Supports oral and gum health",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "supports oral and gum health",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 3 row 6 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 3 row 6 cell 2 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": ""
+  },
+  {
+   "claim": "May support healthy cellular function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "May support healthy cellular function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 3 row 7 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 3 row 7 cell 2 (section \"7. Supports healthy aging and physical function in older adults\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 4,
+   "hint": "close to licensed wording: \"Helps maintain healthy cellular function\" (claims-table draft, Body paragraph 273)"
+  },
+  {
+   "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than D2.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+   "population": "",
+   "dose": "",
+   "claim_type": "comparative",
+   "location": "Body table 4 row 2 cell 3",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 4 row 2 cell 3 (section \"3. Dosing Protocol & Form Selection\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 5,
+   "hint": ""
+  },
+  {
+   "claim": "Designed to support delivery/absorption.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Designed to support delivery/absorption.",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 5 row 7 cell 3",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Nano/liposomal liquids are designed to support delivery/absorption.\") went beyond the quote (the page says \"nano\", \"liposomal\", \"liquids\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body table 5 row 7 cell 3 (section \"3. Dosing Protocol & Form Selection\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 5,
+   "hint": ""
+  },
+  {
+   "claim": "Vitamin D supports maternal health and fetal skeletal development.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D supports maternal health and fetal skeletal development",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 150",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 150 (section \"3. Dosing Protocol & Form Selection\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 6,
+   "hint": ""
+  },
+  {
+   "claim": "Taking vitamin D with a meal containing fat may improve absorption.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Taking vitamin D with a meal containing fat may improve absorption",
+   "population": "",
+   "dose": "with a meal containing fat",
+   "claim_type": "structure_function",
+   "location": "Body table 6 row 2 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 6 row 2 cell 2 (section \"3. Dosing Protocol & Form Selection\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 6,
+   "hint": ""
+  },
+  {
+   "claim": "Magnesium contributes to normal vitamin D metabolism.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Magnesium contributes to normal vitamin D metabolism",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 6 row 4 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 6 row 4 cell 2 (section \"3. Dosing Protocol & Form Selection\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 6,
+   "hint": ""
+  },
+  {
+   "claim": "Because vitamin D is fat-soluble, taking vitamin D with food may improve absorption.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "taking vitamin D with food may improve absorption",
+   "population": "",
+   "dose": "",
+   "claim_type": "other",
+   "location": "Body table 7 row 5 cell 2",
+   "labels": [],
+   "notes": [
+    "Suggested dose or condition (\"taken with food\") is not in the brief's words; left empty",
+    "Drafted by the model from Body table 7 row 5 cell 2 (section \"4. Objection Handling & Safety Profile\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 7,
+   "hint": ""
+  },
+  {
+   "claim": "Vitamin D supports bone health.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D supports bone health",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 7 row 7 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 7 row 7 cell 2 (section \"4. Objection Handling & Safety Profile\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 7,
+   "hint": "close to licensed wording: \"Supports bone health\" (claims-table draft, Body table 12 row 2 cell 1)"
+  },
+  {
+   "claim": "Excessive vitamin D intake can increase the risk of hypercalcemia and associated adverse effects.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "excessive intake can increase the risk of hypercalcemia and associated adverse effects",
+   "population": "",
+   "dose": "excessive intake",
+   "claim_type": "safety",
+   "location": "Body table 7 row 2 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 7 row 2 cell 2 (section \"4. Objection Handling & Safety Profile\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "tier": "research",
+   "section": 7,
+   "hint": ""
+  }
+ ],
+ "dropped": [],
+ "sections": [
+  {
+   "id": 1,
+   "heading": null,
+   "paragraphs": 2,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 2,
+   "heading": "1. Executive Summary",
+   "paragraphs": 9,
+   "state": "drafted",
+   "kept": 6,
+   "dropped": 0
+  },
+  {
+   "id": 3,
+   "heading": "2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults",
+   "paragraphs": 40,
+   "state": "drafted",
+   "kept": 9,
+   "dropped": 0
+  },
+  {
+   "id": 4,
+   "heading": "7. Supports healthy aging and physical function in older adults",
+   "paragraphs": 34,
+   "state": "drafted",
+   "kept": 11,
+   "dropped": 0
+  },
+  {
+   "id": 5,
+   "heading": "3. Dosing Protocol & Form Selection",
+   "paragraphs": 40,
+   "state": "drafted",
+   "kept": 2,
+   "dropped": 0
+  },
+  {
+   "id": 6,
+   "heading": "3. Dosing Protocol & Form Selection",
+   "paragraphs": 22,
+   "state": "drafted",
+   "kept": 3,
+   "dropped": 0
+  },
+  {
+   "id": 7,
+   "heading": "4. Objection Handling & Safety Profile",
+   "paragraphs": 35,
+   "state": "drafted",
+   "kept": 3,
+   "dropped": 0
+  },
+  {
+   "id": 8,
+   "heading": "5. Regulatory and Compliant Claim Guidelines",
+   "paragraphs": 2,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 9,
+   "heading": "Lower-Risk Candidate Structure/Function Claims (Green Light):",
+   "paragraphs": 11,
+   "state": "drafted",
+   "kept": 6,
+   "dropped": 0
+  },
+  {
+   "id": 10,
+   "heading": "Strength Qualifiers (Permitted):",
+   "paragraphs": 5,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 11,
+   "heading": "6. Strength of Evidence Summary",
+   "paragraphs": 25,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 12,
+   "heading": "7. Claims Guardrails Summary",
+   "paragraphs": 16,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  }
+ ],
+ "skipped_sections": [
+  {
+   "heading": "REGULATORY USE NOTICE — INTERNAL ONLY",
+   "reason": "its heading says these claims are not to be used (\"REGULATORY USE NOTICE — INTERNAL ONLY\")"
+  },
+  {
+   "heading": "Who Should Proceed with Caution or Avoid",
+   "reason": "its heading says these claims are not to be used (\"Who Should Proceed with Caution or Avoid\")"
+  },
+  {
+   "heading": "High-Risk Claims (Red Light)",
+   "reason": "its heading says these claims are not to be used (\"High-Risk Claims (Red Light)\")"
+  },
+  {
+   "heading": "Conditions with Insufficient Evidence (Red Light for Claims)",
+   "reason": "its heading says these claims are not to be used (\"Conditions with Insufficient Evidence (Red Light for Claims)\")"
+  },
+  {
+   "heading": "8. Primary Literature References",
+   "reason": "reference list"
+  }
+ ],
+ "calls": 13,
+ "prompt_version": "3404cf40f0f5",
+ "llm": {
+  "provider": "anthropic",
+  "provider_label": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5",
+   "verify": "claude-sonnet-5-5"
+  },
+  "temperature_configured": {
+   "check": 0,
+   "rewrite": 0.3,
+   "adjudicate": 0,
+   "verify": 0
+  },
+  "temperature_sent": null,
+  "temperature_note": "Current Claude models reject temperature; effort is used instead.",
+  "reasoning_setting": {
+   "check": "low",
+   "rewrite": "medium",
+   "adjudicate": "low",
+   "verify": "low"
+  },
+  "limits": {
+   "max_calls_per_run": 300,
+   "max_cost_usd_per_run": 0.39
+  },
+  "validation_retries": 2
+ },
+ "stats": {
+  "calls": 14,
+  "cacheHits": 0,
+  "validationRetries": 1,
+  "transportRetries": 0,
+  "failedValidation": 0,
+  "inputTokens": 30309,
+  "outputTokens": 6061,
+  "costUsd": 0.12122800000000002
+ }
+}

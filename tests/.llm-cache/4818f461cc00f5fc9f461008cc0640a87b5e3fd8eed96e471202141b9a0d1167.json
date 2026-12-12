@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p4",
+    "claim": "Since vitamin D is fat-soluble, softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption.",
+    "source_quote": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption",
+    "population": "",
+    "dose_or_condition": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT)",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p5",
+    "claim": "Vitamin K2 is involved in directing calcium toward bone rather than soft tissue.",
+    "source_quote": "vitamin K2, which is involved in directing calcium toward bone rather than soft tissue",
+    "population": "",
+    "dose_or_condition": "paired with D3 in higher maintenance doses",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

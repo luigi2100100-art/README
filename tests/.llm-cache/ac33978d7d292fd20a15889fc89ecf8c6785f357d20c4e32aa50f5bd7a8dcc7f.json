@@ -1,0 +1,33 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p4",
+    "claim": "Vitamin D supports maternal health and fetal skeletal development.",
+    "source_quote": "Vitamin D supports maternal health and fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p10",
+    "claim": "Taking vitamin D with a meal containing fat may improve absorption.",
+    "source_quote": "Taking vitamin D with a meal containing fat may improve absorption",
+    "population": "",
+    "dose_or_condition": "with a meal containing fat",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Magnesium contributes to normal vitamin D metabolism.",
+    "source_quote": "Magnesium contributes to normal vitamin D metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

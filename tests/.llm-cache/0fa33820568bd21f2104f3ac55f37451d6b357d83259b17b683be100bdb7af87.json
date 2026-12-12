@@ -1,0 +1,49 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p4",
+    "claim": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults.",
+    "source_quote": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p5",
+    "claim": "Vitamin D and its active metabolite (calcitriol) bind the vitamin D receptor (VDR), a nuclear transcription factor expressed in bone, immune, muscle, and other tissues.",
+    "source_quote": "bind the vitamin D receptor (VDR), a nuclear transcription factor expressed in bone, immune, muscle, and other tissues",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p6",
+    "claim": "Moderate evidence supports roles for vitamin D in mood support, glucose metabolism, and cognitive health.",
+    "source_quote": "Moderate evidence supports roles in mood support, glucose metabolism, and cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p7",
+    "claim": "Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2 (ergocalciferol).",
+    "source_quote": "Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p8",
+    "claim": "The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older.",
+    "source_quote": "The Tolerable Upper Intake Level (UL) without medical supervision is 4,000 IU/day for adults and children aged 9 and older",
+    "population": "adults and children aged 9 and older",
+    "dose_or_condition": "4,000 IU/day without medical supervision",
+    "claim_type": "dose"
+   }
+  ]
+ }
+}

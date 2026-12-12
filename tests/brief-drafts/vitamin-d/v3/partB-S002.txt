@@ -1,0 +1,8 @@
+(node:8984) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.
+Cost cap for this run: US$0.39
+VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx: 5 draft(s) from the claims tables (code), 40 from the text (13 model call(s)); 0 model suggestion(s) dropped by our checks.
+  "From a claims table": 11 row(s). Research statements (not licensed wording; empty decision = Reject): 34 row(s), 11 close to licensed wording.
+Wrote tests/brief-drafts/vitamin-d/v3/partB-S002.xlsx (client sheet: 11 research statement(s) close to licensed wording; the rest are not in it), tests/brief-drafts/vitamin-d/v3/partB-S002-research-review.xlsx (all 34 research statement(s), for review only, never imported) and its record. Nothing was added to the ledger.
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.

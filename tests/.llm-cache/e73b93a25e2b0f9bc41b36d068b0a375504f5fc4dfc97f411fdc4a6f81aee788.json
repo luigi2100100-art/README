@@ -1,0 +1,89 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p10",
+    "claim": "Vitamin D regulates intestinal calcium absorption and skeletal mineralization.",
+    "source_quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p13",
+    "claim": "Vitamin D supports normal immune-cell function and activation.",
+    "source_quote": "Supports normal immune-cell function and activation",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Vitamin D supports normal contraction and maintenance of muscle fibers.",
+    "source_quote": "Supports normal contraction and maintenance of muscle fibers",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p19",
+    "claim": "Research suggests vitamin D may support normal neuronal and cellular function through antioxidant and anti-inflammatory pathways.",
+    "source_quote": "Research suggests vitamin D may support normal neuronal and cellular function through antioxidant and anti-inflammatory pathways",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p22",
+    "claim": "Vitamin D supports normal inflammatory signaling.",
+    "source_quote": "Supports normal inflammatory signaling",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p25",
+    "claim": "Vitamin D supports calcium absorption and normal bone mineralization.",
+    "source_quote": "Supports calcium absorption and normal bone mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p27",
+    "claim": "Vitamin D supports maternal health and normal fetal skeletal development.",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p28",
+    "claim": "Vitamin D supports healthy menstrual function.",
+    "source_quote": "Supports healthy menstrual function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p35",
+    "claim": "Vitamin D offers muscle strength and balance support in older adults.",
+    "source_quote": "Muscle strength/balance support in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p39",
+    "claim": "Vitamin D supports healthy aging and physical function in older adults.",
+    "source_quote": "Supports healthy aging and physical function in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   }
+  ]
+ }
+}

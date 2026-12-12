@@ -1,0 +1,41 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p10",
+    "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than D2.",
+    "source_quote": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p16",
+    "claim": "Because vitamin D is fat-soluble, taking vitamin D with food may improve absorption.",
+    "source_quote": "taking vitamin D with food may improve absorption",
+    "population": "",
+    "dose_or_condition": "taken with food",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p22",
+    "claim": "Vitamin D supports bone health.",
+    "source_quote": "Vitamin D supports bone health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p7",
+    "claim": "Excessive vitamin D intake can increase the risk of hypercalcemia and associated adverse effects.",
+    "source_quote": "excessive intake can increase the risk of hypercalcemia and associated adverse effects",
+    "population": "",
+    "dose_or_condition": "excessive intake",
+    "claim_type": "safety"
+   }
+  ]
+ }
+}

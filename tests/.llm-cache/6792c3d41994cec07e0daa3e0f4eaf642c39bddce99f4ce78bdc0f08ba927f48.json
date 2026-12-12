@@ -1,0 +1,25 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p8",
+    "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than D2.",
+    "source_quote": "Vitamin D3 may raise blood vitamin D levels more effectively than D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p33",
+    "claim": "Nano/liposomal liquids are designed to support delivery/absorption.",
+    "source_quote": "Designed to support delivery/absorption.",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

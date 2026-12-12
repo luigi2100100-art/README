@@ -217,8 +217,9 @@ if (cmd === 'sources' || cmd === 'ledger') {
       if (!r.tables.some((t) => t.used)) console.log('  No licensed-claims table found: nothing drafted.');
       if (r.drafts.length) {
         const out = one('--out') || `draft-${s.id}.xlsx`;
-        fs.writeFileSync(out, T.draftSheetXlsx(r.drafts));
-        console.log(`Wrote ${out}: ${r.drafts.length} draft row(s). Mark each Accept, Edit or Reject, then run "ledger sheet-check" and "ledger import". Nothing was added to the ledger.`);
+        const B = await import('./sources/brief-draft.js');
+        fs.writeFileSync(out, T.draftSheetXlsx(B.addHints(r.drafts, root, company)));
+        console.log(`Wrote ${out}: ${r.drafts.length} draft row(s) on the "From a claims table" tab. Mark each Accept, Edit or Reject, then run "ledger sheet-check" and "ledger import". Nothing was added to the ledger.`);
       }
     } else if (cmd === 'ledger' && file === 'draft') {
       // node src/cli.js ledger draft <source id or file> --company <name> [--out draft.xlsx] [--plan]
@@ -242,7 +243,8 @@ if (cmd === 'sources' || cmd === 'ledger') {
         const llm = createLLM();
         console.log(llm.notice);
         const r = await B.draftBrief(root, company, s.id, { llm });
-        console.log(`${r.source.name}: ${r.drafts.filter((d) => d.by === 'table').length} draft(s) from the licensed-claims table, ${r.drafts.filter((d) => d.by === 'model').length} from the text (${r.calls} model call(s)); ${r.dropped.length} model suggestion(s) dropped by our checks.`);
+        console.log(`${r.source.name}: ${r.drafts.filter((d) => d.by === 'table').length} draft(s) from the claims tables (code), ${r.drafts.filter((d) => d.by === 'model').length} from the text (${r.calls} model call(s)); ${r.dropped.length} model suggestion(s) dropped by our checks.`);
+        console.log(`  Tab "From a claims table": ${r.drafts.filter((d) => d.tier === 'claims_table').length} row(s). Tab "Research statements" (not licensed wording; empty decision = Reject): ${r.drafts.filter((d) => d.tier !== 'claims_table').length} row(s).`);
         for (const x of r.sections.filter((y) => y.state !== 'drafted')) console.log(`  Section "${x.heading}": ${x.state} (${x.reason})`);
         for (const x of r.dropped) console.log(`  Dropped: ${x.reason}`);
         const out = one('--out') || `draft-${s.id}.xlsx`;
@@ -256,7 +258,7 @@ if (cmd === 'sources' || cmd === 'ledger') {
       const { rows } = L.checkClaimSheet(root, company, fs.readFileSync(rest[0]), { product: one('--product'), replace: rest.includes('--replace') });
       const ok = rows.filter((r) => r.accepted);
       console.log(`Claim Sheet check for "${company}": ${rows.length} row(s); ${ok.length} would be accepted, ${rows.length - ok.length} rejected. Nothing was added.`);
-      for (const r of rows) console.log(`Row ${r.row} ${r.accepted ? 'ACCEPTED' : r.rejected_by_you ? 'SKIPPED (you marked it Reject)' : 'REJECTED'}: "${r.claim || '(no claim)'}" (${r.reason})`);
+      for (const r of rows) console.log(`${r.tab ? `${r.tab}, row` : "Row"} ${r.row} ${r.accepted ? 'ACCEPTED' : r.rejected_by_you ? (r.decision ? 'SKIPPED (you marked it Reject)' : 'SKIPPED (no decision on a research statement: Reject)') : 'REJECTED'}: "${r.claim || '(no claim)'}" (${r.reason})`);
       if (ok.length) console.log(`To add the accepted rows: node src/cli.js ledger import ${rest[0]} --company "${company}" --who <your name>${one('--root') ? ` --root ${one('--root')}` : ''}${rest.includes('--replace') ? ' --replace' : ''}`);
     } else if (cmd === 'ledger' && file === 'import') {
       // --replace: the sheet becomes a new version of the whole ledger (every row must pass, or nothing changes).

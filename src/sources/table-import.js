@@ -3,19 +3,22 @@
 // the client marks each row Accept, Edit or Reject, and the usual sheet check and import add only what passes.
 //
 // What code reads: a table whose header row has a "Licensed wording" column, or the Allowed column of a two-column
-// "Allowed | Not allowed" table (the Not allowed column is never read). Each row becomes one draft:
+// "Allowed | Not allowed" table, or the Use Instead column of a "Prohibited Claim | Use Instead" table (the Not allowed
+// and Prohibited Claim columns are never read). A cell with wordings separated by " / " gives one draft per wording.
+// Each wording becomes one draft, located at its own cell:
 //   - claim and quote: the licensed wording, without its outer quotation marks (checked word for word in the file);
 //   - who it is for: the Population cell when it names a group in a few words; a generic population ("General adult
 //     population") is left empty (no restriction); a longer cell goes to Notes for the client to shorten;
 //   - notes: the other cells (grade, topic, labels), and where the row is in the brief.
 // Never drafted: a table under a heading that says its claims are prohibited (red light, do not publish, not permitted,
-// avoid), a table whose header names prohibited claims, a row with text marked "(INTERNAL", a wording under 4 words,
-// and a wording the quote check cannot find.
+// avoid), a table whose header names prohibited claims, a row with text marked "(INTERNAL", a wording under 4 words
+// (2-3 words only when it is the whole cell), a cell saying there is no usable wording, a disclaimer (the FDA statement is handled by rule I1), and a wording the
+// quote check cannot find in its own cell.
 import { listSources, readSource } from './store.js';
-import { quoteCheck, CLAIM_SHEET_HELP, DECISION_HEADER, normQuote } from './ledger.js';
+import { quoteCheck, CLAIM_SHEET_HELP, DECISION_HEADER, WHERE_HEADER, HINT_HEADER, CLAIMS_TAB, RESEARCH_TAB, RESEARCH_LABEL, MIN_SHORT_QUOTE_WORDS, normQuote } from './ledger.js';
 import { labelsAt } from './references.js';
 import { isGenericPopulation } from './bands.js';
-import { xlsxFromRows } from '../facts/load.js';
+import { xlsxFromSheets } from '../facts/load.js';
 
 const CELL = /^(.*?\btable (\d+)) row (\d+) cell (\d+)$/;
 export const WORDING_HEADER = /\blicen[cs]ed\b[^|]*\bwording\b/i;
@@ -28,13 +31,43 @@ const words = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || [])
 export const unquote = (t) => normQuote(t).replace(/^["'“‘]\s*/, '').replace(/\s*["'”’]$/, '').trim();
 
 // A two-column table whose headers are "Allowed" and "Not allowed" (or Permitted / Not permitted, Acceptable /
-// Prohibited, Compliant / Non-compliant…), in either order. Part A reads the Allowed column only (owner, 2026-12-12).
-const ALLOWED_HEADER = /^\s*(?:allowed|permitted|acceptable|approved|compliant)\b/i;
-/** Index of the Allowed column of a two-column "Allowed | Not allowed" header, or -1. */
+// Prohibited, Compliant / Non-compliant…), or "Prohibited Claim" and "Use Instead", in either order. Part A reads the
+// Allowed or Use Instead column only, never the other one (owner, 2026-12-12).
+const ALLOWED_HEADER = /^\s*(?:allowed|permitted|acceptable|approved|compliant)\b|^\s*(?:use|say)\s+instead\b/i;
+/** Index of the Allowed (or Use Instead) column of a two-column "Allowed | Not allowed" header, or -1. */
 export function allowedColumn(header) {
   if (header.length !== 2) return -1;
   const ok = (i) => ALLOWED_HEADER.test(header[i]) && !PROHIBITED.test(header[i]) && !/\bnot\b|\bnon-?/i.test(header[i]) && PROHIBITED.test(header[1 - i]);
   return ok(0) ? 0 : ok(1) ? 1 : -1;
+}
+// Disclaimers and required statements are not claims: never drafted. The FDA statement is checked and added by rule
+// I1 (FDA-DISC-01, src/fix/plan.js); a "consult your healthcare professional" line is a warning, not a claim.
+export const DISCLAIMER = /\bnot been evaluated by the (?:U\.?S\.? )?food and drug administration\b|\bnot intended to diagnose\b|\bconsult (?:with )?(?:your|a) (?:healthcare|health care|medical|doctor|physician|pharmacist)/i;
+export const DISCLAIMER_REASON = 'a disclaimer or required statement, not a claim: left out of the ledger (the FDA statement is handled by rule I1)';
+// A claims cell that says there is no usable wording ("Not usable — do not reference these conditions", "No compliant
+// alternative") is not a claim: never drafted (found on a seen brief, 2026-12-12; a general guard).
+export const NO_WORDING = /\bnot usable\b|\bno (?:compliant|permitted|acceptable) (?:substitute|alternative|wording|framing)\b|\bdo not (?:reference|mention|use|say|publish)\b|^\s*(?:none|n\/a|-+|—)\s*$/i;
+// A cell holding several wordings separated by " / " gives one draft per wording.
+const SPLIT = /\s+\/\s+/;
+
+/** Where Part A reads in one source: the cells of its claims columns, by location -> { table, column }. */
+export function claimsCells(src) {
+  const out = new Map();
+  for (const t of tablesOf(src.paragraphs)) {
+    const header = (t.rows.get(1) || []).map((p) => p?.text.trim() || '');
+    const wc = claimsColumn(t, header);
+    if (wc < 0) continue;
+    for (const [r, cells] of t.rows) if (r > 1 && cells[wc]) out.set(cells[wc].location, { table: t.key, column: header[wc], heading: t.heading });
+  }
+  return out;
+}
+/** The column Part A reads in one table, or -1 when the table is not read (same guards as draftRows). */
+function claimsColumn(t, header) {
+  const ac = allowedColumn(header);
+  const wc = ac >= 0 ? ac : header.findIndex((h) => WORDING_HEADER.test(h));
+  if (wc < 0 || (t.heading && PROHIBITED.test(t.heading))) return -1;
+  if (header.some((h, i) => i !== (ac >= 0 ? 1 - ac : -1) && PROHIBITED.test(h))) return -1;
+  return wc;
 }
 
 /** The tables of one stored source: [{ key, table, rows: Map(row -> [cells]), heading, firstIdx }]. */
@@ -65,10 +98,10 @@ export function tablesOf(paragraphs) {
  */
 export function draftFromTables(root, company, sourceId, { version = null } = {}) {
   const src = readSource(root, company, sourceId, version);
-  return draftRows(src, (quote) => quoteCheck(root, company, { source_id: src.source_id, version: src.version, quote }));
+  return draftRows(src, (quote, location) => quoteCheck(root, company, { source_id: src.source_id, version: src.version, quote, location }));
 }
 
-/** The drafting itself, for one read source; `check(quote)` is the quote check ({ ok, said, location }). */
+/** The drafting itself, for one read source; `check(quote, location)` is the quote check ({ ok, said, location }). */
 export function draftRows(src, check) {
   const out = { source: { id: src.source_id, name: src.name, version: src.version }, tables: [], drafts: [], skipped: [] };
   for (const t of tablesOf(src.paragraphs)) {
@@ -86,34 +119,50 @@ export function draftRows(src, check) {
       const cell = cells[wc];
       const at = `${where}, row ${r}`;
       const text = (p) => p?.text.trim() || '';
-      if (!cell || !text(cell)) { out.skipped.push({ at, reason: 'the licensed wording cell is empty' }); continue; }
+      if (!cell || !text(cell)) { out.skipped.push({ at, reason: `the ${header[wc]} cell is empty` }); continue; }
       if (cells.some((p) => INTERNAL.test(text(p)))) { out.skipped.push({ at, wording: text(cell), reason: 'the row has text marked INTERNAL' }); continue; }
-      const wording = unquote(cell.text);
-      if (words(wording) < 4) { out.skipped.push({ at, wording, reason: `the wording has ${words(wording)} word(s); at least 4 are needed for a quote` }); continue; }
-      const chk = check(wording);
-      if (!chk.ok) { out.skipped.push({ at, wording, reason: `the quote check failed: ${chk.said}` }); continue; }
-      const pop = pc >= 0 ? text(cells[pc]) : '';
-      const short = pop && words(pop) <= SHORT_POPULATION_WORDS && !/[;:]/.test(pop);
-      const notes = [];
-      // The "Not allowed" cell is never read, not even into Notes.
-      cells.forEach((p, i) => { if (i !== wc && i !== pc && !(ac >= 0 && i === 1 - ac) && text(p) && header[i]) notes.push(`${header[i]}: ${text(p)}`); });
-      if (pop && isGenericPopulation(pop)) notes.push(`Population in the brief: ${pop} (no restriction)`);
-      else if (pop && !short) notes.push(`Population in the brief: ${pop}. Write in "Who it is for" only the group the claim is limited to`);
-      const labels = labelsAt(src.paragraphs, { location: cell.location, text: cell.text }).map((l) => l.label);
-      notes.push(`Drafted by code from ${at}`);
-      out.drafts.push({ claim: wording, source: src.name, quote: wording, population: short && !isGenericPopulation(pop) ? pop : '', dose: '', claim_type: '',
-        notes: notes.join('. '), labels, location: chk.location });
+      const parts = normQuote(cell.text).split(SPLIT).map(unquote).filter(Boolean);
+      for (const wording of parts) {
+        const atp = parts.length > 1 ? `${at} (part ${parts.indexOf(wording) + 1} of ${parts.length})` : at;
+        // 2-3 words only when the wording is the whole cell (owner, 2026-12-12); a part of a split cell never is.
+        const whole = parts.length === 1;
+        if (words(wording) < 4 && !(whole && words(wording) >= MIN_SHORT_QUOTE_WORDS)) { out.skipped.push({ at: atp, wording, reason: `the wording has ${words(wording)} word(s); at least 4 are needed for a quote${whole ? '' : ' (part of a cell)'}` }); continue; }
+        if (NO_WORDING.test(wording)) { out.skipped.push({ at: atp, wording, reason: 'the cell says there is no usable wording; not a claim' }); continue; }
+        if (DISCLAIMER.test(wording)) { out.skipped.push({ at: atp, wording, reason: DISCLAIMER_REASON }); continue; }
+        const chk = check(wording, cell.location);
+        if (!chk.ok) { out.skipped.push({ at: atp, wording, reason: `the quote check failed: ${chk.said}` }); continue; }
+        const pop = pc >= 0 ? text(cells[pc]) : '';
+        const short = pop && words(pop) <= SHORT_POPULATION_WORDS && !/[;:]/.test(pop);
+        const notes = [];
+        // The "Not allowed" / "Prohibited Claim" cell is never read, not even into Notes.
+        cells.forEach((p, i) => { if (i !== wc && i !== pc && !(ac >= 0 && i === 1 - ac) && text(p) && header[i]) notes.push(`${header[i]}: ${text(p)}`); });
+        if (pop && isGenericPopulation(pop)) notes.push(`Population in the brief: ${pop} (no restriction)`);
+        else if (pop && !short) notes.push(`Population in the brief: ${pop}. Write in "Who it is for" only the group the claim is limited to`);
+        const labels = labelsAt(src.paragraphs, { location: cell.location, text: cell.text }).map((l) => l.label);
+        notes.push(`Drafted by code from ${atp}`);
+        out.drafts.push({ claim: wording, source: src.name, quote: wording, population: short && !isGenericPopulation(pop) ? pop : '', dose: '', claim_type: '',
+          notes: notes.join('. '), labels, location: chk.location, tier: 'claims_table' });
+      }
     }
   }
   return out;
 }
 
-/** The draft Claim Sheet: the usual columns plus the decision column, left empty for the client. */
+/**
+ * The draft Claim Sheet: the usual columns, where the quote is in the source, the "close to licensed wording" hint,
+ * the kind of draft, and the decision column, left empty for the client. Two tabs, set by code (owner, 2026-12-12):
+ * "From a claims table" (claims, Allowed and Use Instead columns) first; "Research statements" (body text and other
+ * tables), labelled "Research statement, not licensed wording", where an empty decision counts as Reject.
+ */
 export function draftSheetXlsx(drafts) {
-  const header = [...CLAIM_SHEET_HELP[0], DECISION_HEADER];
-  const help = [...CLAIM_SHEET_HELP[1], 'Write Accept, Edit (after changing the row) or Reject. Rows left empty are not imported.'];
-  const rows = drafts.map((d) => [d.claim, d.source, d.quote, d.population, d.dose, d.claim_type, d.notes, '']);
-  return xlsxFromRows([header, help, ...rows], 'Claim Sheet', [40, 34, 60, 28, 22, 20, 50, 22]);
+  const header = [...CLAIM_SHEET_HELP[0], WHERE_HEADER, HINT_HEADER, 'Kind of draft', DECISION_HEADER];
+  const help = (research) => [...CLAIM_SHEET_HELP[1], 'The paragraph or table cell the quote is from. Kept when you import.', 'A hint only: similar wording found in your ledger or in a claims-table draft. Never a match.',
+    research ? 'From body text or a table that is not a claims table.' : 'From a claims, Allowed or Use Instead column.',
+    research ? 'Write Accept or Edit to add a row. Rows left empty count as Reject.' : 'Write Accept, Edit (after changing the row) or Reject. Rows left empty are not imported.'];
+  const row = (d) => [d.claim, d.source, d.quote, d.population, d.dose, d.claim_type, d.notes, d.location || '', d.hint || '', d.tier === 'claims_table' ? CLAIMS_TAB : RESEARCH_LABEL, ''];
+  const widths = [40, 34, 60, 28, 22, 20, 50, 30, 40, 26, 22];
+  const claims = drafts.filter((d) => d.tier === 'claims_table'), research = drafts.filter((d) => d.tier !== 'claims_table');
+  return xlsxFromSheets([{ name: CLAIMS_TAB, rows: [header, help(false), ...claims.map(row)], widths }, { name: RESEARCH_TAB, rows: [header, help(true), ...research.map(row)], widths }]);
 }
 
 /** Find a stored source by id ("S001") or file name, for one company only. */

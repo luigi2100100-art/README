@@ -24,3 +24,6 @@
 Both briefs and their key are seen data from now on (owner). They may be used to check a change, never as an unseen score.
 - `batches.md`: the 12 Part B calls (9 batches plus 1 entry retry and 1 re-ask per brief as listed) with word and paragraph counts and where each key row sat, made with the batching code that ran (1,800-word cap). All batches were under the cap (largest 1,792 words) but two held 226 and 305 paragraphs.
 - After the general fixes (600 words and 40 paragraphs per call, table rows kept whole; Part A reads the Allowed column of "Allowed | Not allowed" tables): seen-data check only, Part A now drafts 4 (S001) and 3 (S002) rows; Part B would make 13 and 12 batches. Not re-run.
+
+## Re-score with correct locations (2026-12-12, free, no model calls)
+`rescore.mjs` scores each draft at the paragraph it was drafted from (the runs' own batching, rebuilt), not the first place its words appear. Results: `score-v2.md`, `score-v2.json`; what changed: `changes-v2.md`. No score changed (Final Version 5/14, Brief (2) 2/16, judgment 0/2 each, wrong 0). One Brief (2) draft was recorded at the wrong paragraph ("Supports normal immune function": recorded paragraph 48, actually table 12 row 4); it was an extra either way. No Claim Sheet location pointed to a prohibited or INTERNAL place.

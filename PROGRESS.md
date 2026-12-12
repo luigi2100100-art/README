@@ -367,8 +367,19 @@ Build order: SPEC_v2.md section 13.
 
 - Brief 3 scored (owner's key, no code changed): main 12/14 (Part A alone 1/14; allowed list 8/8, claims table 4/6), judgment 0/2, required statements 0/2, 42 extras, wrong 0. Seen briefs for comparison: 5/14 and 2/16. Defect found: a draft's Claim Sheet location is the first place its words appear in the file, which showed one draft at a section-8 location though it came from section 9. Details: `tests/brief-drafts/vitamin-d-3/score.md`.
 
+## Ledger drafts: locations, tiers, Use Instead, hints, short quotes, disclaimers (2026-12-12, code only, no paid calls)
+- (1) A draft's location is the paragraph it was drafted from (the quote check takes the location); a draft sheet's "Where in the source" column is kept on import. Re-score with correct locations: no score changed on the two seen briefs or brief 3; one seen draft (an extra) moved.
+- (2) Part A reads the "Use Instead" column of two-column "Prohibited Claim | Use Instead" tables (never the Prohibited Claim column) and splits " / " cells into one draft per wording. New general guard, found on a seen brief: a cell saying there is no usable wording ("Not usable — do not reference…") is never drafted.
+- (3) Tiers set by code: drafts from a claims, Allowed or Use Instead column go on the "From a claims table" tab; everything else on "Research statements" (each row labelled "Research statement, not licensed wording"; empty decision counts as Reject; nothing preselected). The sheet check and import read both tabs.
+- (4) "Close to licensed wording" hint from the ledger or a claims-table draft (shared content words); never a match or merge.
+- (5) 2-3 word quotes only when they are the whole cell or paragraph (also in the ledger's quote check); a part of a " / " cell is not a whole cell. Same-quote merging now ignores case, outer quotes and end punctuation, and no longer merges a quote inside a longer one.
+- (6) Disclaimers and required statements (FDA statement, "consult your healthcare professional") are never drafted; the FDA statement is handled by rule I1.
+- Tests: 296 pass, 0 fail (new: `test/draft-tiers.test.js`, 6 stand-in tests).
+- Part B plan on the two seen briefs with the new code: Final Version 13 calls ~US$0.199 (worst 39, US$0.609); Brief (2) 12 calls ~US$0.183 (worst 36, US$0.559). Not run.
+
 ## Waiting on the owner
-- Decisions after the brief 3 score (including the location defect).
+- Approval for Part B on the two seen briefs (~US$0.382 together).
+- Whether Allowed *lists* (body paragraphs under an "Allowed"/"Lower-risk claims" heading) belong on the claims tab, and whether a 3-word part of a " / " cell may count as a whole wording.
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 

@@ -56,35 +56,47 @@ export const TEMPLATE_HELP = [
 
 /** Rows of the first sheet as arrays of cell strings (shared strings, inline strings and numbers). */
 export function readTemplateRows(bytes) {
+  const sheets = readSheets(bytes, { first: true });
+  if (!sheets.length) throw new FactsError('The spreadsheet has no readable first sheet.');
+  return sheets[0].rows;
+}
+
+/** Every sheet, in workbook order: [{ name, rows }]. `first`: only the first sheet. */
+export function readSheets(bytes, { first = false } = {}) {
   const z = readZip(bytes);
   // Tags may carry a namespace prefix (<x:row>, as some .NET tools write them): compare without it.
   const text = (zz, name) => { const t = textOf(zz, name); return t == null ? t : t.replace(/<(\/?)[A-Za-z_][\w.-]*:/g, '<$1'); };
+  const unxml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
   const shared = [...(text(z, 'xl/sharedStrings.xml') || '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => [...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(''));
   const wb = text(z, 'xl/workbook.xml') || '';
   const rels = text(z, 'xl/_rels/workbook.xml.rels') || '';
-  const rid = /<sheet [^>]*r:id="([^"]+)"/.exec(wb)?.[1];
-  const target = rid && new RegExp(`Id="${rid}"[^>]*Target="([^"]+)"|Target="([^"]+)"[^>]*Id="${rid}"`).exec(rels);
-  const sheetPath = target ? `xl/${(target[1] || target[2]).replace(/^\/?xl\//, '').replace(/^\//, '')}` : 'xl/worksheets/sheet1.xml';
-  const xml = text(z, sheetPath);
-  if (!xml) throw new FactsError('The spreadsheet has no readable first sheet.');
-  const unxml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-  const rows = [];
-  for (const r of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
-    const row = [];
-    for (const c of r[1].matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const ref = /r="([A-Z]+)\d+"/.exec(c[1])?.[1];
-      const type = /t="([^"]+)"/.exec(c[1])?.[1];
-      const body = c[2] || '';
-      let v = '';
-      if (type === 's') v = shared[+/<v>([^<]*)<\/v>/.exec(body)?.[1]] ?? '';
-      else if (type === 'inlineStr') v = [...body.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join('');
-      else v = /<v>([^<]*)<\/v>/.exec(body)?.[1] ?? '';
-      const col = ref ? ref.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1 : row.length;
-      row[col] = unxml(String(v)).trim();
+  const list = [...wb.matchAll(/<sheet ([^>]*)\/?>/g)].map((m) => ({ name: unxml(/name="([^"]*)"/.exec(m[1])?.[1] || ''), rid: /r:id="([^"]+)"/.exec(m[1])?.[1] }));
+  if (!list.length) list.push({ name: 'Sheet1', rid: null });
+  const out = [];
+  for (const sh of first ? list.slice(0, 1) : list) {
+    const target = sh.rid && new RegExp(`Id="${sh.rid}"[^>]*Target="([^"]+)"|Target="([^"]+)"[^>]*Id="${sh.rid}"`).exec(rels);
+    const sheetPath = target ? `xl/${(target[1] || target[2]).replace(/^\/?xl\//, '').replace(/^\//, '')}` : 'xl/worksheets/sheet1.xml';
+    const xml = text(z, sheetPath);
+    if (!xml) continue;
+    const rows = [];
+    for (const r of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
+      const row = [];
+      for (const c of r[1].matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const ref = /r="([A-Z]+)\d+"/.exec(c[1])?.[1];
+        const type = /t="([^"]+)"/.exec(c[1])?.[1];
+        const body = c[2] || '';
+        let v = '';
+        if (type === 's') v = shared[+/<v>([^<]*)<\/v>/.exec(body)?.[1]] ?? '';
+        else if (type === 'inlineStr') v = [...body.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join('');
+        else v = /<v>([^<]*)<\/v>/.exec(body)?.[1] ?? '';
+        const col = ref ? ref.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1 : row.length;
+        row[col] = unxml(String(v)).trim();
+      }
+      rows.push(Array.from(row, (x) => x ?? ''));
     }
-    rows.push(Array.from(row, (x) => x ?? ''));
+    out.push({ name: sh.name, rows });
   }
-  return rows;
+  return out;
 }
 
 const UNIT = /^(\d+(?:[.,]\d+)?)\s*(mg|g|mcg|µg|ug|IU|billion CFU|CFU|mL)$/i;
@@ -131,23 +143,29 @@ export function templateXlsx(facts = null) {
 
 /** A one-sheet .xlsx from rows of strings and numbers (first row bold and frozen). */
 export function xlsxFromRows(rows, sheetName = 'Sheet1', widths = [24, 38, 22, 80]) {
-  const cell = (v, r, c) => {
-    const ref = `${String.fromCharCode(65 + c)}${r + 1}`;
-    if (typeof v === 'number') return `<c r="${ref}"><v>${v}</v></c>`;
-    return v === '' ? '' : `<c r="${ref}" t="inlineStr"${r === 0 ? ' s="1"' : ''}><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
-  };
-  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((row, r) => `<row r="${r + 1}">${row.map((v, c) => cell(v, r, c)).join('')}</row>`).join('')}</sheetData></worksheet>`;
-  const files = {
-    '[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
-    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-    'xl/workbook.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${esc(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
-    'xl/_rels/workbook.xml.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
-    'xl/styles.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>',
-    'xl/worksheets/sheet1.xml': sheet,
-  };
-  return zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strToU8(v)])), { level: 6 });
+  return xlsxFromSheets([{ name: sheetName, rows, widths }]);
 }
 
+/** An .xlsx with several sheets: [{ name, rows, widths }] (each first row bold and frozen). Names: 31 characters at most. */
+export function xlsxFromSheets(sheets) {
+  const colName = (c) => (c < 26 ? String.fromCharCode(65 + c) : String.fromCharCode(64 + Math.floor(c / 26)) + String.fromCharCode(65 + (c % 26)));
+  const cell = (v, r, c) => {
+    const ref = `${colName(c)}${r + 1}`;
+    if (typeof v === 'number') return `<c r="${ref}"><v>${v}</v></c>`;
+    return v === '' || v == null ? '' : `<c r="${ref}" t="inlineStr"${r === 0 ? ' s="1"' : ''}><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+  };
+  const sheetXml = ({ rows, widths = [24, 38, 22, 80] }) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((row, r) => `<row r="${r + 1}">${row.map((v, c) => cell(v, r, c)).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  for (const sh of sheets) if (!sh.name || sh.name.length > 31 || /[\\/?*[\]:]/.test(sh.name)) throw new FactsError(`"${sh.name}" cannot be a sheet name (31 characters at most, none of \\ / ? * [ ] :)`);
+  const files = {
+    '[Content_Types].xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    '_rels/.rels': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh, i) => `<sheet name="${esc(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    'xl/styles.xml': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>',
+  };
+  sheets.forEach((sh, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = sheetXml(sh); });
+  return zipSync(Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strToU8(v)])), { level: 6 });
+}
 export function rowsFromFacts(f) {
   const rows = [['Product name', '', f.product_name], ['Serving size', '', f.serving_size]];
   if (f.servings_per_container) rows.push(['Servings per container', '', f.servings_per_container]);

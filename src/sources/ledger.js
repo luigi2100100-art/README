@@ -1,17 +1,19 @@
 // Step 8 part 3 (code only, no model calls): the claim ledger and the source-quote check (SPEC 3.4).
 // Every entry carries a quote that must appear word for word in the stored text of the named source file and version:
-// only spacing and typographic quotes are normalised, the quote is at least 4 words, and it lies within one paragraph.
+// only spacing and typographic quotes are normalised, the quote is at least 4 words (or 2-3 words that are a whole
+// table cell or paragraph), and it lies within one paragraph.
 // No quote, no entry. When a source gets a new version, entries that point at it are re-checked against it.
 // The ledger is versioned per company; a report records the ledger version used. Bands (part 4) are not built here.
 import fs from 'node:fs';
 import path from 'node:path';
 import { companyDir, readSource, listSources, addSource, SourceError } from './store.js';
-import { xlsxFromRows, readTemplateRows } from '../facts/load.js';
+import { xlsxFromRows, readTemplateRows, readSheets } from '../facts/load.js';
 import { norm } from '../detect/detect.js';
 import { linkPassage } from './references.js';
 
 export const CLAIM_TYPES = ['structure_function', 'safety', 'comparative', 'dose', 'population', 'other'];
 export const MIN_QUOTE_WORDS = 4;
+export const MIN_SHORT_QUOTE_WORDS = 2;
 const HEDGES = /\b(may|might|can|could|help|helps|supports?|promotes?|contributes?)\b/gi;
 const CITED = /\([^()]*\b(?:19|20)\d{2}[a-z]?\)|\[[A-Z]?\d+(?:\.\d+)?(?::\s*[\d,\s–-]+)?\]|\bet al\.?/;
 
@@ -19,19 +21,33 @@ const CITED = /\([^()]*\b(?:19|20)\d{2}[a-z]?\)|\[[A-Z]?\d+(?:\.\d+)?(?::\s*[\d,
 export const normQuote = (t) => String(t ?? '').replace(/[‘’‛′]/g, "'").replace(/[“”‟″]/g, '"').replace(/[\s   ]+/g, ' ').trim();
 /** The key a page claim is remembered by (the same in src/sources/bands.js). */
 export const claimNorm = (t) => norm(normQuote(t)).replace(/[.!?;:,]+$/, '').trim();
+/** A paragraph or quote without outer quotation marks and end punctuation, lower case: for "the whole cell" checks. */
+export const wholeText = (t) => normQuote(t).replace(/^["'“‘]\s*/, '').replace(/\s*["'”’]$/, '').replace(/[.;:,!]+$/, '').replace(/\s*["'”’]$/, '').trim().toLowerCase();
 const wordCount = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 
 /**
  * The source-quote check. Returns { ok, said, location?, paragraph? }. A source of another company is "not found".
  */
-export function quoteCheck(root, company, { source_id, version = null, quote }) {
+export function quoteCheck(root, company, { source_id, version = null, quote, location = null }) {
   const q = normQuote(quote);
   if (!q) return { ok: false, said: 'no quote' };
-  if (wordCount(q) < MIN_QUOTE_WORDS) return { ok: false, said: `the quote has ${wordCount(q)} word(s); at least ${MIN_QUOTE_WORDS} are needed` };
+  const n = wordCount(q);
+  if (n < MIN_SHORT_QUOTE_WORDS) return { ok: false, said: `the quote has ${n} word(s); at least ${MIN_QUOTE_WORDS} are needed (or ${MIN_SHORT_QUOTE_WORDS}-${MIN_QUOTE_WORDS - 1} words that are a whole table cell or paragraph)` };
   let src;
   try { src = readSource(root, company, source_id, version); } catch (e) { if (e instanceof SourceError) return { ok: false, said: e.message }; throw e; }
-  const p = src.paragraphs.find((x) => normQuote(x.text).includes(q));
+  // A short quote (2-3 words) counts only when it is the whole table cell or the whole paragraph (owner, 2026-12-12).
+  const fits = (x) => (n >= MIN_QUOTE_WORDS ? normQuote(x.text).includes(q) : wholeText(x.text) === wholeText(q));
+  // With a location (a draft knows the paragraph it came from), the quote must be in that paragraph; the location
+  // recorded is that paragraph, never the first place the same words appear (owner, 2026-12-12).
+  if (location) {
+    const at = src.paragraphs.find((x) => x.location === location);
+    if (!at) return { ok: false, said: `${src.name} (version ${src.version}) has no ${location}` };
+    if (!fits(at)) return { ok: false, said: n >= MIN_QUOTE_WORDS ? `the quote is not in ${src.name} (version ${src.version}), ${location}, word for word` : `a ${n}-word quote must be the whole of ${location}` };
+    return { ok: true, said: `found in ${src.name}, version ${src.version}, ${at.location}`, location: at.location, paragraph: at.text, source: src };
+  }
+  const p = src.paragraphs.find(fits);
   if (!p) {
+    if (n < MIN_QUOTE_WORDS) return { ok: false, said: `the quote has ${n} word(s); at least ${MIN_QUOTE_WORDS} are needed unless it is a whole table cell or paragraph of ${src.name} (version ${src.version}), and it is not` };
     const across = normQuote(src.paragraphs.map((x) => x.text).join(' ')).includes(q);
     return { ok: false, said: across ? `the quote runs across two paragraphs of ${src.name} (version ${src.version}); quote within one paragraph` : `the quote is not in ${src.name} (version ${src.version}) word for word` };
   }
@@ -55,13 +71,14 @@ const strengthOf = (src, paragraph) => (src.kind === 'label' ? 'label_fact' : CI
 
 /**
  * Add one ledger entry. The quote check must pass, or nothing is added (SourceError with the reason).
- * entry: { claim_text, source_id, source_quote, version?, claim_type?, population?, dose_or_condition?, notes? }
+ * entry: { claim_text, source_id, source_quote, version?, location?, claim_type?, population?, dose_or_condition?, notes? }
+ * location: the paragraph the quote is from (a draft sheet's "Where in the source"); without it, the first paragraph holding it.
  */
 export function addEntry(root, company, entry, { who, at, batch = false }) {
   if (!who || !String(who).trim()) throw new SourceError('who added the entry is needed');
   if (!String(entry.claim_text || '').trim()) throw new SourceError('the claim wording is needed');
   if (entry.claim_type && !CLAIM_TYPES.includes(entry.claim_type)) throw new SourceError(`claim type must be one of: ${CLAIM_TYPES.join(', ')}`);
-  const chk = quoteCheck(root, company, { source_id: entry.source_id, version: entry.version ?? null, quote: entry.source_quote });
+  const chk = quoteCheck(root, company, { source_id: entry.source_id, version: entry.version ?? null, quote: entry.source_quote, location: entry.location || null });
   if (!chk.ok) throw new SourceError(`No quote, no entry: ${chk.said}.`);
   const l = readLedger(root, company);
   const rec = {
@@ -151,10 +168,17 @@ export const claimSheetXlsx = ({ files = [] } = {}) => {
 function sheetColumns(header) {
   const h = header.map((x) => String(x ?? '').trim().toLowerCase());
   const at = (name) => h.indexOf(name.toLowerCase());
-  if (at('Claim') < 0) return { claim: 0, file: 1, quote: 2, population: 3, dose: 4, type: 5, notes: 6, decision: -1 };
+  if (at('Claim') < 0) return { claim: 0, file: 1, quote: 2, population: 3, dose: 4, type: 5, notes: 6, decision: -1, where: -1 };
   const [claim, file, quote, population, dose, type, notes] = CLAIM_SHEET_HELP[0].map(at);
-  return { claim, file, quote, population, dose, type, notes, decision: at(DECISION_HEADER) };
+  return { claim, file, quote, population, dose, type, notes, decision: at(DECISION_HEADER), where: at(WHERE_HEADER) };
 }
+// A draft sheet's extra columns: where the quote is in the source (kept on import), and a hint (never checked).
+export const WHERE_HEADER = 'Where in the source';
+export const HINT_HEADER = 'Close to licensed wording';
+// The draft sheet's second tab: research statements, not licensed wording. An empty decision there counts as Reject.
+export const RESEARCH_TAB = 'Research statements';
+export const RESEARCH_LABEL = 'Research statement, not licensed wording';
+export const CLAIMS_TAB = 'From a claims table';
 
 /**
  * Check each row of a filled-in Claim Sheet, writing nothing: the same checks the import makes.
@@ -163,23 +187,29 @@ function sheetColumns(header) {
  * Returns { rows: [{ row, claim, accepted, reason, source, location, decision }] }.
  */
 export function checkClaimSheet(root, company, bytes, { product = null, replace = false } = {}) {
-  const rows = readTemplateRows(bytes);
-  const col = sheetColumns(rows[0] || []);
+  // Every tab is read (a draft sheet has "From a claims table" and "Research statements"); a plain sheet has one.
+  const sheets = readSheets(bytes);
   const sources = listSources(root, company, { product });
   const existing = replace ? [] : listEntries(root, company).entries;
   const seen = new Map();
   const out = [];
+  for (const sheet of sheets) {
+  const rows = sheet.rows;
+  const col = sheetColumns(rows[0] || []);
+  const research = sheet.name === RESEARCH_TAB;
   for (const [k, row] of rows.entries()) {
-    const cell = (i) => (i >= 0 ? String(row[i] ?? '').trim() : '');
-    const [claim, file, quote, population, dose, type, notes, decision] = ['claim', 'file', 'quote', 'population', 'dose', 'type', 'notes', 'decision'].map((c) => cell(col[c]));
+    const cell = (i) => (i >= 0 && i != null ? String(row[i] ?? '').trim() : '');
+    const [claim, file, quote, population, dose, type, notes, decision, where] = ['claim', 'file', 'quote', 'population', 'dose', 'type', 'notes', 'decision', 'where'].map((c) => cell(col[c]));
     if (k === 0 || claim === CLAIM_SHEET_HELP[1][0] || (!claim && !file && !quote)) continue;
     const d = decision.toLowerCase();
-    const r = { row: k + 1, claim, accepted: false, reason: '', source: file || null, location: null, decision: col.decision >= 0 ? d || null : null,
-      entry: { claim_text: claim, source_quote: quote, population, dose_or_condition: dose, claim_type: type || null, notes, event: d === 'edit' ? 'edited by the client from a draft' : d === 'accept' ? 'accepted by the client from a draft' : null } };
+    const r = { row: k + 1, ...(sheets.length > 1 ? { tab: sheet.name } : {}), claim, accepted: false, reason: '', source: file || null, location: null, decision: col.decision >= 0 ? d || null : null,
+      entry: { claim_text: claim, source_quote: quote, location: where || null, population, dose_or_condition: dose, claim_type: type || null, notes, event: d === 'edit' ? 'edited by the client from a draft' : d === 'accept' ? 'accepted by the client from a draft' : null } };
     out.push(r);
     const matches = sources.filter((x) => x.name === file);
     const key = `${claimNorm(claim)}|${normQuote(quote).toLowerCase()}`;
     if (col.decision >= 0 && d === 'reject') { r.reason = 'you marked it Reject; not added'; r.rejected_by_you = true; continue; }
+    // Research statements are Reject unless the client writes Accept or Edit; nothing there is preselected.
+    if (research && col.decision >= 0 && !d) { r.reason = 'research statement with no decision: counts as Reject; not added'; r.rejected_by_you = true; continue; }
     if (col.decision >= 0 && !SHEET_DECISIONS.includes(d)) r.reason = d ? `the decision must be Accept, Edit or Reject (it says "${decision}")` : 'no decision yet: write Accept, Edit or Reject';
     else if (!claim) r.reason = 'the claim cell is empty';
     else if (type && !CLAIM_TYPES.includes(type)) r.reason = `claim type must be one of: ${CLAIM_TYPES.join(', ')}`;
@@ -189,12 +219,13 @@ export function checkClaimSheet(root, company, bytes, { product = null, replace 
     else if (seen.has(key)) r.reason = `same claim and quote as row ${seen.get(key)}`;
     else {
       const dup = existing.find((e) => `${claimNorm(e.claim_text)}|${e.source_quote.toLowerCase()}` === key);
-      const chk = quoteCheck(root, company, { source_id: matches[0].id, version: null, quote });
+      const chk = quoteCheck(root, company, { source_id: matches[0].id, version: null, quote, location: where || null });
       if (dup) r.reason = `already in the ledger as ${dup.id}`;
       else if (!chk.ok) r.reason = `No quote, no entry: ${chk.said}`;
       else Object.assign(r, { accepted: true, reason: `quote found word for word in ${chk.source.name} version ${chk.source.version}, ${chk.location}`, source_id: matches[0].id, location: chk.location });
     }
-    if (r.accepted) seen.set(key, r.row);
+    if (r.accepted) seen.set(key, `${r.tab ? `${r.tab} ` : ''}${r.row}`);
+  }
   }
   return { rows: out };
 }

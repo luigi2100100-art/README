@@ -144,7 +144,10 @@ test('table drafts (Part A) come first; the same quote from the model is merged;
   assert.match(steroid.notes.join(' '), /Already in your ledger as L001/);
   // The drafts go on a Claim Sheet; nothing is imported until the client decides each row.
   const sheet = draftSheetXlsx(sheetRows(r.drafts));
-  assert.ok(checkClaimSheet(root, 'Co', sheet).rows.every((x) => !x.accepted && /no decision yet/.test(x.reason)));
+  const rows = checkClaimSheet(root, 'Co', sheet).rows;
+  assert.ok(rows.every((x) => !x.accepted));
+  assert.ok(rows.filter((x) => x.tab === 'From a claims table').every((x) => /no decision yet/.test(x.reason)));
+  assert.ok(rows.filter((x) => x.tab === 'Research statements').every((x) => /counts as Reject/.test(x.reason)));
 });
 
 test('plan: calls and cost counted, nothing sent', () => {

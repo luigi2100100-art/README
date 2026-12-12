@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { ROOT } from './helpers.js';
 import { addSource } from '../src/sources/store.js';
-import { checkClaimSheet, importClaimSheet, listEntries, CLAIM_SHEET_HELP, DECISION_HEADER, claimSheetXlsx } from '../src/sources/ledger.js';
+import { checkClaimSheet, importClaimSheet, listEntries, CLAIM_SHEET_HELP, DECISION_HEADER, WHERE_HEADER, HINT_HEADER, RESEARCH_TAB, CLAIMS_TAB, RESEARCH_LABEL, claimSheetXlsx } from '../src/sources/ledger.js';
 import { draftFromTables, draftRows, draftSheetXlsx, unquote } from '../src/sources/table-import.js';
 import { differences } from '../src/sources/bands.js';
 import { xlsxFromRows, readTemplateRows } from '../src/facts/load.js';
@@ -47,7 +47,7 @@ test('guards: prohibited headings or columns, INTERNAL text, short wordings and 
   const header = ['Licenced Wording', 'Population', 'Evidence'];
   const src = fake([
     ['Body paragraph 1', '5.1 Permitted claims'],
-    ...table(1, [header, ['“Supports normal muscle function in adults.”', 'Adults', '[P1: 1]'], ['“Supports energy (INTERNAL: check with legal).”', 'Adults', '[P2: 1]'], ['“Supports bones.”', 'Adults', '[P3: 1]']]),
+    ...table(1, [header, ['“Supports normal muscle function in adults.”', 'Adults', '[P1: 1]'], ['“Supports energy (INTERNAL: check with legal).”', 'Adults', '[P2: 1]'], ['“Bones.”', 'Adults', '[P3: 1]']]),
     ['Body paragraph 2', '5.2 Prohibited claims (do not publish)'],
     ...table(2, [header, ['“Cures fatigue in all adults quickly.”', 'Adults', '[P4: 1]']]),
     ['Body paragraph 3', '5.3 More claims'],
@@ -59,7 +59,7 @@ test('guards: prohibited headings or columns, INTERNAL text, short wordings and 
   assert.match(r.tables[1].reason, /heading says these claims are not to be used: "5\.2 Prohibited claims/);
   assert.match(r.tables[2].reason, /columns name prohibited claims/);
   assert.deepEqual(r.drafts.map((d) => [d.claim, d.population]), [['Supports normal muscle function in adults.', ''], ['May support normal bone strength in older adults.', 'Older adults']]);
-  assert.deepEqual(r.skipped.map((x) => x.reason), ['the row has text marked INTERNAL', 'the wording has 2 word(s); at least 4 are needed for a quote']);
+  assert.deepEqual(r.skipped.map((x) => x.reason), ['the row has text marked INTERNAL', 'the wording has 1 word(s); at least 4 are needed for a quote']);
   // A quote the check cannot find is not drafted.
   const r2 = draftRows(src, () => ({ ok: false, said: 'the quote is not in brief.docx (version 1) word for word' }));
   assert.equal(r2.drafts.length, 0);
@@ -74,10 +74,11 @@ test('draft sheet: the client marks Accept, Edit or Reject; rows without a decis
   const drafts = draftFromTables(root, 'Co', 'S001').drafts;
   const sheet = draftSheetXlsx(drafts);
   const rows = readTemplateRows(sheet);
-  assert.deepEqual(rows[0], [...CLAIM_SHEET_HELP[0], DECISION_HEADER]);
+  assert.deepEqual(rows[0], [...CLAIM_SHEET_HELP[0], WHERE_HEADER, HINT_HEADER, 'Kind of draft', DECISION_HEADER]);
+  const D = rows[0].indexOf(DECISION_HEADER);
   assert.equal(checkClaimSheet(root, 'Co', sheet).rows.filter((r) => r.accepted).length, 0, 'no decisions yet: nothing would be added');
   // The client decides: Accept, Edit (with a changed "who it is for"), Reject, and one left empty.
-  rows[2][7] = 'Accept'; rows[3][7] = 'edit'; rows[3][3] = 'Adults'; rows[4][7] = 'Reject';
+  rows[2][D] = 'Accept'; rows[3][D] = 'edit'; rows[3][3] = 'Adults'; rows[4][D] = 'Reject';
   const filled = xlsxFromRows(rows, 'Claim Sheet');
   const chk = checkClaimSheet(root, 'Co', filled).rows;
   assert.deepEqual(chk.map((r) => [r.accepted, r.decision]), [[true, 'accept'], [true, 'edit'], [false, 'reject'], [false, null]]);
@@ -122,7 +123,7 @@ test('"Allowed | Not allowed" tables: only the Allowed column is drafted, in eit
   const src = fake([
     ['Body paragraph 1', '5. Claim Wording'],
     ...table(1, [['Allowed', 'Not allowed'], ['Supports normal muscle function in adults', 'Cures muscle weakness in everyone'], ['Helps maintain normal energy levels daily', 'Boosts energy instantly'],
-      ['Short one', 'Prevents fatigue'], ['May support restful sleep (INTERNAL: check)', 'Treats insomnia fast'], ['', 'Reverses ageing completely today']]),
+      ['Short', 'Prevents fatigue'], ['May support restful sleep (INTERNAL: check)', 'Treats insomnia fast'], ['', 'Reverses ageing completely today']]),
     ...table(2, [['Not permitted', 'Permitted wording'], ['Guaranteed results for every athlete', 'May help support training recovery']]),
     ...table(3, [['Allowed', 'Not allowed', 'Notes'], ['Supports normal bone health daily', 'Builds bones', 'x']]),
     ['Body paragraph 9', '6. Red-Light Claims (Avoid)'],

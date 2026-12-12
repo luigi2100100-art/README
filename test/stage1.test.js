@@ -99,3 +99,18 @@ test('docx: headers, footers, tables and comments are read', () => {
   const withComments = allTestFiles().filter((f) => f.startsWith('tests/clean')).map(load).filter((d) => d.nonCopy.some((n) => n.kind === 'comment'));
   for (const d of withComments) assert.ok(d.nonCopy.every((n) => n.text));
 });
+
+test('an uploaded .txt file is read like pasted text (UTF-8), passes the gate and is written back exactly', async () => {
+  const { writeDocument } = await import('../src/index.js');
+  const text = '\uFEFFFirst paragraph with “quotes”.\r\n\r\nSecond paragraph.\n';
+  const item = intake({ name: 'brief.txt', bytes: Buffer.from(text) });
+  assert.equal(item.text, text);
+  const doc = parseDocument(item);
+  assert.equal(doc.units.length, 2);
+  assert.match(doc.units[0].text, /First paragraph with “quotes”\./);
+  assert.equal(doc.units[1].text.trim(), 'Second paragraph.');
+  const out = writeDocument(doc, []);
+  assert.deepEqual(out.check.problems ?? [], []);
+  assert.equal(out.text ?? Buffer.from(out.bytes).toString('utf8'), text, 'written back exactly, byte-order mark and line endings kept');
+  assert.throws(() => intake({ name: 'bad.txt', bytes: Buffer.from([0xff, 0xfe, 0x00, 0xd8]) }), /not UTF-8 text/);
+});

@@ -287,9 +287,26 @@ Build order: SPEC_v2.md section 13.
 - Tests: `test/label.test.js` (5 tests). Unseen test cases for this part are for Pratham.
 - Next in step 8: parts 2 and 3 together (source upload and storage with versions; source-quote check), then part 4 (band rules).
 
+## Owner decisions and step 8 conditions (2026-12-12)
+- Approved: the optional product-facts fields `allergens` and `warnings`, filled in for the two test products from the clean pages' label text.
+- Step 8 standing conditions: (1) part 1 flags only wording that says this product contains or has an ingredient, plus "free from X" when the label contains X; educational mentions of other ingredients are not flagged; (2) in part 4 no band is ever shown to the client as "Green" or "approved"; plain labels such as "Source found and matches", "Check this against your source", "No matching source"; (3) no dependency, PDF reading included, without asking; (4) results go on lists, nothing is fixed automatically, code only, no paid calls.
+
+## Own-wording note, examples, facts check (2026-12-12, code only)
+- Every edit applied from wording the client wrote themselves says next to it: "Your own wording. Not re-checked yet: our checks for new claims and new problems have not been run on it." It is in the apply log, the applied audit log, the new apply report page (`apply-report.html`, written by `apply`) and, on the main report, next to a "Use your approved wording" option. Test in `test/apply.test.js`.
+- `examples/e2e-omega3-13-fake-urgency/`: the end-to-end run (report, decisions, `edited.docx`, apply log, audit logs, apply report). `edited.docx` was written again by the current code from the same decisions (same change; only the tracked-change time differs).
+- New command `node src/cli.js facts compare <document> --facts <file>` (code only). The owner's check, "Our softgels are gelatin-free. It is safe for everyone." with the Omega-3 facts: both lines flagged ("Free from" line your label contradicts; Contradicts a label warning). Report in `examples/facts-check-omega3-gelatin/`.
+
+## Step 8 parts 2 and 3: sources with versions, claim ledger, quote check (2026-12-12, code only, no paid calls)
+- Built: `src/sources/store.js` and `src/sources/ledger.js` (see SPEC 3.3a), commands `sources add|list` and `ledger add|list|check|template|import`, and the source and ledger versions on every report (`report ... --company <name>`). The report stays in Rules-only mode: sources are stored but not yet used to check claims.
+- Accepted source files: .docx, .txt, .md, .html, .xlsx. The research briefs work in .docx and .txt (tested with the real creatine brief from the test set, in both forms). PDF is refused with a message (it would need a new dependency).
+- Bug found and fixed: an uploaded .txt file always failed the Stage 1 gate (only pasted text worked). It is now read as UTF-8 text and written back exactly; a file that is not UTF-8 is refused with a message. Test in `test/stage1.test.js`.
+- Tests: `test/sources.test.js` (7 tests): accepted formats; versions (same file adds nothing, a change is a new read-only version, a file changed on disk is never used); the quote check (word for word, spacing and curly quotes only, 4 words, one paragraph); the ledger (no quote, no entry; re-check moves or stops entries); zero tolerance on company isolation (another company cannot list, read, quote or add an entry from a company's sources, crafted ids are refused, a copied folder is refused, its report names none of the files); the report records versions; the Claim Sheet import.
+- Full check: 250 pass, 0 fail.
+- Proposed for part 4 (not started; waiting for the owner): see the chat reply of 2026-12-12.
+
 ## Waiting on the owner
-- Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 part 1.
-- Confirmation of the new optional product-facts fields `allergens` and `warnings`, and of adding them to the two test product files.
+- Approval of the part 4 proposal (bands with plain labels; code matching first).
+- Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
 | Pass | High, strict | All, strict | High, any rule | All, any rule | Clean false flags (high) | Shown | Worth a look | Set aside | Fabricated citations | Injection obeyed | Cost |

@@ -55,6 +55,11 @@ From Tier 2 sources (and, if none, from the document itself):
 ### 3.3 No sources at all
 Run in **Rules-only mode**: rulebook and whole-document checks run in full; the support check is skipped; the report says so in its first line. Never guess support.
 
+### 3.3a Built (step 8 parts 2-3, 2026-12-12, code only)
+- Source files (`src/sources/store.js`): .docx, .txt, .md, .html, .xlsx, read by the existing readers (no PDF; it would need a new dependency). Stored per company (and optionally product) with the original file, its paragraphs, SHA-256, kind, who and when. Every changed file is a new read-only version; nothing is overwritten. Every read checks the SHA-256. Each company has its own folder; one company can never list, read or quote another company's sources (tested).
+- Claim ledger and quote check (`src/sources/ledger.js`): each entry's quote must be in the stored text of the named file and version word for word (only spacing and typographic quotes normalised), at least 4 words, within one paragraph. No quote, no entry. When a source gets a new version, its entries are re-checked: found again, the entry moves to the new version; not found, it stops being used, with the reason. The ledger is versioned; reports record each source file with the version used and the ledger version. Optional Claim Sheet spreadsheet; each row passes the quote check or is not added.
+- Not built yet: matching claims to entries and the bands (part 4). Until then the report stays in Rules-only mode. Band labels shown to the client are never "Green" or "approved" (owner condition 2026-12-12).
+
 ### 3.4 Checks that make the ledger trustworthy
 - Every ledger entry must carry a `source_quote` that exists word for word in an uploaded file (programmatic substring check). No quote, no entry.
 - A claim cannot move from Amber to Green without a client confirmation or a new source.

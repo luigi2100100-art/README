@@ -145,7 +145,7 @@ ${r.voice ? voiceHtml(r.voice) : ''}
   if (all) all.addEventListener('click', function () { document.querySelectorAll('input[data-recommended]').forEach(function (x) { x.checked = true; sync(x); }); });
 })();
 </script>
-<footer>${m.stale_rules.map((s) => `<p>${esc(s)}</p>`).join('')}<p>Files: ${esc(r.files.join(', '))}. Run reference ${esc(m.detection_run)}.</p><p>${esc(m.not_legal_advice)}</p></footer>
+<footer>${m.stale_rules.map((s) => `<p>${esc(s)}</p>`).join('')}${m.sources ? `<p>Your sources on file: ${m.sources.files.length ? m.sources.files.map((f) => `${esc(f.name)} (version ${f.version}, SHA-256 ${esc(f.sha256.slice(0, 12))}…)`).join('; ') : 'none'}. Claim ledger version ${m.sources.ledger_version} (${m.sources.ledger_entries} entr${m.sources.ledger_entries === 1 ? 'y' : 'ies'}). They are stored but not yet used to check claims.</p>` : ''}<p>Files: ${esc(r.files.join(', '))}. Run reference ${esc(m.detection_run)}.</p><p>${esc(m.not_legal_advice)}</p></footer>
 </body></html>
 `;
 }

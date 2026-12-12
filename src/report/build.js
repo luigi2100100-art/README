@@ -179,7 +179,7 @@ export function contradictedClaims(doc, unit, findings) {
  * Build the report for one document.
  * @returns report object (also the source of the HTML page and the audit log).
  */
-export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null, voice = null, mismatches = null }) {
+export function buildReport({ doc, detection, fix, rb, product = null, channel, documentName, run = {}, requiredTexts = [], at, clientRules = [], company = null, voice = null, mismatches = null, sources = null }) {
   // Report gate: never show an item whose quote is not in the document or whose ids are not in the rulebook.
   let gateDropped = 0;
   const passes = (i) => {
@@ -428,6 +428,10 @@ export function buildReport({ doc, detection, fix, rb, product = null, channel, 
       mode: RULES_ONLY_BANNER, rulebook_version: rb.version, rulebook_reviewed: rb.manifest?.last_reviewed || null,
       provider: run.provider || null, models: run.models || null, detection_run: run.run_id || null, generated_at: at, generated_readable: readableDate(at), rulebook_reviewed_readable: readableDate(rb.manifest?.last_reviewed),
       not_legal_advice: NOT_LEGAL_ADVICE, stale_rules: staleScopes(rb, new Date(at)).map((s) => s.message),
+      // The company's stored sources and ledger, with the versions this report used (step 8 parts 2-3). Not yet used to
+      // check claims: the support check and bands come later (part 4), so the report stays in Rules-only mode.
+      sources: sources ? { store_version: sources.store_version, ledger_version: sources.ledger_version ?? 0, ledger_entries: sources.ledger_entries ?? 0,
+        files: sources.sources.map((s) => ({ id: s.id, name: s.name, kind: s.kind, version: s.version, sha256: s.sha256 })) } : null,
     },
     summary_line: `${issueCount} issue${issueCount === 1 ? '' : 's'}: ${counts.fixed} fixed automatically, ${decisions.length} need${decisions.length === 1 ? 's' : ''} your decision${cards.length !== decisions.length ? ` (${cards.length} card${cards.length === 1 ? '' : 's'})` : ''}, ${counts.left_untouched} left untouched${cm ? `, ${cm} fact${cm === 1 ? '' : 's'} that do${cm === 1 ? 'es' : ''} not match your product` : ''}${keptEarlier.length ? `, ${keptEarlier.length} kept because of your earlier choice` : ''}.`,
     counts: { ...counts, earlier_choice_cards: cards.filter((c) => c.earlier_choice).length, statement_findings: onStatement.length, kept_earlier: keptEarlier.length, decision_issues: decisions.length, worth_a_look: worthALook.length, set_aside: setAside.length, words: docWords, decisions_per_1000_words: docWords ? +(1000 * cards.length / docWords).toFixed(1) : 0, report_gate_dropped: gateDropped, file_level_failure: fix.summary.file_level_failure },

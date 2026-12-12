@@ -25,14 +25,14 @@ if (cmd === 'report') {
   const args = [file, ...rest];
   // Options: --memory <file.json> remembered client choices; --company <name> and --store <file> client-protected text.
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
-  const flagged = new Set(['--memory', '--company', '--store', '--choices'].flatMap((n) => { const i = args.indexOf(n); return i >= 0 ? [i, i + 1] : []; }));
+  const flagged = new Set(['--memory', '--company', '--store', '--choices', '--sources'].flatMap((n) => { const i = args.indexOf(n); return i >= 0 ? [i, i + 1] : []; }));
   const clientRules = opt('--memory') ? JSON.parse(fs.readFileSync(opt('--memory'), 'utf8')) : [];
   const dirs = args.filter((a, i) => !flagged.has(i));
   const at = runTimestamp();
   const outRoot = path.join(dirs[0], 'reports');
   const { DEFAULT_STORE } = await import('./voice/protected-store.js');
   const { DEFAULT_CHOICES_STORE } = await import('./memory/store.js');
-  const rows = reportRuns(dirs, { outRoot, at, clientRules, company: opt('--company'), store: opt('--store') || DEFAULT_STORE, choicesStore: opt('--choices') || DEFAULT_CHOICES_STORE });
+  const rows = reportRuns(dirs, { outRoot, at, clientRules, company: opt('--company'), store: opt('--store') || DEFAULT_STORE, choicesStore: opt('--choices') || DEFAULT_CHOICES_STORE, sourcesRoot: opt('--sources') || (await import('./sources/store.js')).DEFAULT_SOURCES_ROOT });
   const md = decisionsTable(rows, { runDirs: dirs, at });
   fs.writeFileSync(path.join(outRoot, 'decisions-per-document.md'), md);
   console.log(md.split('\n').slice(4, 5).join('\n'));
@@ -157,6 +157,47 @@ if (cmd === 'apply') {
     } else console.log('No edited file: no confirmed choice changes the text.');
     console.log(`${r.summary.lines_needing_decision} line(s) still need a decision; ${r.summary.edits_dropped_by_checks} edit(s) dropped by the checks. Log: ${path.join(dir, 'apply-log.json')}`);
   } catch (e) { if (e instanceof ApplyError) { console.error(e.message); process.exit(1); } throw e; }
+  process.exit(0);
+}
+if (cmd === 'sources' || cmd === 'ledger') {
+  // Step 8 parts 2-3 (code only, no model calls). Stored per company in data/sources/ (not committed).
+  // node src/cli.js sources add <file> --company <name> --who <name> [--product <name>] [--kind research_brief|label|faq|client_brief|approved_copy|other]
+  // node src/cli.js sources list --company <name>
+  // node src/cli.js ledger add --company <name> --who <name> --source <id> --claim "..." --quote "..." [--version n]
+  // node src/cli.js ledger list|check --company <name>;  ledger template [out.xlsx];  ledger import <sheet.xlsx> --company <name> --who <name>
+  const S = await import('./sources/store.js');
+  const L = await import('./sources/ledger.js');
+  const { runTimestamp } = await import('./fix/index.js');
+  const one = (n) => { const i = rest.indexOf(n); return i >= 0 ? rest[i + 1] : null; };
+  const root = one('--root') || S.DEFAULT_SOURCES_ROOT;
+  const company = one('--company');
+  const at = runTimestamp();
+  try {
+    if (cmd === 'sources' && file === 'add') {
+      const f = rest.find((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--')));
+      const r = L.addSourceAndRecheck(root, company, { name: path.basename(f), bytes: fs.readFileSync(f) }, { product: one('--product'), kind: one('--kind') || 'other', who: one('--who'), at });
+      console.log(r.added ? `Stored ${r.source.name} as ${r.source.id}, version ${r.version}${r.new_version ? ' (a new version; the earlier one is kept, read-only)' : ''}.` : `${r.source.name} is unchanged (same SHA-256): nothing stored.`);
+      for (const c of r.recheck?.changes || []) console.log(`Ledger ${c.id}: ${c.result === 'moved' ? `quote found in version ${c.version}` : `stopped, ${c.reason}`}`);
+    } else if (cmd === 'sources' && file === 'list') {
+      for (const s of S.listSources(root, company)) console.log(`${s.id}  ${s.name}  ${s.kind}${s.product ? `  product: ${s.product}` : ''}  versions: ${s.versions.map((v) => `v${v.version} ${v.added_at} by ${v.added_by}`).join('; ')}`);
+    } else if (cmd === 'ledger' && file === 'add') {
+      const e = L.addEntry(root, company, { claim_text: one('--claim'), source_id: one('--source'), source_quote: one('--quote'), version: one('--version') ? Number(one('--version')) : null, population: one('--population'), dose_or_condition: one('--dose'), claim_type: one('--type') }, { who: one('--who'), at });
+      console.log(`Added ${e.id}: quote found in ${e.source_name}, version ${e.source_version}, ${e.source_location}.`);
+    } else if (cmd === 'ledger' && (file === 'list' || file === 'check')) {
+      if (file === 'check') for (const c of L.recheckLedger(root, company, { at }).changes) console.log(`${c.id}: ${c.result === 'moved' ? `moved to version ${c.version}` : `stopped, ${c.reason}`}`);
+      const { version, entries } = L.listEntries(root, company, { all: true });
+      console.log(`Claim ledger version ${version}`);
+      for (const e of entries) console.log(`${e.id} [${e.status}] "${e.claim_text}" <- "${e.source_quote}" (${e.source_name} v${e.source_version}, ${e.source_location})`);
+    } else if (cmd === 'ledger' && file === 'template') {
+      const out = rest[0] || 'claim-sheet.xlsx';
+      fs.writeFileSync(out, L.claimSheetXlsx());
+      console.log(`Wrote ${out}`);
+    } else if (cmd === 'ledger' && file === 'import') {
+      const r = L.importClaimSheet(root, company, fs.readFileSync(rest[0]), { who: one('--who'), at, product: one('--product') });
+      for (const e of r.added) console.log(`Added ${e.id}: "${e.claim_text}"`);
+      for (const x of r.rejected) console.log(`Row ${x.row} not added: ${x.reason}`);
+    } else { console.error('Usage: sources add|list ...; ledger add|list|check|template|import ... (see src/cli.js)'); process.exit(1); }
+  } catch (e) { if (e instanceof S.SourceError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }
 if (cmd === 'memory') {

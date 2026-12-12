@@ -47,6 +47,14 @@ export function intake(input) {
   if (FORMATS[format].zip && !(bytes[0] === 0x50 && bytes[1] === 0x4b)) {
     throw new IntakeError(`"${name}" is not a real ${format === 'docx' ? 'Word' : 'Excel'} file. It may be damaged or renamed.`);
   }
+  if (format === 'text') {
+    // An uploaded .txt file is read as UTF-8 text, like pasted text (a leading byte-order mark is kept, so the file
+    // is written back exactly). Before 2026-12-12 an uploaded .txt file always failed the Stage 1 gate.
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { throw new IntakeError(`"${name}" is not UTF-8 text. Save it as UTF-8 and try again.`); }
+    if (!text.trim()) throw new IntakeError(`"${name}" is empty.`);
+    return { format, sha256: sha256(bytes), size: bytes.length, bytes, text, name };
+  }
   return { format, sha256: sha256(bytes), size: bytes.length, bytes, name };
 }
 

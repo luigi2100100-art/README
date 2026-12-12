@@ -9,10 +9,21 @@ import { buildReport, auditCsv } from './build.js';
 import { reportHtml } from './html.js';
 import { voiceProfile } from '../voice/index.js';
 import { consistencyPass } from '../facts/consistency.js';
+import { sourcesSnapshot } from '../sources/store.js';
+import { listEntries } from '../sources/ledger.js';
+
+/** Source files with the versions used, and the ledger version (one company only). */
+export function sourcesRecord(root, company) {
+  const snap = sourcesSnapshot(root, company);
+  const ledger = listEntries(root, company);
+  return { ...snap, ledger_version: ledger.version, ledger_entries: ledger.entries.length };
+}
 import { loadClientProtected } from '../voice/protected-store.js';
 import { listChoices, alwaysKeep } from '../memory/store.js';
 
-export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null, store = null, choicesStore = null } = {}) {
+export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules = [], company = null, store = null, choicesStore = null, sourcesRoot = null } = {}) {
+  // The company's stored sources and ledger versions, recorded on every report (step 8 parts 2-3).
+  const sources = company && sourcesRoot ? sourcesRecord(sourcesRoot, company) : null;
   // Stored client choices for this company (step 10), plus any remembered-choices list passed in.
   const stored = choicesStore && company ? listChoices(choicesStore, company) : [];
   const rules = [...clientRules, ...stored];
@@ -36,7 +47,7 @@ export function reportRuns(runDirs, { outRoot, at = runTimestamp(), clientRules 
       const mismatches = product ? consistencyPass(doc, product) : null;
       const fix = fixDocument(doc, r.result, { rb, product, channel: item.channel, date: at, extraProtected, mismatches: mismatches || [] });
       const voice = voiceProfile(doc, r.result, { product, requiredTexts, extraProtected });
-      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules: rules, company, voice, mismatches,
+      const rep = buildReport({ doc, detection: r.result, fix, rb, product, channel: item.channel, documentName: r.kind === 'clean' ? path.basename(r.file) : `${r.id} (${path.basename(r.file)})`, requiredTexts, at, clientRules: rules, company, voice, mismatches, sources,
         run: { run_id: run.run_id, provider: run.llm?.provider_label, models: run.llm?.models } });
       const slug = r.id.replace(/^clean:/, 'clean-').replace(/[^\w.-]+/g, '_').slice(0, 80);
       if (outRoot) {

@@ -16,7 +16,7 @@
 // claim (including risk reduction, preventing or protecting against a condition or event), a disclaimer (the FDA statement is handled by rule I1), and a wording the
 // quote check cannot find in its own cell.
 import { listSources, readSource } from './store.js';
-import { quoteCheck, CLAIM_SHEET_HELP, DECISION_HEADER, WHERE_HEADER, HINT_HEADER, CLAIMS_TAB, RESEARCH_TAB, RESEARCH_LABEL, MIN_SHORT_QUOTE_WORDS, SPLIT_WORDINGS, normQuote } from './ledger.js';
+import { quoteCheck, CLAIM_SHEET_HELP, DECISION_HEADER, WHERE_HEADER, HINT_HEADER, CLAIMS_TAB, RESEARCH_TAB, RESEARCH_LABEL, NEAR_TAB, REVIEW_TAB, KIND_HEADER, MIN_SHORT_QUOTE_WORDS, SPLIT_WORDINGS, normQuote } from './ledger.js';
 import { labelsAt } from './references.js';
 import { isGenericPopulation } from './bands.js';
 import { xlsxFromSheets } from '../facts/load.js';
@@ -25,6 +25,9 @@ const CELL = /^(.*?\btable (\d+)) row (\d+) cell (\d+)$/;
 export const WORDING_HEADER = /\blicen[cs]ed\b[^|]*\bwording\b/i;
 export const PROHIBITED = /\b(prohibit\w*|red[- ]light|do not (?:publish|use|say)|not permitted|non-?compliant|banned|avoid|not allowed)\b/i;
 const SECTION_HEADING = /^\d+(?:\.\d+)*\.?\s+\S/;
+// A heading that says "internal" in any phrasing: Part B never sends what is under it, and Part A never reads a table
+// under it (owner, 2026-12-12).
+export const INTERNAL_HEADING = /\binternal(?:ly)?\b/i;
 const INTERNAL = /\(\s*INTERNAL\b/i;
 const SHORT_POPULATION_WORDS = 6;
 const words = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
@@ -90,9 +93,25 @@ export function claimsCells(src) {
 function claimsColumn(t, header) {
   const ac = allowedColumn(header);
   const wc = ac >= 0 ? ac : header.findIndex((h) => WORDING_HEADER.test(h));
-  if (wc < 0) return -1;
+  if (wc < 0 || t.internal) return -1;
   if (header.some((h, i) => i !== (ac >= 0 ? 1 - ac : -1) && PROHIBITED.test(h))) return -1;
   return wc;
+}
+
+/**
+ * A heading saying "internal" that the table sits under, or null. Looks back to the table's numbered or styled heading
+ * (included), or an Allowed / claims heading, and checks every heading-like line on the way, as Part B does.
+ */
+function internalHeadingBefore(paragraphs, idx) {
+  for (let j = idx - 1; j >= 0; j--) {
+    const p = paragraphs[j], t = p.text.trim();
+    if (CELL.test(p.location || '') || !t) continue;
+    const styled = /\bheading, paragraph \d+$/.test(p.location || '');
+    const short = t.length < 90 && words(t) <= 12 && !/[.;!]$/.test(t);
+    if ((styled || short) && INTERNAL_HEADING.test(t)) return t;
+    if (styled || (short && SECTION_HEADING.test(t)) || (short && CLAIMS_HEADING.test(t) && !PROHIBITED.test(t))) return null;
+  }
+  return null;
 }
 
 /** The tables of one stored source: [{ key, table, rows: Map(row -> [cells]), heading, firstIdx }]. */
@@ -107,6 +126,7 @@ export function tablesOf(paragraphs) {
     t.rows.get(+m[3])[+m[4] - 1] = p;
   });
   for (const t of tables.values()) {
+    t.internal = internalHeadingBefore(paragraphs, t.firstIdx);
     // The nearest numbered section heading before the table (text in tables does not count).
     t.heading = null;
     for (let j = t.firstIdx - 1; j >= 0; j--) {
@@ -135,6 +155,7 @@ export function draftRows(src, check) {
     const ac = allowedColumn(header);
     const wc = ac >= 0 ? ac : header.findIndex((h) => WORDING_HEADER.test(h));
     if (wc < 0) { out.tables.push({ table: t.key, used: false, reason: `no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: ${header.join(' | ')})` }); continue; }
+    if (t.internal) { out.tables.push({ table: t.key, used: false, reason: `it sits under a heading marked internal: "${t.internal}"` }); continue; }
     // A table whose own headers name an allowed-side column (Licensed wording, Allowed, Use Instead) has that column
     // read even under a Prohibited or Non-Compliant heading; its prohibited column never is (owner, 2026-12-12). The
     // heading rule governs paragraphs and tables with no allowed-side column (Part B never sends those sections).
@@ -177,19 +198,27 @@ export function draftRows(src, check) {
 
 /**
  * The draft Claim Sheet: the usual columns, where the quote is in the source, the "close to licensed wording" hint,
- * the kind of draft, and the decision column, left empty for the client. Two tabs, set by code (owner, 2026-12-12):
- * "From a claims table" (claims, Allowed and Use Instead columns) first; "Research statements" (body text and other
- * tables), labelled "Research statement, not licensed wording", where an empty decision counts as Reject.
+ * the kind of draft, and the decision column, left empty for the client. Tabs set by code (owner, 2026-12-12):
+ * "From a claims table" (claims, Allowed and Use Instead columns) first; "Close to licensed wording": only the research
+ * statements that carry a hint, labelled "Research statement, not licensed wording", where an empty decision counts as
+ * Reject. The full "Research statements" tab is added only with includeResearch (--include-research); otherwise it goes
+ * to the review file (reviewSheetXlsx), which is never imported.
  */
-export function draftSheetXlsx(drafts) {
-  const header = [...CLAIM_SHEET_HELP[0], WHERE_HEADER, HINT_HEADER, 'Kind of draft', DECISION_HEADER];
-  const help = (research) => [...CLAIM_SHEET_HELP[1], 'The paragraph or table cell the quote is from. Kept when you import.', 'A hint only: similar wording found in your ledger or in a claims-table draft. Never a match.',
-    research ? 'From body text or a table that is not a claims table.' : 'From a claims, Allowed or Use Instead column.',
-    research ? 'Write Accept or Edit to add a row. Rows left empty count as Reject.' : 'Write Accept, Edit (after changing the row) or Reject. Rows left empty are not imported.'];
-  const row = (d) => [d.claim, d.source, d.quote, d.population, d.dose, d.claim_type, d.notes, d.location || '', d.hint || '', d.tier === 'claims_table' ? CLAIMS_TAB : RESEARCH_LABEL, ''];
-  const widths = [40, 34, 60, 28, 22, 20, 50, 30, 40, 26, 22];
+const SHEET_HEADER = () => [...CLAIM_SHEET_HELP[0], WHERE_HEADER, HINT_HEADER, KIND_HEADER, DECISION_HEADER];
+const SHEET_WIDTHS = [40, 34, 60, 28, 22, 20, 50, 30, 40, 26, 22];
+const sheetHelp = (research, review = false) => [...CLAIM_SHEET_HELP[1], 'The paragraph or table cell the quote is from. Kept when you import.', 'A hint only: similar wording found in your ledger or in a claims-table draft. Never a match.',
+  research ? 'From body text or a table that is not a claims table.' : 'From a claims, Allowed or Use Instead column.',
+  review ? 'For review only. This file is never imported.' : research ? 'Write Accept or Edit to add a row. Rows left empty count as Reject.' : 'Write Accept, Edit (after changing the row) or Reject. Rows left empty are not imported.'];
+const sheetRow = (d) => [d.claim, d.source, d.quote, d.population, d.dose, d.claim_type, d.notes, d.location || '', d.hint || '', d.tier === 'claims_table' ? CLAIMS_TAB : RESEARCH_LABEL, ''];
+export function draftSheetXlsx(drafts, { includeResearch = false } = {}) {
   const claims = drafts.filter((d) => d.tier === 'claims_table'), research = drafts.filter((d) => d.tier !== 'claims_table');
-  return xlsxFromSheets([{ name: CLAIMS_TAB, rows: [header, help(false), ...claims.map(row)], widths }, { name: RESEARCH_TAB, rows: [header, help(true), ...research.map(row)], widths }]);
+  const tab = (name, rows, isResearch) => ({ name, rows: [SHEET_HEADER(), sheetHelp(isResearch), ...rows.map(sheetRow)], widths: SHEET_WIDTHS });
+  return xlsxFromSheets([tab(CLAIMS_TAB, claims, false), includeResearch ? tab(RESEARCH_TAB, research, true) : tab(NEAR_TAB, research.filter((d) => d.hint), true)]);
+}
+/** The review file: every research statement, on a tab that is never imported. */
+export function reviewSheetXlsx(drafts) {
+  const research = drafts.filter((d) => d.tier !== 'claims_table');
+  return xlsxFromSheets([{ name: REVIEW_TAB, rows: [SHEET_HEADER(), sheetHelp(true, true), ...research.map(sheetRow)], widths: SHEET_WIDTHS }]);
 }
 
 /** Find a stored source by id ("S001") or file name, for one company only. */

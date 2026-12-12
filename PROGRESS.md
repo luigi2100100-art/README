@@ -398,6 +398,16 @@ Build order: SPEC_v2.md section 13.
 - New tests: `test/brief-sections.test.js` (4, invented iron and zinc briefs); two Part A tests updated for the heading decision. `npm run check`: 304 pass, 0 fail.
 - Plan for re-running Part B on the two seen briefs: Final Version 19 calls (17 new) ~US$0.248; Brief (2) 12 calls ~US$0.174; total ~US$0.422 (worst case with retries US$1.285). Waiting for approval.
 
+## Client sheet without the research tab; "internal" headings; run cost cap (2026-12-12, owner's decisions, code only)
+- Client sheet: "From a claims table" plus "Close to licensed wording" (only research statements with a hint; empty decision = Reject). Every research statement goes to `<out>-research-review.xlsx` (tab "Research review - not imported"), never imported. `--include-research` is the only way to put the full "Research statements" tab in the client sheet. Import refuses rows from the review tab, and research statements on any tab other than the two research tabs.
+- A heading containing "internal" in any phrasing is skipped by Part B like an avoid, caution or prohibited heading; Part A does not read a table under it.
+- `ledger draft --max-cost <usd>`: a lower cost cap for one run (never above the US$1.00 cap), used to hold paid runs to the owner's budget.
+- Zero-tolerance record, second run of Brief (2): 3 wrong ("Upper Safety Limit…", and the two drafts from the "For Internal Reference Only" appendix, owner's review).
+- Tests: `test/client-sheet.test.js` (3, invented iron and zinc text); a cost-cap test in `test/provider.test.js`.
+
+## Later (owner's list)
+- A "Licensed wording" table that also has a column naming prohibited claims is still skipped whole (owner, 2026-12-12: leave as is for now).
+
 ## Waiting on the owner
 - A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.

@@ -15,7 +15,7 @@ function make(replies, opts = {}) {
   const sent = [];
   const clock = fakeClock();
   const llm = createLLM({
-    env: { LLM_PROVIDER: opts.provider || 'gemini' }, cacheDir: opts.cacheDir ?? null, now: clock.now, sleep: clock.sleep, config: opts.config,
+    env: { LLM_PROVIDER: opts.provider || 'gemini' }, cacheDir: opts.cacheDir ?? null, now: clock.now, sleep: clock.sleep, config: opts.config, maxCostUsd: opts.maxCostUsd,
     send: async (req) => { sent.push(req); const r = replies.shift(); if (r instanceof Error) throw r; return { text: r, usage: { input: 100, output: 50 } }; },
   });
   return { llm, sent, clock };
@@ -114,6 +114,17 @@ test('per-run call cap and cost cap stop the run with LimitReached', async () =>
   const { llm: l2 } = make(['{"n":1}', '{"n":2}'], { config: cfg2 });
   await l2.call('check', { system: 's', user: '1', schema });
   await assert.rejects(l2.call('check', { system: 's', user: '2', schema }), /cost cap/);
+});
+
+test('maxCostUsd lowers the cost cap for one run and can never raise it', async () => {
+  const cfg = loadConfig();
+  cfg.providers.gemini.pricing_per_million_usd = { input: 1000, output: 1000 };
+  const { llm } = make(['{"n":1}', '{"n":2}'], { config: cfg, maxCostUsd: 0.01 });
+  assert.equal(llm.metadata().limits.max_cost_usd_per_run, 0.01);
+  await llm.call('check', { system: 's', user: '1', schema });
+  await assert.rejects(llm.call('check', { system: 's', user: '2', schema }), /cost cap/);
+  const { llm: high } = make(['{"n":1}'], { config: loadConfig(), maxCostUsd: 50 });
+  assert.equal(high.metadata().limits.max_cost_usd_per_run, loadConfig().limits.max_cost_usd_per_run);
 });
 
 test('the Gemini adapter sends JSON-schema mode, no temperature, and reads usage', async () => {

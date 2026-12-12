@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { readSource } from './store.js';
 import { quoteCheck, normQuote, CLAIM_TYPES, listEntries, claimNorm, wholeText, wholeParts, MIN_SHORT_QUOTE_WORDS } from './ledger.js';
 import { labelsAt, isReferenceEntry } from './references.js';
-import { draftRows, PROHIBITED, DISCLAIMER, DISCLAIMER_REASON, DISEASE, claimsPlaces, CLAIMS_HEADING } from './table-import.js';
+import { draftRows, PROHIBITED, DISCLAIMER, DISCLAIMER_REASON, DISEASE, claimsPlaces, CLAIMS_HEADING, INTERNAL_HEADING } from './table-import.js';
 export { DISEASE };
 import { differences, content } from './bands.js';
 
@@ -50,7 +50,8 @@ const isHeading = (p) => !CELL.test(p.location || '') && SECTION_HEADING.test(p.
 
 // Unnumbered headings that say "avoid" or "caution" (or prohibited, red light, not allowed…) start a part that is never
 // sent, whether or not they carry a number (owner, 2026-12-12).
-export const SKIP_HEADING = new RegExp(`${PROHIBITED.source}|\\bcaution\\w*\\b|\\bcontraindicat\\w*\\b`, 'i');
+// A heading that says "internal" in any phrasing ("Internal use", "For Internal Reference Only") is skipped the same way.
+export const SKIP_HEADING = new RegExp(`${PROHIBITED.source}|\\bcaution\\w*\\b|\\bcontraindicat\\w*\\b|${INTERNAL_HEADING.source}`, 'i');
 const isStyled = (p) => /\bheading, paragraph \d+$/.test(p.location || '');
 // A short line that reads as a heading: a styled heading, or a short line with no end period that does not start
 // with a bullet or a quotation mark.

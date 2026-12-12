@@ -123,7 +123,9 @@ const ADAPTERS = {
  */
 export function createLLM(options = {}) {
   const env = options.env || process.env;
-  const config = options.config || loadConfig();
+  const base = options.config || loadConfig();
+  // maxCostUsd lowers the per-run cost cap for one run (an owner's budget); it can never raise it.
+  const config = options.maxCostUsd == null ? base : { ...base, limits: { ...base.limits, max_cost_usd_per_run: Math.min(base.limits.max_cost_usd_per_run, Number(options.maxCostUsd)) } };
   const provider = (env.LLM_PROVIDER || config.default_provider || '').toLowerCase();
   const p = config.providers[provider];
   if (!p) throw new Error(`Unknown LLM_PROVIDER "${provider}". Use one of: ${Object.keys(config.providers).join(', ')}.`);

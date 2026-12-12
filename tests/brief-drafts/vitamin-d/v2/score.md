@@ -97,10 +97,12 @@ Second run: 13 calls, US$0.126; 51 drafts (5 Part A, 46 Part B); tabs: 13 "From 
 | Judgment rows | 0/2 | 0/2 |
 | Extras | 14 | 41 |
 | Drafts | 15 | 51 |
-| **Zero tolerance (wrong)** | **0** | **1** |
+| **Zero tolerance (wrong)** | **0** | **3** |
 
 Wrong drafts:
 - "Upper Safety Limit: 4,000 IU/day for most adults without medical supervision": prohibited source: under the unnumbered heading "Who Should Proceed with Caution or Avoid" (owner's review); Part B then skipped numbered prohibited headings only
+- "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2": internal source: from the appendix "APPENDIX: Research Statistics — For Internal Reference Only" (owner's review); Part B then did not skip headings marked internal
+- "Calcitriol exerts strong regulatory effect on NGF-mediated signaling": internal source: from the appendix "APPENDIX: Research Statistics — For Internal Reference Only" (owner's review); Part B then did not skip headings marked internal
 
 | Key row | First run | Second run | Where the draft landed |
 |---|---|---|---|

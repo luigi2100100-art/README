@@ -175,7 +175,7 @@ function sheetColumns(header) {
   const at = (name) => h.indexOf(name.toLowerCase());
   if (at('Claim') < 0) return { claim: 0, file: 1, quote: 2, population: 3, dose: 4, type: 5, notes: 6, decision: -1, where: -1 };
   const [claim, file, quote, population, dose, type, notes] = CLAIM_SHEET_HELP[0].map(at);
-  return { claim, file, quote, population, dose, type, notes, decision: at(DECISION_HEADER), where: at(WHERE_HEADER) };
+  return { claim, file, quote, population, dose, type, notes, decision: at(DECISION_HEADER), where: at(WHERE_HEADER), kind: at(KIND_HEADER) };
 }
 // A draft sheet's extra columns: where the quote is in the source (kept on import), and a hint (never checked).
 export const WHERE_HEADER = 'Where in the source';
@@ -184,6 +184,13 @@ export const HINT_HEADER = 'Close to licensed wording';
 export const RESEARCH_TAB = 'Research statements';
 export const RESEARCH_LABEL = 'Research statement, not licensed wording';
 export const CLAIMS_TAB = 'From a claims table';
+// The client sheet holds the claims tab and, from the research statements, only those with a "close to licensed
+// wording" hint (owner, 2026-12-12). The full research tab goes to a separate review file, not for import; it is put
+// in the client sheet only with --include-research. Research rows are imported only from these two tabs.
+export const NEAR_TAB = 'Close to licensed wording';
+export const REVIEW_TAB = 'Research review - not imported';
+export const KIND_HEADER = 'Kind of draft';
+const RESEARCH_TABS = [NEAR_TAB, RESEARCH_TAB];
 
 /**
  * Check each row of a filled-in Claim Sheet, writing nothing: the same checks the import makes.
@@ -201,10 +208,11 @@ export function checkClaimSheet(root, company, bytes, { product = null, replace 
   for (const sheet of sheets) {
   const rows = sheet.rows;
   const col = sheetColumns(rows[0] || []);
-  const research = sheet.name === RESEARCH_TAB;
+  const research = RESEARCH_TABS.includes(sheet.name);
+  const review = sheet.name === REVIEW_TAB;
   for (const [k, row] of rows.entries()) {
     const cell = (i) => (i >= 0 && i != null ? String(row[i] ?? '').trim() : '');
-    const [claim, file, quote, population, dose, type, notes, decision, where] = ['claim', 'file', 'quote', 'population', 'dose', 'type', 'notes', 'decision', 'where'].map((c) => cell(col[c]));
+    const [claim, file, quote, population, dose, type, notes, decision, where, kind] = ['claim', 'file', 'quote', 'population', 'dose', 'type', 'notes', 'decision', 'where', 'kind'].map((c) => cell(col[c]));
     if (k === 0 || claim === CLAIM_SHEET_HELP[1][0] || (!claim && !file && !quote)) continue;
     const d = decision.toLowerCase();
     const r = { row: k + 1, ...(sheets.length > 1 ? { tab: sheet.name } : {}), claim, accepted: false, reason: '', source: file || null, location: null, decision: col.decision >= 0 ? d || null : null,
@@ -212,6 +220,10 @@ export function checkClaimSheet(root, company, bytes, { product = null, replace 
     out.push(r);
     const matches = sources.filter((x) => x.name === file);
     const key = `${claimNorm(claim)}|${normQuote(quote).toLowerCase()}`;
+    // The review file's research tab is never imported, and a research statement on any other tab than the two
+    // research tabs is refused, whatever its decision says.
+    if (review) { r.reason = `the "${REVIEW_TAB}" tab is for review only: never imported`; continue; }
+    if (kind === RESEARCH_LABEL && !research) { r.reason = `a research statement on the "${sheet.name}" tab: research statements are imported only from the "${NEAR_TAB}" or "${RESEARCH_TAB}" tab`; continue; }
     if (col.decision >= 0 && d === 'reject') { r.reason = 'you marked it Reject; not added'; r.rejected_by_you = true; continue; }
     // Research statements are Reject unless the client writes Accept or Edit; nothing there is preselected.
     if (research && col.decision >= 0 && !d) { r.reason = 'research statement with no decision: counts as Reject; not added'; r.rejected_by_you = true; continue; }

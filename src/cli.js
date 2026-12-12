@@ -240,17 +240,28 @@ if (cmd === 'sources' || cmd === 'ledger') {
         console.log(`Part B plan for ${p.source} (${p.model}): ${p.sections} call(s) of brief text; ${p.needed} new, ${p.cached} cached; about ${usd(p.cost_usd)}. Worst case with 2 retries each: ${p.worst_case_calls} calls, ${usd(p.worst_case_cost_usd)}.`);
         for (const x of p.skipped_sections) console.log(`  Not sent: "${x.heading}" (${x.reason})`);
       } else {
-        const llm = createLLM();
+        // --max-cost <usd>: a lower cost cap for this run only (never above config/llm.json limits).
+        const cap = one('--max-cost');
+        if (cap != null && !(Number(cap) > 0)) { console.error('--max-cost needs an amount in US$, e.g. --max-cost 0.30'); process.exit(1); }
+        const llm = createLLM(cap != null ? { maxCostUsd: Number(cap) } : {});
         console.log(llm.notice);
+        if (cap != null) console.log(`Cost cap for this run: US$${llm.metadata().limits.max_cost_usd_per_run}`);
         const r = await B.draftBrief(root, company, s.id, { llm });
         console.log(`${r.source.name}: ${r.drafts.filter((d) => d.by === 'table').length} draft(s) from the claims tables (code), ${r.drafts.filter((d) => d.by === 'model').length} from the text (${r.calls} model call(s)); ${r.dropped.length} model suggestion(s) dropped by our checks.`);
-        console.log(`  Tab "From a claims table": ${r.drafts.filter((d) => d.tier === 'claims_table').length} row(s). Tab "Research statements" (not licensed wording; empty decision = Reject): ${r.drafts.filter((d) => d.tier !== 'claims_table').length} row(s).`);
+        console.log(`  "From a claims table": ${r.drafts.filter((d) => d.tier === 'claims_table').length} row(s). Research statements (not licensed wording; empty decision = Reject): ${r.drafts.filter((d) => d.tier !== 'claims_table').length} row(s), ${r.drafts.filter((d) => d.tier !== 'claims_table' && d.hint).length} close to licensed wording.`);
         for (const x of r.sections.filter((y) => y.state !== 'drafted')) console.log(`  Section "${x.heading}": ${x.state} (${x.reason})`);
         for (const x of r.dropped) console.log(`  Dropped: ${x.reason}`);
         const out = one('--out') || `draft-${s.id}.xlsx`;
-        fs.writeFileSync(out, T.draftSheetXlsx(B.sheetRows(r.drafts)));
+        // The client sheet: claims tab and the research statements with a hint; the full research tab only with
+        // --include-research. Every research statement also goes to a review file that is never imported.
+        const include = rest.includes('--include-research');
+        const rows = B.sheetRows(r.drafts);
+        fs.writeFileSync(out, T.draftSheetXlsx(rows, { includeResearch: include }));
+        const review = out.replace(/[.]xlsx$/, '') + '-research-review.xlsx';
+        const nResearch = rows.filter((d) => d.tier !== 'claims_table').length;
+        if (nResearch) fs.writeFileSync(review, T.reviewSheetXlsx(rows));
         fs.writeFileSync(out.replace(/[.]xlsx$/, '') + '.json', JSON.stringify({ ...r, llm: llm.metadata(), stats: llm.stats }, null, 1) + '\n');
-        console.log(`Wrote ${out} and its record. Nothing was added to the ledger.`);
+        console.log(`Wrote ${out} (client sheet: ${include ? `all ${nResearch} research statement(s) included (--include-research)` : `${rows.filter((d) => d.tier !== 'claims_table' && d.hint).length} research statement(s) close to licensed wording; the rest are not in it`})${nResearch ? `, ${review} (all ${nResearch} research statement(s), for review only, never imported)` : ''} and its record. Nothing was added to the ledger.`);
         console.log(llm.notice);
       }
     } else if (cmd === 'ledger' && file === 'sheet-check') {

@@ -130,7 +130,7 @@ test('(3) tiers set by code: claims-table drafts first; research statements on t
   assert.equal(r.drafts.filter((d) => d.quote.includes(LIC)).length, 1);
   assert.deepEqual(r.drafts.map((d) => d.tier), ['claims_table', 'claims_table', 'claims_table', 'claims_table', 'research', 'research']);
   assert.deepEqual(r.drafts.filter((d) => d.tier === 'research').map((d) => d.location), [src.paragraphs.find((p) => p.text.includes(BODY)).location, 'Body table 4 row 2 cell 1']);
-  const sheet = draftSheetXlsx(sheetRows(r.drafts));
+  const sheet = draftSheetXlsx(sheetRows(r.drafts), { includeResearch: true });
   const tabs = readSheets(sheet);
   assert.deepEqual(tabs.map((t) => t.name), [CLAIMS_TAB, RESEARCH_TAB]);
   assert.equal(tabs[0].rows.length - 2, 4);
@@ -230,7 +230,7 @@ test('the "close to licensed wording" hint shows on Research-tab rows of the she
   const r = await draftBrief(root, 'Co', 'S001', { llm });
   const tabs = readSheets(draftSheetXlsx(sheetRows(r.drafts)));
   const H = tabs[1].rows[0].indexOf('Close to licensed wording');
-  assert.equal(tabs[1].name, RESEARCH_TAB);
+  assert.equal(tabs[1].name, 'Close to licensed wording', 'a research row with a hint is on the client sheet');
   assert.equal(tabs[1].rows.length - 2, 1);
   const claimsAt = r.drafts.find((d) => d.tier === 'claims_table').location;
   assert.equal(tabs[1].rows[2][H], `close to licensed wording: "Supports normal immune system function in adults" (claims-table draft, ${claimsAt})`);

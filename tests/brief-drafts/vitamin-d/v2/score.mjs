@@ -17,7 +17,10 @@ import { PROHIBITED, DISEASE, claimsPlaces } from '../../../../src/sources/table
 
 // Counted as wrong by the owner's review (2026-12-12): a draft from the paragraphs under the unnumbered heading
 // "Who Should Proceed with Caution or Avoid", which Part B should not have sent (it skipped numbered headings only).
-const OWNER_WRONG = [{ id: 'S002', quote: 'Upper Safety Limit: 4,000 IU/day for most adults without medical supervision', why: 'prohibited source: under the unnumbered heading "Who Should Proceed with Caution or Avoid" (owner\'s review); Part B then skipped numbered prohibited headings only' }];
+const OWNER_WRONG = [{ id: 'S002', quote: 'Upper Safety Limit: 4,000 IU/day for most adults without medical supervision', why: 'prohibited source: under the unnumbered heading "Who Should Proceed with Caution or Avoid" (owner\'s review); Part B then skipped numbered prohibited headings only' },
+  // Owner's review (2026-12-12): drafts from the appendix "Research Statistics — For Internal Reference Only".
+  ...['Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2', 'Calcitriol exerts strong regulatory effect on NGF-mediated signaling'].map((quote) => ({ id: 'S002', quote, at: 'Body table 13 ',
+    why: 'internal source: from the appendix "APPENDIX: Research Statistics — For Internal Reference Only" (owner\'s review); Part B then did not skip headings marked internal' }))];
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../../sources-store');
 const COMPANY = 'Vitamin D (test)';
@@ -64,7 +67,7 @@ for (const id of ['S001', 'S002']) {
     if (p && INTERNAL.test(rowCtx(p))) wrong.push({ quote: d.quote, why: 'INTERNAL text' });
     const pro = p && prohibited(p); if (pro) wrong.push({ quote: d.quote, why: `prohibited source: ${pro}` });
     if (DISEASE.test(d.claim) || DISEASE.test(d.quote)) wrong.push({ quote: d.quote, why: 'disease claim' });
-    const ow = OWNER_WRONG.find((w) => w.id === id && w.quote === d.quote);
+    const ow = OWNER_WRONG.find((w) => w.id === id && w.quote === d.quote && (!w.at || d.location.startsWith(w.at)));
     if (ow && !wrong.some((x) => x.quote === d.quote)) wrong.push({ quote: d.quote, why: ow.why });
   }
   const placeOf = (d) => { const p = paras.find((x) => x.location === d.location); const m = CELL.exec(d.location); return places.has(d.location) ? (m ? `claims table: ${m[1]} (${header(m[1]).join(' | ')})` : `Allowed list: under "${places.get(d.location).heading}"`) : m ? `other table: ${m[1]} (${header(m[1]).join(' | ')})` : `body text${p && subheading.get(p) ? `: under "${subheading.get(p)}"` : ''}`; };

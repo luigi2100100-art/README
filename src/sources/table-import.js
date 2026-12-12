@@ -2,7 +2,8 @@
 // licensed-claims table. Nothing goes into the ledger here: the drafts become a Claim Sheet with a decision column,
 // the client marks each row Accept, Edit or Reject, and the usual sheet check and import add only what passes.
 //
-// What code reads: a table whose header row has a "Licensed wording" column. Each row becomes one draft:
+// What code reads: a table whose header row has a "Licensed wording" column, or the Allowed column of a two-column
+// "Allowed | Not allowed" table (the Not allowed column is never read). Each row becomes one draft:
 //   - claim and quote: the licensed wording, without its outer quotation marks (checked word for word in the file);
 //   - who it is for: the Population cell when it names a group in a few words; a generic population ("General adult
 //     population") is left empty (no restriction); a longer cell goes to Notes for the client to shorten;
@@ -25,6 +26,16 @@ const SHORT_POPULATION_WORDS = 6;
 const words = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 /** Outer quotation marks and spaces removed: “Supports X.” -> Supports X. */
 export const unquote = (t) => normQuote(t).replace(/^["'“‘]\s*/, '').replace(/\s*["'”’]$/, '').trim();
+
+// A two-column table whose headers are "Allowed" and "Not allowed" (or Permitted / Not permitted, Acceptable /
+// Prohibited, Compliant / Non-compliant…), in either order. Part A reads the Allowed column only (owner, 2026-12-12).
+const ALLOWED_HEADER = /^\s*(?:allowed|permitted|acceptable|approved|compliant)\b/i;
+/** Index of the Allowed column of a two-column "Allowed | Not allowed" header, or -1. */
+export function allowedColumn(header) {
+  if (header.length !== 2) return -1;
+  const ok = (i) => ALLOWED_HEADER.test(header[i]) && !PROHIBITED.test(header[i]) && !/\bnot\b|\bnon-?/i.test(header[i]) && PROHIBITED.test(header[1 - i]);
+  return ok(0) ? 0 : ok(1) ? 1 : -1;
+}
 
 /** The tables of one stored source: [{ key, table, rows: Map(row -> [cells]), heading, firstIdx }]. */
 export function tablesOf(paragraphs) {
@@ -63,10 +74,12 @@ export function draftRows(src, check) {
   for (const t of tablesOf(src.paragraphs)) {
     const header = (t.rows.get(1) || []).map((p) => p?.text.trim() || '');
     const where = `${t.key.replace(/^Body /, '')}${t.heading ? ` (under "${t.heading}")` : ''}`;
-    const wc = header.findIndex((h) => WORDING_HEADER.test(h));
-    if (wc < 0) { out.tables.push({ table: t.key, used: false, reason: `no "Licensed wording" column (columns: ${header.join(' | ')})` }); continue; }
+    const ac = allowedColumn(header);
+    const wc = ac >= 0 ? ac : header.findIndex((h) => WORDING_HEADER.test(h));
+    if (wc < 0) { out.tables.push({ table: t.key, used: false, reason: `no "Licensed wording" column and not an "Allowed | Not allowed" table (columns: ${header.join(' | ')})` }); continue; }
     if (t.heading && PROHIBITED.test(t.heading)) { out.tables.push({ table: t.key, used: false, reason: `its heading says these claims are not to be used: "${t.heading}"` }); continue; }
-    if (header.some((h) => PROHIBITED.test(h))) { out.tables.push({ table: t.key, used: false, reason: `its columns name prohibited claims (${header.join(' | ')})` }); continue; }
+    // An "Allowed | Not allowed" table names prohibited claims in its other column by design; only that column is never read.
+    if (header.some((h, i) => i !== (ac >= 0 ? 1 - ac : -1) && PROHIBITED.test(h))) { out.tables.push({ table: t.key, used: false, reason: `its columns name prohibited claims (${header.join(' | ')})` }); continue; }
     out.tables.push({ table: t.key, used: true, heading: t.heading, columns: header });
     const pc = header.findIndex((h) => /\b(population|who|audience)\b/i.test(h));
     for (const [r, cells] of [...t.rows.entries()].filter(([n]) => n > 1).sort((a, b) => a[0] - b[0])) {
@@ -82,7 +95,8 @@ export function draftRows(src, check) {
       const pop = pc >= 0 ? text(cells[pc]) : '';
       const short = pop && words(pop) <= SHORT_POPULATION_WORDS && !/[;:]/.test(pop);
       const notes = [];
-      cells.forEach((p, i) => { if (i !== wc && i !== pc && text(p) && header[i]) notes.push(`${header[i]}: ${text(p)}`); });
+      // The "Not allowed" cell is never read, not even into Notes.
+      cells.forEach((p, i) => { if (i !== wc && i !== pc && !(ac >= 0 && i === 1 - ac) && text(p) && header[i]) notes.push(`${header[i]}: ${text(p)}`); });
       if (pop && isGenericPopulation(pop)) notes.push(`Population in the brief: ${pop} (no restriction)`);
       else if (pop && !short) notes.push(`Population in the brief: ${pop}. Write in "Who it is for" only the group the claim is limited to`);
       const labels = labelsAt(src.paragraphs, { location: cell.location, text: cell.text }).map((l) => l.label);

@@ -31,7 +31,7 @@ test('both briefs: only the "Licensed wording" table is drafted; myth, red-light
   const root = store();
   const o = draftFromTables(root, 'Co', 'S001');
   assert.deepEqual(o.tables.filter((t) => t.used).map((t) => t.table), ['Body table 2']);
-  assert.match(o.tables.find((t) => t.table === 'Body table 3').reason, /no "Licensed wording" column \(columns: Prohibited Claim/);
+  assert.match(o.tables.find((t) => t.table === 'Body table 3').reason, /no "Licensed wording" column and not an "Allowed \| Not allowed" table \(columns: Prohibited Claim/);
   assert.deepEqual(o.drafts.map((d) => d.claim), ['Omega-3 fatty acids are incorporated into cell membranes throughout the body.', 'EPA and DHA can alter membrane composition and influence cell signalling.',
     'Provides EPA and DHA, which are omega-3 fatty acids.', 'Taking with a meal may improve tolerability.']);
   assert.ok(o.drafts.every((d) => d.quote === d.claim && d.population === '' && /General adult population \(no restriction\)/.test(d.notes)));
@@ -116,4 +116,27 @@ test('a Claim Sheet imported as a new ledger version: all rows must pass, earlie
   const all = listEntries(root, 'Co', { all: true }).entries;
   assert.deepEqual(all.map((e) => [e.id, e.status]), [['L001', 'replaced'], ['L002', 'active'], ['L003', 'active']]);
   assert.deepEqual(listEntries(root, 'Co').entries.map((e) => e.id), ['L002', 'L003']);
+});
+
+test('"Allowed | Not allowed" tables: only the Allowed column is drafted, in either order; the other column is never read', () => {
+  const src = fake([
+    ['Body paragraph 1', '5. Claim Wording'],
+    ...table(1, [['Allowed', 'Not allowed'], ['Supports normal muscle function in adults', 'Cures muscle weakness in everyone'], ['Helps maintain normal energy levels daily', 'Boosts energy instantly'],
+      ['Short one', 'Prevents fatigue'], ['May support restful sleep (INTERNAL: check)', 'Treats insomnia fast'], ['', 'Reverses ageing completely today']]),
+    ...table(2, [['Not permitted', 'Permitted wording'], ['Guaranteed results for every athlete', 'May help support training recovery']]),
+    ...table(3, [['Allowed', 'Not allowed', 'Notes'], ['Supports normal bone health daily', 'Builds bones', 'x']]),
+    ['Body paragraph 9', '6. Red-Light Claims (Avoid)'],
+    ...table(4, [['Allowed', 'Not allowed'], ['Supports healthy joints every day', 'Heals joints']]),
+  ]);
+  const o = draftRows(src, check(src));
+  assert.deepEqual(o.drafts.map((d) => d.claim), ['Supports normal muscle function in adults', 'Helps maintain normal energy levels daily', 'May help support training recovery']);
+  // Nothing from a "Not allowed" cell anywhere: not as a claim, not in Notes.
+  const all = JSON.stringify(o.drafts);
+  for (const bad of ['Cures', 'Boosts energy', 'Guaranteed', 'Builds bones', 'Heals', 'Reverses', 'Prevents', 'Treats']) assert.ok(!all.includes(bad), bad);
+  // Existing guards unchanged: too short, INTERNAL row, empty cell; a third column means it is not this kind of table; a prohibited heading skips it.
+  assert.ok(o.skipped.some((s) => /at least 4 are needed/.test(s.reason)));
+  assert.ok(o.skipped.some((s) => /INTERNAL/.test(s.reason)));
+  assert.ok(o.skipped.some((s) => /empty/.test(s.reason)));
+  assert.match(o.tables.find((t) => t.table === 'Body table 3').reason, /not an "Allowed \| Not allowed" table/);
+  assert.match(o.tables.find((t) => t.table === 'Body table 4').reason, /heading says these claims are not to be used/);
 });

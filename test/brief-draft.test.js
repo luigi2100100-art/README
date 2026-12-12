@@ -154,3 +154,25 @@ test('plan: calls and cost counted, nothing sent', () => {
   assert.deepEqual([p.sections, p.needed, p.cached, p.worst_case_calls], [1, 1, 0, 3]);
   assert.ok(p.cost_usd > 0 && p.worst_case_cost_usd > p.cost_usd);
 });
+
+test('smaller calls: at most 600 words and 40 paragraphs per call, a table row never split, prohibited sections still never sent', async () => {
+  const { MAX_WORDS_PER_CALL, MAX_PARAGRAPHS_PER_CALL } = await import('../src/sources/brief-draft.js');
+  const ps = [['Body paragraph 1', '1. Summary']];
+  for (let i = 0; i < 70; i++) ps.push([`Body paragraph ${i + 2}`, `Finding number ${i} supports normal function in adults who train.`]);
+  ps.push(['Body paragraph 90', '2. Allowed Claims']);
+  for (let r = 1; r <= 30; r++) for (let c = 1; c <= 3; c++) ps.push([`Body table 1 row ${r} cell ${c}`, `Row ${r} cell ${c} wording ${'word '.repeat(4)}`]);
+  ps.push(['Body paragraph 200', '3. Prohibited Claims']);
+  ps.push(['Body paragraph 201', 'Cures everything for everyone always.']);
+  const src = { source_id: 'S009', name: 'b.docx', version: 1, paragraphs: ps.map(([location, text], idx) => ({ location, text, idx })) };
+  const { chunks, skipped } = chunksOf(src);
+  const wc = (t) => (t.match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
+  for (const c of chunks) {
+    assert.ok(c.paragraphs.length <= MAX_PARAGRAPHS_PER_CALL, `call ${c.id}: ${c.paragraphs.length} paragraphs`);
+    assert.ok(c.paragraphs.reduce((n, p) => n + wc(p.text), 0) <= MAX_WORDS_PER_CALL, `call ${c.id} words`);
+    const rows = new Set(c.paragraphs.map((p) => /row (\d+) cell/.exec(p.location)?.[1]).filter(Boolean));
+    for (const r of rows) assert.equal(c.paragraphs.filter((p) => p.location.includes(`row ${r} cell`)).length, 3, `row ${r} kept whole in call ${c.id}`);
+  }
+  assert.ok(chunks.length >= 5);
+  assert.ok(!chunks.some((c) => c.paragraphs.some((p) => /Cures everything/.test(p.text))));
+  assert.equal(skipped.length, 1);
+});

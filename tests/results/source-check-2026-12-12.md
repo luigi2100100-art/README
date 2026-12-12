@@ -92,3 +92,9 @@ metrics zero: {}
     source (P1 Body table 2 row 5 cell 2; ledger entry L026, linked to Alijani (2025) by your brief's labels): "Taking with a meal may improve tolerability."
     why: The source links taking omega-3 with a meal only to improved tolerability, not to greater absorption of EPA and DHA.
 ```
+
+## Re-ask of 3 Email Sequence FINAL with the ledger's who/dose (run 20261212T131646-anthropic-9765e5)
+Owner-approved up to US$0.022. 2 Sonnet calls, US$0.010, 0 retries, 0 unverified.
+- "Kreider et al. (2017) reports that lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time." Still **shown** (FTC-QUAL-01, medium), but the reason changed: no longer `different_dose`; now `stronger_certainty`: "The source only says daily use "supports" creatine stores at 3–5 g/day, while the sentence asserts the doses are "effective" … and attributes this to Kreider et al., which the passage does not name."
+- "Daily use supports intramuscular creatine stores, and the finding names no group." no change (supports), noting the ledger lists adults 19+ at 3–5 g/day.
+- The criterion "no new false flags on clean files" is still not met for this file: the flag remains, now on certainty, not dose.

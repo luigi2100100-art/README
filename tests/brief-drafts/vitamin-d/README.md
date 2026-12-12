@@ -19,3 +19,8 @@
 - Scorer `score.mjs`, written after the key arrived (not before, as planned), following the owner's method exactly; results in `score.md` and `score.json`. No tool code changed.
 - Final Version (S001): Part A 0/14, A+B 5/14 found, 9 missed, 13 extras; judgment rows 0/2. Brief (2) (S002): Part A 0/16, A+B 2/16 found, 14 missed, 14 extras; judgment rows 0/2. Zero tolerance (wrong): 0 and 0. Key rows from section 8 "Who Should Avoid It": none.
 - Why most rows were missed (diagnosis, no code changed): every missed key paragraph was sent, but inside very large packed calls (S001 call 3: 226 paragraphs; S002 call 1: 305 paragraphs). Sonnet returned 11 and 9 entries for them, mostly from the earlier sections, and few from the Section 5 "Allowed" lists at the end. The packing (added while building Part B to save calls) works against recall.
+
+## Status from 2026-12-12: SEEN
+Both briefs and their key are seen data from now on (owner). They may be used to check a change, never as an unseen score.
+- `batches.md`: the 12 Part B calls (9 batches plus 1 entry retry and 1 re-ask per brief as listed) with word and paragraph counts and where each key row sat, made with the batching code that ran (1,800-word cap). All batches were under the cap (largest 1,792 words) but two held 226 and 305 paragraphs.
+- After the general fixes (600 words and 40 paragraphs per call, table rows kept whole; Part A reads the Allowed column of "Allowed | Not allowed" tables): seen-data check only, Part A now drafts 4 (S001) and 3 (S002) rows; Part B would make 13 and 12 batches. Not re-run.

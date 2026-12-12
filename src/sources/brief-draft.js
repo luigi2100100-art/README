@@ -2,7 +2,7 @@
 // research brief. One section per call; the model proposes entries with a quote; code verifies every entry; the client
 // reviews the drafts on a Claim Sheet (Accept, Edit, Reject). The model never writes to the ledger.
 //
-// What is sent: the brief split at its numbered section headings (at most ~1,800 words per call). Never sent: the
+// What is sent: the brief split at its numbered section headings (at most 600 words and 40 paragraphs per call). Never sent: the
 // reference list, and any section whose heading says its claims are prohibited (red light, do not publish…).
 // What code verifies, per entry:
 //   - para_id is one of the paragraphs sent in that call;
@@ -30,7 +30,8 @@ import { differences, content } from './bands.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FEW = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fewshot/brief_draft_examples.json'), 'utf8'));
-export const MAX_WORDS_PER_CALL = 1800;
+export const MAX_WORDS_PER_CALL = 600;
+export const MAX_PARAGRAPHS_PER_CALL = 40;
 export const MAX_ENTRIES_PER_CALL = 15;
 const RETRIES = 2;
 const MIN_QUOTE_WORDS = 4;
@@ -38,6 +39,7 @@ const SECTION_HEADING = /^\d+(?:\.\d+)*\.?\s+[A-Z]/;
 const REF_HEADING = /\b(references?|literature|bibliography|works cited)\b/i;
 const INTERNAL = /\(\s*INTERNAL\b/i;
 const CELL = /\btable \d+ row \d+ cell \d+$/;
+const ROW = /^(.*\btable \d+ row \d+) cell \d+$/;
 export const DISEASE = /\b(cur(?:e|es|ed|ing)|treat(?:s|ed|ing|ment)?|prevent(?:s|ed|ing|ion)?|diagnos\w*|heal(?:s|ed|ing)?|disease|disorder)\b/i;
 const words = (t) => (normQuote(t).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length;
 const isHeading = (p) => !CELL.test(p.location || '') && SECTION_HEADING.test(p.text.trim()) && p.text.trim().length < 120 && !isReferenceEntry(p.text) && !/[.:;]$/.test(p.text.trim());
@@ -61,20 +63,30 @@ export function sectionsOf(paragraphs) {
 }
 
 /**
- * Calls for one brief: neighbouring sections packed together up to MAX_WORDS_PER_CALL words (a longer section is split
- * at paragraph boundaries). A skipped section (prohibited, reference list) is never sent and ends the current pack.
+ * Calls for one brief: neighbouring sections packed together, at most MAX_WORDS_PER_CALL words and
+ * MAX_PARAGRAPHS_PER_CALL paragraphs per call (a longer section is split at paragraph boundaries, never inside a
+ * table row). A skipped section (prohibited, reference list) is never sent and ends the current pack.
+ * Smaller calls (owner, 2026-12-12): with 1,800 words a call could carry 300 short paragraphs and table cells, and the
+ * model drafted little from the end of such a call; no call is now big enough for a section to sit at its end.
  */
 export function chunksOf(src) {
   const chunks = [], skipped = [];
   let cur = [], heads = [], n = 0;
   const flush = () => { if (cur.length) chunks.push({ heading: heads.filter(Boolean).join(' / ') || null, paragraphs: cur }); cur = []; heads = []; n = 0; };
+  const rowOf = (p) => ROW.exec(p.location || '')?.[1] || null;
   for (const s of sectionsOf(src.paragraphs)) {
     if (s.skip) { flush(); skipped.push({ heading: s.heading, reason: s.skip }); continue; }
+    // Units that stay together: one paragraph, or all the cells of one table row.
+    const units = [];
     for (const p of s.paragraphs.filter((x) => x.text.trim())) {
-      const w = words(p.text);
-      if (cur.length && n + w > MAX_WORDS_PER_CALL) flush();
+      const r = rowOf(p);
+      if (r && units.length && units.at(-1).row === r) units.at(-1).ps.push(p); else units.push({ row: r, ps: [p] });
+    }
+    for (const u of units) {
+      const w = u.ps.reduce((t, p) => t + words(p.text), 0);
+      if (cur.length && (n + w > MAX_WORDS_PER_CALL || cur.length + u.ps.length > MAX_PARAGRAPHS_PER_CALL)) flush();
       if (!heads.includes(s.heading)) heads.push(s.heading);
-      cur.push(p); n += w;
+      cur.push(...u.ps); n += w;
     }
   }
   flush();

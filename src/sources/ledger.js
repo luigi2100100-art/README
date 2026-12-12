@@ -8,6 +8,7 @@ import path from 'node:path';
 import { companyDir, readSource, listSources, addSource, SourceError } from './store.js';
 import { xlsxFromRows, readTemplateRows } from '../facts/load.js';
 import { norm } from '../detect/detect.js';
+import { linkPassage } from './references.js';
 
 export const CLAIM_TYPES = ['structure_function', 'safety', 'comparative', 'dose', 'population', 'other'];
 export const MIN_QUOTE_WORDS = 4;
@@ -54,9 +55,9 @@ const strengthOf = (src, paragraph) => (src.kind === 'label' ? 'label_fact' : CI
 
 /**
  * Add one ledger entry. The quote check must pass, or nothing is added (SourceError with the reason).
- * entry: { claim_text, source_id, source_quote, version?, claim_type?, population?, dose_or_condition? }
+ * entry: { claim_text, source_id, source_quote, version?, claim_type?, population?, dose_or_condition?, notes? }
  */
-export function addEntry(root, company, entry, { who, at }) {
+export function addEntry(root, company, entry, { who, at, batch = false }) {
   if (!who || !String(who).trim()) throw new SourceError('who added the entry is needed');
   if (!String(entry.claim_text || '').trim()) throw new SourceError('the claim wording is needed');
   if (entry.claim_type && !CLAIM_TYPES.includes(entry.claim_type)) throw new SourceError(`claim type must be one of: ${CLAIM_TYPES.join(', ')}`);
@@ -70,12 +71,16 @@ export function addEntry(root, company, entry, { who, at }) {
     hedge_words: [...new Set((String(entry.claim_text).match(HEDGES) || []).map((w) => w.toLowerCase()))],
     source_id: chk.source.source_id, source_name: chk.source.name, source_version: chk.source.version, source_sha256: chk.source.sha256,
     source_quote: normQuote(entry.source_quote), source_location: chk.location, source_paragraph: chk.paragraph, source_strength: strengthOf(chk.source, chk.paragraph),
+    // The brief's labels next to the quote and the references behind them (Part C). Notes are kept, never checked.
+    links: linkPassage(chk.source, { location: chk.location, text: chk.paragraph }), notes: String(entry.notes || '').trim() || null,
     status: 'active', added_by: String(who).trim(), added_at: at,
-    history: [{ event: `added; quote found in version ${chk.source.version}`, at, who: String(who).trim() }],
+    history: [{ event: `added; quote found in version ${chk.source.version}${entry.event ? `; ${entry.event}` : ''}`, at, who: String(who).trim() }],
   };
   l.entries.push(rec);
-  l.version += 1;
-  l.history.push({ version: l.version, event: `added ${rec.id}`, at, who: rec.added_by });
+  if (!batch) {
+    l.version += 1;
+    l.history.push({ version: l.version, event: `added ${rec.id}`, at, who: rec.added_by });
+  }
   writeLedger(root, company, l);
   return structuredClone(rec);
 }
@@ -102,7 +107,8 @@ export function recheckLedger(root, company, { at, who = 'source check' }) {
     if (chk.ok && target === e.source_version) continue;
     if (chk.ok) {
       e.history.push({ event: `quote found in version ${target}; moved from version ${e.source_version}`, at, who });
-      Object.assign(e, { source_version: target, source_sha256: chk.source.sha256, source_location: chk.location, source_paragraph: chk.paragraph });
+      Object.assign(e, { source_version: target, source_sha256: chk.source.sha256, source_location: chk.location, source_paragraph: chk.paragraph,
+        links: linkPassage(chk.source, { location: chk.location, text: chk.paragraph }) });
       changes.push({ id: e.id, result: 'moved', version: target });
     } else {
       e.status = 'quote_not_found';
@@ -128,34 +134,54 @@ export function addSourceAndRecheck(root, company, file, opts) {
 // ------------------------------------------------------------ the optional Claim Sheet spreadsheet
 
 export const CLAIM_SHEET_HELP = [
-  ['Claim', 'Source file', 'Quote from the source', 'Who it is for', 'Dose or condition', 'Claim type'],
-  ['One claim per row, as you want to say it.', 'The file name, as stored (see "sources list").', 'At least 4 words, copied exactly from one paragraph of that file.', 'Optional, e.g. "trained adults".', 'Optional, e.g. "3-5 g a day".', `Optional: ${CLAIM_TYPES.join(', ')}.`],
+  ['Claim', 'Source file', 'Quote from the source', 'Who it is for', 'Dose or condition', 'Claim type', 'Notes'],
+  ['One claim per row, as you want to say it.', 'The file name, as stored (see "sources list").', 'At least 4 words, copied exactly from one paragraph of that file.', 'Optional. Only the group the claim is limited to, e.g. "trained adults". Leave empty, or write "General adult population", when it is for any adult.', 'Optional. Only the dose or condition the claim depends on, e.g. "3-5 g a day".', `Optional: ${CLAIM_TYPES.join(', ')}.`, 'Optional. Anything else you want to remember. Never checked and never compared with your pages.'],
 ];
+// A draft sheet (Part A) adds this column; then only rows marked Accept or Edit are imported.
+export const DECISION_HEADER = 'Your decision (Accept, Edit or Reject)';
+export const SHEET_DECISIONS = ['accept', 'edit', 'reject'];
 /** The blank Claim Sheet. With `files`, the help row lists the stored file names to copy into "Source file". */
 export const claimSheetXlsx = ({ files = [] } = {}) => {
   const help = [...CLAIM_SHEET_HELP[1]];
   if (files.length) help[1] = `${help[1]} Stored: ${files.join('; ')}`;
-  return xlsxFromRows([CLAIM_SHEET_HELP[0], help], 'Claim Sheet', [40, 34, 60, 22, 22, 20]);
+  return xlsxFromRows([CLAIM_SHEET_HELP[0], help], 'Claim Sheet', [40, 34, 60, 28, 22, 20, 40]);
 };
+
+/** Column positions by header name (older 6-column sheets work too). */
+function sheetColumns(header) {
+  const h = header.map((x) => String(x ?? '').trim().toLowerCase());
+  const at = (name) => h.indexOf(name.toLowerCase());
+  if (at('Claim') < 0) return { claim: 0, file: 1, quote: 2, population: 3, dose: 4, type: 5, notes: 6, decision: -1 };
+  const [claim, file, quote, population, dose, type, notes] = CLAIM_SHEET_HELP[0].map(at);
+  return { claim, file, quote, population, dose, type, notes, decision: at(DECISION_HEADER) };
+}
 
 /**
  * Check each row of a filled-in Claim Sheet, writing nothing: the same checks the import makes.
- * Returns { rows: [{ row, claim, accepted, reason, source, location }] }.
+ * Notes are kept but never checked. In a draft sheet (with the decision column) only rows marked Accept or Edit count.
+ * replace: the sheet will become a new version of the whole ledger, so rows already in the ledger are not duplicates.
+ * Returns { rows: [{ row, claim, accepted, reason, source, location, decision }] }.
  */
-export function checkClaimSheet(root, company, bytes, { product = null } = {}) {
+export function checkClaimSheet(root, company, bytes, { product = null, replace = false } = {}) {
   const rows = readTemplateRows(bytes);
+  const col = sheetColumns(rows[0] || []);
   const sources = listSources(root, company, { product });
-  const existing = listEntries(root, company).entries;
+  const existing = replace ? [] : listEntries(root, company).entries;
   const seen = new Map();
   const out = [];
   for (const [k, row] of rows.entries()) {
-    const [claim = '', file = '', quote = '', population = '', dose = '', type = ''] = row.map((x) => String(x ?? '').trim());
+    const cell = (i) => (i >= 0 ? String(row[i] ?? '').trim() : '');
+    const [claim, file, quote, population, dose, type, notes, decision] = ['claim', 'file', 'quote', 'population', 'dose', 'type', 'notes', 'decision'].map((c) => cell(col[c]));
     if (k === 0 || claim === CLAIM_SHEET_HELP[1][0] || (!claim && !file && !quote)) continue;
-    const r = { row: k + 1, claim, accepted: false, reason: '', source: file || null, location: null, entry: { claim_text: claim, source_quote: quote, population, dose_or_condition: dose, claim_type: type || null } };
+    const d = decision.toLowerCase();
+    const r = { row: k + 1, claim, accepted: false, reason: '', source: file || null, location: null, decision: col.decision >= 0 ? d || null : null,
+      entry: { claim_text: claim, source_quote: quote, population, dose_or_condition: dose, claim_type: type || null, notes, event: d === 'edit' ? 'edited by the client from a draft' : d === 'accept' ? 'accepted by the client from a draft' : null } };
     out.push(r);
     const matches = sources.filter((x) => x.name === file);
     const key = `${claimNorm(claim)}|${normQuote(quote).toLowerCase()}`;
-    if (!claim) r.reason = 'the claim cell is empty';
+    if (col.decision >= 0 && d === 'reject') { r.reason = 'you marked it Reject; not added'; r.rejected_by_you = true; continue; }
+    if (col.decision >= 0 && !SHEET_DECISIONS.includes(d)) r.reason = d ? `the decision must be Accept, Edit or Reject (it says "${decision}")` : 'no decision yet: write Accept, Edit or Reject';
+    else if (!claim) r.reason = 'the claim cell is empty';
     else if (type && !CLAIM_TYPES.includes(type)) r.reason = `claim type must be one of: ${CLAIM_TYPES.join(', ')}`;
     else if (!file) r.reason = 'the source file cell is empty';
     else if (matches.length !== 1) r.reason = matches.length ? `"${file}" matches more than one stored source; add a product` : `no stored source named "${file}" for this company (stored: ${sources.map((x) => x.name).join('; ') || 'none'})`;
@@ -175,11 +201,31 @@ export function checkClaimSheet(root, company, bytes, { product = null } = {}) {
 
 /**
  * Import a filled-in Claim Sheet: only the rows that pass checkClaimSheet are added; the result lists both.
+ * replace: the sheet becomes a new version of the whole ledger. Every row must pass (rows you marked Reject aside),
+ * or nothing changes. The earlier entries are kept, marked "replaced", and are no longer used; the ledger version
+ * goes up by one for the whole import.
  */
-export function importClaimSheet(root, company, bytes, { who, at, product = null }) {
+export function importClaimSheet(root, company, bytes, { who, at, product = null, replace = false }) {
   if (!who || !String(who).trim()) throw new SourceError('who added the entries is needed');
   const added = [], rejected = [];
-  for (const r of checkClaimSheet(root, company, bytes, { product }).rows) {
+  const rows = checkClaimSheet(root, company, bytes, { product, replace }).rows;
+  if (replace) {
+    const bad = rows.filter((r) => !r.accepted && !r.rejected_by_you);
+    if (bad.length) throw new SourceError(`Nothing imported: ${bad.length} row(s) did not pass (${bad.map((r) => `row ${r.row}: ${r.reason}`).join('; ')}). A new ledger version is made only when every row passes.`);
+    if (!rows.some((r) => r.accepted)) throw new SourceError('Nothing imported: the sheet has no rows to add.');
+    const l = readLedger(root, company);
+    const old = l.entries.filter((e) => e.status === 'active');
+    for (const e of old) { e.status = 'replaced'; e.history.push({ event: 'replaced by a new ledger version from a Claim Sheet; no longer used', at, who: String(who).trim() }); }
+    writeLedger(root, company, l);
+    for (const r of rows) if (r.accepted) added.push(addEntry(root, company, { ...r.entry, source_id: r.source_id }, { who, at, batch: true }));
+    const l2 = readLedger(root, company);
+    l2.version += 1;
+    l2.history.push({ version: l2.version, event: `new version from a Claim Sheet: ${old.length} entr${old.length === 1 ? 'y' : 'ies'} replaced${old.length ? ` (${old[0].id}-${old.at(-1).id})` : ''}, ${added.length} added (${added[0].id}-${added.at(-1).id})`, at, who: String(who).trim() });
+    writeLedger(root, company, l2);
+    for (const r of rows.filter((x) => x.rejected_by_you)) rejected.push({ row: r.row, claim: r.claim, reason: r.reason });
+    return { added, rejected, replaced: old.map((e) => e.id), version: l2.version };
+  }
+  for (const r of rows) {
     if (!r.accepted) { rejected.push({ row: r.row, claim: r.claim, reason: r.reason }); continue; }
     try {
       added.push(addEntry(root, company, { ...r.entry, source_id: r.source_id }, { who, at }));

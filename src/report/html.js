@@ -114,7 +114,7 @@ ${table(['Claim', 'Where', 'Result', 'Your source'], r.claims_and_sources.map((c
     `“${esc(c.claim)}”`,
     esc(c.lines.map((l) => l.where).join('; ')),
     `<b>${esc(c.label)}</b>${c.note ? `<br><small><b>${esc(c.note)}.</b></small>` : ''}${c.reasons.length ? `<br><small>${c.reasons.map(esc).join('; ')}.</small>` : ''}${c.confirmed ? `<br><small>Confirmed by ${esc(c.confirmed.who)}, ${esc(c.confirmed.at)}.</small>` : ''}${c.options.length ? `<br><small>Choices: ${c.options.map((o) => esc(o.label)).join(' · ')}</small>` : ''}`,
-    c.entry ? `${esc(c.entry.id)}: “${esc(c.entry.quote)}”<br><small>${esc(c.entry.source)}, version ${esc(c.entry.version)}, ${esc(c.entry.location)}</small>`
+    c.entry ? `${esc(c.entry.id)}: “${esc(c.entry.quote)}”<br><small>${esc(c.entry.source)}, version ${esc(c.entry.version)}, ${esc(c.entry.location)}</small>${c.entry.labels?.length ? `<br><small>Brief labels ${esc(c.entry.labels.join(''))}${c.entry.references.length ? `: ${c.entry.references.map((r) => esc(r.citation)).join('<br>')}` : ''}${c.entry.unresolved.length ? `<br>Not found in the brief's reference list: ${esc(c.entry.unresolved.join(''))}` : ''}</small>` : ''}`
       : c.possible.length ? c.possible.map((p) => `${esc(p.id)}: “${esc(p.claim)}”<br><small>Words in common: ${esc(p.shared_words.join(', '))}. ${esc(p.source)}, version ${esc(p.version)}</small>`).join('<br>') : '—',
   ]))}` : ''}
 ${(r.source_check_log || []).length ? `<h2>Sentences compared with your source passages (${r.source_check_log.length})</h2>

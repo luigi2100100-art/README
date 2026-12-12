@@ -3,7 +3,8 @@
 // claim more than the passages support? One job per call.
 //
 // Which passages (code, in this order, at most 3):
-//   (a) the paragraph of each ledger entry matched to the sentence (word for word, or confirmed by the client);
+//   (a) the paragraph of each ledger entry matched to the sentence (word for word, or confirmed by the client), then of
+//       each entry whose brief labels lead to a study the page names (Part C, src/sources/references.js);
 //   (b) by author and year named in the sentence or its paragraph ("Candow et al. (2019)"): the stored paragraph that
 //       names the same author and year; a bare reference line is replaced by nearby paragraphs that share claim words;
 //   (c) the paragraph of each "possible match" ledger entry (word overlap), labelled as a possible match.
@@ -18,6 +19,7 @@ import { restate } from './adjudicate.js';
 import { listSources, readSource } from '../sources/store.js';
 import { listEntries, listMatchDecisions, normQuote } from '../sources/ledger.js';
 import { entriesFor, content } from '../sources/bands.js';
+import { citationsIn, isReferenceEntry, linksStudy } from '../sources/references.js';
 
 export const MAX_PASSAGES = 3;
 const RETRIES = 2;
@@ -35,20 +37,13 @@ export function loadSourceMaterial(root, company) {
   return { company, paragraphs, entries: listEntries(root, company).entries, decisions: listMatchDecisions(root, company) };
 }
 
-// "Candow et al. (2019)", "Candow et al., 2019", "(Kreider et al., 2017)", "Smith and Jones (2020)".
-const AUTHOR_YEAR = /\b([A-Z][A-Za-z'’-]{2,})(?:\s+(?:et\s+al\.?|and\s+[A-Z][A-Za-z'’-]+|&\s+[A-Z][A-Za-z'’-]+))?\s*(?:,\s*|\(\s*)((?:19|20)\d{2})[a-z]?\)?/g;
-export function citationsIn(text) {
-  const out = [];
-  for (const m of String(text).matchAll(AUTHOR_YEAR)) if (!out.some((c) => c.author === m[1] && c.year === m[2])) out.push({ author: m[1], year: m[2], text: m[0].trim() });
-  return out;
-}
+export { citationsIn };
 const CITATION_TOKENS = /\([^()]*\b(?:19|20)\d{2}[a-z]?\)|\[[^\]]*\]|\b[A-Z][A-Za-z'’-]+\s+et\s+al\.?|\b(?:19|20)\d{2}\b/g;
 /** A reference line ("Sources: Kreider et al. (2017); Candow et al. (2019).") carries no statement of its own. */
 export const isReferenceLine = (t) => /^\s*(?:sources?|references?|citations?)\s*:/i.test(t) || (String(t).replace(CITATION_TOKENS, ' ').match(/[A-Za-z]{3,}/g) || []).length < 6;
 
-// A numbered entry in a reference list: "2. Candow et al. (2019). Title…" or "[19] Alijani S, … 2025;97:101318."
+export { isReferenceEntry };
 const REF_ENTRY = /^\s*(?:\[(\d{1,3})\]|(\d{1,3})[.)])\s+\S/;
-export const isReferenceEntry = (t) => REF_ENTRY.test(t) && /\b(?:19|20)\d{2}\b/.test(t);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Body paragraphs that cite a numbered reference entry: "[P89: 3, 19]" cites entry 19; "Supports points 2.1–2.2" points to "[2.1]". */
 function citingParagraphs(entry, paragraphs) {
@@ -77,11 +72,14 @@ export function passagesFor({ doc, unit, material }) {
   const { matched, possible } = entriesFor(sentence, material.entries, material.decisions);
   // (a) ledger entries matched to the sentence.
   for (const e of matched) add(paraOf(e), `ledger entry ${e.id}`);
+  // (a') Part C: ledger entries whose brief labels lead to a study the page names ("Alijani (2025)" -> [19] -> [P89: 3, 19]).
+  const cited = citationsIn(`${sentence} ${block}`);
+  for (const c of cited) for (const e of material.entries.filter((x) => linksStudy(x, c))) add(paraOf(e), `ledger entry ${e.id}, linked to ${c.author} (${c.year}) by your brief's labels`);
   // (b) author and year: the paragraphs that name them, or, for a bare reference, the paragraphs that cite it.
   // Ranked by shared claim words; a passage that shares none is used only when it names the author itself.
   const words = content(sentence);
   const cands = [];
-  for (const c of citationsIn(`${sentence} ${block}`)) {
+  for (const c of cited) {
     for (const p of material.paragraphs.filter((x) => x.text.includes(c.author) && x.text.includes(c.year))) {
       if (isReferenceEntry(p.text)) {
         citingParagraphs(p, material.paragraphs).forEach((x) => cands.push({ x, n: shared(words, content(x.text)), why: `cites the reference to ${c.author} (${c.year})`, need: 2 }));

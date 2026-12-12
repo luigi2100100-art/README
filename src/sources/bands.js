@@ -7,6 +7,7 @@ import { norm } from '../detect/detect.js';
 import { fromSource, wordList, base, FUNCTION_WORDS } from '../rewrite/checks.js';
 import { numberTokens } from '../verify.js';
 import { claimNorm } from './ledger.js';
+import { citationsIn, linksStudy } from './references.js';
 
 export const LABELS = {
   matches: "Matches your source's wording",
@@ -45,7 +46,7 @@ export const exactMatch = (sentence, e) => [e.claim_text, e.source_quote].some((
 export const isGenericPopulation = (v) => /^\s*(?:the\s+)?(?:general|all)?\s*(?:adults?|population|adult\s+population|general\s+population)?\s*(?:population)?\s*\.?\s*$/i.test(v) && /\S/.test(v);
 
 /** Reasons a matched claim needs checking against its source (none: the wording matches). */
-export function differences(sentence, entry, { product = null, highSeverity = false } = {}) {
+export function differences(sentence, entry, { product = null, highSeverity = false, context = '' } = {}) {
   // The source's own words: the paragraph the quote is in, plus the ledger claim.
   const src = `${entry.source_paragraph || entry.source_quote} ${entry.claim_text}`;
   const reasons = [];
@@ -64,6 +65,13 @@ export function differences(sentence, entry, { product = null, highSeverity = fa
   const srcNums = new Set(numberTokens(src).map((x) => norm(x)));
   const newNums = numberTokens(sentence).map((x) => norm(x)).filter((x) => !srcNums.has(x));
   if (newNums.length) reasons.push(`the page has ${newNums.join(', ')}, which your source does not`);
+  // Part C: the page names a study that the brief's labels do not link to this claim.
+  const refs = entry.links?.references || [];
+  if (refs.length) {
+    for (const c of citationsIn(`${sentence} ${context}`).filter((x) => !linksStudy(entry, x))) {
+      reasons.push(`the page cites ${c.author} (${c.year}), which your brief does not link to this claim (it links ${refs.map((r) => `[${r.n}] ${r.first_author || '?'} (${r.year || 'no year'})`).join(', ')})`);
+    }
+  }
   if (entry.source_strength === 'marketing_copy_only') reasons.push('your source for this is marketing copy, not a cited study or label fact');
   if (highSeverity) reasons.push('this line has a high-severity issue in this report');
   return reasons;
@@ -87,7 +95,7 @@ export function compareWithSources({ doc, claims = [], findings = [], entries = 
     if (!unit || !unit.text.trim()) continue;
     const sentence = unit.text.trim();
     const key = claimKey(sentence);
-    const row = rows.get(key) || { claim: sentence, claim_norm: key, claim_type: c.claim_type, lines: [], high: false };
+    const row = rows.get(key) || { claim: sentence, claim_norm: key, claim_type: c.claim_type, lines: [], high: false, context: doc.blockById?.[unit.blockId]?.text || '' };
     row.lines.push({ unit_id: unit.id, where: where(unit) });
     row.high ||= highUnits.has(unit.id);
     rows.set(key, row);
@@ -100,7 +108,7 @@ export function compareWithSources({ doc, claims = [], findings = [], entries = 
     const matched = entries.find((e) => exactMatch(row.claim, e)) || entries.find((e) => confirmedPair(row.claim_norm, e.id));
     if (matched) {
       const by = exactMatch(row.claim, matched) ? 'wording' : 'your confirmation';
-      let reasons = differences(row.claim, matched, { product, highSeverity: row.high });
+      let reasons = differences(row.claim, matched, { product, highSeverity: row.high, context: row.context });
       const acc = latest(row.claim_norm, matched.id);
       const accepted = acc?.decision === 'accepted' && acc.entry_version === matched.source_version;
       // A recorded confirmation clears the differences, never a high-severity issue on the line.
@@ -120,7 +128,8 @@ export function compareWithSources({ doc, claims = [], findings = [], entries = 
   return out.map((r, i) => ({ id: `SC${i + 1}`, ...r, options: optionsFor(r) }));
 }
 
-const entryView = (e) => ({ id: e.id, claim: e.claim_text, quote: e.source_quote, source: e.source_name, version: e.source_version, location: e.source_location, strength: e.source_strength });
+const entryView = (e) => ({ id: e.id, claim: e.claim_text, quote: e.source_quote, source: e.source_name, version: e.source_version, location: e.source_location, strength: e.source_strength,
+  labels: (e.links?.labels || []).map((l) => l.label), references: (e.links?.references || []).map((r) => ({ n: r.n, citation: r.citation })), unresolved: e.links?.unresolved || [] });
 
 function optionsFor(r) {
   if (r.label === LABELS.possible) return [

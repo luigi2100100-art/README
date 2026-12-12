@@ -164,7 +164,8 @@ if (cmd === 'sources' || cmd === 'ledger') {
   // node src/cli.js sources add <file> --company <name> --who <name> [--product <name>] [--kind research_brief|label|faq|client_brief|approved_copy|other]
   // node src/cli.js sources list --company <name>
   // node src/cli.js ledger add --company <name> --who <name> --source <id> --claim "..." --quote "..." [--version n]
-  // node src/cli.js ledger list|check --company <name>;  ledger template [out.xlsx] [--company <name>];  ledger sheet-check <sheet.xlsx> --company <name>;  ledger import <sheet.xlsx> --company <name> --who <name>
+  // node src/cli.js ledger draft-table <source id or file> --company <name> [--out draft.xlsx]
+  // node src/cli.js ledger list|check --company <name>;  ledger template [out.xlsx] [--company <name>];  ledger sheet-check <sheet.xlsx> --company <name> [--replace];  ledger import [--replace] <sheet.xlsx> --company <name> --who <name>
   const S = await import('./sources/store.js');
   const L = await import('./sources/ledger.js');
   const { runTimestamp } = await import('./fix/index.js');
@@ -187,7 +188,11 @@ if (cmd === 'sources' || cmd === 'ledger') {
       if (file === 'check') for (const c of L.recheckLedger(root, company, { at }).changes) console.log(`${c.id}: ${c.result === 'moved' ? `moved to version ${c.version}` : `stopped, ${c.reason}`}`);
       const { version, entries } = L.listEntries(root, company, { all: true });
       console.log(`Claim ledger version ${version}`);
-      for (const e of entries) console.log(`${e.id} [${e.status}] "${e.claim_text}" <- "${e.source_quote}" (${e.source_name} v${e.source_version}, ${e.source_location})`);
+      for (const e of entries) {
+        console.log(`${e.id} [${e.status}] "${e.claim_text}" <- "${e.source_quote}" (${e.source_name} v${e.source_version}, ${e.source_location})`);
+        if (e.links?.labels.length) console.log(`     labels ${e.links.labels.map((x) => x.label).join('')} -> ${e.links.references.map((r) => `[${r.n}] ${r.first_author || '?'} ${r.year || ''}`.trim()).join('; ') || 'no reference found'}${e.links.unresolved.length ? `; unresolved: ${e.links.unresolved.join('')}` : ''}`);
+        if (e.notes) console.log(`     notes: ${e.notes}`);
+      }
     } else if (cmd === 'ledger' && file === 'match') {
       // node src/cli.js ledger match --company <name> --who <name> --claim "<page claim>" --entry L001 --answer confirmed|rejected|accepted
       const m = L.recordMatch(root, company, { claim: one('--claim'), entry_id: one('--entry'), decision: one('--answer') }, { who: one('--who'), at });
@@ -198,18 +203,37 @@ if (cmd === 'sources' || cmd === 'ledger') {
       const files = company ? S.listSources(root, company, { product: one('--product') }).map((x) => x.name) : [];
       fs.writeFileSync(out, L.claimSheetXlsx({ files }));
       console.log(`Wrote ${out}${files.length ? ` (stored files listed: ${files.join('; ')})` : ''}`);
+    } else if (cmd === 'ledger' && file === 'draft-table') {
+      // node src/cli.js ledger draft-table <source id or file name> --company <name> [--out draft.xlsx]: Part A, code only.
+      const T = await import('./sources/table-import.js');
+      const ref = rest.find((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--')));
+      const s = T.findSource(root, company, ref);
+      if (!s) { console.error(`No stored source "${ref}" for this company.`); process.exit(1); }
+      const r = T.draftFromTables(root, company, s.id);
+      console.log(`${r.source.name} (version ${r.source.version}):`);
+      for (const t of r.tables) console.log(`  ${t.table}: ${t.used ? `used${t.heading ? ` (under "${t.heading}")` : ''}` : `not used, ${t.reason}`}`);
+      for (const d of r.drafts) console.log(`  Drafted: "${d.claim}"${d.population ? ` (who: ${d.population})` : ''}${d.labels.length ? ` ${d.labels.join('')}` : ''}`);
+      for (const x of r.skipped) console.log(`  Not drafted, ${x.at}: ${x.reason}${x.wording ? ` ("${x.wording}")` : ''}`);
+      if (!r.tables.some((t) => t.used)) console.log('  No licensed-claims table found: nothing drafted.');
+      if (r.drafts.length) {
+        const out = one('--out') || `draft-${s.id}.xlsx`;
+        fs.writeFileSync(out, T.draftSheetXlsx(r.drafts));
+        console.log(`Wrote ${out}: ${r.drafts.length} draft row(s). Mark each Accept, Edit or Reject, then run "ledger sheet-check" and "ledger import". Nothing was added to the ledger.`);
+      }
     } else if (cmd === 'ledger' && file === 'sheet-check') {
       // node src/cli.js ledger sheet-check <sheet.xlsx> --company <name> [--root <dir>]: checks every row, adds nothing.
-      const { rows } = L.checkClaimSheet(root, company, fs.readFileSync(rest[0]), { product: one('--product') });
+      const { rows } = L.checkClaimSheet(root, company, fs.readFileSync(rest[0]), { product: one('--product'), replace: rest.includes('--replace') });
       const ok = rows.filter((r) => r.accepted);
       console.log(`Claim Sheet check for "${company}": ${rows.length} row(s); ${ok.length} would be accepted, ${rows.length - ok.length} rejected. Nothing was added.`);
-      for (const r of rows) console.log(`Row ${r.row} ${r.accepted ? 'ACCEPTED' : 'REJECTED'}: "${r.claim || '(no claim)'}" (${r.reason})`);
-      if (ok.length) console.log(`To add the accepted rows: node src/cli.js ledger import ${rest[0]} --company "${company}" --who <your name>${one('--root') ? ` --root ${one('--root')}` : ''}`);
+      for (const r of rows) console.log(`Row ${r.row} ${r.accepted ? 'ACCEPTED' : r.rejected_by_you ? 'SKIPPED (you marked it Reject)' : 'REJECTED'}: "${r.claim || '(no claim)'}" (${r.reason})`);
+      if (ok.length) console.log(`To add the accepted rows: node src/cli.js ledger import ${rest[0]} --company "${company}" --who <your name>${one('--root') ? ` --root ${one('--root')}` : ''}${rest.includes('--replace') ? ' --replace' : ''}`);
     } else if (cmd === 'ledger' && file === 'import') {
-      const r = L.importClaimSheet(root, company, fs.readFileSync(rest[0]), { who: one('--who'), at, product: one('--product') });
-      for (const e of r.added) console.log(`Added ${e.id}: "${e.claim_text}"`);
+      // --replace: the sheet becomes a new version of the whole ledger (every row must pass, or nothing changes).
+      const r = L.importClaimSheet(root, company, fs.readFileSync(rest[0]), { who: one('--who'), at, product: one('--product'), replace: rest.includes('--replace') });
+      if (r.replaced) console.log(`New ledger version ${r.version}: ${r.replaced.length} earlier entr${r.replaced.length === 1 ? 'y' : 'ies'} kept as "replaced" and no longer used.`);
+      for (const e of r.added) console.log(`Added ${e.id}: "${e.claim_text}"${e.links?.labels.length ? ` (labels ${e.links.labels.map((x) => x.label).join('')})` : ''}`);
       for (const x of r.rejected) console.log(`Row ${x.row} not added: ${x.reason}`);
-    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|sheet-check|import ... (see src/cli.js)'); process.exit(1); }
+    } else { console.error('Usage: sources add|list ...; ledger add|list|check|match|template|draft-table|sheet-check|import ... (see src/cli.js)'); process.exit(1); }
   } catch (e) { if (e instanceof S.SourceError) { console.error(e.message); process.exit(1); } throw e; }
   process.exit(0);
 }

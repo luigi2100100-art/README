@@ -326,9 +326,18 @@ Build order: SPEC_v2.md section 13.
 - Known: omega-06 does not get L013 ("Taking with a meal may improve tolerability"): the breakfast sentence shares too few words to be a possible match, and the 3 passage places are taken by passages citing Alijani (2025).
 - Full check: 268 pass, 0 fail.
 
+## Notes column, Part C (labels) and Part A (table import) (2026-12-12, code only, no paid calls)
+- Owner decisions: no paid source-check yet; build the Notes column, Part C and Part A now; Part B only after the owner's go.
+- Notes column: the Claim Sheet has a 7th column, Notes, kept on the entry and never checked or compared. Columns are read by their header name, so older 6-column sheets still import. The "Who it is for" help text now asks for only the group.
+- New ledger version from a sheet: `ledger sheet-check … --replace` and `ledger import … --replace`. Every row must pass (rows the client marked Reject aside) or nothing changes; earlier entries are kept, marked "replaced", no longer used; the ledger version goes up by one.
+- Part C (`src/sources/references.js`): reads the brief's numbered reference list and its bracket labels ("[P89: 3, 19]" point + references; "[2.1]" point, linked in reverse through "Supports points 2.1–2.2"; a table cell takes the labels in the rest of its row). Each new ledger entry stores its labels and references; labels with nothing behind them are listed as unresolved. Used in three places: the report's "Claims and your sources" shows the chain; a study named on the page finds the ledger entries its labels lead to (source check passage selection, before author-year passages); and a new "Check this" reason when the page cites a study the brief does not link to that claim. Entries are re-linked when a source version changes.
+- Part A (`src/sources/table-import.js`, command `ledger draft-table <source> --company <name> --out draft.xlsx`): drafts from a table whose header has a "Licensed wording" column; never from a table under a prohibited/red-light heading, a table whose columns name prohibited claims, a row marked INTERNAL, a wording under 4 words, or a quote the check cannot find. Population: a short group goes to "Who it is for", a generic one is left empty, a long cell goes to Notes. The draft sheet adds a decision column (Accept, Edit, Reject); rows left empty are never imported. Examples: `examples/claim-sheet/draft-from-table-omega3.xlsx` (4 rows) and `…-creatine.xlsx` (5 rows). The 9 drafts are 9 of the 13 rows in the owner's sheet; the other 4 (creatine safety) are not in a licensed-claims table (Part B).
+- Preview on a scratch copy (not the test store): with the owner's current sheet re-imported with labels, omega-06 gets "Taking with a meal may improve tolerability" first, through Alijani (2025) -> [19] -> [P89: 3, 19].
+- Tests: `test/references.test.js` (6), `test/table-import.test.js` (5). Full check: 279 pass, 0 fail.
+
 ## Waiting on the owner
-- Approval for the paid source-check run (figures above).
-- Decision on the plan for drafting a ledger from a research brief (chat reply of 2026-12-12; nothing built).
+- The updated Claim Sheet: re-import it with `--replace` as a new ledger version (the current L001-L013 were imported before labels were stored), then give the `--plan` figure for one paid re-check on omega-06, creatine-03, the 8 clean and 20 fresh files. Nothing paid until approved.
+- The go for Part B (model drafting from the brief's text). Then the unseen test of Parts A and B on the two vitamin D briefs, scored against the owner's key kept outside the folder.
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

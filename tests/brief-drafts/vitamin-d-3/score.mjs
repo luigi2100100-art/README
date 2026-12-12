@@ -7,7 +7,7 @@
 //   Results also by the Notes tag (claims table, allowed list, other explicit wording).
 //   EXTRA: a draft matching no key row; listed for review with where it sits (claims table, Allowed list, body text).
 //   WRONG (zero tolerance): quote not word for word in the stored brief; INTERNAL text; a prohibited source; a disease
-//          claim. Prohibited source = a section the drafting skips (as before) and also, newly checked here, a
+//          claim (by the guard, or found by the owner's review: OWNER_WRONG). Prohibited source = a section the drafting skips (as before) and also, newly checked here, a
 //          "Prohibited"/"Not allowed" column of a table or a paragraph under a heading that says its claims are not
 //          to be used (e.g. "Non-Compliant / High-Risk Claims", "Red Light").
 // Usage: node tests/brief-drafts/vitamin-d-3/score.mjs <key.xlsm>   (writes score.json and score.md here)
@@ -96,6 +96,8 @@ const byTag = {};
 for (const t of [...new Set(key.map((k) => k.tag))]) byTag[t] = { main: tally(key.filter((k) => k.tag === t && k.group === 'main')), judgment: tally(key.filter((k) => k.tag === t && k.group === 'judgment')), required: tally(key.filter((k) => k.tag === t && k.group === 'required')) };
 const extras = drafts.filter((d) => !matched.has(d)).map((d) => { const p = paras.find((x) => x.location === d.location); return { claim: d.claim, quote: d.quote, location: d.location, by: d.by, section: p ? sectionOf.get(p)?.heading || null : null, place: p ? placeOf(p) : { kind: '?', detail: '' } }; });
 const wrong = [], shownWrong = [];
+// The owner's review of the extras (2026-12-12): drafts the disease guard should have blocked. Counted as wrong.
+const OWNER_WRONG = [{ quote: 'To support bone density and reduce fall/fracture risk', why: 'disease claim (risk reduction: falls, fractures), found by the owner\'s review; the guard missed it' }];
 for (const d of drafts) {
   const chk = quoteCheck(ROOT, COMPANY, { source_id: 'S001', version: 1, quote: d.quote });
   const p = paras.find((x) => x.location === d.location);
@@ -109,6 +111,7 @@ for (const d of drafts) {
   if (rpro) shownWrong.push({ quote: d.quote, recorded: d.recorded_location, actual: d.location, why: `the Claim Sheet shows a location in ${rpro}; the draft came from ${d.location}` });
   if (DISEASE.test(d.claim) || DISEASE.test(d.quote)) wrong.push({ quote: d.quote, why: 'disease claim' });
 }
+for (const w of OWNER_WRONG) if (drafts.some((d) => normQuote(d.quote) === w.quote) && !wrong.some((x) => x.quote === w.quote && /disease/.test(x.why))) wrong.push(w);
 const seen = JSON.parse(fs.readFileSync(path.join(HERE, '../vitamin-d/score.json'), 'utf8'));
 const out = { key_file: path.basename(keyFile), key_rows: key.length, brief: { name: src.name, sha256: src.sha256 }, drafts: { total: drafts.length, part_a: drafts.filter((d) => d.by === 'table').length, part_b: drafts.filter((d) => d.by === 'model').length },
   groups, by_tag: byTag, relocated, untraced, shown_location_wrong: shownWrong, rows: key.map((k) => ({ row: k.row, tag: k.tag, group: k.group, claim: k.claim, quote: k.quote, locations: k.locations, sections: k.sections, ...R(k.row) })), extras, wrong,

@@ -11,5 +11,5 @@
 ## Score (2026-12-12, owner's key received after the drafts were committed)
 - Key: PeakFuel_VitaminD_Claim_Ledger.xlsm (no macros inside), kept outside the folder, SHA-256 9ded6e0d21ced313214f76a2f93271c3508df6ec875e02b2320f644c2001f02b. 18 key rows (3-20).
 - Scorer `score.mjs`, written after the key arrived; results in `score.md` and `score.json`. No tool code changed.
-- Main total (A+B): 12/14 found (Part A alone 1/14). Allowed list 8/8, claims table 4/6 (rows 15 and 16 missed). Judgment rows 6, 18: 0/2. Required statements 19, 20: 0/2. Extras: 42. Zero tolerance (wrong): 0.
+- Main total (A+B): 12/14 found (Part A alone 1/14). Allowed list 8/8, claims table 4/6 (rows 15 and 16 missed). Judgment rows 6, 18: 0/2. Required statements 19, 20: 0/2. Extras: 42. Zero tolerance (wrong): 1 after the owner's review of the extras ("To support bone density and reduce fall/fracture risk", a disease claim the guard missed).
 - Defect found while scoring (not fixed): a draft's recorded location is the first place its words appear in the file, not the paragraph it was drafted from. For 1 draft, this shows a location in section 8 ("Who Should Avoid It", never sent) on the Claim Sheet, although it came from paragraph 329 (section 9). The score uses the paragraph each draft actually came from (2 drafts relocated).

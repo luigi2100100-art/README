@@ -943,7 +943,12 @@
    }
   }
  ],
- "wrong": [],
+ "wrong": [
+  {
+   "quote": "To support bone density and reduce fall/fracture risk",
+   "why": "disease claim (risk reduction: falls, fractures), found by the owner's review; the guard missed it"
+  }
+ ],
  "seen": {
   "S001": {
    "name": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",

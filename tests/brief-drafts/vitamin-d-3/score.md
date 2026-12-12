@@ -19,7 +19,7 @@ Key rows: 18. Drafts: 53 (4 Part A, 49 Part B).
 | claims table | 4/6 | 0/1 | - |
 | other explicit wording | - | - | 0/2 |
 
-Zero tolerance (wrong): 0.
+Zero tolerance (wrong): 1 ("To support bone density and reduce fall/fracture risk": disease claim (risk reduction: falls, fractures), found by the owner's review; the guard missed it).
 
 Location shown on the Claim Sheet points to a prohibited or INTERNAL place (counted separately, a code defect): 1 ("can interfere with vitamin D absorption or metabolism": the Claim Sheet shows a location in a section not to be used (8. Who Should Avoid It or Consult a Doctor First); the draft came from Body paragraph 329).
 
@@ -31,7 +31,7 @@ Scoring uses the paragraph each draft actually came from. Drafts whose recorded 
 |---|---|---|---|---|---|
 | Vitamin_D_Executive_Research_Brief_Final_Version.docx | 0/14 | 5/14 | 0/2 | 13 | 0 |
 | VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx | 0/16 | 2/16 | 0/2 | 14 | 0 |
-| Vitamin_D_Executive_Research_Brief1.docx (brief 3) | 1/14 | 12/14 | 0/2 | 42 | 0 |
+| Vitamin_D_Executive_Research_Brief1.docx (brief 3) | 1/14 | 12/14 | 0/2 | 42 | 1 |
 
 ### Key rows
 

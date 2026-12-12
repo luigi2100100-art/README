@@ -1,0 +1,5 @@
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.
+Vitamin_D_Executive_Research_Brief_Final_Version.docx: 0 draft(s) from the licensed-claims table, 17 from the text (6 model call(s)); 1 model suggestion(s) dropped by our checks.
+  Dropped: "Celiac disease, Crohn's disease, or a history of gastric bypass surgery can impair vitamin absorption from food." is a disease claim; never drafted
+Wrote tests/brief-drafts/vitamin-d/partB-S001.xlsx and its record. Nothing was added to the ledger.
+Provider: Anthropic Claude (paid). Use only the fictional PeakFuel test data until the SPEC_v2 section 12 privacy review is done.

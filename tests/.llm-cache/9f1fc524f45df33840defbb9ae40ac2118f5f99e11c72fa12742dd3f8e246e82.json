@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": true,
+  "relation": "different_outcome",
+  "passage_id": "P2",
+  "source_quote": "with a meal may improve tolerability",
+  "page_quote": "could improve the amount your body takes in",
+  "why": "The sources only support taking omega-3 with a meal for tolerability and expressly say not to state any absorption benefit, but the sentence claims improved absorption."
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p7",
+    "claim": "Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2 (ergocalciferol).",
+    "source_quote": "raises and sustains blood vitamin D levels more effectively than vitamin D2",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p36",
+    "claim": "Supports calcium absorption and normal bone mineralization",
+    "source_quote": "Supports calcium absorption and normal bone mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p37",
+    "claim": "Supports normal immune-cell function",
+    "source_quote": "Supports normal immune-cell function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p38",
+    "claim": "Supports maternal health and normal fetal skeletal development",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p52",
+    "claim": "May help support a healthy mood",
+    "source_quote": "May help support a healthy mood",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p54",
+    "claim": "May help support healthy glucose metabolism",
+    "source_quote": "May help support healthy glucose metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p154",
+    "claim": "Vitamin D is fat-soluble; taking it with a meal containing fat may improve absorption.",
+    "source_quote": "taking it with a meal containing fat may improve absorption",
+    "population": "",
+    "dose_or_condition": "taken with a meal containing fat",
+    "claim_type": "dose"
+   },
+   {
+    "para_id": "p187",
+    "claim": "Helps maintain muscle strength and physical balance",
+    "source_quote": "Helps maintain muscle strength and physical balance",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p188",
+    "claim": "Supports cognitive health",
+    "source_quote": "Supports cognitive health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

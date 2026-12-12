@@ -1,0 +1,533 @@
+{
+ "source": {
+  "id": "S001",
+  "name": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+  "version": 1
+ },
+ "partA": {
+  "source": {
+   "id": "S001",
+   "name": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "version": 1
+  },
+  "tables": [
+   {
+    "table": "Body table 1",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Prepared for: | PeakFuel Nutrition — Marketing & Content Strategy Team)"
+   },
+   {
+    "table": "Body table 2",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • Final labeling and advertising should undergo qualified FDA/FTC regulatory and legal review.)"
+   },
+   {
+    "table": "Body table 3",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Earlier drafts of this brief referenced disease-treatment claims (e.g., for Alzheimer's, Parkinson's, multiple sclerosis, autism, cancer, and sleep apnea) and unverifiable statistics attributed to non-existent or misattributed sources. Those references have been removed throughout this version — see Section 5 for what can and cannot be claimed.)"
+   },
+   {
+    "table": "Body table 4",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Mechanism | Description | Evidence Strength)"
+   },
+   {
+    "table": "Body table 5",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • The immune-cell mechanism is well established, but \"prevents infections\" is not a supportable outcome claim — this is already reflected in the Not-Allowed list in Section 5/10.)"
+   },
+   {
+    "table": "Body table 6",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Benefit | Evidence Strength)"
+   },
+   {
+    "table": "Body table 7",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • Glucose-metabolism and cognitive-health ratings were independently checked and held up: prediabetes trials show a ~15% reduction (Pittas et al. 2023, IPD meta-analysis of 3 RCTs) in progression to type 2 diabetes, and several 2023–2024 meta-analyses in older adults show measurable cognitive benefit — both appropriately Moderate.)"
+   },
+   {
+    "table": "Body table 8",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Benefit | Mechanism | Evidence Strength)"
+   },
+   {
+    "table": "Body table 9",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • Eye health and gut microbiome claims remain supported mainly by observational/mechanistic data rather than intervention trials — appropriately Emerging. Muscle-recovery evidence for athletes is genuinely mixed across systematic reviews, also appropriately Emerging.)"
+   },
+   {
+    "table": "Body table 10",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Emerging-evidence items require \"may help\" / \"is being studied for\" qualifiers if used in marketing, and should not be presented with the same confidence as Strong-evidence items. See Section 5.)"
+   },
+   {
+    "table": "Body table 11",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Form | Source | Key Details)"
+   },
+   {
+    "table": "Body table 12",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Format | Best For | Notes)"
+   },
+   {
+    "table": "Body table 13",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Age Group | Tolerable intake level)"
+   },
+   {
+    "table": "Body table 14",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: These are general reference points from public health sources (NIH ODS, Endocrine Society), not individualized medical advice, and should be paired with a healthcare-professional disclaimer in any consumer-facing use.)"
+   },
+   {
+    "table": "Body table 15",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Factor | Why It Matters | Evidence)"
+   },
+   {
+    "table": "Body table 16",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Myth / Objection | Reality)"
+   },
+   {
+    "table": "Body table 17",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Prohibited Claim | Use Instead)"
+   },
+   {
+    "table": "Body table 18",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Additional high-risk phrases to avoid: \"treat,\" \"cure,\" \"prevent,\" \"diagnose,\" \"reverse,\" \"eliminate\"; \"proven to treat [disease name]\"; \"alternative to [prescription medication]\"; any claim of slowing or altering the progression of a diagnosed disease.)"
+   },
+   {
+    "table": "Body table 19",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: When developing content or packaging for pediatric formulations (drops, syrups, chewables), do not quote or rely on the general 4,000 IU/day upper threshold. All consumer-facing messaging and daily intake instructions for children under 9 must strictly adhere to age-appropriate UL caps (1,000 – 3,000 IU/day).)"
+   },
+   {
+    "table": "Body table 20",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • Optional consumer-safety line: \"Consult your healthcare professional before starting any new supplement regimen.\")"
+   },
+   {
+    "table": "Body table 21",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Strong Evidence | Moderate Evidence | Emerging Evidence)"
+   },
+   {
+    "table": "Body table 22",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Reclassified from Moderate — the most rigorous RCT meta-analysis (no caloric restriction) found no significant effect on weight, fat mass, or lean mass. See Section 2 verification notes for full detail on all reclassified items.)"
+   },
+   {
+    "table": "Body table 23",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Condition/Claim | Issue)"
+   },
+   {
+    "table": "Body table 24",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Condition/Medication | Reason)"
+   },
+   {
+    "table": "Body table 25",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • Anyone experiencing these symptoms while supplementing should stop and consult a healthcare provider.)"
+   },
+   {
+    "table": "Body table 26",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Allowed | Not Allowed)"
+   },
+   {
+    "table": "Body table 27",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Every consumer-facing claim must be truthful, not misleading, and supported by substantiation appropriate to the exact claim, product, formulation, dose, population, and context. Use only permissible structure/function or general well-being language. Do not make claims that expressly or implicitly diagnose, treat, cure, mitigate, or prevent disease, or reduce disease symptoms. Where evidence is limited or emerging, do not rely on qualifiers alone to make an otherwise unsupported health claim.)"
+   },
+   {
+    "table": "Body table 28",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Unlike food, an expired vitamin D supplement does not become toxic — it simply loses potency. Product-specific stability data and the labeled shelf life should govern discard decisions.)"
+   },
+   {
+    "table": "Body table 29",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Audience | Headline Direction | Why It Holds Up)"
+   },
+   {
+    "table": "Body table 30",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: • If a hook can only be supported by an Emerging or Insufficient-evidence claim, soften the language (\"may support,\" \"is being studied for\") rather than the ambition of the headline.)"
+   }
+  ],
+  "drafts": [],
+  "skipped": []
+ },
+ "drafts": [
+  {
+   "claim": "Vitamin D3 (cholecalciferol) raises and sustains blood vitamin D levels more effectively than vitamin D2 (ergocalciferol).",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "raises and sustains blood vitamin D levels more effectively than vitamin D2",
+   "population": "",
+   "dose": "",
+   "claim_type": "comparative",
+   "location": "Body paragraph 45",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 45 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Supports calcium absorption and normal bone mineralization",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Supports calcium absorption and normal bone mineralization",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 75",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 75 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Supports normal immune-cell function",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Supports normal immune-cell function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 4 row 4 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 4 row 4 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Supports maternal health and normal fetal skeletal development",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Supports maternal health and normal fetal skeletal development",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 77",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 77 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "May help support a healthy mood",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "May help support a healthy mood",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 6 row 5 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 6 row 5 cell 1 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "May help support healthy glucose metabolism",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "May help support healthy glucose metabolism",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 6 row 6 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 6 row 6 cell 1 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Vitamin D is fat-soluble; taking it with a meal containing fat may improve absorption.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "taking it with a meal containing fat may improve absorption",
+   "population": "",
+   "dose": "",
+   "claim_type": "dose",
+   "location": "Body table 15 row 2 cell 2",
+   "labels": [],
+   "notes": [
+    "Suggested dose or condition (\"taken with a meal containing fat\") is not in the brief's words; left empty",
+    "Drafted by the model from Body table 15 row 2 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Helps maintain muscle strength and physical balance",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Helps maintain muscle strength and physical balance",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 236",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 236 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Strong evidence supports vitamin D's role in calcium absorption, bone mineralization, immune function, and muscle strength/balance in older adults",
+   "population": "older adults",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 42",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 42 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Supports normal immune system function",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Supports normal immune system function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 235",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 235 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "May help support healthy mood balance",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "May help support healthy mood balance",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 241",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 241 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 3
+  },
+  {
+   "claim": "Older adults (75+): to support bone density, per Endocrine Society guidance.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "To support bone density",
+   "population": "Older adults (75+)",
+   "dose": "per Endocrine Society guidance",
+   "claim_type": "population",
+   "location": "Body paragraph 332",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 332 (section \"5. Regulatory & Compliant Claim Guidelines / 6. Strength of Evidence / 7. Who Should Take It?\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 4
+  },
+  {
+   "claim": "Pregnant individuals: to support maternal health and fetal skeletal development, where appropriate for the individual.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "To support maternal health and fetal skeletal development",
+   "population": "Pregnant individuals",
+   "dose": "where appropriate for the individual",
+   "claim_type": "population",
+   "location": "Body paragraph 333",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 333 (section \"5. Regulatory & Compliant Claim Guidelines / 6. Strength of Evidence / 7. Who Should Take It?\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 4
+  },
+  {
+   "claim": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight in people with darker skin tones.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Higher melanin content reduces cutaneous vitamin D synthesis from sunlight",
+   "population": "People with darker skin tones",
+   "dose": "",
+   "claim_type": "population",
+   "location": "Body paragraph 335",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 335 (section \"5. Regulatory & Compliant Claim Guidelines / 6. Strength of Evidence / 7. Who Should Take It?\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 4
+  },
+  {
+   "claim": "Vitamin D3 is generally more effective than D2 at raising and maintaining blood levels.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "D3 is generally more effective at raising and maintaining blood levels",
+   "population": "",
+   "dose": "",
+   "claim_type": "comparative",
+   "location": "Body paragraph 366",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 366 (section \"9. Common Problems & Solutions / 1. Poor Absorption / 2. Forgetting the Daily Dose / 3. Taking the Wrong Chemical Form / 4. Body-Size and Weight Considerations / 5. Medication Interactions / 10. Marketing Claim Guardrails Summary / 11. The Golden Rules of Vitamin D Storage / 12. Shopping Checklist / 13. Messaging & Content Angle Opportunities\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 5
+  },
+  {
+   "claim": "Softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption of vitamin D.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption",
+   "population": "",
+   "dose": "carrier oil (olive, coconut, MCT)",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 414",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 414 (section \"9. Common Problems & Solutions / 1. Poor Absorption / 2. Forgetting the Daily Dose / 3. Taking the Wrong Chemical Form / 4. Body-Size and Weight Considerations / 5. Medication Interactions / 10. Marketing Claim Guardrails Summary / 11. The Golden Rules of Vitamin D Storage / 12. Shopping Checklist / 13. Messaging & Content Angle Opportunities\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 5
+  },
+  {
+   "claim": "Taking vitamin D on an empty stomach or with water alone limits absorption, since the vitamin is fat-soluble.",
+   "source": "Vitamin_D_Executive_Research_Brief_Final_Version.docx",
+   "quote": "Taking vitamin D on an empty stomach or with water alone limits absorption",
+   "population": "",
+   "dose": "on an empty stomach or with water alone",
+   "claim_type": "other",
+   "location": "Body paragraph 360",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 360 (section \"9. Common Problems & Solutions / 1. Poor Absorption / 2. Forgetting the Daily Dose / 3. Taking the Wrong Chemical Form / 4. Body-Size and Weight Considerations / 5. Medication Interactions / 10. Marketing Claim Guardrails Summary / 11. The Golden Rules of Vitamin D Storage / 12. Shopping Checklist / 13. Messaging & Content Angle Opportunities\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 5
+  }
+ ],
+ "dropped": [
+  {
+   "section": "5. Regulatory & Compliant Claim Guidelines / 6. Strength of Evidence / 7. Who Should Take It?",
+   "reason": "\"Celiac disease, Crohn's disease, or a history of gastric bypass surgery can impair vitamin absorption from food.\" is a disease claim; never drafted"
+  }
+ ],
+ "sections": [
+  {
+   "id": 1,
+   "heading": "1.  Executive Summary / 2.  Key Mechanisms & Proven Benefits / 3.  Dosing Protocol & Form Selection / 4.  Objection Handling & Safety Profile (Myth-Busting) / 5.  Regulatory & Compliant Claim Guidelines / 6.  Strength of Evidence / 7.  Who Should Take It?",
+   "paragraphs": 27,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 2,
+   "heading": "9.  Common Problems & Solutions / 10.  Marketing Claim Guardrails Summary / 11.  The Golden Rules of Vitamin D Storage / 12.  Shopping Checklist / 13.  Messaging & Content Angle Opportunities",
+   "paragraphs": 5,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 3,
+   "heading": "1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile (Myth-Busting) / 5. Regulatory & Compliant Claim Guidelines",
+   "paragraphs": 226,
+   "state": "drafted",
+   "kept": 11,
+   "dropped": 0
+  },
+  {
+   "id": 4,
+   "heading": "5. Regulatory & Compliant Claim Guidelines / 6. Strength of Evidence / 7. Who Should Take It?",
+   "paragraphs": 52,
+   "state": "drafted",
+   "kept": 3,
+   "dropped": 1
+  },
+  {
+   "id": 5,
+   "heading": "9. Common Problems & Solutions / 1. Poor Absorption / 2. Forgetting the Daily Dose / 3. Taking the Wrong Chemical Form / 4. Body-Size and Weight Considerations / 5. Medication Interactions / 10. Marketing Claim Guardrails Summary / 11. The Golden Rules of Vitamin D Storage / 12. Shopping Checklist / 13. Messaging & Content Angle Opportunities",
+   "paragraphs": 83,
+   "state": "drafted",
+   "kept": 3,
+   "dropped": 0
+  }
+ ],
+ "skipped_sections": [
+  {
+   "heading": "8.  Who Should Avoid It or Consult a Doctor?",
+   "reason": "its heading says these claims are not to be used (\"8.  Who Should Avoid It or Consult a Doctor?\")"
+  },
+  {
+   "heading": "14.  Primary Literature References",
+   "reason": "reference list"
+  },
+  {
+   "heading": "8. Who Should Avoid It or Consult a Doctor First",
+   "reason": "its heading says these claims are not to be used (\"8. Who Should Avoid It or Consult a Doctor First\")"
+  },
+  {
+   "heading": "14. Primary Literature References",
+   "reason": "reference list"
+  }
+ ],
+ "calls": 6,
+ "prompt_version": "a5b6a7f221ca",
+ "llm": {
+  "provider": "anthropic",
+  "provider_label": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5",
+   "verify": "claude-sonnet-5-5"
+  },
+  "temperature_configured": {
+   "check": 0,
+   "rewrite": 0.3,
+   "adjudicate": 0,
+   "verify": 0
+  },
+  "temperature_sent": null,
+  "temperature_note": "Current Claude models reject temperature; effort is used instead.",
+  "reasoning_setting": {
+   "check": "low",
+   "rewrite": "medium",
+   "adjudicate": "low",
+   "verify": "low"
+  },
+  "limits": {
+   "max_calls_per_run": 300,
+   "max_cost_usd_per_run": 1
+  },
+  "validation_retries": 2
+ },
+ "stats": {
+  "calls": 7,
+  "cacheHits": 0,
+  "validationRetries": 1,
+  "transportRetries": 0,
+  "failedValidation": 0,
+  "inputTokens": 51299,
+  "outputTokens": 3537,
+  "costUsd": 0.137968
+ }
+}

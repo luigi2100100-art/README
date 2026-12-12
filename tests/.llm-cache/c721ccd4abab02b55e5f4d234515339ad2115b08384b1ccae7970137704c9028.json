@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": false,
+  "relation": "supports",
+  "passage_id": "P1",
+  "source_quote": "May support lean tissue mass and muscular strength in vegetarians.",
+  "page_quote": "creatine may support lean tissue mass and muscular strength in vegetarians",
+  "why": "The sentence repeats the source's hedged claim about lean tissue mass and strength in vegetarians without widening the group, outcome or certainty."
+ }
+}

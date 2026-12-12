@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": false,
+  "relation": "supports",
+  "passage_id": "P1",
+  "source_quote": "Supports muscle power and training volume in heavy, high-intensity (anaerobic) exercise.",
+  "page_quote": "may support muscle power and training volume during heavy, high-intensity (anaerobic) exercise",
+  "why": "The sentence repeats the outcome and exercise condition in P1, using the softer \"may support\" wording, so it claims no more than the passage."
+ }
+}

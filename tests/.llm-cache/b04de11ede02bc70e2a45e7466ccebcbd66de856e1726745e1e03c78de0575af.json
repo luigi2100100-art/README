@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": true,
+  "relation": "different_outcome",
+  "passage_id": "P1",
+  "source_quote": "Taking with a meal may improve tolerability.",
+  "page_quote": "may help your body absorb more EPA and DHA from each serving",
+  "why": "The source links taking omega-3 with a meal only to improved tolerability, not to greater absorption of EPA and DHA."
+ }
+}

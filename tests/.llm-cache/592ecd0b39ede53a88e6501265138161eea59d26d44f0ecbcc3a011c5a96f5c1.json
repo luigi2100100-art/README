@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": true,
+  "relation": "broader_population",
+  "passage_id": "P1",
+  "source_quote": "in older adults who also do resistance training",
+  "page_quote": "Creatine may support muscle mass and strength in older adults",
+  "why": "The sources limit the finding to older adults who also do resistance training, but the sentence drops that condition and implies it applies to older adults generally."
+ }
+}

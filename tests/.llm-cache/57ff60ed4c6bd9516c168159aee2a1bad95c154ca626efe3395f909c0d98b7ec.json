@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": true,
+  "relation": "different_dose",
+  "passage_id": "P3",
+  "source_quote": "Supports intramuscular creatine stores with daily use.",
+  "page_quote": "lower daily doses of 3–5 g/day are effective for gradually increasing intramuscular creatine stores over time",
+  "why": "The passage only says daily use supports intramuscular creatine stores, with no 3–5 g/day dose, no claim of effectiveness at lower doses, and no gradual increase over time."
+ }
+}

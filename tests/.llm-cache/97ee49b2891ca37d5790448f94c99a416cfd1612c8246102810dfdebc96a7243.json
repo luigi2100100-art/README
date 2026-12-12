@@ -1,0 +1,81 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p8",
+    "claim": "Vitamin D supports normal immune function and helps maintain muscle strength and physical balance in older adults.",
+    "source_quote": "helps maintain muscle strength and physical balance in older adults",
+    "population": "older adults",
+    "dose_or_condition": "",
+    "claim_type": "population"
+   },
+   {
+    "para_id": "p11",
+    "claim": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels.",
+    "source_quote": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p23",
+    "claim": "Vitamin D regulates intestinal calcium absorption and skeletal mineralization.",
+    "source_quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p26",
+    "claim": "Vitamin D supports normal immune-cell function.",
+    "source_quote": "Supports normal immune-cell function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p41",
+    "claim": "Vitamin D supports maternal health and normal fetal skeletal development.",
+    "source_quote": "Supports maternal health and normal fetal skeletal development",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p137",
+    "claim": "Taking vitamin D with a meal containing fat may improve absorption.",
+    "source_quote": "Taking vitamin D with a meal containing fat may improve absorption",
+    "population": "",
+    "dose_or_condition": "with a meal containing fat",
+    "claim_type": "dose"
+   },
+   {
+    "para_id": "p143",
+    "claim": "Magnesium contributes to normal vitamin D metabolism.",
+    "source_quote": "Magnesium contributes to normal vitamin D metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "other"
+   },
+   {
+    "para_id": "p156",
+    "claim": "Excessive vitamin D intake can increase the risk of hypercalcemia and associated adverse effects.",
+    "source_quote": "excessive intake can increase the risk of hypercalcemia and associated adverse effects",
+    "population": "",
+    "dose_or_condition": "excessive intake",
+    "claim_type": "safety"
+   },
+   {
+    "para_id": "p171",
+    "claim": "Vitamin D supports bone health.",
+    "source_quote": "Vitamin D supports bone health",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

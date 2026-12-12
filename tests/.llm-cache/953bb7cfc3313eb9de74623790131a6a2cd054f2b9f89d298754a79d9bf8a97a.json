@@ -1,0 +1,33 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p9",
+    "claim": "Vitamin D3 is generally more effective than D2 at raising and maintaining blood levels.",
+    "source_quote": "D3 is generally more effective at raising and maintaining blood levels",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "comparative"
+   },
+   {
+    "para_id": "p54",
+    "claim": "Softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption of vitamin D.",
+    "source_quote": "softgels or liquid drops built on a carrier oil (olive, coconut, MCT) can support absorption",
+    "population": "",
+    "dose_or_condition": "carrier oil (olive, coconut, MCT)",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p3",
+    "claim": "Taking vitamin D on an empty stomach or with water alone limits absorption, since the vitamin is fat-soluble.",
+    "source_quote": "Taking vitamin D on an empty stomach or with water alone limits absorption",
+    "population": "",
+    "dose_or_condition": "on an empty stomach or with water alone",
+    "claim_type": "other"
+   }
+  ]
+ }
+}

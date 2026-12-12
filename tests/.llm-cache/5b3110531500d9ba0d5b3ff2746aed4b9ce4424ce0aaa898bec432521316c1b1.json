@@ -1,0 +1,33 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "entries": [
+   {
+    "para_id": "p11",
+    "claim": "Supports normal immune function",
+    "source_quote": "Supports normal immune function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p13",
+    "claim": "Supports normal muscle function",
+    "source_quote": "Supports normal muscle function",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   },
+   {
+    "para_id": "p15",
+    "claim": "Supports normal calcium metabolism",
+    "source_quote": "Supports normal calcium metabolism",
+    "population": "",
+    "dose_or_condition": "",
+    "claim_type": "structure_function"
+   }
+  ]
+ }
+}

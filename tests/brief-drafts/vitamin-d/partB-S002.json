@@ -1,0 +1,403 @@
+{
+ "source": {
+  "id": "S002",
+  "name": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+  "version": 1
+ },
+ "partA": {
+  "source": {
+   "id": "S002",
+   "name": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "version": 1
+  },
+  "tables": [
+   {
+    "table": "Body table 1",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Mechanism | Description | Evidence Strength)"
+   },
+   {
+    "table": "Body table 2",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Benefit | Evidence Strength)"
+   },
+   {
+    "table": "Body table 3",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Benefit | Mechanism | Evidence Strength)"
+   },
+   {
+    "table": "Body table 4",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Form | Source | Key Details)"
+   },
+   {
+    "table": "Body table 5",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Format | Best For | Notes)"
+   },
+   {
+    "table": "Body table 6",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Requirement | Why It Works | Evidence)"
+   },
+   {
+    "table": "Body table 7",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Myth | Reality | Evidence)"
+   },
+   {
+    "table": "Body table 8",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Condition | Reason | Evidence)"
+   },
+   {
+    "table": "Body table 9",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Problem | Solution | Evidence)"
+   },
+   {
+    "table": "Body table 10",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Strong Evidence | Moderate Evidence | Emerging Evidence)"
+   },
+   {
+    "table": "Body table 11",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Condition | Issue)"
+   },
+   {
+    "table": "Body table 12",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Allowed | Not allowed)"
+   },
+   {
+    "table": "Body table 13",
+    "used": false,
+    "reason": "no \"Licensed wording\" column (columns: Parameter | Value)"
+   }
+  ],
+  "drafts": [],
+  "skipped": []
+ },
+ "drafts": [
+  {
+   "claim": "Vitamin D supports normal immune function and helps maintain muscle strength and physical balance in older adults.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "helps maintain muscle strength and physical balance in older adults",
+   "population": "older adults",
+   "dose": "",
+   "claim_type": "population",
+   "location": "Body paragraph 12",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 12 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D3 may be more effective than D2 at raising blood vitamin D levels",
+   "population": "",
+   "dose": "",
+   "claim_type": "comparative",
+   "location": "Body paragraph 15",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 15 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Regulates intestinal calcium absorption and skeletal mineralization",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Regulates intestinal calcium absorption and skeletal mineralization",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 1 row 3 cell 2",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Vitamin D regulates intestinal calcium absorption and skeletal mineralization.\") went beyond the quote (the page says \"vitamin\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body table 1 row 3 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Supports normal immune-cell function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal immune-cell function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 1 row 4 cell 2",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Vitamin D supports normal immune-cell function.\") went beyond the quote (the page says \"vitamin\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body table 1 row 4 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Supports maternal health and normal fetal skeletal development",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports maternal health and normal fetal skeletal development",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 52",
+   "labels": [],
+   "notes": [
+    "The suggested wording (\"Vitamin D supports maternal health and normal fetal skeletal development.\") went beyond the quote (the page says \"vitamin\", which your source does not); the quote is used as the claim",
+    "Drafted by the model from Body paragraph 52 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Taking vitamin D with a meal containing fat may improve absorption.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Taking vitamin D with a meal containing fat may improve absorption",
+   "population": "",
+   "dose": "with a meal containing fat",
+   "claim_type": "dose",
+   "location": "Body table 6 row 2 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 6 row 2 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Magnesium contributes to normal vitamin D metabolism.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Magnesium contributes to normal vitamin D metabolism",
+   "population": "",
+   "dose": "",
+   "claim_type": "other",
+   "location": "Body table 6 row 4 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 6 row 4 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Excessive vitamin D intake can increase the risk of hypercalcemia and associated adverse effects.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "excessive intake can increase the risk of hypercalcemia and associated adverse effects",
+   "population": "",
+   "dose": "excessive intake",
+   "claim_type": "safety",
+   "location": "Body table 7 row 2 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 7 row 2 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Vitamin D supports bone health.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D supports bone health",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 7 row 7 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 7 row 7 cell 2 (section \"1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 1
+  },
+  {
+   "claim": "Supports normal immune function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal immune function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body paragraph 48",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body paragraph 48 (section \"6. Strength of Evidence Summary / 7. Claims Guardrails Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 2
+  },
+  {
+   "claim": "Supports normal muscle function",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal muscle function",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 12 row 5 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 12 row 5 cell 1 (section \"6. Strength of Evidence Summary / 7. Claims Guardrails Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 2
+  },
+  {
+   "claim": "Supports normal calcium metabolism",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Supports normal calcium metabolism",
+   "population": "",
+   "dose": "",
+   "claim_type": "structure_function",
+   "location": "Body table 12 row 6 cell 1",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 12 row 6 cell 1 (section \"6. Strength of Evidence Summary / 7. Claims Guardrails Summary\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 2
+  },
+  {
+   "claim": "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin D3 may raise blood vitamin D levels more effectively than vitamin D2",
+   "population": "",
+   "dose": "",
+   "claim_type": "comparative",
+   "location": "Body table 13 row 12 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 13 row 12 cell 2 (section \"22. Endocrine Society guidelines - Gestational risk reduction, maternal supplementation protocols / 24. Nature Made Health Research - Absorption data with fatty meals / 25. Acibadem Hospitals Group Evidence Registry - Physical quality metrics / 27. Cymbiotika, Cooper Aerobics Health Research - Chemical integrity studies / 28. American Medical Association (AMA) - Third-party testing guidelines (USP, NSF, ConsumerLab seals) / 29. WebMD Medical Reviews - Kidney stones, drug safety, storage habits, dermatological tracking / 30. Medscape Clinical Guidance - Deficiency diagnosis, diagnostic thresholds\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 4
+  },
+  {
+   "claim": "Vitamin-D requirements may vary by body size and health status; individualized guidance may be appropriate.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Vitamin-D requirements may vary by body size and health status",
+   "population": "",
+   "dose": "",
+   "claim_type": "population",
+   "location": "Body table 13 row 13 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 13 row 13 cell 2 (section \"22. Endocrine Society guidelines - Gestational risk reduction, maternal supplementation protocols / 24. Nature Made Health Research - Absorption data with fatty meals / 25. Acibadem Hospitals Group Evidence Registry - Physical quality metrics / 27. Cymbiotika, Cooper Aerobics Health Research - Chemical integrity studies / 28. American Medical Association (AMA) - Third-party testing guidelines (USP, NSF, ConsumerLab seals) / 29. WebMD Medical Reviews - Kidney stones, drug safety, storage habits, dermatological tracking / 30. Medscape Clinical Guidance - Deficiency diagnosis, diagnostic thresholds\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 4
+  },
+  {
+   "claim": "Sunscreen use can reduce cutaneous vitamin-D production.",
+   "source": "VITAMIN_D_EXECUTIVE_RESEARCH_BRIEF_2.docx",
+   "quote": "Sunscreen use can reduce cutaneous vitamin-D production",
+   "population": "",
+   "dose": "sunscreen use",
+   "claim_type": "other",
+   "location": "Body table 13 row 10 cell 2",
+   "labels": [],
+   "notes": [
+    "Drafted by the model from Body table 13 row 10 cell 2 (section \"22. Endocrine Society guidelines - Gestational risk reduction, maternal supplementation protocols / 24. Nature Made Health Research - Absorption data with fatty meals / 25. Acibadem Hospitals Group Evidence Registry - Physical quality metrics / 27. Cymbiotika, Cooper Aerobics Health Research - Chemical integrity studies / 28. American Medical Association (AMA) - Third-party testing guidelines (USP, NSF, ConsumerLab seals) / 29. WebMD Medical Reviews - Kidney stones, drug safety, storage habits, dermatological tracking / 30. Medscape Clinical Guidance - Deficiency diagnosis, diagnostic thresholds\"); quote checked word for word by code"
+   ],
+   "by": "model",
+   "section": 4
+  }
+ ],
+ "dropped": [],
+ "sections": [
+  {
+   "id": 1,
+   "heading": "1. Executive Summary / 2. Key Mechanisms & Proven Benefits / 1. Absorbs calcium; supports normal bone mineralization and skeletal health / 2. Supports normal immune function / 3. Preserves muscle tissue; helps maintain muscle strength and physical balance in older adults / 4. Supports maternal health and normal fetal skeletal development / 5. Supports normal cardiovascular function / 6. Supports healthy menstrual function / 7. Supports healthy aging and physical function in older adults / 3. Dosing Protocol & Form Selection / 4. Objection Handling & Safety Profile / 5. Regulatory and Compliant Claim Guidelines / 6. Strength of Evidence Summary",
+   "paragraphs": 305,
+   "state": "drafted",
+   "kept": 9,
+   "dropped": 0
+  },
+  {
+   "id": 2,
+   "heading": "6. Strength of Evidence Summary / 7. Claims Guardrails Summary",
+   "paragraphs": 19,
+   "state": "drafted",
+   "kept": 3,
+   "dropped": 0
+  },
+  {
+   "id": 3,
+   "heading": "3. Mayo Clinic - Bone disease prevention, safety thresholds, hypercalcemia, medication interactions, storage guidelines / 7. Stanford Lifestyle Medicine - Muscle health, fall prevention, athletic performance, cognitive decline tracking / 8. MedlinePlus (U.S. National Library of Medicine) - Cardiovascular benefits, heart health, toxicity monitoring / 9. CDC (Centers for Disease Control and Prevention) - Population health registries, sun exposure/deficiency tracking / 10. NHS UK - Skin tone/deficiency relationship, medication interactions / 11. VITAL Study - Cancer risk reduction (advanced/fatal cancers), large-scale clinical trial / 12. JAMA Network Open - Economic adulteration in supplements, D2 labeled as D3 / 13. Nordic Naturals recall - Manufacturing errors, infant safety concerns (as cited in document) / 14. ConsumerLab.com - Independent testing, contamination findings, safety audits / 15. FDA Health Fraud Product Database - Regulatory oversight gaps, supplement fraud tracking",
+   "paragraphs": 19,
+   "state": "drafted",
+   "kept": 0,
+   "dropped": 0
+  },
+  {
+   "id": 4,
+   "heading": "22. Endocrine Society guidelines - Gestational risk reduction, maternal supplementation protocols / 24. Nature Made Health Research - Absorption data with fatty meals / 25. Acibadem Hospitals Group Evidence Registry - Physical quality metrics / 27. Cymbiotika, Cooper Aerobics Health Research - Chemical integrity studies / 28. American Medical Association (AMA) - Third-party testing guidelines (USP, NSF, ConsumerLab seals) / 29. WebMD Medical Reviews - Kidney stones, drug safety, storage habits, dermatological tracking / 30. Medscape Clinical Guidance - Deficiency diagnosis, diagnostic thresholds",
+   "paragraphs": 43,
+   "state": "drafted",
+   "kept": 3,
+   "dropped": 0
+  }
+ ],
+ "skipped_sections": [
+  {
+   "heading": "8. Primary Literature References",
+   "reason": "reference list"
+  },
+  {
+   "heading": "20. Parkinson's Disease - Neuroprotective mechanisms (reference 91)",
+   "reason": "reference list"
+  },
+  {
+   "heading": "21. Stroke research - Ischemic stroke risk, poor post-stroke prognosis (references 135, 136)",
+   "reason": "reference list"
+  }
+ ],
+ "calls": 5,
+ "prompt_version": "a5b6a7f221ca",
+ "llm": {
+  "provider": "anthropic",
+  "provider_label": "Anthropic Claude",
+  "models": {
+   "check": "claude-haiku-5-5",
+   "rewrite": "claude-sonnet-5-5",
+   "adjudicate": "claude-sonnet-5-5",
+   "verify": "claude-sonnet-5-5"
+  },
+  "temperature_configured": {
+   "check": 0,
+   "rewrite": 0.3,
+   "adjudicate": 0,
+   "verify": 0
+  },
+  "temperature_sent": null,
+  "temperature_note": "Current Claude models reject temperature; effort is used instead.",
+  "reasoning_setting": {
+   "check": "low",
+   "rewrite": "medium",
+   "adjudicate": "low",
+   "verify": "low"
+  },
+  "limits": {
+   "max_calls_per_run": 300,
+   "max_cost_usd_per_run": 1
+  },
+  "validation_retries": 2
+ },
+ "stats": {
+  "calls": 5,
+  "cacheHits": 0,
+  "validationRetries": 0,
+  "transportRetries": 0,
+  "failedValidation": 0,
+  "inputTokens": 25329,
+  "outputTokens": 1829,
+  "costUsd": 0.06894800000000001
+ }
+}

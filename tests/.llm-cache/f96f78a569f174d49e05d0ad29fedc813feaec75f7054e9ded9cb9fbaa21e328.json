@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": false,
+  "relation": "not_about_claim",
+  "passage_id": "P3",
+  "source_quote": "Supports intramuscular creatine stores with daily use.",
+  "page_quote": "vegetarians tend to have lower baseline muscle creatine stores and may be more responsive to supplementation",
+  "why": "The passages only say creatine supports muscle stores, power and ATP resynthesis; none mention vegetarians, baseline stores or differences in responsiveness, so no passage is about this claim."
+ }
+}

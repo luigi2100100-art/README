@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": false,
+  "relation": "supports",
+  "passage_id": "P1",
+  "source_quote": "Taking with a meal may improve tolerability.",
+  "page_quote": "Taking PeakFuel Omega-3 with a meal may improve tolerability.",
+  "why": "The sentence repeats the source's hedged claim that taking with a meal may improve tolerability, without adding population, outcome, certainty, or dose."
+ }
+}

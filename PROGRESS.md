@@ -342,9 +342,13 @@ Build order: SPEC_v2.md section 13.
 - Part B plan on the PeakFuel briefs: omega-3 3 calls ~US$0.042 (worst 9, ~US$0.13); creatine 2 calls ~US$0.026 (worst 6, ~US$0.08). Not run.
 - Tests: `test/brief-draft.test.js` (8). Full check: 287 pass, 0 fail.
 
+## Paid runs (2026-12-12, owner-approved; no code changes between them)
+- Source re-check, 8 clean + 20 fresh: 16 Sonnet calls, US$0.075, every quote verified. creatine-03 and omega-06 both shown. One new medium flag on a clean file (3 Email Sequence FINAL, FTC-QUAL-01, different dose against L016): the "no new false flags on clean files" criterion is not met. Zero tolerance 0. Details: `tests/results/source-check-2026-12-12.md`.
+- Vitamin D Part A (code, before Part B ran): 0 drafts (no licensed-wording table). Part B: Final Version 17 drafts, 1 dropped (disease claim), US$0.138; Brief (2) 15 drafts, US$0.069. Drafts committed with fingerprints in `tests/brief-drafts/vitamin-d/` before the owner's key.
+
 ## Waiting on the owner
-- Approval for the paid source-check run (figures above).
-- Vitamin D unseen test: store the two briefs for a separate test company in tests/, run Part A as built, commit the drafts, then the Part B plan. No code changes after seeing the briefs. Scored against the owner's key after the drafts are committed.
+- The vitamin D ledger key, then scoring (found / missed / wrong, Part A alone and A+B, zero tolerance separately).
+- A decision on the clean-file flag from the source check (email sequence, 3-5 g/day).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)

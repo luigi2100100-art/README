@@ -1,0 +1,13 @@
+{
+ "provider": "anthropic",
+ "model": "claude-sonnet-5-5",
+ "task": "adjudicate",
+ "data": {
+  "says_more": false,
+  "relation": "supports",
+  "passage_id": "P1",
+  "source_quote": "Supports intramuscular creatine stores with daily use.",
+  "page_quote": "Supports intramuscular creatine stores with daily use.",
+  "why": "The sentence repeats the source passage word for word, so it claims nothing beyond what the source supports."
+ }
+}

@@ -10,6 +10,7 @@ import { intake, parseDocument } from '../src/index.js';
 import { addSource, listSources, readSource, sourcesSnapshot, companyDir, SourceError, ACCEPTED } from '../src/sources/store.js';
 import { addEntry, listEntries, quoteCheck, recheckLedger, addSourceAndRecheck, claimSheetXlsx, importClaimSheet, checkClaimSheet, CLAIM_SHEET_HELP, normQuote } from '../src/sources/ledger.js';
 import { xlsxFromRows, readTemplateRows } from '../src/facts/load.js';
+import { readZip, text as zipText, writeZip } from '../src/zip.js';
 import { sourcesRecord } from '../src/report/run.js';
 import { loadRulebook, requiredStatements } from '../src/rulebook.js';
 import { fixDocument } from '../src/fix/index.js';
@@ -207,4 +208,17 @@ test('Claim Sheet check: every row accepted or rejected with the reason, and not
   const imp = importClaimSheet(root, 'PeakFuel', sheet, { who: 'Ana', at: AT });
   assert.deepEqual([imp.added.length, imp.rejected.length], [1, 7]);
   assert.match(checkClaimSheet(root, 'PeakFuel', sheet).rows[0].reason, /already in the ledger as L001/);
+});
+
+test('a spreadsheet whose tags carry a namespace prefix (<x:row>, as some .NET tools save them) is read in full', () => {
+  const plain = xlsxFromRows([CLAIM_SHEET_HELP[0], CLAIM_SHEET_HELP[1], ['Creatine may support strength in older adults who train.', BRIEF, OLDER, '', '', '']], 'Claim Sheet');
+  const z = readZip(plain);
+  const prefix = (xml) => xml.replace(/<(\/?)(?!\?)([A-Za-z])/g, '<$1x:$2').replace(/xmlns=/, 'xmlns:x=');
+  const prefixed = writeZip(z, Object.fromEntries(['xl/workbook.xml', 'xl/worksheets/sheet1.xml', 'xl/sharedStrings.xml'].filter((n) => zipText(z, n)).map((n) => [n, prefix(zipText(z, n))])));
+  assert.match(zipText(readZip(prefixed), 'xl/worksheets/sheet1.xml'), /<x:row/);
+  assert.deepEqual(readTemplateRows(prefixed), readTemplateRows(plain));
+  // The document reader too: the same cells, not an empty file.
+  const a = parseDocument(intake({ name: 'p.xlsx', bytes: plain })), b = parseDocument(intake({ name: 'p.xlsx', bytes: prefixed }));
+  assert.ok(a.blocks.length > 0);
+  assert.deepEqual(b.blocks.map((x) => x.text), a.blocks.map((x) => x.text));
 });

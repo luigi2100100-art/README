@@ -7,7 +7,7 @@ import path from 'node:path';
 import { intake, parseDocument } from '../src/index.js';
 import { addSource } from '../src/sources/store.js';
 import { addEntry, recordMatch, listMatchDecisions } from '../src/sources/ledger.js';
-import { LABELS, MATCH_NOTE, differences, overlap, compareWithSources } from '../src/sources/bands.js';
+import { LABELS, MATCH_NOTE, differences, overlap, compareWithSources, isGenericPopulation } from '../src/sources/bands.js';
 import { sourcesRecord } from '../src/report/run.js';
 import { loadRulebook } from '../src/rulebook.js';
 import { fixDocument } from '../src/fix/index.js';
@@ -147,4 +147,17 @@ test('another company\'s ledger is never used: its report stays in Rules-only mo
   const before = doc.canonicalText;
   compareWithSources({ doc, claims, entries: [] });
   assert.equal(doc.canonicalText, before);
+});
+
+test('a generic "who it is for" such as "General adult population" is no restriction; a named group still is', () => {
+  const quote = 'Omega-3 fatty acids are incorporated into cell membranes throughout the body.';
+  const entry = (population) => ({ claim_text: quote, source_quote: quote, source_paragraph: quote, population, dose_or_condition: null, source_strength: 'label_fact' });
+  for (const p of ['General adult population', 'General population', 'Adults', 'All adults']) {
+    assert.ok(isGenericPopulation(p), p);
+    assert.deepEqual(differences(quote, entry(p)), [], p);
+  }
+  for (const p of ['Adults 19+', 'Older adults performing resistance training', 'Vegetarians', 'Healthy individuals']) {
+    assert.ok(!isGenericPopulation(p), p);
+    assert.match(differences(quote, entry(p)).join(' '), /leaves out who it is for/, p);
+  }
 });

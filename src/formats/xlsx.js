@@ -8,6 +8,9 @@ import { readZip, text as zipText, writeZip } from '../zip.js';
 
 const COPY_HEADER = /\b(copy|text|headline|heading|title|subject|preview|body|caption|description|cta|call to action|primary|hook|script|message|post|tagline|claim)\b/i;
 
+// Spreadsheets may write their tags with a namespace prefix (<x:row> instead of <row>, as some .NET tools do).
+// Element names are compared without it; the bytes are never changed.
+const local = (toks) => toks.map((t) => (t.name ? { ...t, name: t.name.replace(/^[A-Za-z_][\w.-]*:/, '') } : t));
 function resolveTarget(target) {
   if (target.startsWith('/')) return target.slice(1);
   return 'xl/' + target.replace(/^\.\//, '');
@@ -50,7 +53,7 @@ export function parseXlsx(bytes, { copyColumns = {} } = {}) {
     const target = /Target="([^"]+)"/.exec(m[0])?.[1];
     if (id && target) relTarget[id] = resolveTarget(target);
   }
-  const sheets = [...wb.matchAll(/<sheet\b[^>]*\/?>/g)].map((m) => {
+  const sheets = [...wb.matchAll(/<(?:[A-Za-z_][\w.-]*:)?sheet\b[^>]*\/?>/g)].map((m) => {
     const tok = { start: 0, end: m[0].length };
     const a = attrs(m[0], tok);
     return { name: a.name.value, path: relTarget[a['r:id'].value], state: a.state?.value };
@@ -62,7 +65,7 @@ export function parseXlsx(bytes, { copyColumns = {} } = {}) {
   const shared = [];
   if (sst) {
     doc.parts[sstName] = sst;
-    const toks = tokenize(sst);
+    const toks = local(tokenize(sst));
     const pair = pairTokens(toks);
     toks.forEach((t, i) => {
       if (t.type === 'open' && t.name === 'si') {
@@ -80,7 +83,7 @@ export function parseXlsx(bytes, { copyColumns = {} } = {}) {
     const xml = zipText(entries, sh.path);
     doc.parts[sh.path] = xml;
     if (sh.state === 'hidden' || sh.state === 'veryHidden') doc.warnings.push(`Sheet '${sh.name}' is hidden; its cells are listed but marked as not copy.`);
-    const toks = tokenize(xml);
+    const toks = local(tokenize(xml));
     const pair = pairTokens(toks);
     const headers = {};
     toks.forEach((t, i) => {

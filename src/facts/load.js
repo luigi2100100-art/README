@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
-import { readZip, text } from '../zip.js';
+import { readZip, text as textOf } from '../zip.js';
 import { zipSync, strToU8 } from 'fflate';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -57,6 +57,8 @@ export const TEMPLATE_HELP = [
 /** Rows of the first sheet as arrays of cell strings (shared strings, inline strings and numbers). */
 export function readTemplateRows(bytes) {
   const z = readZip(bytes);
+  // Tags may carry a namespace prefix (<x:row>, as some .NET tools write them): compare without it.
+  const text = (zz, name) => { const t = textOf(zz, name); return t == null ? t : t.replace(/<(\/?)[A-Za-z_][\w.-]*:/g, '<$1'); };
   const shared = [...(text(z, 'xl/sharedStrings.xml') || '').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => [...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(''));
   const wb = text(z, 'xl/workbook.xml') || '';
   const rels = text(z, 'xl/_rels/workbook.xml.rels') || '';

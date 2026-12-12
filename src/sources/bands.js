@@ -37,6 +37,13 @@ export function overlap(a, b) {
 /** Whether the page sentence contains the entry's claim or its source quote word for word. */
 export const exactMatch = (sentence, e) => [e.claim_text, e.source_quote].some((t) => flat(t).length > 0 && flat(sentence).includes(flat(t)));
 
+/**
+ * A "who it is for" that names no particular group (owner decision 2026-12-12): no restriction, so the page is not
+ * asked to repeat it. "General adult population", "General population", "Adults", "All adults", "Adult population".
+ * An age or any other group ("Adults 19+", "Older adults", "Vegetarians") is still a restriction.
+ */
+export const isGenericPopulation = (v) => /^\s*(?:the\s+)?(?:general|all)?\s*(?:adults?|population|adult\s+population|general\s+population)?\s*(?:population)?\s*\.?\s*$/i.test(v) && /\S/.test(v);
+
 /** Reasons a matched claim needs checking against its source (none: the wording matches). */
 export function differences(sentence, entry, { product = null, highSeverity = false } = {}) {
   // The source's own words: the paragraph the quote is in, plus the ledger claim.
@@ -50,7 +57,7 @@ export function differences(sentence, entry, { product = null, highSeverity = fa
   const dropped = [...new Set(HEDGE_WORDS.filter((w) => wordList(entry.source_quote).includes(w) && !page.has(w)))];
   if (dropped.length) reasons.push(`the page drops "${dropped.join('", "')}", which your source has`);
   for (const [k, v] of [['who it is for', entry.population], ['dose or condition', entry.dose_or_condition]]) {
-    if (!v) continue;
+    if (!v || (k === 'who it is for' && isGenericPopulation(v))) continue;
     const missing = content(v).filter((w) => !content(sentence).includes(w));
     if (missing.length) reasons.push(`the page leaves out ${k} that your source names ("${v}")`);
   }

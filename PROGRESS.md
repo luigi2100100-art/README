@@ -318,8 +318,17 @@ Build order: SPEC_v2.md section 13.
 - Tests: `test/source-check.test.js` (8 tests) and one more in `test/sources.test.js`. Full check: 266 pass, 0 fail.
 - Known: without ledger entries, omega-06 gets three absorption passages but not the brief's "with a meal" passage (no shared words with "breakfast"); not tuned. The ledger (Pratham) is the intended route for it.
 
+## Filled Claim Sheet imported (2026-12-12, code only, no paid calls)
+- Reader fix: spreadsheets whose tags carry a namespace prefix (`<x:row>`, as .NET tools save them) were read as empty, by both the Claim Sheet reader and the .xlsx document reader (which then passed the Stage 1 gate with 0 lines). Both now compare tag names without the prefix; test added.
+- Sheet check: 13 rows, 13 accepted. Imported by Pratham as L001-L013 (creatine 9, omega-3 4). Ledger version 13.
+- Owner decision: a generic "who it is for" ("General adult population", "General population", "Adults", "All adults", "Adult population") is no restriction in the band check. Ages and named groups ("Adults 19+", "Older adults…", "Vegetarians", "Healthy individuals") still are. Test added.
+- Source-check plan (Sonnet, replayed from saved detection and second-check answers, nothing uncached): 8 clean files 7 calls (~US$0.026, worst case 21 calls ~US$0.079); 20 fresh files 9 calls (~US$0.032, worst case 27 calls ~US$0.097). creatine-03 1 call, omega-06 2 calls. Not run.
+- Known: omega-06 does not get L013 ("Taking with a meal may improve tolerability"): the breakfast sentence shares too few words to be a possible match, and the 3 passage places are taken by passages citing Alijani (2025).
+- Full check: 268 pass, 0 fail.
+
 ## Waiting on the owner
-- The filled Claim Sheet. Then: import it into `tests/sources-store`, and give the `--plan` figure for the re-check on omega-06, creatine-03, the 8 clean and the 20 fresh files. Nothing paid until approved.
+- Approval for the paid source-check run (figures above).
+- Decision on the plan for drafting a ledger from a research brief (chat reply of 2026-12-12; nothing built).
 - Pratham's fresh step 6 cards and answer key (needed before the rewrite stage can be called ready), and unseen cases for step 8 parts 1-3.
 
 ## Last test results (2026-12-11, Stage 4 adjudication, option A: two fresh passes, original set)
